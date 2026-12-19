@@ -29,7 +29,7 @@ To use Fireworks Nexus, copy `.env.example` to `.env` and set `FIREWORKS_API_KEY
 | `make verify-data` | Checks the bundled data against its sources and fingerprints |
 | `make e2e` | Starts the real server and walks a claim through to its bundle |
 | `make bench` | Local timings |
-| `make smoke-live` | Two real Nexus calls or more. Spends credit |
+| `make smoke-live` | Three real Nexus calls or more. Spends credit |
 | `make build` | Docker image |
 
 Provider tests use labelled stubs. They are not evidence of a live call.
@@ -55,6 +55,6 @@ Provider tests use labelled stubs. They are not evidence of a live call.
 
 ## Not done yet
 
-- No live Nexus call, Docker build or deployment has been recorded.
+- No Docker build or deployment has been tested. Live Nexus calls have only been checked with `make smoke-live`.
 - The Nexus build log, user study and evaluation from the project plan have not been run.
 - The team still needs to add its AI assistance disclosure.

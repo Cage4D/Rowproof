@@ -1,4 +1,4 @@
-"""One real investigation and one real challenge through Nexus Auto. Spends provider credit."""
+"""One real investigation, challenge and correction through Nexus Auto. Spends provider credit."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ def main() -> int:
     if not settings.live_available:
         print("Skipped: set FIREWORKS_API_KEY to run this. Nothing was called.")
         return 2
-    runs = []
+    runs, fix = [], None
     with tempfile.TemporaryDirectory() as state:
         app = create_app(replace(settings, state_dir=Path(state)))
         with TestClient(app, base_url="https://localhost") as client:
@@ -38,9 +38,11 @@ def main() -> int:
             if first["state"] == "complete":
                 runs.append(settle(client.post(f"/api/v1/runs/{first['run_id']}/challenge", json={
                     "expected_revision": first["revision"], "objection": OBJECTION, "client_request_id": str(uuid.uuid4())})))
-    print(json.dumps([{"state": r["state"], "provider": r["provider"], "trace": r["trace"]} for r in runs], indent=2))
-    passed = len(runs) == 2 and all(r["provider"]["status"] == "live" and r["state"] == "complete" for r in runs)
-    print("PASS: both stages used a validated live reply." if passed else "FAIL: at least one stage did not get a validated live reply.")
+                fix = client.post(f"/api/v1/runs/{first['run_id']}/repairs", json={
+                    "expected_revision": first["revision"]}).raise_for_status().json()["selection"]
+    print(json.dumps({"runs": [{"state": r["state"], "provider": r["provider"], "trace": r["trace"]} for r in runs], "correction": fix}, indent=2))
+    passed = len(runs) == 2 and fix is not None and fix["status"] == "validated" and all(r["provider"]["status"] == "live" and r["state"] == "complete" for r in runs)
+    print("PASS: all three stages used a validated live reply." if passed else "FAIL: at least one stage did not get a validated live reply.")
     return 0 if passed else 1
 
 

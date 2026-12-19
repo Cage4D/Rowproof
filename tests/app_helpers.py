@@ -41,9 +41,9 @@ class Stub:
         return [json.loads(r["messages"][1]["content"]) for r in self.requests]
 
 
-def say(content, model=STUB_MODEL, usage=None):
+def say(content, model=STUB_MODEL, usage=None, finish="stop"):
     text = content if isinstance(content, str) else json.dumps(content)
-    return httpx.Response(200, json={"model": model, "choices": [{"message": {"content": text}}],
+    return httpx.Response(200, json={"model": model, "choices": [{"message": {"content": text}, "finish_reason": finish}],
                                      "usage": usage or {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15}})
 
 

@@ -61,6 +61,15 @@ def test_g15_invalid_output_is_retried_once(tmp_path):
             assert [t["status"] for t in run["trace"]] == ["rejected", "validated"] and run["provider"]["status"] == "live"
 
 
+def test_a_cut_off_reply_says_so_and_is_retried(tmp_path):
+    stub = Stub(say(json.dumps(plan())[:60], finish="length"), plan())
+    with serve(tmp_path, stub) as api:
+        trace = api.run(claim=HEADLINE)["trace"]
+        assert [t["status"] for t in trace] == ["rejected", "validated"]
+        assert trace[0]["detail"]["reasons"] == ["reply was cut off at the token limit"]
+        assert "cut off" in stub.requests[1]["messages"][-1]["content"]
+
+
 def test_reasoning_text_and_code_fences_are_tolerated(tmp_path):
     stub = Stub(say("<think>{not this}</think>\n```json\n" + json.dumps(plan()) + "\n```"))
     with serve(tmp_path, stub) as api:

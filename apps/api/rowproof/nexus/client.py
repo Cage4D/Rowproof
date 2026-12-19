@@ -20,7 +20,7 @@ from .validation import Rejected, parse_json
 log = logging.getLogger(__name__)
 T = TypeVar("T")
 
-MAX_TOKENS = {"interpret": 650, "challenge": 300, "repair": 350}
+MAX_TOKENS = {"interpret": 650, "challenge": 600, "repair": 700}
 SEQUENCE_ACTIONS = 3
 SEQUENCE_SECONDS = 20.0
 MAX_REPLY_BYTES = 256 * 1024
@@ -116,6 +116,9 @@ class NexusClient:
                 return result
             except Rejected as exc:
                 status, reasons = "rejected", ["reply did not pass validation"]
+                if _cut_off(body):
+                    reasons = ["reply was cut off at the token limit"]
+                    exc.reasons.insert(0, "the reply was cut off, so answer with the JSON object only")
                 log.info("nexus %s reply rejected: %d reason(s)", stage, len(exc.reasons))
                 raise
             except _Failed as exc:
@@ -158,6 +161,13 @@ def _retry_after(response: httpx.Response, default: float = 1.0) -> float:
         return max(0.0, float(response.headers.get("retry-after", default)))
     except ValueError:
         return default
+
+
+def _cut_off(body: dict) -> bool:
+    try:
+        return body["choices"][0]["finish_reason"] == "length"
+    except (KeyError, IndexError, TypeError):
+        return False
 
 
 def _content(body: dict) -> str:
