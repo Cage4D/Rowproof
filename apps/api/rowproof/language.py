@@ -48,7 +48,7 @@ _FILLER = _STARTERS | set(
     "carrier carriers headline claim claims result results comparison comparisons conclusion ranking still too also just really actually true "
     "everything else whole full group groups side sides version time show shows showed see saw look looks find found tell me us our your my "
     "please okay ok well hmm yes right there here new one ones other others question answer test tests fair fairly equally evenly apart "
-    "possible possibly ever kind type at least most exactly floor minimum weight weights weighted share shares mix mixes allowed change "
+    "possible possibly ever proportional proportionally proportionately kind type at least most exactly floor minimum weight weights weighted share shares mix mixes allowed change "
     "changed changes go went take takes took want need think know s t d ll re ve per under count counts counted happen happens happened apply applied used using exclude excluded "
     "excluding omitted removed dropped left but".split())
 
@@ -152,19 +152,22 @@ def _with_rate_names(claim: str, dataset: Dataset) -> Dataset:
     """Let "renewal rate" name the rate of a table whose events are "renewals".
 
     Only words that match the event label count, reading back from "rate". Any other word before
-    them stays unexplained and still becomes a question.
+    them stays unexplained and still becomes a question. "Delivery rate" alone does not name the rate of
+    "late deliveries", and a label such as "not renewed" is never matched by "renewal rate".
     """
     m, concepts = dataset.manifest, []
+    unit = re.findall(r"[^\W\d_]+", m.represented_unit.lower())
     words = re.findall(r"[^\W\d_]+", claim.lower())
     for concept in m.concepts:
         extra = []
-        stems = [w for term in concept.terms for w in re.findall(r"[^\W\d_]+", term.lower()) if len(w) > 2]
+        negated = any(re.search(r"\b(?:no|not|non|never|without|un\w+|in(?:complete|valid|active)\w*)\b", t.lower()) for t in concept.terms)
+        stems = [] if negated else [w for term in concept.terms for w in re.findall(r"[^\W\d_]+", term.lower()) if len(w) > 2]
         for i, word in enumerate(words):
             if concept.rate and word in ("rate", "rates", "percentage", "proportion"):
                 start = i
                 while start and any(_same_stem(words[start - 1], s) for s in stems):
                     start -= 1
-                if start < i:
+                if any(not any(_same_stem(w, u) for u in unit) for w in words[start:i]):
                     extra.append(" ".join(words[start:i]))
         concepts.append(concept.model_copy(update={"terms": [*concept.terms, *extra]}))
     return replace(dataset, manifest=m.model_copy(update={"concepts": concepts}))
@@ -395,10 +398,16 @@ def _scope(r: Reading, t: _Text, noun: str, m, k: int, *, challenge: bool) -> No
         r.ask("ambiguous_any", f"Say whether you mean at least one {m.stratum.noun} or every {m.stratum.noun}.")
 
 
+def _plain_rate(t: _Text, cue: re.Match) -> bool:
+    """True for "a higher rate". In "on-time rate" the word before names a measure, and it is not one we know."""
+    before = re.search(r"([^\W\d_]+)[\s-]+$", t.low[: cue.start()])
+    return before is None or bool(re.fullmatch(rf"{_LT}|{_GT}|a|an|the|s|its|their|same|overall|better|worse|best|worst|of|in|had|has|with", before[1]))
+
+
 def _metric(r: Reading, t: _Text, dataset: Dataset, base: Plan | None) -> None:
     m = dataset.manifest
     unit = re.escape(m.represented_unit.lower().removesuffix("s"))
-    rate_cue = t.find(rf"\b(?:rates?|percentages?|proportions?|shares?|likel(?:y|ihood))\b|\b(?:per|for\s+each)\s+{unit}\b")
+    rate_cue = t.find(rf"\b(?:rates?|percentages?|proportions?|proportional(?:ly)?|proportionately|shares?|likel(?:y|ihood))\b|\b(?:per|for\s+each)\s+{unit}\b")
     count_cue = t.take(r"\b(?:total\s+)?(?:raw\s+)?(?:number|count|counts|tally)(?:\s+of)?\b|\bhow\s+many\b")
     hits = []
     for concept in m.concepts:
@@ -430,7 +439,7 @@ def _metric(r: Reading, t: _Text, dataset: Dataset, base: Plan | None) -> None:
             r.metrics = [x for x in (concept.rate, concept.count) if x]
             if len(r.metrics) > 1 and base is None:
                 r.ask("ambiguous_metric", "Do you mean the number or the rate?")
-    elif rate_cue and base is None:
+    elif rate_cue and base is None and _plain_rate(t, rate_cue):
         rates = {c.rate for c in m.concepts if c.rate}
         if len(rates) == 1:
             r.metrics = [rates.pop()]

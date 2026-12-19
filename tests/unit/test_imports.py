@@ -189,14 +189,18 @@ def test_hostile_spreadsheets():
     def far(name, body):
         return body.replace(b'r="A2"', b'r="A1048576"') if name.startswith("xl/worksheets/") else body if name != "add" else None
 
+    def swarm(name, body):
+        return body.replace(b"</sheetData>", b"<row>" + b"<c/>" * 300_000 + b"</row></sheetData>") if name.startswith("xl/worksheets/") else (
+            body if name != "add" else None)
+
     def missing(name, body):
         return None if name in ("xl/workbook.xml", "add") else body
 
     def broken(name, body):
         return body[:200] if name.startswith("xl/worksheets/") else body if name != "add" else None
 
-    assert [refusal(rebuilt(good, f)) for f in (macro, bomb, doctype, far, missing, broken)] == [
-        "macros", "too_large_unpacked", "unreadable_file", "sheet_too_large", "unreadable_file", "unreadable_file"]
+    assert [refusal(rebuilt(good, f)) for f in (macro, bomb, doctype, far, swarm, missing, broken)] == [
+        "macros", "too_large_unpacked", "unreadable_file", "sheet_too_large", "sheet_too_large", "unreadable_file", "unreadable_file"]
 
 
 def test_damaged_files_never_raise_anything_else():

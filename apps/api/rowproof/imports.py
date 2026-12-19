@@ -26,6 +26,7 @@ from .snapshots import HEADER, TableError, check_records
 
 MAX_FILE = 1024 * 1024
 MAX_UNPACKED = 20 * 1024 * 1024
+MAX_CELLS = 250_000  # in one sheet, filled or not. A tiny file can unpack to millions
 FAR_ROW, FAR_COLUMN = 20_000, 200  # a cell beyond these is refused, so nothing is left unread without saying so
 MAX_PARTS, MAX_SHEETS, MAX_ROWS, MAX_COLUMNS, MAX_CELL = 300, 20, 2000, 40, 200
 PREVIEW = 12
@@ -164,6 +165,8 @@ def _delimited(data: bytes) -> list[Sheet]:
 
 
 def _check_extent(xml: bytes) -> None:
+    if xml.count(b"<c") + xml.count(b":c") + xml.count(b"<row") > MAX_CELLS:
+        raise unsupported("A sheet holds too many cells. Copy the table into a new file.", "sheet_too_large")
     for letters, row in re.findall(rb"<(?:\w+:)?c\b[^>]*?\sr=[\"']([A-Z]{1,3})(\d{1,7})[\"']", xml):
         if int(row) > FAR_ROW or column_index_from_string(letters.decode()) > FAR_COLUMN:
             raise unsupported(f"A sheet uses cells past row {FAR_ROW:,} or column {get_column_letter(FAR_COLUMN)}. "
