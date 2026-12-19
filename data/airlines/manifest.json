@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "dataset_id": "airlines",
+  "version": "1.0.0",
+  "origin": "bundled",
+  "title": "Historical airline delays at five airports",
+  "publisher": "Textbook teaching table (Moore), as transcribed publicly",
+  "sources": [
+    {
+      "label": "Source table transcription",
+      "url": "https://rstudio-pubs-static.s3.amazonaws.com/472871_c79a36d7efac4652a5e923dc8823184b.html"
+    },
+    {
+      "label": "Independent arithmetic cross-check, Carnegie Mellon",
+      "url": "https://www.stat.cmu.edu/~brian/201/week06/hw/hsol06.pdf"
+    },
+    {
+      "label": "Second transcription (one differing cell, see caveats)",
+      "url": "https://rstudio-pubs-static.s3.amazonaws.com/253815_7c9edb8a3a7044ab8dfc61fa36d40062.html"
+    }
+  ],
+  "source_period": "Historical teaching table; the cited pages do not state a period",
+  "retrieved": "2026-12-19",
+  "redistribution_basis": "Twenty factual counts re-keyed from a widely reproduced teaching table, with attribution. See LICENSE.md in this directory.",
+  "grain": "One record per airline and airport. Each record is an aggregate of flights; no individual flight records exist in the source.",
+  "row_id_column": "row_id",
+  "represented_unit": "flights",
+  "group": {
+    "column": "airline",
+    "noun": "airline",
+    "noun_plural": "airlines",
+    "preposition": "in",
+    "categories": [
+      {
+        "value": "Alaska",
+        "key": "alaska",
+        "label": "Alaska",
+        "aliases": [
+          "alaska airlines"
+        ]
+      },
+      {
+        "value": "America West",
+        "key": "america_west",
+        "label": "America West",
+        "aliases": [
+          "am west",
+          "aw",
+          "america west airlines"
+        ]
+      }
+    ]
+  },
+  "stratum": {
+    "column": "airport",
+    "noun": "airport",
+    "noun_plural": "airports",
+    "preposition": "at",
+    "categories": [
+      {
+        "value": "LAX",
+        "key": "LAX",
+        "label": "Los Angeles",
+        "aliases": [
+          "lax"
+        ]
+      },
+      {
+        "value": "PHX",
+        "key": "PHX",
+        "label": "Phoenix",
+        "aliases": [
+          "phx"
+        ]
+      },
+      {
+        "value": "SAN",
+        "key": "SAN",
+        "label": "San Diego",
+        "aliases": []
+      },
+      {
+        "value": "SEA",
+        "key": "SEA",
+        "label": "Seattle",
+        "aliases": []
+      },
+      {
+        "value": "SFO",
+        "key": "SFO",
+        "label": "San Francisco",
+        "aliases": [
+          "sfo"
+        ]
+      }
+    ]
+  },
+  "columns": {
+    "on_time": {
+      "type": "count",
+      "unit": "flights",
+      "description": "Flights recorded as on time"
+    },
+    "delayed": {
+      "type": "count",
+      "unit": "flights",
+      "description": "Flights recorded as delayed"
+    }
+  },
+  "metrics": {
+    "delay_rate": {
+      "kind": "rate",
+      "label": "delay rate",
+      "events": [
+        "delayed"
+      ],
+      "eligible": [
+        "on_time",
+        "delayed"
+      ],
+      "desirable": "lower",
+      "numerator": "Delayed flights",
+      "denominator": "All recorded flights (on time + delayed)"
+    },
+    "on_time_rate": {
+      "kind": "rate",
+      "label": "on-time rate",
+      "events": [
+        "on_time"
+      ],
+      "eligible": [
+        "on_time",
+        "delayed"
+      ],
+      "desirable": "higher",
+      "numerator": "On-time flights",
+      "denominator": "All recorded flights (on time + delayed)"
+    },
+    "delayed_count": {
+      "kind": "count",
+      "label": "delayed flights",
+      "events": [
+        "delayed"
+      ],
+      "eligible": [],
+      "desirable": "lower",
+      "numerator": "Delayed flights",
+      "denominator": null
+    },
+    "on_time_count": {
+      "kind": "count",
+      "label": "on-time flights",
+      "events": [
+        "on_time"
+      ],
+      "eligible": [],
+      "desirable": "higher",
+      "numerator": "On-time flights",
+      "denominator": null
+    },
+    "total_flights": {
+      "kind": "count",
+      "label": "flights",
+      "events": [
+        "on_time",
+        "delayed"
+      ],
+      "eligible": [],
+      "desirable": null,
+      "numerator": "All recorded flights (on time + delayed)",
+      "denominator": null
+    }
+  },
+  "concepts": [
+    {
+      "terms": [
+        "delay",
+        "delays",
+        "delayed",
+        "late"
+      ],
+      "rate": "delay_rate",
+      "count": "delayed_count"
+    },
+    {
+      "terms": [
+        "on-time",
+        "on time"
+      ],
+      "rate": "on_time_rate",
+      "count": "on_time_count"
+    },
+    {
+      "terms": [
+        "punctual",
+        "punctuality"
+      ],
+      "rate": "on_time_rate",
+      "count": null
+    },
+    {
+      "terms": [
+        "flights",
+        "flew"
+      ],
+      "rate": null,
+      "count": "total_flights"
+    }
+  ],
+  "period_tokens": [],
+  "null_rules": "No missing values are permitted. A blank or non-integer count makes the dataset unavailable.",
+  "caveats": [
+    "These are grouped counts from a historical teaching table, not current airline statistics.",
+    "The second cited transcription prints 4,848 instead of 4,840 for America West on-time flights at Phoenix. The Carnegie Mellon solutions give 7,225 America West flights in total, which agrees only with 4,840.",
+    "Observed differences do not show why flights were delayed or how either airline would perform under new conditions."
+  ],
+  "examples": [
+    {
+      "claim": "America West had a lower delay rate than Alaska overall.",
+      "label": "Headline"
+    },
+    {
+      "claim": "America West had a lower delay rate than Alaska at every airport.",
+      "label": "Overstated scope"
+    },
+    {
+      "claim": "America West had a 20% lower delay rate than Alaska overall.",
+      "label": "False magnitude"
+    }
+  ],
+  "suggested_objection": "Could America West still win if both airlines had the same mix of airports?",
+  "csv_header": [
+    "row_id",
+    "airline",
+    "airport",
+    "on_time",
+    "delayed"
+  ],
+  "csv_sha256": "a9285d2e1c1f8870cb7989363bbcb9351168fa824311e39a106a85e72f3deefa",
+  "row_count": 10,
+  "represented_count": 11000
+}

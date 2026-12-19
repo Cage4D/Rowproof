@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "dataset_id": "admissions",
+  "version": "1.0.0",
+  "origin": "bundled",
+  "title": "UC Berkeley graduate admissions, six largest departments",
+  "publisher": "R Core Team, datasets package (UCBAdmissions)",
+  "sources": [
+    {
+      "label": "R datasets: UCBAdmissions",
+      "url": "https://stat.ethz.ch/R-manual/R-patched/library/datasets/html/UCBAdmissions.html"
+    },
+    {
+      "label": "Bickel, Hammel and O'Connell (1975), Science 187, 398-404",
+      "url": "https://doi.org/10.1126/science.187.4175.398"
+    }
+  ],
+  "source_period": "1973",
+  "retrieved": "2026-12-19",
+  "redistribution_basis": "Counts distributed with R (GPL-2 | GPL-3) in the datasets package, with attribution. See LICENSE.md in this directory.",
+  "grain": "One record per department and recorded sex. Each record is an aggregate of applicants.",
+  "row_id_column": "row_id",
+  "represented_unit": "applicants",
+  "group": {
+    "column": "group",
+    "noun": "group",
+    "noun_plural": "groups",
+    "preposition": "in",
+    "categories": [
+      {
+        "value": "Female",
+        "key": "female",
+        "label": "Female applicants",
+        "aliases": [
+          "female",
+          "females",
+          "women",
+          "woman"
+        ]
+      },
+      {
+        "value": "Male",
+        "key": "male",
+        "label": "Male applicants",
+        "aliases": [
+          "male",
+          "males",
+          "men",
+          "man"
+        ]
+      }
+    ]
+  },
+  "stratum": {
+    "column": "department",
+    "noun": "department",
+    "noun_plural": "departments",
+    "preposition": "in",
+    "categories": [
+      {
+        "value": "A",
+        "key": "A",
+        "label": "Department A",
+        "aliases": [
+          "dept a",
+          "dept. a"
+        ]
+      },
+      {
+        "value": "B",
+        "key": "B",
+        "label": "Department B",
+        "aliases": [
+          "dept b",
+          "dept. b"
+        ]
+      },
+      {
+        "value": "C",
+        "key": "C",
+        "label": "Department C",
+        "aliases": [
+          "dept c",
+          "dept. c"
+        ]
+      },
+      {
+        "value": "D",
+        "key": "D",
+        "label": "Department D",
+        "aliases": [
+          "dept d",
+          "dept. d"
+        ]
+      },
+      {
+        "value": "E",
+        "key": "E",
+        "label": "Department E",
+        "aliases": [
+          "dept e",
+          "dept. e"
+        ]
+      },
+      {
+        "value": "F",
+        "key": "F",
+        "label": "Department F",
+        "aliases": [
+          "dept f",
+          "dept. f"
+        ]
+      }
+    ]
+  },
+  "columns": {
+    "admitted": {
+      "type": "count",
+      "unit": "applicants",
+      "description": "Applicants admitted"
+    },
+    "rejected": {
+      "type": "count",
+      "unit": "applicants",
+      "description": "Applicants rejected"
+    }
+  },
+  "metrics": {
+    "admission_rate": {
+      "kind": "rate",
+      "label": "admission rate",
+      "events": [
+        "admitted"
+      ],
+      "eligible": [
+        "admitted",
+        "rejected"
+      ],
+      "desirable": "higher",
+      "numerator": "Admitted applicants",
+      "denominator": "All applicants (admitted + rejected)"
+    },
+    "rejection_rate": {
+      "kind": "rate",
+      "label": "rejection rate",
+      "events": [
+        "rejected"
+      ],
+      "eligible": [
+        "admitted",
+        "rejected"
+      ],
+      "desirable": "lower",
+      "numerator": "Rejected applicants",
+      "denominator": "All applicants (admitted + rejected)"
+    },
+    "admitted_count": {
+      "kind": "count",
+      "label": "admitted applicants",
+      "events": [
+        "admitted"
+      ],
+      "eligible": [],
+      "desirable": "higher",
+      "numerator": "Admitted applicants",
+      "denominator": null
+    },
+    "rejected_count": {
+      "kind": "count",
+      "label": "rejected applicants",
+      "events": [
+        "rejected"
+      ],
+      "eligible": [],
+      "desirable": "lower",
+      "numerator": "Rejected applicants",
+      "denominator": null
+    },
+    "total_applicants": {
+      "kind": "count",
+      "label": "applicants",
+      "events": [
+        "admitted",
+        "rejected"
+      ],
+      "eligible": [],
+      "desirable": null,
+      "numerator": "All applicants (admitted + rejected)",
+      "denominator": null
+    }
+  },
+  "concepts": [
+    {
+      "terms": [
+        "admission",
+        "admissions",
+        "admitted",
+        "acceptance",
+        "accepted"
+      ],
+      "rate": "admission_rate",
+      "count": "admitted_count"
+    },
+    {
+      "terms": [
+        "rejection",
+        "rejections",
+        "rejected"
+      ],
+      "rate": "rejection_rate",
+      "count": "rejected_count"
+    },
+    {
+      "terms": [
+        "applicants",
+        "applications",
+        "applied"
+      ],
+      "rate": null,
+      "count": "total_applicants"
+    }
+  ],
+  "period_tokens": [
+    "1973"
+  ],
+  "null_rules": "No missing values are permitted. A blank or non-integer count makes the dataset unavailable.",
+  "caveats": [
+    "Covers only the six largest departments in 1973.",
+    "Some cells are small. Department B had 25 female applicants.",
+    "Neither the overall rates nor the department rates establish the causes of admission decisions."
+  ],
+  "examples": [
+    {
+      "claim": "Was the overall admission rate higher for men?",
+      "label": "Mixed departments"
+    },
+    {
+      "claim": "Women had a higher admission rate than men in every department.",
+      "label": "Overstated scope"
+    }
+  ],
+  "suggested_objection": "Could men still lead if every department got at least 5%?",
+  "csv_header": [
+    "row_id",
+    "department",
+    "group",
+    "admitted",
+    "rejected"
+  ],
+  "csv_sha256": "687397dfa56c372a1c2f771a1f962b32f9abd7859d762b969a223a1bc67df1da",
+  "row_count": 12,
+  "represented_count": 4526
+}

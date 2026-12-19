@@ -1,0 +1,13 @@
+row_id,department,group,admitted,rejected
+A-M,A,Male,512,313
+A-F,A,Female,89,19
+B-M,B,Male,353,207
+B-F,B,Female,17,8
+C-M,C,Male,120,205
+C-F,C,Female,202,391
+D-M,D,Male,138,279
+D-F,D,Female,131,244
+E-M,E,Male,53,138
+E-F,E,Female,94,299
+F-M,F,Male,22,351
+F-F,F,Female,24,317

@@ -1,0 +1,134 @@
+[
+ {
+  "row_id": "A-M",
+  "admitted": {
+   "line": 2,
+   "column": "A"
+  },
+  "rejected": {
+   "line": 3,
+   "column": "A"
+  }
+ },
+ {
+  "row_id": "A-F",
+  "admitted": {
+   "line": 4,
+   "column": "A"
+  },
+  "rejected": {
+   "line": 5,
+   "column": "A"
+  }
+ },
+ {
+  "row_id": "B-M",
+  "admitted": {
+   "line": 2,
+   "column": "B"
+  },
+  "rejected": {
+   "line": 3,
+   "column": "B"
+  }
+ },
+ {
+  "row_id": "B-F",
+  "admitted": {
+   "line": 4,
+   "column": "B"
+  },
+  "rejected": {
+   "line": 5,
+   "column": "B"
+  }
+ },
+ {
+  "row_id": "C-M",
+  "admitted": {
+   "line": 2,
+   "column": "C"
+  },
+  "rejected": {
+   "line": 3,
+   "column": "C"
+  }
+ },
+ {
+  "row_id": "C-F",
+  "admitted": {
+   "line": 4,
+   "column": "C"
+  },
+  "rejected": {
+   "line": 5,
+   "column": "C"
+  }
+ },
+ {
+  "row_id": "D-M",
+  "admitted": {
+   "line": 2,
+   "column": "D"
+  },
+  "rejected": {
+   "line": 3,
+   "column": "D"
+  }
+ },
+ {
+  "row_id": "D-F",
+  "admitted": {
+   "line": 4,
+   "column": "D"
+  },
+  "rejected": {
+   "line": 5,
+   "column": "D"
+  }
+ },
+ {
+  "row_id": "E-M",
+  "admitted": {
+   "line": 2,
+   "column": "E"
+  },
+  "rejected": {
+   "line": 3,
+   "column": "E"
+  }
+ },
+ {
+  "row_id": "E-F",
+  "admitted": {
+   "line": 4,
+   "column": "E"
+  },
+  "rejected": {
+   "line": 5,
+   "column": "E"
+  }
+ },
+ {
+  "row_id": "F-M",
+  "admitted": {
+   "line": 2,
+   "column": "F"
+  },
+  "rejected": {
+   "line": 3,
+   "column": "F"
+  }
+ },
+ {
+  "row_id": "F-F",
+  "admitted": {
+   "line": 4,
+   "column": "F"
+  },
+  "rejected": {
+   "line": 5,
+   "column": "F"
+  }
+ }
+]

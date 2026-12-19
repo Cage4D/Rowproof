@@ -1,0 +1,39 @@
+[project]
+name = "rowproof-api"
+version = "0.1.0"
+description = "Rowproof backend: exact, replayable checks for two-group comparisons"
+requires-python = ">=3.13,<3.15"
+dependencies = [
+  "duckdb>=1.4",
+  "fastapi>=0.115",
+  "httpx>=0.28",
+  "pydantic>=2.10",
+  "uvicorn>=0.32",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["apps/api/rowproof"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["apps/api", "tests"]
+markers = ["live: calls the real provider and spends credit (opt in with make smoke-live)"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["S101", "S608", "E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "B"]
+"scripts/*" = ["S"]

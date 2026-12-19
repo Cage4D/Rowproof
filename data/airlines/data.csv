@@ -1,0 +1,11 @@
+row_id,airline,airport,on_time,delayed
+AK-LAX,Alaska,LAX,497,62
+AK-PHX,Alaska,PHX,221,12
+AK-SAN,Alaska,SAN,212,20
+AK-SFO,Alaska,SFO,503,102
+AK-SEA,Alaska,SEA,1841,305
+AW-LAX,America West,LAX,694,117
+AW-PHX,America West,PHX,4840,415
+AW-SAN,America West,SAN,383,65
+AW-SFO,America West,SFO,320,129
+AW-SEA,America West,SEA,201,61

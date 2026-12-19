@@ -1,0 +1,112 @@
+[
+ {
+  "row_id": "AK-LAX",
+  "on_time": {
+   "line": 2,
+   "column": "Los Angeles"
+  },
+  "delayed": {
+   "line": 3,
+   "column": "Los Angeles"
+  }
+ },
+ {
+  "row_id": "AK-PHX",
+  "on_time": {
+   "line": 2,
+   "column": "Phoenix"
+  },
+  "delayed": {
+   "line": 3,
+   "column": "Phoenix"
+  }
+ },
+ {
+  "row_id": "AK-SAN",
+  "on_time": {
+   "line": 2,
+   "column": "San Diego"
+  },
+  "delayed": {
+   "line": 3,
+   "column": "San Diego"
+  }
+ },
+ {
+  "row_id": "AK-SFO",
+  "on_time": {
+   "line": 2,
+   "column": "San Francisco"
+  },
+  "delayed": {
+   "line": 3,
+   "column": "San Francisco"
+  }
+ },
+ {
+  "row_id": "AK-SEA",
+  "on_time": {
+   "line": 2,
+   "column": "Seattle"
+  },
+  "delayed": {
+   "line": 3,
+   "column": "Seattle"
+  }
+ },
+ {
+  "row_id": "AW-LAX",
+  "on_time": {
+   "line": 4,
+   "column": "Los Angeles"
+  },
+  "delayed": {
+   "line": 5,
+   "column": "Los Angeles"
+  }
+ },
+ {
+  "row_id": "AW-PHX",
+  "on_time": {
+   "line": 4,
+   "column": "Phoenix"
+  },
+  "delayed": {
+   "line": 5,
+   "column": "Phoenix"
+  }
+ },
+ {
+  "row_id": "AW-SAN",
+  "on_time": {
+   "line": 4,
+   "column": "San Diego"
+  },
+  "delayed": {
+   "line": 5,
+   "column": "San Diego"
+  }
+ },
+ {
+  "row_id": "AW-SFO",
+  "on_time": {
+   "line": 4,
+   "column": "San Francisco"
+  },
+  "delayed": {
+   "line": 5,
+   "column": "San Francisco"
+  }
+ },
+ {
+  "row_id": "AW-SEA",
+  "on_time": {
+   "line": 4,
+   "column": "Seattle"
+  },
+  "delayed": {
+   "line": 5,
+   "column": "Seattle"
+  }
+ }
+]
