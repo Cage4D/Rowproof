@@ -60,6 +60,8 @@ class _Live:
 
     claim: str | None = None
     bindings: list[dict] = field(default_factory=list)
+    issues: list[dict] = field(default_factory=list)  # messages may quote the claim
+    partial: Analysis | None = None  # a result with a failed check belongs to this run alone
 
 
 def new_id(prefix: str) -> str:
@@ -81,6 +83,7 @@ class Coordinator:
         self._cache: OrderedDict[str, Analysis] = OrderedDict()
         self._custom: dict[str, Dataset] = {}
         self._live_session = SlidingWindow(settings.live_runs_per_minute)
+        self._live_repairs = SlidingWindow(settings.live_runs_per_minute)
         self._live_ip = SlidingWindow(settings.live_runs_per_minute_ip)
         self._any_ip = SlidingWindow(settings.requests_per_minute_ip)
 
@@ -228,13 +231,16 @@ class Coordinator:
 
     def _admit(self, session: Session, *, uses_model: bool) -> None:
         self.throttle(session)
+        self._one_at_a_time(session)
+        if uses_model:
+            self._live_ip.hit(session.ip, "Too many live investigations from this network. Structured mode still works.")
+            self._live_session.hit(session.hash, "Too many live investigations. Structured mode still works.")
+
+    def _one_at_a_time(self, session: Session) -> None:
         active = self.store.active_run(session.hash)
         if active:
             raise RowproofError(429, "investigation_active", "Wait for the current investigation to finish, or cancel it.",
                                 retryable=True, details={"run_id": active}, retry_after=1)
-        if uses_model:
-            self._live_ip.hit(session.ip, "Too many live investigations from this network. Structured mode still works.")
-            self._live_session.hit(session.hash, "Too many live investigations. Structured mode still works.")
 
     def _provider(self, wanted: bool) -> dict:
         if not wanted:
@@ -291,6 +297,8 @@ class Coordinator:
             dataset = self._bundled(dataset_id or "")
         mode = mode or ("structured" if snapshot_id or plan else "live")
         parent = self.owned_run(session, parent_id) if parent_id else None
+        if parent and parent["dataset_id"] != dataset.id:
+            raise unsupported("An edited claim has to stay on the same dataset. Start a new investigation instead.", "parent_mismatch")
         if plan is not None:
             plan = validate_plan(plan, dataset)
         uses_model = claim is not None and mode == "live"
@@ -323,7 +331,7 @@ class Coordinator:
         mode = mode or parent["mode"]
         uses_model = objection is not None and mode == "live"
         self._admit(session, uses_model=uses_model and self.nexus.available)
-        child = self._insert(session, request_id, dataset, parent["snapshot_id"], parent["mode"] if parent["snapshot_id"] else mode, self._provider(uses_model),
+        child = self._insert(session, request_id, dataset, parent["snapshot_id"], mode, self._provider(uses_model),
                              state="computing" if after else "interpreting", parent=parent)
         if after is not None:
             self._spawn(child, self._compute(child, dataset, after, base))
@@ -342,6 +350,7 @@ class Coordinator:
             raise unsupported("Pick one of the offered readings.", "unknown_choice")
         dataset, plan = self.dataset_for(run), Plan.model_validate(chosen["plan"])
         self.throttle(session)
+        self._one_at_a_time(session)
         if not self.store.move(run_id, "computing", allowed=("awaiting_choice",)):
             raise RowproofError(409, "not_awaiting_choice", "This investigation is not waiting for a choice.")
         parent = self.store.run(run["parent_id"]) if run["parent_id"] else None
@@ -424,10 +433,11 @@ class Coordinator:
 
     def _await_choice(self, run_id: str, dataset: Dataset, issues: list[Issue], options: list[tuple[Plan, list[dict]]]) -> None:
         choices = [present.choice(dataset, p, f"choice_{i}", option_label(dataset, p), diff) for i, (p, diff) in enumerate(options, start=1)]
-        payload = {"issues": [{"code": i.code, "message": i.message} for i in issues], "choices": choices}
-        self.store.update_run(run_id, choices_json=dumps(payload))
         if self.store.move(run_id, "awaiting_choice", allowed=ACTIVE):
-            # The messages may quote the claim, so the stored event carries only codes.
+            # The messages may quote the claim, so they stay in memory. Only codes are stored.
+            if run_id in self._live:
+                self._live[run_id].issues = [{"code": i.code, "message": i.message} for i in issues]
+            self.store.update_run(run_id, choices_json=dumps({"issues": [i.code for i in issues], "choices": choices}))
             self.broker.emit(run_id, "choice.required", {"codes": [i.code for i in issues], "choices": len(choices)})
 
     # -- calculation --------------------------------------------------------------------------
@@ -442,9 +452,9 @@ class Coordinator:
             self.broker.emit(run_id, "run.finished", {"state": state, "reason": reason})
 
     async def _compute(self, run_id: str, dataset: Dataset, plan: Plan, base: Plan | None = None) -> None:
-        self.store.update_run(run_id, plan_json=dumps(plan.canonical()))
         if not self.store.move(run_id, "computing", allowed=("interpreting", "computing")):
             return
+        self.store.update_run(run_id, plan_json=dumps(plan.canonical()))
         self._emit(run_id, "plan.ready", {"plan": plan.canonical(), "normalized_claim": corrections.original_text(dataset, plan),
                                           "changes": plan_diff(base, plan) if base else []})
         started = time.monotonic()
@@ -461,28 +471,36 @@ class Coordinator:
                                                                 "reason_code": done.reason_code, "fact_ids": done.fact_ids})
         finally:
             await asyncio.shield(self._work(an.queries.close))
-        key = computation_digest(dataset, plan, OBSERVED)
-        self._remember(key, an)
+        self._remember(computation_digest(dataset, plan, OBSERVED), an)
+        if an.failed and run_id in self._live:
+            self._live[run_id].partial = an
         self._save_scenario(run_id, dataset, plan, OBSERVED, an)
         verdict = an.verdict()
         self._emit(run_id, "narrative.ready", {"headline": verdict["headline"], "qualification": verdict["qualification"]})
-        failed = [r.check_id for r in an.results.values() if r.status == "failed"]
+        failed = an.failed
         if "baseline" in failed:
             self._finish(run_id, "failed", "baseline_failed")
         else:
             self._finish(run_id, "partial" if failed else "complete", "checks_failed" if failed else None)
 
     def _remember(self, key: str, an: Analysis) -> None:
+        if an.failed:  # a one-off fault must not reach other runs of the same comparison
+            return
         self._cache[key] = an
         self._cache.move_to_end(key)
         while len(self._cache) > CACHE_SIZE:
             self._cache.popitem(last=False)
 
-    async def _analysis(self, dataset: Dataset, plan: Plan, spec: ScenarioSpec) -> Analysis:
+    async def _analysis(self, run_id: str, dataset: Dataset, plan: Plan, spec: ScenarioSpec) -> Analysis:
+        live = self._live.get(run_id)
+        if spec == OBSERVED and live and live.partial:
+            return live.partial
         key = computation_digest(dataset, plan, spec)
-        if key not in self._cache:
-            self._remember(key, await self._work(analyze, dataset, plan, spec))
-        return self._cache[key]
+        an = self._cache.get(key)
+        if an is None:
+            an = await self._work(analyze, dataset, plan, spec)
+            self._remember(key, an)
+        return an
 
     def _save_scenario(self, run_id: str, dataset: Dataset, plan: Plan, spec: ScenarioSpec, an: Analysis) -> str:
         scenario_id = "scn_" + digest(spec.model_dump(mode="json"))[:20]
@@ -507,6 +525,7 @@ class Coordinator:
         last_seq = self.store.last_seq(run_id)
         pending = json.loads(run["choices_json"]) if run["choices_json"] else {"issues": [], "choices": []}
         live = self._live.get(run_id)
+        issues = live.issues if live and live.issues else [{"code": c, "message": "The wording needed a choice."} for c in pending["issues"]]
         out = {
             "run_id": run_id, "parent_id": run["parent_id"], "revision": run["revision"], "state": run["state"], "reason": run["reason"],
             "mode": run["mode"], "provider": json.loads(run["provider_json"]), "superseded_by": run["superseded_by"],
@@ -515,11 +534,11 @@ class Coordinator:
             "plan": plan.canonical() if plan else None,
             "normalized_claim": corrections.original_text(dataset, plan) if plan else None,
             "bindings": live.bindings if live else [],
-            "issues": pending["issues"], "choices": pending["choices"] if run["state"] == "awaiting_choice" else [],
+            "issues": issues, "choices": pending["choices"] if run["state"] == "awaiting_choice" else [],
             "trace": self.store.traces(run_id), "result": None, "digests": None,
         }
         if run["state"] in DONE and plan:
-            an = await self._analysis(dataset, plan, OBSERVED)
+            an = await self._analysis(run_id, dataset, plan, OBSERVED)
             out["result"] = present.result(dataset, an, resolve_scenario(dataset, plan))
             out["digests"] = {"analysis": an.analysis_digest(), "computation": computation_digest(dataset, plan, OBSERVED),
                               "engine_version": ENGINE_VERSION}
@@ -537,7 +556,7 @@ class Coordinator:
             raise unsupported("Shared mixes apply to rates. This comparison is a raw count.", "counts_not_weighted")
         if spec.kind in ("pooled", "equal") and len(strata_in_scope(dataset, plan)) < 2:
             raise unsupported("A shared mix needs at least two levels in scope.", "single_stratum")
-        an = await self._analysis(dataset, plan, spec)
+        an = await self._analysis(run_id, dataset, plan, spec)
         scenario_id = self._save_scenario(run_id, dataset, plan, spec, an)
         return {"run_id": run_id, "revision": run["revision"], "scenario_id": scenario_id, "scenario": spec.model_dump(mode="json"),
                 "effective_plan": resolved.plan.canonical(), "result": present.result(dataset, an, resolved),
@@ -547,7 +566,7 @@ class Coordinator:
         run = self.owned_run(session, run_id)
         plan, dataset = self._finished(run), self.dataset_for(run)
         spec, _ = self._scenario_spec(run, scenario_id)
-        an = await self._analysis(dataset, plan, spec)
+        an = await self._analysis(run_id, dataset, plan, spec)
         if fact_id not in an.facts:
             raise RowproofError(404, "not_found", "No such fact in this scenario.")
         return present.fact_detail(dataset, an, fact_id)
@@ -564,7 +583,7 @@ class Coordinator:
         dataset = self.dataset_for(run)
         if mode == "live" and run["snapshot_id"] and run["mode"] != "live":
             raise unsupported("This investigation did not opt in to Nexus.", "opt_in_required")
-        an = await self._analysis(dataset, plan, OBSERVED)
+        an = await self._analysis(run_id, dataset, plan, OBSERVED)
         found = [c.dump() for c in await self._work(corrections.candidates, dataset, an)]
         self.store.save_repairs(run_id, run["revision"], found)
         selection = {"source": "deterministic", "status": "not_used", "reason": None, "trace": None}
@@ -579,6 +598,8 @@ class Coordinator:
                     self.store.add_trace(run_id, t)
 
             try:
+                if self.nexus.available:
+                    self._limit_repairs(session)
                 suggested = await self.nexus.ask("repair", prompts.REPAIR, prompts.repair_payload(plan, reason, found),
                                                  lambda raw: check_repair(raw, found), self._allowance(run_id), trace)
                 selection = {"source": "nexus", "status": "validated", "reason": None, "trace": traces[-1]}
@@ -586,6 +607,14 @@ class Coordinator:
                 selection = {"source": "deterministic", "status": "degraded", "reason": exc.reason, "trace": traces[-1] if traces else None}
         return {"run_id": run_id, "revision": run["revision"], "original": corrections.original_text(dataset, plan),
                 "candidates": found, "suggested_id": suggested, "selection": selection}
+
+    def _limit_repairs(self, session: Session) -> None:
+        """Over the limit, the fixed ranking still answers. Corrections are never refused for lack of a model."""
+        try:
+            self._live_repairs.hit(session.hash, "")
+            self._live_ip.hit(session.ip, "")
+        except RowproofError as exc:
+            raise Degraded("rate_limited") from exc
 
     async def recheck(self, session: Session, run_id: str, expected_revision: int, candidate_id: str) -> dict:
         run = self.owned_run(session, run_id)
@@ -600,7 +629,9 @@ class Coordinator:
         bindings = [{k: c[k] for k in ("kind", "template_id", "plan")} for c in json.loads(row["clause_json"])]
         clauses, reason = await self._work(corrections.recheck, self.dataset_for(run), bindings)
         # The sentence may have been edited while this was running.
-        self._current(self.owned_run(session, run_id))
+        latest = self.owned_run(session, run_id)
+        self._current(latest)
+        self._editable(latest)
         self.store.set_repair(run_id, run["revision"], candidate_id, "failed" if reason else "checked")
         return {"run_id": run_id, "revision": run["revision"], "candidate_id": candidate_id, "checked": reason is None, "reason": reason,
                 "text": " ".join(c.text for c in clauses) if not reason else None, "clauses": [c.dump() for c in clauses]}
@@ -610,7 +641,7 @@ class Coordinator:
     async def _bundle(self, run: dict, scenario_id: str | None, *, fresh: bool) -> tuple[Bundle, Analysis, str]:
         plan, dataset = self._finished(run), self.dataset_for(run)
         spec, stored = self._scenario_spec(run, scenario_id)
-        an = await self._work(analyze, dataset, plan, spec) if fresh else await self._analysis(dataset, plan, spec)
+        an = await self._work(analyze, dataset, plan, spec) if fresh else await self._analysis(run["id"], dataset, plan, spec)
         row = None if run["superseded_by"] else self.store.checked_repair(run["id"], run["revision"])
         clauses = json.loads(row["clause_json"]) if row else []
         build = partial(build_bundle, dataset, plan, spec, revision=run["revision"], clauses=clauses,

@@ -43,6 +43,8 @@ States: `accepted`, `interpreting`, `awaiting_choice`, `computing`, `complete`, 
 - `provider.status` is `live`, `degraded` or `not_used`. When degraded, say so and use `reason`. Never describe a degraded or structured run as a Nexus result.
 - `trace[].returned` is null when the provider did not name a model. Show `trace[].detail.label`.
 - `bindings` are character spans in the submitted text. They are kept in memory, so they are empty after a restart.
+- `claim.possibility` answers "could it happen?" questions only. It is null for every other scope, including "under every mix". Use `headline` for those.
+- `issues` messages may quote the claim, so they are kept in memory. After a restart only the codes remain.
 - All labels are untrusted text. Render them as text, never as HTML.
 
 ## Actions on a finished run
@@ -53,8 +55,8 @@ Each takes `expected_revision`, which is the `revision` of the run on screen.
 |---|---|---|
 | Switch the mix | `POST /scenarios` with `scenario.kind`: `observed`, `pooled`, `equal`, `floor`, `endpoint`, `omission` | Does not change the claim or the run |
 | Challenge | `POST /challenge` with `objection` text or one `change` | Creates a child run with the next revision |
-| Edit the claim | `POST /runs` with `parent_run_id` | Supersedes the parent. Its corrections stop working |
-| Suggest corrections | `POST /repairs` | Where `scope_change` is true, say so before the person accepts |
+| Edit the claim | `POST /runs` with `parent_run_id` | Same dataset only. Supersedes the parent, whose corrections stop working |
+| Suggest corrections | `POST /repairs` | Over the live limit it still answers, with `selection.reason` set to `rate_limited`. Where `scope_change` is true, say so before the person accepts |
 | Accept a correction | `POST /recheck` with `candidate_id` | Enable copy only when `checked` is true |
 | Replay | `POST /replay` | Compares a fresh calculation and the independent verifier |
 | Download | `GET /bundle` | ZIP |

@@ -292,7 +292,8 @@ def test_transport_rules(api):
     big = api.client.post("/api/v1/snapshots", content=b" " * 9000, headers={"content-type": "application/json"})
     assert code(big) == (413, "too_large")
     body = {"dataset_id": "airlines", "claim": HEADLINE, "client_request_id": str(uuid.uuid4())}
-    for headers in ({"origin": "https://evil.example"}, {"origin": "null"}, {"sec-fetch-site": "cross-site"}):
+    for headers in ({"origin": "https://evil.example"}, {"origin": "null"}, {"sec-fetch-site": "cross-site"},
+                    {"origin": BASE.replace("https", "http")}, {"origin": BASE, "sec-fetch-site": "cross-site"}):
         assert code(api.post("/runs", body, headers=headers)) == (403, "cross_origin")
     ok = api.post("/runs", body, headers={"origin": BASE})
     cookie = ok.headers["set-cookie"].lower()
@@ -329,10 +330,14 @@ def test_raw_text_is_never_stored_or_logged(tmp_path, caplog):
         api.post("/snapshots", {"table": "group,stratum\nxylophone", "metadata": META})
         dump = "\n".join(api.coordinator.store._db.iterdump())
         assert "zanzibar" not in json.dumps(api.coordinator.store._rows("SELECT type, payload_json FROM events"))
-        assert "America West had fewer delays" not in dump
+        assert "America West had fewer delays" not in dump and "zanzibar" not in dump
+        shown = api.run(claim="America West had a lower delay rate than Alaska qwertyuiop 99887766")
+        assert "qwertyuiop" in json.dumps(shown["issues"]) and shown["choices"]  # the caller still sees why
+        dump = "\n".join(api.coordinator.store._db.iterdump())
+        assert "qwertyuiop" not in dump and "99887766" not in dump
     logs = caplog.text
     assert "zanzibar" not in logs and "quetzalcoatl" not in logs and "xylophone" not in logs
-    assert sqlite3.connect(tmp_path / "state" / "rowproof.sqlite3").execute("SELECT COUNT(*) FROM runs").fetchone()[0] == 1
+    assert sqlite3.connect(tmp_path / "state" / "rowproof.sqlite3").execute("SELECT COUNT(*) FROM runs").fetchone()[0] == 2
 
 
 def test_failed_check_leaves_a_partial_result(api, monkeypatch):
@@ -342,6 +347,58 @@ def test_failed_check_leaves_a_partial_result(api, monkeypatch):
     run = api.run(plan=airline_plan().canonical())
     assert run["state"] == "partial" and run["reason"] == "checks_failed" and display(run, "observed.a.rate") == "10.89%"
     assert "check.failed" in [e["event"] for e in api.events(run["run_id"])]
+
+
+def test_a_failed_check_stays_with_its_own_run(api, monkeypatch):
+    from rowproof.engine import checks
+
+    plan = airline_plan().canonical()
+    healthy = api.run(plan=plan)
+    with monkeypatch.context() as broken:
+        broken.setattr(checks, "common_mix_bounds", lambda *_: 1 / 0)
+        api.coordinator._cache.clear()
+        hurt = api.run(plan=plan)
+    assert hurt["state"] == "partial"
+    assert api.get(f"/runs/{healthy['run_id']}").json()["result"] == healthy["result"]
+    assert api.get(f"/runs/{hurt['run_id']}").json()["result"]["verdict"]["coverage"]["status"] == "partial"
+    assert api.run(plan=plan)["state"] == "complete"
+
+
+@pytest.mark.parametrize("operator", ["lt", "gt"])
+def test_every_airport_claim_on_one_airport_has_evidence(api, operator):
+    only = [{"column": "airport", "op": "eq", "values": ["PHX"], "exclusion": None}]
+    run = api.run(plan={**airline_plan(scope="every_stratum", operator=operator).canonical(), "filters": only})
+    ids = run["result"]["verdict"]["claim"]["fact_ids"]
+    assert ids and all(api.get(f"/runs/{run['run_id']}/facts/{i}").status_code == 200 for i in ids)
+
+
+def test_resolve_waits_for_the_active_investigation(api):
+    waiting = api.run(claim="America West had fewer delays")
+    other = api.run(plan=airline_plan().canonical())
+    db = api.coordinator.store._db
+    db.execute("UPDATE runs SET state = 'computing' WHERE id = ?", (other["run_id"],))
+    path = f"/runs/{waiting['run_id']}/resolve"
+    assert code(api.post(path, {"choice_id": "choice_1"})) == (429, "investigation_active")
+    db.execute("UPDATE runs SET state = 'complete' WHERE id = ?", (other["run_id"],))
+    assert api.post(path, {"choice_id": "choice_1"}).status_code == 202
+
+
+def test_an_edit_stays_on_its_dataset(api):
+    first = api.run(claim=HEADLINE)
+    body = {"dataset_id": "admissions", "claim": "Was the overall admission rate higher for men?", "parent_run_id": first["run_id"],
+            "client_request_id": str(uuid.uuid4())}
+    assert code(api.post("/runs", body)) == (422, "parent_mismatch")
+    assert api.get(f"/runs/{first['run_id']}").json()["superseded_by"] is None
+
+
+def test_report_separates_checked_wording_from_an_omission(api):
+    run = api.run(plan=airline_plan(scope="every_stratum").canonical())
+    body = {"expected_revision": 1}
+    fix = next(c for c in api.post(f"/runs/{run['run_id']}/repairs", body).json()["candidates"] if c["scope_change"])
+    api.post(f"/runs/{run['run_id']}/recheck", {**body, "candidate_id": fix["id"]})
+    scenario = api.post(f"/runs/{run['run_id']}/scenarios", {**body, "scenario": {"kind": "omission", "omit_stratum": "PHX"}}).json()
+    report = bundle_files(api, run["run_id"], scenario_id=scenario["scenario_id"])["report.md"].decode()
+    assert "for the original selection, without the assumption above" in report and "`observed.a.rate` 10.89%" in report
 
 
 def test_damaged_dataset_returns_503_and_the_other_still_works(tmp_path):

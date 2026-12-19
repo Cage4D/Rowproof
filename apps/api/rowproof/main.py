@@ -176,9 +176,13 @@ def reader(request: Request) -> Session:
 def writer(request: Request, response: Response) -> Session:
     """As reader, but refuses cross-site requests and starts a session when there is none."""
     origin, site = request.headers.get("origin"), request.headers.get("sec-fetch-site")
+    settings: Settings = request.app.state.settings
     if origin is not None:
-        settings: Settings = request.app.state.settings
-        same = urlsplit(origin).netloc.lower() == request.headers.get("host", "").lower() and origin != "null"
+        parsed = urlsplit(origin)
+        # Behind a TLS proxy this process sees plain http, so the request's own scheme proves nothing.
+        # Where cookies are https-only, a plain http page on the same host is another site.
+        secure = parsed.scheme == "https" or not settings.cookie_secure or parsed.hostname in ("localhost", "127.0.0.1")
+        same = parsed.netloc.lower() == request.headers.get("host", "").lower() and secure and site in (None, "same-origin")
         if not same and origin.rstrip("/") not in settings.allowed_origins:
             raise RowproofError(403, "cross_origin", "This request came from another site.")
     elif site not in (None, "same-origin", "none"):
@@ -186,7 +190,6 @@ def writer(request: Request, response: Response) -> Session:
     token = request.cookies.get(COOKIE, "")
     if not TOKEN.match(token):
         token = secrets.token_urlsafe(32)
-        settings = request.app.state.settings
         response.set_cookie(COOKIE, token, max_age=settings.run_ttl_hours * 3600, httponly=True, secure=settings.cookie_secure,
                             samesite="strict", path="/api")
     return Session(session_hash(token), _ip(request))

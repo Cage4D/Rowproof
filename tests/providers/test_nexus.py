@@ -237,3 +237,30 @@ def test_live_rate_limit_leaves_structured_mode_open(tmp_path):
         limited = api.post("/runs", body)
         assert code(limited) == (429, "rate_limited") and int(limited.headers["retry-after"]) >= 1
         assert api.run(claim=HEADLINE, mode="structured")["state"] == "complete"
+
+
+def test_repairs_over_the_live_limit_fall_back(tmp_path):
+    stub = Stub(plan(), "bad", "bad", "bad", "bad")
+    with serve(tmp_path, stub, live_runs_per_minute=1) as api:
+        run = api.run(claim=HEADLINE)
+        replies = [api.post(f"/runs/{run['run_id']}/repairs", {"expected_revision": 1}).json() for _ in range(3)]
+        assert [r["selection"]["reason"] for r in replies[1:]] == ["rate_limited"] * 2 and all(r["candidates"] for r in replies)
+        assert len(stub.requests) == 3  # the claim, then one correction and its single retry
+
+
+def test_a_structured_challenge_stays_structured(tmp_path):
+    shape = {**PLAN, "group_a": "North", "group_b": "South", "metric": "event_rate", "operator": "gt"}
+    stub = Stub({"kind": "plan", "plan": shape, "bindings": []})
+    with serve(tmp_path, stub) as api:
+        saved = api.snapshot()
+        run = api.run(snapshot_id=saved["snapshot_id"], claim="North had a higher rate of on-time services than South overall",
+                      mode="live", interpret_with_nexus=True)
+        child = api.challenge(run, change={"scope": "exists_shared"}, mode="structured")
+        api.post(f"/runs/{child['run_id']}/repairs", {"expected_revision": child["revision"]})
+        assert child["mode"] == "structured" and len(stub.requests) == 1
+
+
+def test_model_cannot_assert_a_direction_for_an_unknown_group(tmp_path):
+    with serve(tmp_path, Stub(plan())) as api:
+        run = api.run(claim="Delta had a lower delay rate than Alaska")
+        assert run["choices"] and all(c["plan"]["operator"] == "compare" for c in run["choices"])
