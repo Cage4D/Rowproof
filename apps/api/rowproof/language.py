@@ -8,7 +8,7 @@ here. It never guesses. Anything ambiguous becomes a question for the reader.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from fractions import Fraction
 
 from .engine.wording import assertion_text
@@ -122,7 +122,11 @@ def _mentions(text: _Text, dimension: Dimension, mark: str, *, bare_values: bool
         words = [c.label, *c.aliases] + ([c.value] if bare_values or len(c.value) > 2 else [])
         names += [(w, c.value) for w in words]
     for word, value in sorted(names, key=lambda n: -len(n[0])):
-        out += [(value, m.start(), m.end()) for m in text.take(_phrase([word]), mark)]
+        for m in re.finditer(_phrase([word]), text.low):
+            # A group called "A" is not the article in "a higher rate".
+            if len(word) > 1 or text.original[m.start()] == word:
+                text.mask(m.start(), m.end(), mark)
+                out.append((value, m.start(), m.end()))
     return sorted(out, key=lambda x: x[1])
 
 
@@ -136,8 +140,39 @@ def _nouns(d: Dimension) -> str:
     return _phrase([d.noun, d.noun_plural])
 
 
+def _same_stem(a: str, b: str) -> bool:
+    """True for "renewal" and "renewals", or "resolution" and "resolved"."""
+    if a.removesuffix("s") == b.removesuffix("s"):
+        return True
+    shared = next((i for i, (x, y) in enumerate(zip(a, b, strict=False)) if x != y), min(len(a), len(b)))
+    return shared >= 4 and shared >= 0.6 * min(len(a), len(b))
+
+
+def _with_rate_names(claim: str, dataset: Dataset) -> Dataset:
+    """Let "renewal rate" name the rate of a table whose events are "renewals".
+
+    Only words that match the event label count, reading back from "rate". Any other word before
+    them stays unexplained and still becomes a question.
+    """
+    m, concepts = dataset.manifest, []
+    words = re.findall(r"[^\W\d_]+", claim.lower())
+    for concept in m.concepts:
+        extra = []
+        stems = [w for term in concept.terms for w in re.findall(r"[^\W\d_]+", term.lower()) if len(w) > 2]
+        for i, word in enumerate(words):
+            if concept.rate and word in ("rate", "rates", "percentage", "proportion"):
+                start = i
+                while start and any(_same_stem(words[start - 1], s) for s in stems):
+                    start -= 1
+                if start < i:
+                    extra.append(" ".join(words[start:i]))
+        concepts.append(concept.model_copy(update={"terms": [*concept.terms, *extra]}))
+    return replace(dataset, manifest=m.model_copy(update={"concepts": concepts}))
+
+
 def read(claim: str, dataset: Dataset, base: Plan | None = None) -> Reading:
     """Extract every material phrase. `base` is the approved plan when this is a challenge."""
+    dataset = _with_rate_names(claim, dataset)
     r, t, m = Reading(), _Text(claim), dataset.manifest
     noun = _nouns(m.stratum)
 
@@ -420,7 +455,8 @@ def _direction(r: Reading, t: _Text) -> None:
         r.ask("multiple_assertions", "That points in two directions. Check one comparison at a time.")
     elif low or high:
         r.operator = "lt" if low else "gt"
-    win = t.take(r"\b(?:wins?|won|leads?|led|beats?|ahead|better|best|outperform(?:s|ed)?)\b")
+    # "win rate" names a measure. It is only known when the table says what it is.
+    win = t.take(r"\b(?!(?:wins?|lead)\s+(?:rates?|percentages?|proportions?)\b)(?:wins?|won|leads?|led|beats?|ahead|better|best|outperform(?:s|ed)?)\b")
     lose = t.take(r"\b(?:loses?|lost|trails?|trailed|worse|worst)\b")
     if (win or lose) and r.operator is None:
         r.win = True

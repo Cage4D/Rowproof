@@ -42,10 +42,13 @@ class SnapshotMetadata(Strict):
     source_note: Annotated[str, Field(max_length=300, description="Shown as plain text. Links are never followed")]
     period: str
     higher_is_better: bool | None = None
+    rate_label: Annotated[str | None, Field(description="What to call events out of total, for example renewal rate")] = None
 
-    @field_validator("event_label", "total_label", "group_label", "stratum_label", "period")
+    @field_validator("event_label", "total_label", "group_label", "stratum_label", "period", "rate_label")
     @classmethod
-    def _label(cls, value: str) -> str:
+    def _label(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
         value = unicodedata.normalize("NFC", value).strip()
         problem = unsafe_label(value)
         if problem:
@@ -97,8 +100,18 @@ def parse_table(text: str) -> list[tuple[int, str, str, int, int]]:
         report(records[0][0] if records else 1, None, "bad_header", "The first line must be exactly: group, stratum, events, total.")
         raise TableError(problems)
 
+    return check_records(records[1:])
+
+
+def check_records(records: list[tuple[int, list[str]]], *, complete: bool = True) -> list[tuple[int, str, str, int, int]]:
+    """Check (line, cells) records. `complete` is False when some rows already failed, so gaps would mislead."""
+    problems: list[dict] = []
+
+    def report(line: int | None, column: str | None, code: str, message: str) -> None:
+        problems.append({"line": line, "column": column, "code": code, "message": message})
+
     rows: list[tuple[int, str, str, int, int]] = []
-    for line, cells in records[1:]:
+    for line, cells in records:
         if len(cells) != 4:
             report(line, None, "wrong_columns", f"Expected 4 columns but found {len(cells)}.")
             continue
@@ -139,7 +152,7 @@ def parse_table(text: str) -> list[tuple[int, str, str, int, int]]:
         if key in seen:
             report(line, None, "duplicate_pair", f"{group} / {stratum} already appears on line {seen[key]}.")
         seen.setdefault(key, line)
-    if not problems:
+    if not problems and complete:
         groups, strata = sorted({r[1] for r in rows}), sorted({r[2] for r in rows})
         if len(groups) != 2:
             report(None, "group", "group_count", f"Use exactly two groups. Found {len(groups)}.")
@@ -156,7 +169,11 @@ def parse_table(text: str) -> list[tuple[int, str, str, int, int]]:
 
 
 def custom_dataset(table: str, meta: SnapshotMetadata) -> Dataset:
-    rows = sorted(parse_table(table), key=lambda r: (r[1].casefold(), r[2].casefold()))
+    return dataset_from_rows(parse_table(table), meta)
+
+
+def dataset_from_rows(rows: list[tuple[int, str, str, int, int]], meta: SnapshotMetadata, imported: dict | None = None) -> Dataset:
+    rows = sorted(rows, key=lambda r: (r[1].casefold(), r[2].casefold()))
     buffer = io.StringIO()
     writer = csv.writer(buffer, lineterminator="\n")
     writer.writerow(["row_id", *HEADER])
@@ -166,6 +183,10 @@ def custom_dataset(table: str, meta: SnapshotMetadata) -> Dataset:
         line_map[f"r{number:02d}"] = line
     data = buffer.getvalue().encode("utf-8")
 
+    if imported:
+        letters = {role: c["letter"] for role, c in imported["columns"].items()}
+        imported = {**imported, "cells": {i: {role: f"{x}{n}" for role, x in letters.items()} for i, n in line_map.items()}}
+
     def categories(index: int, prefix: str) -> list[dict]:
         labels = sorted({str(r[index]) for r in rows}, key=str.casefold)
         return [{"value": v, "key": f"{prefix}{i:02d}", "label": v} for i, v in enumerate(labels, start=1)]
@@ -173,11 +194,13 @@ def custom_dataset(table: str, meta: SnapshotMetadata) -> Dataset:
     event, total = meta.event_label, meta.total_label
     better = None if meta.higher_is_better is None else "higher" if meta.higher_is_better else "lower"
     concepts = [{"terms": [event, "events", "event"], "rate": "event_rate", "count": "event_count"}]
+    if meta.rate_label and meta.rate_label.lower() != event.lower():
+        concepts[0]["terms"].append(meta.rate_label)
     if re.search(r"\bon[- ]time\b", event.lower()):
         concepts.append({"terms": ["punctual", "punctuality"], "rate": "event_rate", "count": None})
     manifest = Manifest.model_validate({
         "schema_version": 1, "dataset_id": CUSTOM_ID, "version": "1", "origin": "user_supplied",
-        "title": "Pasted table", "publisher": "Supplied by the user and not verified",
+        "title": "Imported table" if imported else "Pasted table", "publisher": "Supplied by the user and not verified",
         "sources": [{"label": meta.source_note}], "source_period": meta.period, "retrieved": None,
         "redistribution_basis": "Supplied by the user. Check your right to share it before publishing.",
         "grain": f"One record per {meta.group_label} and {meta.stratum_label}. Each record is an aggregate count.",
@@ -188,7 +211,7 @@ def custom_dataset(table: str, meta: SnapshotMetadata) -> Dataset:
         "columns": {"events": {"type": "count", "unit": total, "description": event},
                     "total": {"type": "count", "unit": total, "description": total}},
         "metrics": {
-            "event_rate": {"kind": "rate", "label": f"rate of {event}", "events": ["events"], "eligible": ["total"],
+            "event_rate": {"kind": "rate", "label": meta.rate_label or f"rate of {event}", "events": ["events"], "eligible": ["total"],
                            "desirable": better, "numerator": event, "denominator": total},
             "event_count": {"kind": "count", "label": event, "events": ["events"], "eligible": [], "desirable": better,
                             "numerator": event, "denominator": None},
@@ -202,6 +225,6 @@ def custom_dataset(table: str, meta: SnapshotMetadata) -> Dataset:
                     "Observed differences do not show why they occurred."],
         "examples": [], "suggested_objection": "Could it still hold if both groups had the same mix?",
         "csv_header": ["row_id", *HEADER], "csv_sha256": sha256_hex(data),
-        "row_count": len(rows), "represented_count": sum(r[4] for r in rows),
+        "imported": imported, "row_count": len(rows), "represented_count": sum(r[4] for r in rows),
     })
     return build_dataset(manifest, data, line_map)
