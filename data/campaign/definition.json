@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "dataset_id": "campaign",
+  "version": "1.0.0",
+  "origin": "synthetic",
+  "title": "Synthetic campaign example",
+  "publisher": "Invented for Rowproof. Not a real campaign",
+  "sources": [
+    {
+      "label": "Invented counts. There is no outside source",
+      "url": null
+    }
+  ],
+  "source_period": "No period, because the data is invented",
+  "retrieved": null,
+  "redistribution_basis": "Written for this project.",
+  "grain": "One record per campaign and audience. Every count is invented.",
+  "row_id_column": "row_id",
+  "represented_unit": "visitors",
+  "group": {
+    "column": "campaign",
+    "noun": "campaign",
+    "noun_plural": "campaigns",
+    "categories": [
+      {
+        "value": "A",
+        "key": "a",
+        "label": "Campaign A",
+        "aliases": [
+          "A"
+        ]
+      },
+      {
+        "value": "B",
+        "key": "b",
+        "label": "Campaign B",
+        "aliases": [
+          "B"
+        ]
+      }
+    ]
+  },
+  "stratum": {
+    "column": "audience",
+    "noun": "audience",
+    "noun_plural": "audiences",
+    "preposition": "in",
+    "categories": [
+      {
+        "value": "New",
+        "key": "new",
+        "label": "New visitors",
+        "aliases": []
+      },
+      {
+        "value": "Returning",
+        "key": "returning",
+        "label": "Returning visitors",
+        "aliases": []
+      }
+    ]
+  },
+  "columns": {
+    "converted": {
+      "type": "count",
+      "unit": "visitors",
+      "description": "Visitors who converted"
+    },
+    "not_converted": {
+      "type": "count",
+      "unit": "visitors",
+      "description": "Visitors who did not convert"
+    }
+  },
+  "metrics": {
+    "conversion_rate": {
+      "kind": "rate",
+      "label": "conversion rate",
+      "events": [
+        "converted"
+      ],
+      "eligible": [
+        "converted",
+        "not_converted"
+      ],
+      "desirable": "higher",
+      "numerator": "Conversions",
+      "denominator": "All visitors"
+    },
+    "conversions": {
+      "kind": "count",
+      "label": "conversions",
+      "events": [
+        "converted"
+      ],
+      "eligible": [],
+      "desirable": "higher",
+      "numerator": "Conversions",
+      "denominator": null
+    },
+    "visitors": {
+      "kind": "count",
+      "label": "visitors",
+      "events": [
+        "converted",
+        "not_converted"
+      ],
+      "eligible": [],
+      "desirable": null,
+      "numerator": "All visitors",
+      "denominator": null
+    }
+  },
+  "concepts": [
+    {
+      "terms": [
+        "conversion",
+        "conversions",
+        "converted",
+        "convert"
+      ],
+      "rate": "conversion_rate",
+      "count": "conversions"
+    },
+    {
+      "terms": [
+        "visitors",
+        "visits"
+      ],
+      "rate": null,
+      "count": "visitors"
+    }
+  ],
+  "period_tokens": [],
+  "null_rules": "No missing values.",
+  "caveats": [
+    "Synthetic data. It shows a pattern and describes no real campaign.",
+    "It says nothing about how a campaign would perform later or how a budget should be spent."
+  ],
+  "examples": [
+    {
+      "claim": "Campaign A had a higher conversion rate than Campaign B overall.",
+      "label": "Headline"
+    }
+  ],
+  "suggested_objection": "Could Campaign A still win if both campaigns had the same mix of audiences?"
+}

@@ -25,7 +25,7 @@ from .schemas import SHARED_SCOPES, Change, Filter, Plan, Rational
 
 log = logging.getLogger(__name__)
 
-REGISTRY_REVISION = "2026-12-19.1"
+REGISTRY_REVISION = "2026-12-19.2"
 IDENTIFIER = re.compile(r"^[a-z][a-z0-9_]{0,39}$")
 Ident = Annotated[str, Field(pattern=r"^[a-z][a-z0-9_]{0,39}$")]
 
@@ -104,7 +104,7 @@ class Manifest(_M):
     schema_version: Literal[1]
     dataset_id: Ident
     version: str
-    origin: Literal["bundled", "user_supplied"]
+    origin: Literal["bundled", "synthetic", "user_supplied"]
     title: str
     publisher: str
     sources: list[Source]
@@ -128,6 +128,8 @@ class Manifest(_M):
     csv_sha256: str
     row_count: int
     represented_count: int
+    # Where each imported record came from. Absent for bundled and typed tables, so their fingerprints do not change.
+    imported: dict[str, Any] | None = None
 
     @model_validator(mode="after")
     def _references(self) -> Manifest:
@@ -146,7 +148,10 @@ class Manifest(_M):
         return self
 
     def dump(self) -> dict:
-        return self.model_dump(mode="json")
+        out = self.model_dump(mode="json")
+        if self.imported is None:
+            del out["imported"]
+        return out
 
 
 @dataclass(frozen=True)
@@ -248,7 +253,7 @@ def load_directory(path: Path) -> Dataset:
 class Catalog:
     """Bundled datasets. One bad dataset is marked unavailable; the rest keep working."""
 
-    EXPECTED = ("airlines", "admissions")
+    EXPECTED = ("airlines", "admissions", "carriers", "campaign")
 
     def __init__(self, datasets: dict[str, Dataset], unavailable: dict[str, str]) -> None:
         self.datasets = datasets

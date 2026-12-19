@@ -1,0 +1,17 @@
+{
+  "file_sha256": "7f876bd9087b402e9cb16cc9d91cca9a87f5b9f521ca60631512342e043b8b7a",
+  "flights_in_file": 623037,
+  "airports_both_serve": 78,
+  "whole_network": {
+    "WN": {
+      "scheduled": 124592,
+      "counted": 123635,
+      "late": 36192
+    },
+    "DL": {
+      "scheduled": 91689,
+      "counted": 91410,
+      "late": 11975
+    }
+  }
+}

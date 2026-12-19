@@ -1,0 +1,5 @@
+row_id,campaign,audience,converted,not_converted
+A-Returning,A,Returning,90,10
+A-New,A,New,2,18
+B-Returning,B,Returning,19,1
+B-New,B,New,15,85

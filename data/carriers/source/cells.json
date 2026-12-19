@@ -1,0 +1,178 @@
+[
+ {
+  "row_id": "DL-ATL",
+  "counts": {
+   "line": 2
+  },
+  "flights": {
+   "Reporting_Airline": "DL",
+   "Origin": "ATL",
+   "ArrDel15": "0 or 1"
+  }
+ },
+ {
+  "row_id": "DL-BNA",
+  "counts": {
+   "line": 3
+  },
+  "flights": {
+   "Reporting_Airline": "DL",
+   "Origin": "BNA",
+   "ArrDel15": "0 or 1"
+  }
+ },
+ {
+  "row_id": "DL-BWI",
+  "counts": {
+   "line": 4
+  },
+  "flights": {
+   "Reporting_Airline": "DL",
+   "Origin": "BWI",
+   "ArrDel15": "0 or 1"
+  }
+ },
+ {
+  "row_id": "DL-DEN",
+  "counts": {
+   "line": 5
+  },
+  "flights": {
+   "Reporting_Airline": "DL",
+   "Origin": "DEN",
+   "ArrDel15": "0 or 1"
+  }
+ },
+ {
+  "row_id": "DL-LAS",
+  "counts": {
+   "line": 6
+  },
+  "flights": {
+   "Reporting_Airline": "DL",
+   "Origin": "LAS",
+   "ArrDel15": "0 or 1"
+  }
+ },
+ {
+  "row_id": "DL-MCO",
+  "counts": {
+   "line": 7
+  },
+  "flights": {
+   "Reporting_Airline": "DL",
+   "Origin": "MCO",
+   "ArrDel15": "0 or 1"
+  }
+ },
+ {
+  "row_id": "DL-MDW",
+  "counts": {
+   "line": 8
+  },
+  "flights": {
+   "Reporting_Airline": "DL",
+   "Origin": "MDW",
+   "ArrDel15": "0 or 1"
+  }
+ },
+ {
+  "row_id": "DL-PHX",
+  "counts": {
+   "line": 9
+  },
+  "flights": {
+   "Reporting_Airline": "DL",
+   "Origin": "PHX",
+   "ArrDel15": "0 or 1"
+  }
+ },
+ {
+  "row_id": "WN-ATL",
+  "counts": {
+   "line": 10
+  },
+  "flights": {
+   "Reporting_Airline": "WN",
+   "Origin": "ATL",
+   "ArrDel15": "0 or 1"
+  }
+ },
+ {
+  "row_id": "WN-BNA",
+  "counts": {
+   "line": 11
+  },
+  "flights": {
+   "Reporting_Airline": "WN",
+   "Origin": "BNA",
+   "ArrDel15": "0 or 1"
+  }
+ },
+ {
+  "row_id": "WN-BWI",
+  "counts": {
+   "line": 12
+  },
+  "flights": {
+   "Reporting_Airline": "WN",
+   "Origin": "BWI",
+   "ArrDel15": "0 or 1"
+  }
+ },
+ {
+  "row_id": "WN-DEN",
+  "counts": {
+   "line": 13
+  },
+  "flights": {
+   "Reporting_Airline": "WN",
+   "Origin": "DEN",
+   "ArrDel15": "0 or 1"
+  }
+ },
+ {
+  "row_id": "WN-LAS",
+  "counts": {
+   "line": 14
+  },
+  "flights": {
+   "Reporting_Airline": "WN",
+   "Origin": "LAS",
+   "ArrDel15": "0 or 1"
+  }
+ },
+ {
+  "row_id": "WN-MCO",
+  "counts": {
+   "line": 15
+  },
+  "flights": {
+   "Reporting_Airline": "WN",
+   "Origin": "MCO",
+   "ArrDel15": "0 or 1"
+  }
+ },
+ {
+  "row_id": "WN-MDW",
+  "counts": {
+   "line": 16
+  },
+  "flights": {
+   "Reporting_Airline": "WN",
+   "Origin": "MDW",
+   "ArrDel15": "0 or 1"
+  }
+ },
+ {
+  "row_id": "WN-PHX",
+  "counts": {
+   "line": 17
+  },
+  "flights": {
+   "Reporting_Airline": "WN",
+   "Origin": "PHX",
+   "ArrDel15": "0 or 1"
+  }
+ }
+]

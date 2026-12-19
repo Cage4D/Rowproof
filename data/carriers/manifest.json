@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "dataset_id": "carriers",
+  "version": "1.0.0",
+  "origin": "bundled",
+  "title": "Southwest and Delta late arrivals, October 2026",
+  "publisher": "US Bureau of Transportation Statistics",
+  "sources": [
+    {
+      "label": "Reporting Carrier On-Time Performance, October 2026 (ZIP)",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_10.zip"
+    },
+    {
+      "label": "Table description",
+      "url": "https://www.transtats.bts.gov/DatabaseInfo.asp?QO_VQ=EFD"
+    }
+  ],
+  "source_period": "October 2026",
+  "retrieved": "2026-12-19",
+  "redistribution_basis": "Counts derived from a work of the US federal government. See LICENSE.md in this directory.",
+  "grain": "One record per airline and departure airport. Each record counts individual flights in the source file.",
+  "row_id_column": "row_id",
+  "represented_unit": "flights",
+  "group": {
+    "column": "airline",
+    "noun": "airline",
+    "noun_plural": "airlines",
+    "preposition": "in",
+    "categories": [
+      {
+        "value": "DL",
+        "key": "delta",
+        "label": "Delta",
+        "aliases": [
+          "delta air lines",
+          "delta airlines"
+        ]
+      },
+      {
+        "value": "WN",
+        "key": "southwest",
+        "label": "Southwest",
+        "aliases": [
+          "southwest airlines"
+        ]
+      }
+    ]
+  },
+  "stratum": {
+    "column": "airport",
+    "noun": "airport",
+    "noun_plural": "airports",
+    "preposition": "at",
+    "categories": [
+      {
+        "value": "ATL",
+        "key": "ATL",
+        "label": "Atlanta",
+        "aliases": [
+          "atl"
+        ]
+      },
+      {
+        "value": "BNA",
+        "key": "BNA",
+        "label": "Nashville",
+        "aliases": [
+          "bna"
+        ]
+      },
+      {
+        "value": "BWI",
+        "key": "BWI",
+        "label": "Baltimore",
+        "aliases": [
+          "bwi"
+        ]
+      },
+      {
+        "value": "DEN",
+        "key": "DEN",
+        "label": "Denver",
+        "aliases": []
+      },
+      {
+        "value": "LAS",
+        "key": "LAS",
+        "label": "Las Vegas",
+        "aliases": [
+          "las"
+        ]
+      },
+      {
+        "value": "MCO",
+        "key": "MCO",
+        "label": "Orlando",
+        "aliases": [
+          "mco"
+        ]
+      },
+      {
+        "value": "MDW",
+        "key": "MDW",
+        "label": "Chicago Midway",
+        "aliases": [
+          "midway",
+          "mdw"
+        ]
+      },
+      {
+        "value": "PHX",
+        "key": "PHX",
+        "label": "Phoenix",
+        "aliases": [
+          "phx"
+        ]
+      }
+    ]
+  },
+  "columns": {
+    "late": {
+      "type": "count",
+      "unit": "flights",
+      "description": "Flights that arrived 15 minutes or more late"
+    },
+    "on_time": {
+      "type": "count",
+      "unit": "flights",
+      "description": "Flights that arrived less than 15 minutes late, or early"
+    }
+  },
+  "metrics": {
+    "late_rate": {
+      "kind": "rate",
+      "label": "late-arrival rate",
+      "events": [
+        "late"
+      ],
+      "eligible": [
+        "on_time",
+        "late"
+      ],
+      "desirable": "lower",
+      "numerator": "Late arrivals (15 minutes or more)",
+      "denominator": "Flights with a recorded arrival (on time + late)"
+    },
+    "on_time_rate": {
+      "kind": "rate",
+      "label": "on-time rate",
+      "events": [
+        "on_time"
+      ],
+      "eligible": [
+        "on_time",
+        "late"
+      ],
+      "desirable": "higher",
+      "numerator": "On-time arrivals",
+      "denominator": "Flights with a recorded arrival (on time + late)"
+    },
+    "late_count": {
+      "kind": "count",
+      "label": "late flights",
+      "events": [
+        "late"
+      ],
+      "eligible": [],
+      "desirable": "lower",
+      "numerator": "Late arrivals (15 minutes or more)",
+      "denominator": null
+    },
+    "on_time_count": {
+      "kind": "count",
+      "label": "on-time flights",
+      "events": [
+        "on_time"
+      ],
+      "eligible": [],
+      "desirable": "higher",
+      "numerator": "On-time arrivals",
+      "denominator": null
+    },
+    "total_flights": {
+      "kind": "count",
+      "label": "flights",
+      "events": [
+        "on_time",
+        "late"
+      ],
+      "eligible": [],
+      "desirable": null,
+      "numerator": "Flights with a recorded arrival (on time + late)",
+      "denominator": null
+    }
+  },
+  "concepts": [
+    {
+      "terms": [
+        "late",
+        "late arrival",
+        "late arrivals",
+        "late-arrival",
+        "lateness",
+        "delay",
+        "delays",
+        "delayed"
+      ],
+      "rate": "late_rate",
+      "count": "late_count"
+    },
+    {
+      "terms": [
+        "on-time",
+        "on time"
+      ],
+      "rate": "on_time_rate",
+      "count": "on_time_count"
+    },
+    {
+      "terms": [
+        "punctual",
+        "punctuality"
+      ],
+      "rate": "on_time_rate",
+      "count": null
+    },
+    {
+      "terms": [
+        "flights",
+        "flew"
+      ],
+      "rate": null,
+      "count": "total_flights"
+    }
+  ],
+  "period_tokens": [
+    "2026"
+  ],
+  "null_rules": "Cancelled and diverted flights have no arrival indicator and are not counted as late or on time.",
+  "caveats": [
+    "One month, and only the eight departure airports picked by a rule written before the file was opened. See SELECTION.md.",
+    "Cancelled and diverted flights are left out: across their whole networks that month, 957 for Southwest and 279 for Delta.",
+    "Airports are where flights left from. Lateness is measured on arrival.",
+    "Observed differences do not show why flights were late, or how either airline will perform later."
+  ],
+  "examples": [
+    {
+      "claim": "Delta had a lower late-arrival rate than Southwest overall.",
+      "label": "Headline"
+    },
+    {
+      "claim": "Delta had a lower late-arrival rate than Southwest at every airport.",
+      "label": "Stronger scope"
+    },
+    {
+      "claim": "Delta had fewer late flights than Southwest overall.",
+      "label": "Count instead of rate"
+    }
+  ],
+  "suggested_objection": "Must Delta still win if both airlines had the same mix of airports?",
+  "csv_header": [
+    "row_id",
+    "airline",
+    "airport",
+    "on_time",
+    "late"
+  ],
+  "csv_sha256": "ee684f9bc40181886ab667ed5c717e438a36126bb1213af8b5165726a4ae2e29",
+  "row_count": 16,
+  "represented_count": 74114
+}

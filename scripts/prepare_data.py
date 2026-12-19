@@ -52,6 +52,21 @@ def admissions() -> tuple[list[str], list[list[str]], list[dict]]:
     return ["row_id", "department", "group", "admitted", "rejected"], rows, refs
 
 
+def carriers() -> tuple[list[str], list[list[str]], list[dict]]:
+    with (ROOT / "carriers" / "source" / "counts.csv").open(encoding="utf-8", newline="") as handle:
+        cells = list(csv.DictReader(handle))
+    rows = [[f"{r['carrier']}-{r['origin']}", r["carrier"], r["origin"], r["on_time"], r["late"]] for r in cells]
+    refs = [{"row_id": row[0], "counts": {"line": i}, "flights": {"Reporting_Airline": row[1], "Origin": row[2], "ArrDel15": "0 or 1"}}
+            for i, row in enumerate(rows, start=2)]
+    return ["row_id", "airline", "airport", "on_time", "late"], rows, refs
+
+
+def campaign() -> tuple[list[str], list[list[str]], list[dict]]:
+    wide = read_wide("campaign")
+    rows = [[f"{r['campaign']}-{r['audience']}", r["campaign"], r["audience"], r["events"], str(int(r["total"]) - int(r["events"]))] for r in wide]
+    return ["row_id", "campaign", "audience", "converted", "not_converted"], rows, [{"row_id": r[0], "line": i} for i, r in enumerate(rows, start=2)]
+
+
 def build(name: str, maker) -> dict[str, bytes]:
     header, rows, refs = maker()
     buffer = io.StringIO()
@@ -75,7 +90,7 @@ def build(name: str, maker) -> dict[str, bytes]:
 
 def main() -> int:
     check, failed = "--check" in sys.argv, False
-    for name, maker in (("airlines", airlines), ("admissions", admissions)):
+    for name, maker in (("airlines", airlines), ("admissions", admissions), ("carriers", carriers), ("campaign", campaign)):
         for relative, content in build(name, maker).items():
             path = ROOT / name / relative
             if check:
