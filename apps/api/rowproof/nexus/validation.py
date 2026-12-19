@@ -10,7 +10,7 @@ from typing import Literal
 from pydantic import ValidationError
 
 from ..errors import RowproofError
-from ..language import ChallengeReading, Issue, Reading, challenge_conflicts, conflicts, interpret
+from ..language import UNNAMED, ChallengeReading, Issue, Reading, challenge_conflicts, conflicts, interpret
 from ..registry import Dataset, apply_change, omission_filter, validate_plan
 from ..schemas import Change, Filter, Magnitude, Plan, Rational, Strict
 
@@ -91,6 +91,11 @@ def _bindings(raw: object, claim: str) -> list[dict]:
     return out
 
 
+def _invents_direction(plan: Plan, issues: list[Issue]) -> bool:
+    """When a named group is unknown, nobody claimed anything about the ones that do exist."""
+    return plan.operator != "compare" and any(i.code in UNNAMED for i in issues)
+
+
 def check_interpretation(raw: dict, claim: str, dataset: Dataset, reading: Reading) -> Resolution:
     local = interpret(reading, dataset)
     if raw.get("kind") == "plan":
@@ -103,7 +108,7 @@ def check_interpretation(raw: dict, claim: str, dataset: Dataset, reading: Readi
             return Resolution(plan, [], [], _bindings(raw.get("bindings"), claim))
         if local.issues:
             # The words themselves are unclear. The model's reading becomes an option, never the answer.
-            drifted = any(i not in reading.issues for i in found)
+            drifted = any(i not in reading.issues for i in found) or _invents_direction(plan, local.issues)
             options = ([] if drifted else [plan]) + [p for p in local.options if p != plan or drifted]
             return Resolution(None, local.issues, options[:6], [])
         raise Rejected([i.message for i in found])
@@ -114,7 +119,8 @@ def check_interpretation(raw: dict, claim: str, dataset: Dataset, reading: Readi
                 options.append(_build_plan(item, dataset))
             except (ValueError, RowproofError):
                 continue
-        options = [p for p in options if not [i for i in conflicts(reading, p, dataset) if i not in reading.issues]]
+        options = [p for p in options if not _invents_direction(p, local.issues)
+                   and not [i for i in conflicts(reading, p, dataset) if i not in reading.issues]]
         options += [p for p in ([local.plan] if local.plan else local.options) if p not in options]
         issues = local.issues or [Issue("needs_confirmation", "Confirm the comparison you mean.")]
         return Resolution(None, issues, options[:6], [])

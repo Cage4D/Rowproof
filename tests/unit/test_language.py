@@ -99,6 +99,49 @@ def test_claims_that_become_questions(airlines, claim, code):
     assert result.plan is None and code in codes(result), result
 
 
+LOWER = "America West had a lower delay rate than Alaska "
+
+
+@pytest.mark.parametrize(
+    ("claim", "code"),
+    [
+        ("America West had a -20% lower delay rate than Alaska overall", "negative_number"),
+        ("America West had a \u221220% lower delay rate than Alaska overall", "negative_number"),
+        ("America West had a delay rate lower than Alaska by -2.38 points", "negative_number"),
+        ("America West had a minus 20% lower delay rate than Alaska", "negative_number"),
+        (LOWER + "at one airport", "unbound_scope"),
+        (LOWER + "at least one airport", "unbound_scope"),
+        (LOWER + "at exactly one airport", "unbound_scope"),
+        (LOWER + "with equally weighted airports", "unbound_scope"),
+        (LOWER + "under a mix of airports", "unbound_scope"),
+        (LOWER + "in every group", "unbound_scope"),
+        (LOWER + "at every airport under the same mix", None),
+        ("Must America West have a lower delay rate than Alaska?", "modal_wording"),
+        ("Could America West possibly have a lower delay rate than Alaska?", "modal_wording"),
+        ("Must America West have a lower delay rate than Alaska under at least one shared mix?", "ambiguous_quantifier"),
+    ],
+)
+def test_scope_words_and_signs_are_never_dropped(airlines, claim, code):
+    result = understood(claim, airlines)
+    assert result.plan is None and (code is None or code in codes(result)), result
+
+
+@pytest.mark.parametrize("claim", [
+    "Lower delay rate for America West than Alaska overall.", "Fewer delays per flight for America West than Alaska",
+    LOWER + "for all flights", LOWER + "in Phoenix only", LOWER + "only at Phoenix", "America West - 18% lower delay rate than Alaska",
+])
+def test_headline_styles_that_are_understood(airlines, claim):
+    assert understood(claim, airlines).plan is not None, understood(claim, airlines)
+
+
+@pytest.mark.parametrize(("text", "code"), [("Now make it -5%.", "negative_number"), ("Now make it exactly 5%.", "floor_qualifier"),
+                                            ("Now make it under 5%.", "floor_qualifier")])
+def test_a_floor_keeps_its_sign_and_qualifier(admissions, text, code):
+    base = berkeley_plan(scope="exists_shared", minimum_share=Rational(numerator="1", denominator="20"))
+    result = read_challenge(text, admissions, base)[1]
+    assert result.change is None and code in [i.code for i in result.issues]
+
+
 def test_count_and_rate_are_both_offered(airlines):
     assert {p.metric for p in understood("America West had fewer delays", airlines).options} == {"delay_rate", "delayed_count"}
 

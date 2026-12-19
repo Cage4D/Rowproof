@@ -28,6 +28,12 @@ _LT = r"(?:lower|less|fewer|smaller|below)"
 _GT = r"(?:higher|more|greater|larger|bigger|above|exceed(?:s|ed)?)"
 _APPROX = r"(?:about|around|roughly|approximately|nearly|almost|over|more than|less than|under|up to|close to|some|~)"
 _MIX = r"(?:mix(?:es|ture|tures)?|blends?|weights?|weightings?|distributions?|proportions?|compositions?)"
+# Scope words that were not used up by a rule. Each would change what is being claimed.
+_SCOPE_LEFT = (r"\b(?:every|each|all|any|both|only|exactly|least|most|equally|evenly|weight(?:s|ed)?|mix(?:es)?|floor|minimum|"
+               r"possible|possibly|ever)\b")
+_MODAL = r"\b(?:can|could|may|might|must|should|would|will)\b"
+# Questions about who is being compared. No direction can be assumed for them.
+UNNAMED = ("unknown_name", "missing_subject", "missing_reference", "missing_groups")
 _STARTERS = set(
     "a an the who which what when where why how did do does was were is are am be been can could would will should may might must "
     "has have had in at on of for from to by with without among across overall if and or but so then than that this these those it its "
@@ -79,7 +85,7 @@ class _Text:
 
     def __init__(self, original: str) -> None:
         self.original = original
-        table = {"\u2019": "'", "\u2018": "'", "\u201c": '"', "\u201d": '"', "\u2013": "-", "\u2014": "-", "\u00a0": " "}
+        table = {"\u2019": "'", "\u2018": "'", "\u201c": '"', "\u201d": '"', "\u2013": "-", "\u2014": "-", "\u2212": "-", "\u00a0": " "}
         chars = (table.get(c, c.lower() if len(c.lower()) == 1 else c) for c in original)
         self.low = "".join(chars)
 
@@ -144,6 +150,7 @@ def read(claim: str, dataset: Dataset, base: Plan | None = None) -> Reading:
 
     # Numbers with a job, most specific first. Whatever is left over has no meaning we can check.
     k = len(strata_in_scope(dataset, base)) if base else len(m.stratum.categories)
+    _signs(r, t)
     _magnitude(r, t)
     _floor(r, t, noun, challenge=base is not None)
     _scope(r, t, noun, m, k, challenge=base is not None)
@@ -152,9 +159,30 @@ def read(claim: str, dataset: Dataset, base: Plan | None = None) -> Reading:
     _strata(r, t, strata, dataset, base)
     _blockers(r, t, dataset, challenge=base is not None)
     _leftover_numbers(r, t, dataset)
+    if base is None:
+        _leftover_scope(r, t, noun, dataset)
     _leftover_words(r, t, dataset)
     r.bindings.sort(key=lambda b: (b["start"], b["end"]))
     return r
+
+
+def _signs(r: Reading, t: _Text) -> None:
+    """A minus sign is part of the number. Reading -20% as 20% would check a different statement."""
+    found = t.take(rf"(?<![\w.%)\x01\x03])(?<![\x01\x03]\s)-\s?{_NUM}(?:{_PTS}|{_PCT})?|\b(?:minus|negative)\s+{_NUM}(?:{_PTS}|{_PCT})")
+    if found:
+        r.ask("negative_number", "A size or a share cannot be negative. Write it without a minus sign and say lower or higher.")
+
+
+def _leftover_scope(r: Reading, t: _Text, noun: str, dataset: Dataset) -> None:
+    """A scope word nobody used means the claim says more than the plan would check."""
+    if any(i.code in ("ambiguous_any", "unsupported_qualifier", "multiple_assertions", "ambiguous_quantifier") for i in r.issues):
+        return
+    unit = re.escape(dataset.manifest.represented_unit.lower().removesuffix("s"))
+    t.take(rf"\b(?:of\s+)?all\s+(?:the\s+)?(?:recorded\s+)?{unit}s?\b|\b(?:per|for\s+each)\s+{unit}\b")
+    t.take(r"(?<=\x03)\s+only\b|\bonly\s+(?:(?:at|in|for|on)\s+)?(?=\x03)")  # "in Phoenix only" is a filter, already read
+    if t.find(rf"{_SCOPE_LEFT}|\bone\s+(?:of\s+the\s+)?{noun}"):
+        r.ask("unbound_scope", "Part of the wording limits where or how the claim applies, and it cannot be checked as written. "
+                               "Pick the comparison you mean.")
 
 
 def _vocabulary(dataset: Dataset) -> set[str]:
@@ -172,7 +200,7 @@ def _leftover_words(r: Reading, t: _Text, dataset: Dataset) -> None:
     known = _FILLER | _vocabulary(dataset) | set(_WORDS)
     # A word already explained by a more specific question does not need a second one.
     if any(i.code in ("unknown_name", "causal", "negation", "unsupported_qualifier", "unknown_period", "multiple_assertions",
-                      "ambiguous_any", "unsupported_magnitude") for i in r.issues):
+                      "ambiguous_any", "unsupported_magnitude", "unbound_scope", "negative_number") for i in r.issues):
         return
     extra = [w for w in re.findall(r"[^\W\d_]+", t.low) if w not in known]
     if extra:
@@ -182,11 +210,13 @@ def _leftover_words(r: Reading, t: _Text, dataset: Dataset) -> None:
 
 def _unknown_names(r: Reading, t: _Text, dataset: Dataset) -> None:
     m = dataset.manifest
-    known = _STARTERS | _vocabulary(dataset)
+    known = _FILLER | _vocabulary(dataset) | set(_WORDS)
     for match in re.finditer(r"(?<![\w'])[A-Z][\w]*", t.original):
-        if t.low[match.start()] in "\x01\x03" or match.group().lower() in known:
+        word = match.group().lower()
+        if t.low[match.start()] in "\x01\x03" or word in known or re.fullmatch(rf"{_LT}|{_GT}|better|worse", word):
             continue
-        r.ask("unknown_name", f"\u201c{match.group()}\u201d is not a {m.group.noun} or {m.stratum.noun} in this dataset.")
+        article = "an" if m.group.noun[:1].lower() in "aeiou" else "a"
+        r.ask("unknown_name", f"\u201c{match.group()}\u201d is not {article} {m.group.noun} or {m.stratum.noun} in this dataset.")
         return
 
 
@@ -263,6 +293,8 @@ def _floor(r: Reading, t: _Text, noun: str, *, challenge: bool) -> None:
             continue
         if len(found) > 1:
             r.ask("multiple_numbers", "Give one minimum share.")
+        if re.search(rf"(?:exactly|at\s+most|below|{_APPROX})\s+$", t.low[: found[0].start()]):
+            r.ask("floor_qualifier", "Only a minimum share can be set, as in \u201cat least 5% each\u201d.")
         r.floor = _number(found[0]["n"]) / 100
         for x in found:
             _bind(r, t, "minimum_share", x.start(), x.end())
@@ -282,7 +314,10 @@ def _scope(r: Reading, t: _Text, noun: str, m, k: int, *, challenge: bool) -> No
             r"\b(?:must|always|necessarily|guaranteed?|no\s+matter|regardless)\b")
         either = t.find(rf"\bany\s+(?:\w+\s+){{0,2}}{_MIX}\b") or t.find(r"\bin\s+any\s+case\b")
         some = t.find(r"\b(?:can|could|might|possible|possibly|ever|some|is\s+there|at\s+least\s+one)\b")
-        if either and not every:
+        if every and t.find(rf"\b(?:some|one)\s+(?:\w+\s+){{0,2}}{_MIX}\b"):
+            r.scopes = ["exists_shared", "every_shared"]
+            r.ask("ambiguous_quantifier", "Should it hold for at least one shared mix, or for all of them?")
+        elif either and not every:
             r.scopes = ["exists_shared", "every_shared"]
             r.ask("ambiguous_any", "Could it happen for at least one mix, or must it happen for all mixes?")
         elif every:
@@ -295,7 +330,9 @@ def _scope(r: Reading, t: _Text, noun: str, m, k: int, *, challenge: bool) -> No
         for x in (shared, every, some):
             if x:
                 _bind(r, t, "scope", x.start(), x.end())
-        t.take(rf"\b(?:same|shared|common|identical|every|all|any|some|one)\s+(?:\w+\s+){{0,3}}{_MIX}(?:\s+of\s+{noun})?")
+        t.take(rf"(?:\bat\s+least\s+)?\b(?:same|shared|common|identical|every|all|any|some|one)\s+(?:\w+\s+){{0,3}}{_MIX}"
+               rf"(?:\s+(?:of|across|over)\s+(?:(?:all|every|the)\s+)*{noun})?")
+        t.take(r"\b(?:possible|possibly|ever)\b")
         t.take(r"\b(?:must|always|no\s+matter|regardless)\b")
         return
 
@@ -314,6 +351,11 @@ def _scope(r: Reading, t: _Text, noun: str, m, k: int, *, challenge: bool) -> No
     if every and overall:
         r.ask("multiple_assertions", "That makes two claims, one overall and one for every level. Check them one at a time.")
     r.scopes = (["overall"] if overall else []) + (["every_stratum"] if every else [])
+    if not challenge and t.take(_MODAL):
+        # "Could A be lower?" asks about a possibility. The observed result alone does not answer that.
+        r.ask("modal_wording", "Do you mean what the records show, or whether it could happen if both had the same mix?")
+        if not every:
+            r.scopes = ["overall", "exists_shared"]
     if t.find(rf"\bany\s+{noun}"):
         r.ask("ambiguous_any", f"Say whether you mean at least one {m.stratum.noun} or every {m.stratum.noun}.")
 
@@ -485,7 +527,7 @@ def interpret(r: Reading, dataset: Dataset) -> Interpretation:
     metrics = r.metrics or list(dict.fromkeys(x for c in m.concepts for x in (c.rate, c.count) if x))
     scopes = r.scopes or ["overall"]
     operators = {metric: _operator(r, dataset, metric) for metric in metrics}
-    if any(i.code in ("unknown_name", "missing_subject", "missing_reference", "missing_groups") for i in issues):
+    if any(i.code in UNNAMED for i in issues):
         # The named comparison does not exist here. Offer a neutral one, never a direction nobody asserted.
         operators = dict.fromkeys(metrics, "compare")
     if not issues and len(metrics) == len(scopes) == 1:
