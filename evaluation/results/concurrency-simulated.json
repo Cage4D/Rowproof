@@ -1,0 +1,65 @@
+{
+  "timings": "SIMULATED model delays of 0.6 to 2.4 seconds. Says nothing about Nexus speed",
+  "date": "2026-12-19T19:57:16Z",
+  "python": "3.14.4",
+  "pairs": 6,
+  "claims_per_batch": 8,
+  "workers": 4,
+  "order": "alternates between pairs",
+  "cache": "calculation cache on in both arms. Replies are never cached",
+  "arms": {
+    "sequential": {
+      "batch_seconds_median": 12.73,
+      "batch_seconds_all": [
+        12.503,
+        10.913,
+        13.125,
+        11.434,
+        13.305,
+        12.966
+      ],
+      "one_claim_median": 1.51,
+      "one_claim_p95": 2.36,
+      "right": "48/48",
+      "not_live": 0,
+      "calls": 48,
+      "failed_calls": 0,
+      "tokens": null,
+      "cost": "not measured. The provider reply carries no price",
+      "models": [
+        "simulated"
+      ]
+    },
+    "concurrent": {
+      "batch_seconds_median": 3.91,
+      "batch_seconds_all": [
+        3.401,
+        3.59,
+        4.457,
+        3.769,
+        4.042,
+        4.486
+      ],
+      "one_claim_median": 1.52,
+      "one_claim_p95": 2.36,
+      "right": "48/48",
+      "not_live": 0,
+      "calls": 48,
+      "failed_calls": 0,
+      "tokens": null,
+      "cost": "not measured. The provider reply carries no price",
+      "models": [
+        "simulated"
+      ]
+    }
+  },
+  "speedup_by_pair": [
+    3.68,
+    3.04,
+    2.94,
+    3.03,
+    3.29,
+    2.89
+  ],
+  "speedup_median": 3.035
+}
