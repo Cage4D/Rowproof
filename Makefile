@@ -1,4 +1,4 @@
-.PHONY: setup verify-data dev test e2e smoke-live bench build openapi lint
+.PHONY: setup verify-data dev test e2e smoke-live bench build openapi lint eval
 
 PORT ?= 8000
 ENV_FILE := $(if $(wildcard .env),--env-file .env,)
@@ -29,6 +29,12 @@ smoke-live:
 
 bench:
 	uv run python scripts/benchmark.py
+
+# The 100 frozen cases with the fixed rules. No key or network.
+eval:
+	python3 evaluation/build_cases.py --check
+	python3 evaluation/check_labels.py
+	uv run python evaluation/run.py --out $(or $(OUT),/tmp/rowproof-eval.json)
 
 openapi:
 	uv run python scripts/export_openapi.py

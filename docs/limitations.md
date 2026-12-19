@@ -6,6 +6,11 @@
 - The admissions data is aggregated. It cannot show qualifications or intent.
 - A pasted table is checked for structure only. Nobody has verified its source, and reports say so.
 - The fixed-rule reader knows a limited English vocabulary. It asks about words it cannot place.
+- It also asks when a word before "rate" is not explained by the table. Give `rate_label` in the metadata to name the rate yourself.
+- With exactly two groups, "Leith had a lower rate" is read as a comparison with the other group.
+- A spreadsheet's formulas are never run, so a cell holding one is refused even when the file stores its last value. Merged cells count only in their top-left cell. Old `.xls` files are not supported.
+- The airline data for October 2026 covers one month and eight airports picked by a rule written beforehand. It leaves out cancelled and diverted flights.
+- The tipping point is the first tie on one chosen path. Some other change could reach a tie sooner.
 - "Leave one out" tests single exclusions only.
 - Runs and pasted tables live on one instance and are deleted within 24 hours. A restart interrupts unfinished runs and can lose all of them where the disk is temporary.
 - Behind a proxy, the per-address limits see the proxy's address unless `FORWARDED_ALLOW_IPS` is set to that proxy.

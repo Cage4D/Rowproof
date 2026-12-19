@@ -53,7 +53,7 @@ Each takes `expected_revision`, which is the `revision` of the run on screen.
 
 | Action | Request | Notes |
 |---|---|---|
-| Switch the mix | `POST /scenarios` with `scenario.kind`: `observed`, `pooled`, `equal`, `floor`, `endpoint`, `omission` | Does not change the claim or the run |
+| Switch the mix | `POST /scenarios` with `scenario.kind`: `observed`, `pooled`, `equal`, `floor`, `endpoint`, `omission`, `weights`, `path` | Does not change the claim or the run |
 | Challenge | `POST /challenge` with `objection` text or one `change` | Creates a child run with the next revision |
 | Edit the claim | `POST /runs` with `parent_run_id` | Same dataset only. Supersedes the parent, whose corrections stop working |
 | Suggest corrections | `POST /repairs` | Over the live limit it still answers, with `selection.reason` set to `rate_limited`. Where `scope_change` is true, say so before the person accepts |
@@ -61,6 +61,14 @@ Each takes `expected_revision`, which is the `revision` of the run on screen.
 | Replay | `POST /replay` | Compares a fresh calculation and the independent verifier |
 | Download | `GET /bundle` | ZIP |
 | Cancel | `POST /cancel` | Late model replies are dropped |
+
+`weights` takes `weights`, one exact share for each stratum `key`, totalling 1. Anything else is refused and never rescaled. `path` takes `target` (`equal`, `pooled`, or `custom` with `weights`) and `position` from 0 to 1. `result.tipping_point` then holds the first tie on that path. Send its `exact` value back as `position` to jump straight to it.
+
+`result.stress_test` is six rows, always in the same order. Show `status` as written. The last row stays "Not yet verified" until `POST /replay` has run for that scenario.
+
+`sourced_text` from `/recheck` is the sentence to copy. It carries the figures and the source.
+
+A dataset whose `origin` is `synthetic` is invented. Label it wherever it appears.
 
 Shares travel as exact fractions: `{"numerator": "1", "denominator": "20"}` is 5%.
 
@@ -73,7 +81,21 @@ Two things a client can get wrong:
 
 `POST /snapshots` with `table` (CSV or TSV text, header `group,stratum,events,total`) and `metadata`. Send `validate_only: true` for the preview and show `disclosure` before saving. Errors arrive as `details`, each with a `line`. `line_map` links a row ID to its line in the pasted text.
 
-Runs on a pasted table default to structured mode. To let Nexus read the typed claim, send both `mode: "live"` and `interpret_with_nexus: true`, after explicit consent.
+## Files
+
+| Step | Request |
+|---|---|
+| Open | `POST /imports`, the file itself as the body, `Content-Type: application/octet-stream`, up to 1 MB |
+| Change sheet or header row | `POST /imports/{id}/view` |
+| Ask Nexus about headings | `POST /imports/{id}/suggest` with `send_headings_to_nexus: true`, after explicit consent. `sent` lists everything it was shown |
+| Confirm | `POST /imports/{id}/snapshot` with `header_row`, `columns`, `skip_rows`, `metadata` and `confirmed: true`. Add `validate_only: true` to preview |
+| Drop | `DELETE /imports/{id}` |
+
+`view.suggestion` is a starting point and may leave a role empty. Let the person change every column. Problems name a `cell` such as `C3`. After an error the file stays open for 15 minutes, so the person can skip the row, or fix the file and open it again. A confirmed import gives a `snapshot_id`, used exactly like a pasted table.
+
+## Runs on your own table
+
+Runs on a pasted or imported table default to structured mode. To let Nexus read the typed claim, send both `mode: "live"` and `interpret_with_nexus: true`, after explicit consent.
 
 Saving a changed table makes older runs read-only. `DELETE /snapshots/{id}` removes the table, its runs and their evidence.
 
@@ -85,7 +107,7 @@ Saving a changed table makes older runs read-only. `DELETE /snapshots/{id}` remo
 
 | Status | Meaning |
 |---|---|
-| 400, 413 | Not valid JSON, or over 8 KB |
+| 400, 413 | Not valid JSON, or over 8 KB (1 MB for a file) |
 | 403 | Request came from another site |
 | 404 | Unknown, or owned by another session |
 | 409 | Out of date: refetch the run |
