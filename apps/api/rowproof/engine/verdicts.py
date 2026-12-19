@@ -116,7 +116,7 @@ def _overall(an: Analysis) -> Claim:
     if actual == wanted:
         return Claim("supported", "direction_holds", "The overall values agree with the claim.", fact_ids=facts)
     if actual == "tied":
-        return Claim("contradicted", "tied", "The overall values are exactly equal, so neither is strictly lower.", fact_ids=facts)
+        return Claim("contradicted", "tied", f"The overall values are exactly equal, so neither is strictly {wanted}.", fact_ids=facts)
     return Claim("contradicted", "wrong_direction", f"The observed direction is {actual}, not {wanted}.", fact_ids=facts)
 
 
@@ -127,6 +127,11 @@ def _every_stratum(an: Analysis) -> Claim:
         return Claim("insufficient_data", "check_failed", "The subgroup comparison did not finish.")
     signs = an.directions()
     prefix = an.by
+
+    def evidence(*ids: str) -> tuple[str, ...]:
+        # With one level in scope there is no breakdown. The overall facts are that level's facts.
+        return ids if all(i in an.facts for i in ids) else an.observed_ids
+
     failing = [s for s, d in signs.items() if d != wanted]
     if failing:
         # One valid counterexample settles an "every" claim, whatever else is missing.
@@ -136,21 +141,21 @@ def _every_stratum(an: Analysis) -> Claim:
             "contradicted", "counterexample",
             f"{count} of {number_word(len(signs))} {m.stratum.noun_plural} contradict it, starting with {first.label}.",
             counterexample=first.key,
-            fact_ids=tuple(f"{prefix}.{m.stratum.by_value(failing[0]).key}.{x}" for x in (f"a.{an.leaf}", f"b.{an.leaf}", "gap")),
+            fact_ids=evidence(*(f"{prefix}.{first.key}.{x}" for x in (f"a.{an.leaf}", f"b.{an.leaf}", "gap"))),
         )
     if an.uncovered() or len(signs) < 2:
         why = "only one is in scope" if not an.uncovered() else f"{join([c.label for c in an.uncovered()])} cannot be compared"
         return Claim("insufficient_data", "incomplete_coverage",
-                     f"This cannot be established {every_text(m)} because {why}.", fact_ids=(f"{prefix}.comparable",))
+                     f"This cannot be established {every_text(m)} because {why}.", fact_ids=evidence(f"{prefix}.comparable"))
     return Claim("supported", "all_strata_agree", f"The direction holds {every_text(m)} in scope.",
-                 fact_ids=tuple(f"{prefix}.{m.stratum.by_value(s).key}.gap" for s in signs))
+                 fact_ids=evidence(*(f"{prefix}.{m.stratum.by_value(s).key}.gap" for s in signs)))
 
 
 def _shared(an: Analysis) -> Claim:
     plan, m = an.plan, an.manifest
     if an.bounds is None:
         return Claim("insufficient_data", "incomplete_coverage", "The shared-mix question needs complete coverage.",
-                     possibility="unresolved")
+                     possibility="unresolved" if plan.scope == "exists_shared" else None)
     holds, endpoint = an.bounds.answer(plan.scope, plan.operator)
     gap = getattr(an.bounds, endpoint).gap
     shown = display(gap, "percentage_points")
@@ -167,9 +172,9 @@ def _shared(an: Analysis) -> Claim:
                      possibility="impossible", counterexample=endpoint, fact_ids=facts)
     if holds:
         return Claim("supported", "bound_proves_all", f"Yes. Across {family}, the least favorable gap for {a} is {shown}.",
-                     possibility="possible", witness=endpoint, fact_ids=facts)
+                     witness=endpoint, fact_ids=facts)
     return Claim("contradicted", "counterexample_mix", f"No. An allowed mix gives {a} a gap of {shown}.",
-                 possibility="impossible", counterexample=endpoint, fact_ids=facts)
+                 counterexample=endpoint, fact_ids=facts)
 
 
 # --- sensitivity findings --------------------------------------------------------------------
@@ -245,11 +250,13 @@ def findings(an: Analysis) -> list[Finding]:
 def headline(an: Analysis, claim: Claim) -> str:
     scope = an.plan.scope
     if claim.possibility == "possible":
-        return "Yes, it can happen." if scope == "exists_shared" else "Yes, under every allowed mix."
+        return "Yes, it can happen."
     if claim.possibility == "impossible":
-        return "No allowed mix does it." if scope == "exists_shared" else "Not under every allowed mix."
+        return "No allowed mix does it."
     if claim.status == "insufficient_data":
         return "Not enough data to decide."
+    if scope == "every_shared":
+        return "Yes, under every allowed mix." if claim.status == "supported" else "Not under every allowed mix."
     where = "overall" if scope == "overall" else every_text(an.manifest)
     if claim.status == "descriptive_only":
         a, b = group_label(an.manifest, an.plan.group_a), group_label(an.manifest, an.plan.group_b)

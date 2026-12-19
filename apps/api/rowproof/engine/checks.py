@@ -225,22 +225,27 @@ class Analysis:
         rows = [r for r in self.dataset.rows if r.group in groups and r.stratum in values]
         missing = [r for r in rows if any(r.counts[c] is None for c in used)]
         notices = [f"{r.row_id} has a missing count and is excluded." for r in missing]
+        empty: set[tuple[str, str]] = set()
         if self.metric.kind == "rate":
             for r in rows:
                 if r in missing:
                     continue
                 total = sum(r.counts[c] or 0 for c in self.metric.eligible)
-                if total < SMALL_SAMPLE:
+                if total == 0:
+                    empty.add((r.group, r.stratum))
+                    notices.append(f"{group_label(self.manifest, r.group)}, {self.manifest.stratum.by_value(r.stratum).label}: "
+                                   f"the total is zero, so no rate exists.")
+                elif total < SMALL_SAMPLE:
                     notices.append(
                         f"{group_label(self.manifest, r.group)}, {self.manifest.stratum.by_value(r.stratum).label}: "
                         f"only {total} {self.manifest.represented_unit}. Treat this as a small descriptive sample."
                     )
-        pairs = {(r.group, r.stratum) for r in rows if r not in missing}
+        pairs = {(r.group, r.stratum) for r in rows if r not in missing} - empty
         gaps = [f"{group_label(self.manifest, g)} has no usable record for {c.label}."
                 for g in (self.plan.group_a, self.plan.group_b) for c in self.scope_strata if (g, c.value) not in pairs]
         notices += gaps
         outcome = "incomplete" if gaps else "small_samples" if notices else "clean"
-        summary = f"{len(rows) - len(missing)} of {len(rows)} selected records are usable."
+        summary = f"{len(rows) - len(missing) - len(empty)} of {len(rows)} selected records are usable."
         return CheckResult("data_quality", "", "completed", summary, outcome=outcome, notices=notices)
 
     def _by_stratum(self) -> CheckResult:
@@ -435,6 +440,10 @@ class Analysis:
             "capabilities": b.capabilities,
             "question": question,
         }
+
+    @property
+    def failed(self) -> list[str]:
+        return [r.check_id for r in self.results.values() if r.status == "failed"]
 
     def verdict(self) -> dict:
         claim, found = verdicts.judge(self), verdicts.findings(self)

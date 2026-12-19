@@ -19,8 +19,8 @@ from fractions import Fraction as F
 from pathlib import Path
 from statistics import fmean
 
-BUNDLE_VERSION = 1
-ENGINE_VERSIONS = {"1.0.0"}
+BUNDLE_VERSION = 2
+ENGINE_VERSIONS = {"1.1.0"}
 REQUIRED = (
     "manifest.json", "data.csv", "plan.json", "scenario.json", "facts.json", "checks.json", "bounds.json",
     "clauses.json", "queries.sql", "parameters.json", "trace.json", "report.md", "README.txt", "replay.py",
@@ -308,12 +308,13 @@ class Study:
         want = "lower" if op == "lt" else "higher"
         if scope in SHARED:
             if self.bounds is None:
-                return done("insufficient_data", "incomplete_coverage", possibility="unresolved")
+                return done("insufficient_data", "incomplete_coverage", possibility="unresolved" if scope == "exists_shared" else None)
             holds, end = self.shared_answer()
+            if scope == "every_shared":
+                return done("supported", "bound_proves_all", witness=end) if holds else done("contradicted", "counterexample_mix", counterexample=end)
             if holds:
-                return done("supported", "witness_found" if scope == "exists_shared" else "bound_proves_all", possibility="possible", witness=end)
-            return done("contradicted", "blocked_by_bound" if scope == "exists_shared" else "counterexample_mix",
-                        possibility="impossible", counterexample=end)
+                return done("supported", "witness_found", possibility="possible", witness=end)
+            return done("contradicted", "blocked_by_bound", possibility="impossible", counterexample=end)
         if scope == "every_stratum":
             signs = {x: sign(g) for x, g in self.gaps.items()} or {self.keys[0]: sign(self.gap)}
             bad = [x for x, s in signs.items() if s != want]
@@ -365,6 +366,18 @@ class Study:
         facts = [{f: self.facts[i][f] for f in ("id", "kind", "unit", "numerator", "denominator", "row_ids")} for i in sorted(self.facts)]
         return {"facts": facts, "bounds": self.bounds, "checks": self.checks,
                 "verdict": {"observed": sign(self.gap), "claim": self.claim(), "findings": self.findings(), "coverage": coverage}}
+
+    def evidence(self, template):
+        """The facts a checked sentence must cite: all of them, in this order."""
+        scope = self.plan["scope"]
+        if template == "qualifier.breakdown" or scope == "every_stratum":
+            return [f"{self.by}.{x}.gap" for x in self.gaps]
+        if scope in SHARED:
+            end = self.shared_answer()[1]
+            return [f"bounds.{end}.{x}" for x in ("gap", "a.rate", "b.rate")] + ["bounds.floor"]
+        leaf, size = "rate" if self.rate else "events", self.plan["magnitude"]
+        relative = ["observed.relative"] if size and size["kind"] == "relative_percent" else []
+        return [f"observed.a.{leaf}", f"observed.b.{leaf}", "observed.gap", *relative]
 
     # -- sentences ----------------------------------------------------------------------------
 
@@ -545,7 +558,9 @@ def verify(files):
 
     plan, scenario = read_plan(doc["plan.json"], manifest), doc["scenario.json"]
     effective, floor = apply_scenario(plan, scenario["spec"], manifest)
-    if first_difference(effective, scenario["effective_plan"]) or rat(floor) != scenario["floor"]:
+    spec = scenario["spec"]
+    view = {"pooled": "mix.pooled", "equal": "mix.equal", "floor": "bounds", "endpoint": f"bounds.{spec['endpoint']}"}.get(spec["kind"], "observed")
+    if first_difference({"spec": spec, "effective_plan": effective, "floor": rat(floor), "view": view}, scenario):
         problems.append("the scenario does not follow from the plan")
     study = Study(manifest, rows, read_plan(effective, manifest), floor)
     core = study.core()
@@ -563,8 +578,7 @@ def verify(files):
     saved = doc["checks.json"]
     for what, ours, theirs in (
         ("bounds.json", {"applicable": core["bounds"] is not None, "bounds": core["bounds"]}, doc["bounds.json"]),
-        ("checks.json", core["checks"], [{k: c.get(k) for k in ("check_id", "status", "outcome", "reason_code")} for c in saved["checks"]]),
-        ("verdict", core["verdict"], saved["verdict"]),
+        ("checks.json", {"checks": core["checks"], "verdict": core["verdict"]}, saved),
     ):
         where = first_difference(ours, theirs)
         if where:
@@ -586,6 +600,11 @@ def verify(files):
             problems.append(f"clause {i} is not supported by the data")
         elif clause["text"] != sub.sentence(clause["template_id"]):
             problems.append(f"clause {i}: the sentence does not match its typed meaning")
+        if (clause["kind"] == "breakdown") != (clause["template_id"] == "qualifier.breakdown"):
+            problems.append(f"clause {i}: its kind does not match its template")
+        needed = sub.evidence(clause["template_id"])
+        if clause["fact_ids"] != needed or [f["id"] for f in clause["facts"]] != needed:
+            problems.append(f"clause {i}: it does not cite the facts that support it")
         for fact in clause["facts"]:
             mine = sub.facts.get(fact["id"])
             if mine is None or any(mine[f] != fact.get(f) for f in mine):

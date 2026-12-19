@@ -245,3 +245,25 @@ def test_computation_digest_covers_scenario_and_plan(airlines):
     plan = airline_plan()
     assert computation_digest(airlines, plan, observed) != computation_digest(airlines, plan, pooled)
     assert Change(omit_stratum="PHX").kind == "omit_one"
+
+
+def test_possibility_is_only_for_could_it_happen_questions(admissions):
+    claim = analyze(admissions, berkeley_plan(scope="every_shared", minimum_share=share(1, 20))).verdict()
+    assert claim["claim"]["possibility"] is None and claim["claim"]["status"] == "contradicted"
+    assert claim["headline"] == "Not under every allowed mix."
+
+
+def test_zero_total_is_incomplete_and_cannot_be_exported():
+    from rowproof.errors import RowproofError
+    from rowproof.export.bundle import build_bundle
+
+    ds = make_dataset([("A", "x", 0, 0), ("B", "x", 1, 2), ("A", "y", 1, 2), ("B", "y", 1, 2)])
+    quality = analyze(ds, custom_plan("A", "B")).results["data_quality"]
+    assert quality.outcome == "incomplete" and any("total is zero" in n for n in quality.notices)
+    with pytest.raises(RowproofError):
+        build_bundle(make_dataset([("A", "x", 0, 0), ("B", "x", 1, 2)]), custom_plan("A", "B"))
+
+
+def test_tie_wording_follows_the_claim():
+    ds = make_dataset([("A", "x", 1, 2), ("B", "x", 1, 2), ("A", "y", 1, 2), ("B", "y", 1, 2)])
+    assert "strictly higher" in analyze(ds, custom_plan("A", "B")).verdict()["claim"]["reason"]

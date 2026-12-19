@@ -158,7 +158,8 @@ class ClaimOut(Out):
     status: Literal["supported", "contradicted", "descriptive_only", "insufficient_data"]
     reason_code: str
     reason: str
-    possibility: Literal["possible", "impossible", "unresolved"] | None
+    possibility: Annotated[Literal["possible", "impossible", "unresolved"] | None,
+                           Field(description="Only for \"could it happen\" questions. Null for every other scope")]
     counterexample: str | None
     witness: str | None
     fact_ids: list[str]

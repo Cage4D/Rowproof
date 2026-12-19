@@ -45,6 +45,8 @@ The bundle's `replay.py` uses only the Python standard library and shares no cod
 python3 -I replay.py --verify
 ```
 
+The report's prose, the SQL text and the model trace are covered by checksums only, and the bundle's README says so.
+
 It exits 0 on a match, 1 on a difference and 2 if it cannot run. Checksums catch damage and partial edits. They do not prove who made the file.
 
 Code: [bounds](../apps/api/rowproof/engine/bounds.py), [checks](../apps/api/rowproof/engine/checks.py), [verifier](../apps/api/rowproof/export/replay.py).

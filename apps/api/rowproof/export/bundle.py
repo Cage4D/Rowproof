@@ -12,6 +12,7 @@ from pathlib import Path
 from ..canonical import digest, sha256_hex
 from ..engine import ENGINE_VERSION
 from ..engine.checks import Analysis, analyze, computation_digest, rational, resolve_scenario
+from ..errors import unsupported
 from ..registry import REGISTRY_REVISION, Dataset
 from ..schemas import OBSERVED, Plan, ScenarioSpec
 from . import replay
@@ -51,13 +52,15 @@ def build_bundle(dataset: Dataset, plan: Plan, spec: ScenarioSpec = OBSERVED, *,
     clauses = clauses or []
     resolved = resolve_scenario(dataset, plan, spec)
     an = analysis or analyze(dataset, plan, spec)
+    if an.baseline_gap is None:
+        raise unsupported("There is no overall result to export for this selection.", "baseline_undefined")
     digests = {
         "manifest_digest": dataset.manifest_digest,
         "analysis_digest": an.analysis_digest(),
         "computation_digest": computation_digest(dataset, plan, spec),
         "editorial_digest": editorial_digest(revision, clauses),
     }
-    core, verdict = an.core(), an.verdict()
+    core = an.core()
     log = sorted(an.queries.log.values(), key=lambda q: q.query_id)
     files = {
         "manifest.json": _json({
@@ -69,8 +72,8 @@ def build_bundle(dataset: Dataset, plan: Plan, spec: ScenarioSpec = OBSERVED, *,
         "scenario.json": _json({"spec": spec.model_dump(mode="json"), "effective_plan": resolved.plan.canonical(),
                                 "floor": rational(an.floor or Fraction(0)), "view": resolved.view}),
         "facts.json": _json([f.dump() for f in an.facts]),
-        "checks.json": _json({"checks": [r.dump() for r in an.results.values()], "verdict": core["verdict"],
-                              "findings": verdict["findings"], "headline": verdict["headline"]}),
+        # Only what the verifier rebuilds. The readable wording is in report.md.
+        "checks.json": _json({"checks": core["checks"], "verdict": core["verdict"]}),
         "bounds.json": _json({"applicable": core["bounds"] is not None, "bounds": core["bounds"]}),
         "clauses.json": _json({"revision": revision, "clauses": clauses}),
         "queries.sql": "\n\n".join(f"-- {q.query_id}\n{q.sql};" for q in log).encode() + b"\n",

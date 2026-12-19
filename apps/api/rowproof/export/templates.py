@@ -23,7 +23,8 @@ Exit code 2 means the bundle is malformed or from an unsupported version.
 
 What this proves: the results follow from the data in this bundle.
 What it does not prove: who supplied the data, or whether it was collected correctly. A checksum is not a signature.
-report.md is covered by the checksum list only. The other results are recomputed.
+These are covered by the checksum list only, and are not recomputed: report.md, trace.json, queries.sql, parameters.json,
+and the descriptive fields of each fact (its metric, scope, scale, formula, inputs and query).
 """
 
 
@@ -82,9 +83,10 @@ def report(dataset: Dataset, plan: Plan, spec: ScenarioSpec, resolved: Resolved,
         out += _table([m.stratum.noun.capitalize(), "Weight at lower extreme", "Weight at upper extreme"],
                       [[md(c.label), an.facts[f"bounds.lower.weight.{c.key}"].display, an.facts[f"bounds.upper.weight.{c.key}"].display]
                        for c in an.scope_strata])
-    out += ["Checked wording:", ""] if clauses else ["No wording has been rechecked for this revision.", ""]
+    original = "" if spec.kind == "observed" else " for the original selection, without the assumption above"
+    out += [f"Checked wording{original}:", ""] if clauses else ["No wording has been rechecked for this revision.", ""]
     for clause in clauses:
-        out += [f"- {md(clause['text'])} Evidence: {', '.join(f'`{i}`' for i in clause['fact_ids'])}"]
+        out += [f"- {md(clause['text'])} Evidence: {', '.join(f'`{f["id"]}` {f["display"]}' for f in clause['facts'])}"]
     out += [""] if clauses else []
 
     out += [f"## 4. By {m.stratum.noun}", ""]
