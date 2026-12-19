@@ -58,7 +58,23 @@ Read this with care:
 - Two of Rowproof's cases were invalid tables, which it refused in under 20 ms without calling a model. That lowers its median time.
 - The baselines computed every gap correctly to 0.05 points. Their errors were in judgement: invalid tables, ambiguous wording and one claim of the wrong size.
 
-Raw replies and timings: [live-20.json](results/live-20.json). To repeat it, which costs credit:
+#### Rowproof again, with a higher reply limit
+
+The limit was then raised from 650 to 1,500 tokens, the same as the baselines had, and the Rowproof arm ran again at commit 53c6fce. The baselines were not rerun, so the table above stays the matched comparison.
+
+| | 650 tokens | 1,500 tokens |
+|---|---:|---:|
+| Fully right | 18 of 20 | 18 of 20, same two misses |
+| Replies rejected | 5 of 22 | 3 of 21 |
+| Rejected at the limit | 4 | 1 |
+| Cases where fixed rules answered instead of Nexus | 1 | 1 |
+| Median time | 1.60 s | 1.60 s |
+| 95th percentile | 3.09 s | 4.64 s |
+| Tokens | 22,824 | 21,778 |
+
+Fewer replies were cut off, but the answers did not change and the slowest cases got slower. One run of each is too few to call the timing difference real. In `wrong_number-02` both replies failed validation without reaching the limit, so the fixed rules answered. Raw results: [live-20-rowproof-1500.json](results/live-20-rowproof-1500.json).
+
+Raw replies and timings for the matched run: [live-20.json](results/live-20.json). To repeat it, which costs credit:
 
 ```bash
 uv run --env-file .env python evaluation/run.py --live --limit 20 --confirm-spend

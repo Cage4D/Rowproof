@@ -2,7 +2,7 @@
 
 Overall: **PARTIAL.** The backend works and is tested. Only the speed gate is complete, because there is no web client here, no one outside the team has tested it, and the live comparison covers only 20 of 100 cases.
 
-- Tested revision: `32182e7`, from a fresh clone. Live runs used `2a1603a`, which differs only in this file. Both 19 December 2026, Linux under WSL2, Python 3.14.4.
+- Tested revision: `32182e7`, from a fresh clone. Live runs used `2a1603a`, which differs only in this file, and then `53c6fce`, which raises the model reply limit. All 19 December 2026, Linux under WSL2, Python 3.14.4.
 - Baseline before this round: `9440d3b`, 311 tests passing.
 - This is a **self-review** by the AI coding assistant that wrote the code. It is not independent feedback.
 
@@ -17,7 +17,7 @@ Overall: **PARTIAL.** The backend works and is tested. Only the speed gate is co
 | `make bench` | Last check 92 ms after submitting, median of 100. Measured at `5c135cb` |
 | `make build` | **Could not run.** Docker is not available on this machine |
 | `make smoke-live` | Passed at `2a1603a`. All three model steps validated on the first try |
-| Live evaluation, 20 cases | Rowproof 18 fully right, structured prompt 15, direct question 13 |
+| Live evaluation, 20 cases | Rowproof 18 fully right, structured prompt 15, direct question 13. Rowproof still 18 after raising its reply limit |
 | Live speed test, 3 pairs | Eight claims in 2.99 s four at a time, 9.47 s one at a time |
 | Client lint, build and browser tests | **Could not run.** There is no client |
 
@@ -29,7 +29,7 @@ Overall: **PARTIAL.** The backend works and is tested. Only the speed gate is co
 |---|---|---|---|---|---|---|
 | A. One full investigation | Backend, client teammate | PASS | BLOCKED | [test_api.py](../tests/integration/test_api.py), [test_replay.py](../tests/integration/test_replay.py), [test_server.py](../tests/e2e/test_server.py) | No screen to use it on | Build the client against [api.md](api.md) |
 | B. Works on new tables | Same | PASS | BLOCKED | [test_tipping.py](../tests/unit/test_tipping.py), [test_snapshots.py](../tests/unit/test_snapshots.py), [test_rate_names.py](../tests/unit/test_rate_names.py) | The fixed rules know limited English | Client, then tables from real users |
-| C. Nexus useful and inspectable | Backend, team | PASS | BLOCKED | Smoke test above, [live-20.json](../evaluation/results/live-20.json), failures with stubs in [test_nexus.py](../tests/providers/test_nexus.py) | Four of 22 replies hit the 650-token limit. Column suggestions have never met a real model. No Nexus development task is recorded | Raise the limit and measure again. The team records its own Nexus work |
+| C. Nexus useful and inspectable | Backend, team | PASS | BLOCKED | Smoke test above, [live-20.json](../evaluation/results/live-20.json), failures with stubs in [test_nexus.py](../tests/providers/test_nexus.py) | With the higher limit, 3 of 21 replies were still rejected. Column suggestions have never met a real model. No Nexus development task is recorded | Record why replies are rejected. The team records its own Nexus work |
 | D. Try to break it | Same | PASS, except Docker | BLOCKED | Checks above, defects below | Docker image and HTTPS deployment never tested | Run `make build` on a machine with Docker |
 | E. User value | Team | Live comparison on 20 cases | BLOCKED | [study](study/README.md), [evaluation](../evaluation/README.md) | No participants. 80 cases not run live | Recruit 10 to 15 people |
 | F. Claim Stress Test | Backend, client teammate | PASS | BLOCKED | [test_stress.py](../tests/unit/test_stress.py) | Nothing visual exists | Draw `result.stress_test` |
