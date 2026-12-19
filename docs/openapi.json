@@ -1,0 +1,5632 @@
+{
+ "components": {
+  "schemas": {
+   "Binding": {
+    "additionalProperties": false,
+    "properties": {
+     "end": {
+      "title": "End",
+      "type": "integer"
+     },
+     "field": {
+      "title": "Field",
+      "type": "string"
+     },
+     "start": {
+      "title": "Start",
+      "type": "integer"
+     },
+     "text": {
+      "title": "Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "field",
+     "start",
+     "end",
+     "text"
+    ],
+    "title": "Binding",
+    "type": "object"
+   },
+   "BoundsOut": {
+    "additionalProperties": false,
+    "properties": {
+     "capabilities": {
+      "additionalProperties": {
+       "type": "boolean"
+      },
+      "title": "Capabilities",
+      "type": "object"
+     },
+     "critical_floor": {
+      "$ref": "#/components/schemas/CriticalFloor"
+     },
+     "explanation": {
+      "title": "Explanation",
+      "type": "string"
+     },
+     "floor": {
+      "$ref": "#/components/schemas/Cell"
+     },
+     "floor_text": {
+      "title": "Floor Text",
+      "type": "string"
+     },
+     "levels": {
+      "title": "Levels",
+      "type": "integer"
+     },
+     "lower": {
+      "$ref": "#/components/schemas/EndpointOut"
+     },
+     "maximum_floor": {
+      "$ref": "#/components/schemas/Rational"
+     },
+     "tie": {
+      "anyOf": [
+       {
+        "items": {
+         "$ref": "#/components/schemas/WeightOut"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tie"
+     },
+     "upper": {
+      "$ref": "#/components/schemas/EndpointOut"
+     }
+    },
+    "required": [
+     "floor",
+     "floor_text",
+     "maximum_floor",
+     "levels",
+     "lower",
+     "upper",
+     "tie",
+     "critical_floor",
+     "capabilities",
+     "explanation"
+    ],
+    "title": "BoundsOut",
+    "type": "object"
+   },
+   "CandidateOut": {
+    "additionalProperties": false,
+    "properties": {
+     "adds_qualification": {
+      "title": "Adds Qualification",
+      "type": "boolean"
+     },
+     "changed_fields": {
+      "items": {
+       "$ref": "#/components/schemas/FieldChange"
+      },
+      "title": "Changed Fields",
+      "type": "array"
+     },
+     "clauses": {
+      "items": {
+       "$ref": "#/components/schemas/ClauseOut"
+      },
+      "title": "Clauses",
+      "type": "array"
+     },
+     "edit": {
+      "title": "Edit",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "scope_change": {
+      "description": "Show this clearly. Submitting the candidate approves the scope change",
+      "title": "Scope Change",
+      "type": "boolean"
+     },
+     "text": {
+      "title": "Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "edit",
+     "text",
+     "clauses",
+     "changed_fields",
+     "scope_change",
+     "adds_qualification"
+    ],
+    "title": "CandidateOut",
+    "type": "object"
+   },
+   "CategoryOut": {
+    "additionalProperties": false,
+    "properties": {
+     "key": {
+      "title": "Key",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "value": {
+      "title": "Value",
+      "type": "string"
+     }
+    },
+    "required": [
+     "key",
+     "value",
+     "label"
+    ],
+    "title": "CategoryOut",
+    "type": "object"
+   },
+   "Cell": {
+    "additionalProperties": false,
+    "description": "A number on screen. `fact_id` opens its evidence. `approx` is for plotting only.",
+    "properties": {
+     "approx": {
+      "title": "Approx",
+      "type": "number"
+     },
+     "display": {
+      "title": "Display",
+      "type": "string"
+     },
+     "fact_id": {
+      "title": "Fact Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "fact_id",
+     "display",
+     "approx"
+    ],
+    "title": "Cell",
+    "type": "object"
+   },
+   "ChallengeRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "change": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Change"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "client_request_id": {
+      "maxLength": 2000,
+      "pattern": "^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$",
+      "title": "Client Request Id",
+      "type": "string"
+     },
+     "expected_revision": {
+      "minimum": 1.0,
+      "title": "Expected Revision",
+      "type": "integer"
+     },
+     "mode": {
+      "anyOf": [
+       {
+        "enum": [
+         "live",
+         "structured"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Mode"
+     },
+     "objection": {
+      "anyOf": [
+       {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Objection"
+     }
+    },
+    "required": [
+     "expected_revision",
+     "client_request_id"
+    ],
+    "title": "ChallengeRequest",
+    "type": "object"
+   },
+   "Change": {
+    "additionalProperties": false,
+    "description": "One permitted delta to an approved plan: a scope, a share floor, or one omission.",
+    "properties": {
+     "drop_magnitude": {
+      "default": false,
+      "title": "Drop Magnitude",
+      "type": "boolean"
+     },
+     "minimum_share": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Rational"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "omit_stratum": {
+      "anyOf": [
+       {
+        "maxLength": 60,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Omit Stratum"
+     },
+     "operator": {
+      "anyOf": [
+       {
+        "enum": [
+         "lt",
+         "gt"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Operator"
+     },
+     "scope": {
+      "anyOf": [
+       {
+        "enum": [
+         "overall",
+         "every_stratum",
+         "exists_shared",
+         "every_shared"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Scope"
+     }
+    },
+    "title": "Change",
+    "type": "object"
+   },
+   "CheckOut": {
+    "additionalProperties": false,
+    "properties": {
+     "check_id": {
+      "title": "Check Id",
+      "type": "string"
+     },
+     "fact_ids": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Fact Ids",
+      "type": "array"
+     },
+     "notices": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Notices",
+      "type": "array"
+     },
+     "outcome": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Outcome"
+     },
+     "reason_code": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason Code"
+     },
+     "status": {
+      "enum": [
+       "completed",
+       "skipped",
+       "failed"
+      ],
+      "title": "Status",
+      "type": "string"
+     },
+     "summary": {
+      "title": "Summary",
+      "type": "string"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "check_id",
+     "title",
+     "status",
+     "outcome",
+     "reason_code",
+     "summary",
+     "fact_ids",
+     "notices"
+    ],
+    "title": "CheckOut",
+    "type": "object"
+   },
+   "ChoiceOut": {
+    "additionalProperties": false,
+    "properties": {
+     "changes": {
+      "items": {
+       "$ref": "#/components/schemas/FieldChange"
+      },
+      "title": "Changes",
+      "type": "array"
+     },
+     "denominator": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Denominator"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "numerator": {
+      "title": "Numerator",
+      "type": "string"
+     },
+     "plan": {
+      "$ref": "#/components/schemas/Plan"
+     },
+     "unit": {
+      "enum": [
+       "percent",
+       "count"
+      ],
+      "title": "Unit",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "label",
+     "plan",
+     "changes",
+     "unit",
+     "numerator",
+     "denominator"
+    ],
+    "title": "ChoiceOut",
+    "type": "object"
+   },
+   "ClaimOut": {
+    "additionalProperties": false,
+    "properties": {
+     "counterexample": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Counterexample"
+     },
+     "fact_ids": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Fact Ids",
+      "type": "array"
+     },
+     "magnitude": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/MagnitudeResult"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "possibility": {
+      "anyOf": [
+       {
+        "enum": [
+         "possible",
+         "impossible",
+         "unresolved"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Possibility"
+     },
+     "reason": {
+      "title": "Reason",
+      "type": "string"
+     },
+     "reason_code": {
+      "title": "Reason Code",
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "supported",
+       "contradicted",
+       "descriptive_only",
+       "insufficient_data"
+      ],
+      "title": "Status",
+      "type": "string"
+     },
+     "witness": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Witness"
+     }
+    },
+    "required": [
+     "status",
+     "reason_code",
+     "reason",
+     "possibility",
+     "counterexample",
+     "witness",
+     "fact_ids",
+     "magnitude"
+    ],
+    "title": "ClaimOut",
+    "type": "object"
+   },
+   "ClauseOut": {
+    "additionalProperties": false,
+    "properties": {
+     "fact_ids": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Fact Ids",
+      "type": "array"
+     },
+     "facts": {
+      "items": {
+       "$ref": "#/components/schemas/StoredFact"
+      },
+      "title": "Facts",
+      "type": "array"
+     },
+     "kind": {
+      "enum": [
+       "assertion",
+       "breakdown"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "plan": {
+      "$ref": "#/components/schemas/Plan"
+     },
+     "template_id": {
+      "title": "Template Id",
+      "type": "string"
+     },
+     "text": {
+      "title": "Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kind",
+     "template_id",
+     "plan",
+     "text",
+     "fact_ids",
+     "facts"
+    ],
+    "title": "ClauseOut",
+    "type": "object"
+   },
+   "ComparedGroup": {
+    "additionalProperties": false,
+    "properties": {
+     "eligible": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Cell"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "events": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Cell"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "group": {
+      "title": "Group",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "share": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Cell"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "value": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Cell"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "value",
+     "group",
+     "label",
+     "events",
+     "eligible",
+     "share"
+    ],
+    "title": "ComparedGroup",
+    "type": "object"
+   },
+   "ComparisonOut": {
+    "additionalProperties": false,
+    "properties": {
+     "a": {
+      "$ref": "#/components/schemas/ComparedGroup"
+     },
+     "b": {
+      "$ref": "#/components/schemas/ComparedGroup"
+     },
+     "gap": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Cell"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "metric": {
+      "$ref": "#/components/schemas/MetricOut"
+     },
+     "strata": {
+      "items": {
+       "$ref": "#/components/schemas/StratumOut"
+      },
+      "title": "Strata",
+      "type": "array"
+     }
+    },
+    "required": [
+     "metric",
+     "a",
+     "b",
+     "gap",
+     "strata"
+    ],
+    "title": "ComparisonOut",
+    "type": "object"
+   },
+   "CoverageOut": {
+    "additionalProperties": false,
+    "properties": {
+     "completed": {
+      "title": "Completed",
+      "type": "integer"
+     },
+     "eligible": {
+      "title": "Eligible",
+      "type": "integer"
+     },
+     "failed": {
+      "title": "Failed",
+      "type": "integer"
+     },
+     "skipped": {
+      "title": "Skipped",
+      "type": "integer"
+     },
+     "status": {
+      "enum": [
+       "complete",
+       "partial",
+       "blocked"
+      ],
+      "title": "Status",
+      "type": "string"
+     },
+     "uncovered": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Uncovered",
+      "type": "array"
+     }
+    },
+    "required": [
+     "status",
+     "eligible",
+     "completed",
+     "skipped",
+     "failed",
+     "uncovered"
+    ],
+    "title": "CoverageOut",
+    "type": "object"
+   },
+   "CriticalFloor": {
+    "additionalProperties": false,
+    "properties": {
+     "lower": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Cell"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "upper": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Cell"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "lower",
+     "upper"
+    ],
+    "title": "CriticalFloor",
+    "type": "object"
+   },
+   "DatasetList": {
+    "additionalProperties": false,
+    "properties": {
+     "datasets": {
+      "items": {
+       "$ref": "#/components/schemas/DatasetOut"
+      },
+      "title": "Datasets",
+      "type": "array"
+     },
+     "live_available": {
+      "title": "Live Available",
+      "type": "boolean"
+     },
+     "unavailable": {
+      "items": {
+       "$ref": "#/components/schemas/UnavailableDataset"
+      },
+      "title": "Unavailable",
+      "type": "array"
+     }
+    },
+    "required": [
+     "datasets",
+     "unavailable",
+     "live_available"
+    ],
+    "title": "DatasetList",
+    "type": "object"
+   },
+   "DatasetOut": {
+    "additionalProperties": false,
+    "properties": {
+     "caveats": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Caveats",
+      "type": "array"
+     },
+     "data_sha256": {
+      "title": "Data Sha256",
+      "type": "string"
+     },
+     "examples": {
+      "items": {
+       "$ref": "#/components/schemas/ExampleOut"
+      },
+      "title": "Examples",
+      "type": "array"
+     },
+     "grain": {
+      "title": "Grain",
+      "type": "string"
+     },
+     "group": {
+      "$ref": "#/components/schemas/DimensionOut"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "manifest_digest": {
+      "title": "Manifest Digest",
+      "type": "string"
+     },
+     "metrics": {
+      "items": {
+       "$ref": "#/components/schemas/MetricOut"
+      },
+      "title": "Metrics",
+      "type": "array"
+     },
+     "origin": {
+      "enum": [
+       "bundled",
+       "user_supplied"
+      ],
+      "title": "Origin",
+      "type": "string"
+     },
+     "publisher": {
+      "title": "Publisher",
+      "type": "string"
+     },
+     "redistribution_basis": {
+      "title": "Redistribution Basis",
+      "type": "string"
+     },
+     "represented_count": {
+      "title": "Represented Count",
+      "type": "integer"
+     },
+     "represented_unit": {
+      "title": "Represented Unit",
+      "type": "string"
+     },
+     "retrieved": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Retrieved"
+     },
+     "row_count": {
+      "title": "Row Count",
+      "type": "integer"
+     },
+     "source_period": {
+      "title": "Source Period",
+      "type": "string"
+     },
+     "sources": {
+      "items": {
+       "$ref": "#/components/schemas/SourceOut"
+      },
+      "title": "Sources",
+      "type": "array"
+     },
+     "stratum": {
+      "$ref": "#/components/schemas/DimensionOut"
+     },
+     "suggested_objection": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Suggested Objection"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     },
+     "version": {
+      "title": "Version",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "version",
+     "origin",
+     "title",
+     "publisher",
+     "sources",
+     "source_period",
+     "retrieved",
+     "redistribution_basis",
+     "grain",
+     "row_count",
+     "represented_count",
+     "represented_unit",
+     "group",
+     "stratum",
+     "metrics",
+     "caveats",
+     "examples",
+     "suggested_objection",
+     "data_sha256",
+     "manifest_digest"
+    ],
+    "title": "DatasetOut",
+    "type": "object"
+   },
+   "Digests": {
+    "additionalProperties": false,
+    "properties": {
+     "analysis": {
+      "title": "Analysis",
+      "type": "string"
+     },
+     "computation": {
+      "title": "Computation",
+      "type": "string"
+     },
+     "engine_version": {
+      "title": "Engine Version",
+      "type": "string"
+     }
+    },
+    "required": [
+     "analysis",
+     "computation",
+     "engine_version"
+    ],
+    "title": "Digests",
+    "type": "object"
+   },
+   "DimensionOut": {
+    "additionalProperties": false,
+    "properties": {
+     "categories": {
+      "items": {
+       "$ref": "#/components/schemas/CategoryOut"
+      },
+      "title": "Categories",
+      "type": "array"
+     },
+     "column": {
+      "title": "Column",
+      "type": "string"
+     },
+     "noun": {
+      "title": "Noun",
+      "type": "string"
+     },
+     "noun_plural": {
+      "title": "Noun Plural",
+      "type": "string"
+     }
+    },
+    "required": [
+     "column",
+     "noun",
+     "noun_plural",
+     "categories"
+    ],
+    "title": "DimensionOut",
+    "type": "object"
+   },
+   "EndpointOut": {
+    "additionalProperties": false,
+    "properties": {
+     "a": {
+      "$ref": "#/components/schemas/Cell"
+     },
+     "b": {
+      "$ref": "#/components/schemas/Cell"
+     },
+     "equivalent": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Equivalent",
+      "type": "array"
+     },
+     "extreme": {
+      "$ref": "#/components/schemas/KeyLabel"
+     },
+     "gap": {
+      "$ref": "#/components/schemas/Cell"
+     },
+     "weights": {
+      "items": {
+       "$ref": "#/components/schemas/WeightOut"
+      },
+      "title": "Weights",
+      "type": "array"
+     }
+    },
+    "required": [
+     "gap",
+     "a",
+     "b",
+     "extreme",
+     "equivalent",
+     "weights"
+    ],
+    "title": "EndpointOut",
+    "type": "object"
+   },
+   "ErrorBody": {
+    "additionalProperties": false,
+    "properties": {
+     "choices": {
+      "anyOf": [
+       {
+        "items": {},
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Choices"
+     },
+     "code": {
+      "title": "Code",
+      "type": "string"
+     },
+     "details": {
+      "anyOf": [
+       {},
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Details"
+     },
+     "message": {
+      "title": "Message",
+      "type": "string"
+     },
+     "retryable": {
+      "title": "Retryable",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "code",
+     "message",
+     "retryable"
+    ],
+    "title": "ErrorBody",
+    "type": "object"
+   },
+   "ErrorOut": {
+    "additionalProperties": false,
+    "properties": {
+     "error": {
+      "$ref": "#/components/schemas/ErrorBody"
+     }
+    },
+    "required": [
+     "error"
+    ],
+    "title": "ErrorOut",
+    "type": "object"
+   },
+   "ExampleOut": {
+    "additionalProperties": false,
+    "properties": {
+     "claim": {
+      "title": "Claim",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     }
+    },
+    "required": [
+     "claim",
+     "label"
+    ],
+    "title": "ExampleOut",
+    "type": "object"
+   },
+   "Fact": {
+    "additionalProperties": false,
+    "properties": {
+     "approx": {
+      "title": "Approx",
+      "type": "number"
+     },
+     "denominator": {
+      "title": "Denominator",
+      "type": "string"
+     },
+     "display": {
+      "title": "Display",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "inputs": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Inputs",
+      "type": "array"
+     },
+     "kind": {
+      "title": "Kind",
+      "type": "string"
+     },
+     "metric": {
+      "title": "Metric",
+      "type": "string"
+     },
+     "numerator": {
+      "title": "Numerator",
+      "type": "string"
+     },
+     "query_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Query Id"
+     },
+     "row_ids": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Row Ids",
+      "type": "array"
+     },
+     "scale": {
+      "description": "Multiply the exact value by this to get the displayed unit",
+      "title": "Scale",
+      "type": "string"
+     },
+     "scope": {
+      "title": "Scope",
+      "type": "string"
+     },
+     "subject": {
+      "enum": [
+       "a",
+       "b",
+       "pair"
+      ],
+      "title": "Subject",
+      "type": "string"
+     },
+     "transform": {
+      "title": "Transform",
+      "type": "string"
+     },
+     "unit": {
+      "enum": [
+       "count",
+       "percent",
+       "share",
+       "percentage_points",
+       "relative_percent"
+      ],
+      "title": "Unit",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "kind",
+     "unit",
+     "numerator",
+     "denominator",
+     "scale",
+     "display",
+     "metric",
+     "subject",
+     "scope",
+     "row_ids",
+     "query_id",
+     "transform",
+     "inputs",
+     "approx"
+    ],
+    "title": "Fact",
+    "type": "object"
+   },
+   "FactDetail": {
+    "additionalProperties": false,
+    "properties": {
+     "fact": {
+      "$ref": "#/components/schemas/Fact"
+     },
+     "inputs": {
+      "items": {
+       "$ref": "#/components/schemas/Fact"
+      },
+      "title": "Inputs",
+      "type": "array"
+     },
+     "queries": {
+      "items": {
+       "$ref": "#/components/schemas/QueryOut"
+      },
+      "title": "Queries",
+      "type": "array"
+     },
+     "rows": {
+      "$ref": "#/components/schemas/RowsOut"
+     },
+     "snapshot": {
+      "$ref": "#/components/schemas/SnapshotRef"
+     },
+     "tree": {
+      "$ref": "#/components/schemas/TreeNode"
+     },
+     "units": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "title": "Units",
+      "type": "object"
+     }
+    },
+    "required": [
+     "fact",
+     "tree",
+     "inputs",
+     "rows",
+     "queries",
+     "snapshot",
+     "units"
+    ],
+    "title": "FactDetail",
+    "type": "object"
+   },
+   "FactDiff": {
+    "additionalProperties": false,
+    "properties": {
+     "fact_id": {
+      "title": "Fact Id",
+      "type": "string"
+     },
+     "recomputed": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Recomputed"
+     },
+     "stored": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Stored"
+     }
+    },
+    "required": [
+     "fact_id",
+     "stored",
+     "recomputed"
+    ],
+    "title": "FactDiff",
+    "type": "object"
+   },
+   "FieldChange": {
+    "additionalProperties": false,
+    "properties": {
+     "field": {
+      "title": "Field",
+      "type": "string"
+     },
+     "from": {
+      "title": "From"
+     },
+     "to": {
+      "title": "To"
+     }
+    },
+    "required": [
+     "field",
+     "from",
+     "to"
+    ],
+    "title": "FieldChange",
+    "type": "object"
+   },
+   "Filter": {
+    "additionalProperties": false,
+    "properties": {
+     "column": {
+      "maxLength": 40,
+      "title": "Column",
+      "type": "string"
+     },
+     "exclusion": {
+      "anyOf": [
+       {
+        "const": "single_omission",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Exclusion"
+     },
+     "op": {
+      "enum": [
+       "eq",
+       "in"
+      ],
+      "title": "Op",
+      "type": "string"
+     },
+     "values": {
+      "items": {
+       "maxLength": 60,
+       "type": "string"
+      },
+      "maxItems": 24,
+      "minItems": 1,
+      "title": "Values",
+      "type": "array"
+     }
+    },
+    "required": [
+     "column",
+     "op",
+     "values"
+    ],
+    "title": "Filter",
+    "type": "object"
+   },
+   "FindingOut": {
+    "additionalProperties": false,
+    "properties": {
+     "fact_ids": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Fact Ids",
+      "type": "array"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "complete_subgroup_reversal",
+       "common_mix_flip",
+       "mixed_directions",
+       "single_exclusion_flip",
+       "direction_preserved"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "kind",
+     "title",
+     "fact_ids"
+    ],
+    "title": "FindingOut",
+    "type": "object"
+   },
+   "Health": {
+    "additionalProperties": false,
+    "properties": {
+     "datasets": {
+      "additionalProperties": {
+       "enum": [
+        "ready",
+        "unavailable"
+       ],
+       "type": "string"
+      },
+      "title": "Datasets",
+      "type": "object"
+     },
+     "engine_version": {
+      "title": "Engine Version",
+      "type": "string"
+     },
+     "live": {
+      "enum": [
+       "available",
+       "unavailable"
+      ],
+      "title": "Live",
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "degraded",
+       "unavailable"
+      ],
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "status",
+     "engine_version",
+     "datasets",
+     "live"
+    ],
+    "title": "Health",
+    "type": "object"
+   },
+   "IndependentOut": {
+    "additionalProperties": false,
+    "properties": {
+     "matched": {
+      "title": "Matched",
+      "type": "boolean"
+     },
+     "problems": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Problems",
+      "type": "array"
+     }
+    },
+    "required": [
+     "matched",
+     "problems"
+    ],
+    "title": "IndependentOut",
+    "type": "object"
+   },
+   "IssueOut": {
+    "additionalProperties": false,
+    "properties": {
+     "code": {
+      "title": "Code",
+      "type": "string"
+     },
+     "message": {
+      "title": "Message",
+      "type": "string"
+     }
+    },
+    "required": [
+     "code",
+     "message"
+    ],
+    "title": "IssueOut",
+    "type": "object"
+   },
+   "KeyLabel": {
+    "additionalProperties": false,
+    "properties": {
+     "key": {
+      "title": "Key",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     }
+    },
+    "required": [
+     "key",
+     "label"
+    ],
+    "title": "KeyLabel",
+    "type": "object"
+   },
+   "Magnitude": {
+    "additionalProperties": false,
+    "properties": {
+     "comparator": {
+      "default": "rounded",
+      "enum": [
+       "rounded",
+       "exact",
+       "at_least",
+       "at_most"
+      ],
+      "title": "Comparator",
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "relative_percent",
+       "percentage_points"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "reference": {
+      "const": "group_b",
+      "default": "group_b",
+      "title": "Reference",
+      "type": "string"
+     },
+     "value": {
+      "maxLength": 2000,
+      "pattern": "^(0|[1-9][0-9]{0,8})(\\.[0-9]{1,4})?$",
+      "title": "Value",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kind",
+     "value"
+    ],
+    "title": "Magnitude",
+    "type": "object"
+   },
+   "MagnitudeResult": {
+    "additionalProperties": false,
+    "properties": {
+     "actual": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "title": "Actual",
+      "type": "object"
+     },
+     "actual_display": {
+      "title": "Actual Display",
+      "type": "string"
+     },
+     "direction_holds": {
+      "title": "Direction Holds",
+      "type": "boolean"
+     },
+     "rounded_to": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rounded To"
+     },
+     "size_holds": {
+      "title": "Size Holds",
+      "type": "boolean"
+     },
+     "stated": {
+      "additionalProperties": true,
+      "title": "Stated",
+      "type": "object"
+     }
+    },
+    "required": [
+     "direction_holds",
+     "size_holds",
+     "actual",
+     "stated",
+     "actual_display",
+     "rounded_to"
+    ],
+    "title": "MagnitudeResult",
+    "type": "object"
+   },
+   "MetricOut": {
+    "additionalProperties": false,
+    "properties": {
+     "denominator": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Denominator"
+     },
+     "desirable": {
+      "anyOf": [
+       {
+        "enum": [
+         "lower",
+         "higher"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Desirable"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "rate",
+       "count"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "numerator": {
+      "title": "Numerator",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "kind",
+     "label",
+     "desirable",
+     "numerator",
+     "denominator"
+    ],
+    "title": "MetricOut",
+    "type": "object"
+   },
+   "OmissionOut": {
+    "additionalProperties": false,
+    "properties": {
+     "a": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Cell"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "b": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Cell"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "flips": {
+      "title": "Flips",
+      "type": "boolean"
+     },
+     "gap": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Cell"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "gap",
+     "a",
+     "b",
+     "flips"
+    ],
+    "title": "OmissionOut",
+    "type": "object"
+   },
+   "Plan": {
+    "additionalProperties": false,
+    "description": "The complete, canonical statement of what is being compared.",
+    "properties": {
+     "dataset_id": {
+      "maxLength": 40,
+      "title": "Dataset Id",
+      "type": "string"
+     },
+     "dimension": {
+      "maxLength": 40,
+      "title": "Dimension",
+      "type": "string"
+     },
+     "filters": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/Filter"
+      },
+      "maxItems": 1,
+      "title": "Filters",
+      "type": "array"
+     },
+     "group_a": {
+      "maxLength": 60,
+      "title": "Group A",
+      "type": "string"
+     },
+     "group_b": {
+      "maxLength": 60,
+      "title": "Group B",
+      "type": "string"
+     },
+     "magnitude": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Magnitude"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "metric": {
+      "maxLength": 40,
+      "title": "Metric",
+      "type": "string"
+     },
+     "minimum_share": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Rational"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "operator": {
+      "enum": [
+       "lt",
+       "gt",
+       "compare"
+      ],
+      "title": "Operator",
+      "type": "string"
+     },
+     "schema_version": {
+      "const": 2,
+      "default": 2,
+      "title": "Schema Version",
+      "type": "integer"
+     },
+     "scope": {
+      "default": "overall",
+      "enum": [
+       "overall",
+       "every_stratum",
+       "exists_shared",
+       "every_shared"
+      ],
+      "title": "Scope",
+      "type": "string"
+     },
+     "stratify_by": {
+      "maxLength": 40,
+      "title": "Stratify By",
+      "type": "string"
+     }
+    },
+    "required": [
+     "dataset_id",
+     "dimension",
+     "group_a",
+     "group_b",
+     "metric",
+     "operator",
+     "stratify_by"
+    ],
+    "title": "Plan",
+    "type": "object"
+   },
+   "PreviewRow": {
+    "additionalProperties": false,
+    "properties": {
+     "events": {
+      "title": "Events",
+      "type": "integer"
+     },
+     "group": {
+      "title": "Group",
+      "type": "string"
+     },
+     "row_id": {
+      "title": "Row Id",
+      "type": "string"
+     },
+     "stratum": {
+      "title": "Stratum",
+      "type": "string"
+     },
+     "total": {
+      "title": "Total",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "row_id",
+     "group",
+     "stratum",
+     "events",
+     "total"
+    ],
+    "title": "PreviewRow",
+    "type": "object"
+   },
+   "ProviderOut": {
+    "additionalProperties": false,
+    "properties": {
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "status": {
+      "enum": [
+       "live",
+       "degraded",
+       "not_used"
+      ],
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "status",
+     "reason"
+    ],
+    "title": "ProviderOut",
+    "type": "object"
+   },
+   "QueryOut": {
+    "additionalProperties": false,
+    "properties": {
+     "parameters": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Parameters",
+      "type": "array"
+     },
+     "query_id": {
+      "title": "Query Id",
+      "type": "string"
+     },
+     "sql": {
+      "title": "Sql",
+      "type": "string"
+     }
+    },
+    "required": [
+     "query_id",
+     "sql",
+     "parameters"
+    ],
+    "title": "QueryOut",
+    "type": "object"
+   },
+   "RangeOut": {
+    "additionalProperties": false,
+    "properties": {
+     "lower": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Cell"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "upper": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Cell"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "lower",
+     "upper"
+    ],
+    "title": "RangeOut",
+    "type": "object"
+   },
+   "Rational": {
+    "additionalProperties": false,
+    "description": "An exact nonnegative fraction. Always serialized in lowest terms.",
+    "properties": {
+     "denominator": {
+      "maxLength": 2000,
+      "pattern": "^[1-9][0-9]{0,239}$",
+      "title": "Denominator",
+      "type": "string"
+     },
+     "numerator": {
+      "maxLength": 2000,
+      "pattern": "^(0|[1-9][0-9]{0,239})$",
+      "title": "Numerator",
+      "type": "string"
+     }
+    },
+    "required": [
+     "numerator",
+     "denominator"
+    ],
+    "title": "Rational",
+    "type": "object"
+   },
+   "RecheckOut": {
+    "additionalProperties": false,
+    "properties": {
+     "candidate_id": {
+      "title": "Candidate Id",
+      "type": "string"
+     },
+     "checked": {
+      "title": "Checked",
+      "type": "boolean"
+     },
+     "clauses": {
+      "items": {
+       "$ref": "#/components/schemas/ClauseOut"
+      },
+      "title": "Clauses",
+      "type": "array"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "revision": {
+      "title": "Revision",
+      "type": "integer"
+     },
+     "run_id": {
+      "title": "Run Id",
+      "type": "string"
+     },
+     "text": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Text"
+     }
+    },
+    "required": [
+     "run_id",
+     "revision",
+     "candidate_id",
+     "checked",
+     "reason",
+     "text",
+     "clauses"
+    ],
+    "title": "RecheckOut",
+    "type": "object"
+   },
+   "RecheckRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "candidate_id": {
+      "maxLength": 40,
+      "title": "Candidate Id",
+      "type": "string"
+     },
+     "expected_revision": {
+      "minimum": 1.0,
+      "title": "Expected Revision",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "expected_revision",
+     "candidate_id"
+    ],
+    "title": "RecheckRequest",
+    "type": "object"
+   },
+   "RepairRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "expected_revision": {
+      "minimum": 1.0,
+      "title": "Expected Revision",
+      "type": "integer"
+     },
+     "mode": {
+      "anyOf": [
+       {
+        "enum": [
+         "live",
+         "structured"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Mode"
+     }
+    },
+    "required": [
+     "expected_revision"
+    ],
+    "title": "RepairRequest",
+    "type": "object"
+   },
+   "RepairsOut": {
+    "additionalProperties": false,
+    "properties": {
+     "candidates": {
+      "items": {
+       "$ref": "#/components/schemas/CandidateOut"
+      },
+      "title": "Candidates",
+      "type": "array"
+     },
+     "original": {
+      "title": "Original",
+      "type": "string"
+     },
+     "revision": {
+      "title": "Revision",
+      "type": "integer"
+     },
+     "run_id": {
+      "title": "Run Id",
+      "type": "string"
+     },
+     "selection": {
+      "$ref": "#/components/schemas/SelectionOut"
+     },
+     "suggested_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Suggested Id"
+     }
+    },
+    "required": [
+     "run_id",
+     "revision",
+     "original",
+     "candidates",
+     "suggested_id",
+     "selection"
+    ],
+    "title": "RepairsOut",
+    "type": "object"
+   },
+   "ReplayOut": {
+    "additionalProperties": false,
+    "properties": {
+     "diff": {
+      "items": {
+       "$ref": "#/components/schemas/FactDiff"
+      },
+      "title": "Diff",
+      "type": "array"
+     },
+     "facts_checked": {
+      "title": "Facts Checked",
+      "type": "integer"
+     },
+     "independent": {
+      "$ref": "#/components/schemas/IndependentOut"
+     },
+     "matched": {
+      "title": "Matched",
+      "type": "boolean"
+     },
+     "original_digest": {
+      "title": "Original Digest",
+      "type": "string"
+     },
+     "replay_digest": {
+      "title": "Replay Digest",
+      "type": "string"
+     }
+    },
+    "required": [
+     "matched",
+     "original_digest",
+     "replay_digest",
+     "diff",
+     "independent",
+     "facts_checked"
+    ],
+    "title": "ReplayOut",
+    "type": "object"
+   },
+   "ReplayRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "scenario_id": {
+      "anyOf": [
+       {
+        "maxLength": 40,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Scenario Id"
+     }
+    },
+    "title": "ReplayRequest",
+    "type": "object"
+   },
+   "ResolveRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "choice_id": {
+      "maxLength": 40,
+      "title": "Choice Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "choice_id"
+    ],
+    "title": "ResolveRequest",
+    "type": "object"
+   },
+   "ResultOut": {
+    "additionalProperties": false,
+    "properties": {
+     "bounds": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/BoundsOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "checks": {
+      "items": {
+       "$ref": "#/components/schemas/CheckOut"
+      },
+      "title": "Checks",
+      "type": "array"
+     },
+     "comparison": {
+      "$ref": "#/components/schemas/ComparisonOut"
+     },
+     "facts": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/Fact"
+      },
+      "title": "Facts",
+      "type": "object"
+     },
+     "verdict": {
+      "$ref": "#/components/schemas/VerdictOut"
+     },
+     "view": {
+      "$ref": "#/components/schemas/ViewOut"
+     }
+    },
+    "required": [
+     "verdict",
+     "checks",
+     "comparison",
+     "view",
+     "bounds",
+     "facts"
+    ],
+    "title": "ResultOut",
+    "type": "object"
+   },
+   "RowsOut": {
+    "additionalProperties": false,
+    "properties": {
+     "columns": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Columns",
+      "type": "array"
+     },
+     "excluded": {
+      "items": {
+       "additionalProperties": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "type": "object"
+      },
+      "title": "Excluded",
+      "type": "array"
+     },
+     "included": {
+      "items": {
+       "additionalProperties": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "type": "object"
+      },
+      "title": "Included",
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "included",
+     "excluded"
+    ],
+    "title": "RowsOut",
+    "type": "object"
+   },
+   "RunAccepted": {
+    "additionalProperties": false,
+    "properties": {
+     "events_url": {
+      "title": "Events Url",
+      "type": "string"
+     },
+     "parent_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Parent Id"
+     },
+     "revision": {
+      "title": "Revision",
+      "type": "integer"
+     },
+     "run_id": {
+      "title": "Run Id",
+      "type": "string"
+     },
+     "state": {
+      "enum": [
+       "accepted",
+       "interpreting",
+       "awaiting_choice",
+       "computing",
+       "complete",
+       "partial",
+       "cancelled",
+       "failed"
+      ],
+      "title": "State",
+      "type": "string"
+     }
+    },
+    "required": [
+     "run_id",
+     "parent_id",
+     "revision",
+     "state",
+     "events_url"
+    ],
+    "title": "RunAccepted",
+    "type": "object"
+   },
+   "RunOut": {
+    "additionalProperties": false,
+    "properties": {
+     "bindings": {
+      "description": "Spans of the submitted text behind each field. Held in memory only",
+      "items": {
+       "$ref": "#/components/schemas/Binding"
+      },
+      "title": "Bindings",
+      "type": "array"
+     },
+     "choices": {
+      "items": {
+       "$ref": "#/components/schemas/ChoiceOut"
+      },
+      "title": "Choices",
+      "type": "array"
+     },
+     "created_at": {
+      "title": "Created At",
+      "type": "number"
+     },
+     "data_sha256": {
+      "title": "Data Sha256",
+      "type": "string"
+     },
+     "dataset_id": {
+      "title": "Dataset Id",
+      "type": "string"
+     },
+     "digests": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Digests"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "expires_at": {
+      "title": "Expires At",
+      "type": "number"
+     },
+     "issues": {
+      "items": {
+       "$ref": "#/components/schemas/IssueOut"
+      },
+      "title": "Issues",
+      "type": "array"
+     },
+     "last_seq": {
+      "title": "Last Seq",
+      "type": "integer"
+     },
+     "mode": {
+      "enum": [
+       "live",
+       "structured"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "normalized_claim": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Normalized Claim"
+     },
+     "parent_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Parent Id"
+     },
+     "plan": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Plan"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "provider": {
+      "$ref": "#/components/schemas/ProviderOut"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "result": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ResultOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "revision": {
+      "title": "Revision",
+      "type": "integer"
+     },
+     "run_id": {
+      "title": "Run Id",
+      "type": "string"
+     },
+     "snapshot_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Snapshot Id"
+     },
+     "state": {
+      "enum": [
+       "accepted",
+       "interpreting",
+       "awaiting_choice",
+       "computing",
+       "complete",
+       "partial",
+       "cancelled",
+       "failed"
+      ],
+      "title": "State",
+      "type": "string"
+     },
+     "superseded_by": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Superseded By"
+     },
+     "trace": {
+      "items": {
+       "$ref": "#/components/schemas/TraceOut"
+      },
+      "title": "Trace",
+      "type": "array"
+     }
+    },
+    "required": [
+     "run_id",
+     "parent_id",
+     "revision",
+     "state",
+     "reason",
+     "mode",
+     "provider",
+     "superseded_by",
+     "dataset_id",
+     "snapshot_id",
+     "data_sha256",
+     "created_at",
+     "expires_at",
+     "last_seq",
+     "plan",
+     "normalized_claim",
+     "bindings",
+     "issues",
+     "choices",
+     "trace",
+     "result",
+     "digests"
+    ],
+    "title": "RunOut",
+    "type": "object"
+   },
+   "RunRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "claim": {
+      "anyOf": [
+       {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Claim"
+     },
+     "client_request_id": {
+      "maxLength": 2000,
+      "pattern": "^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$",
+      "title": "Client Request Id",
+      "type": "string"
+     },
+     "dataset_id": {
+      "anyOf": [
+       {
+        "maxLength": 40,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Dataset Id"
+     },
+     "interpret_with_nexus": {
+      "default": false,
+      "title": "Interpret With Nexus",
+      "type": "boolean"
+     },
+     "mode": {
+      "anyOf": [
+       {
+        "enum": [
+         "live",
+         "structured"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Mode"
+     },
+     "parent_run_id": {
+      "anyOf": [
+       {
+        "maxLength": 60,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Parent Run Id"
+     },
+     "plan": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Plan"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "snapshot_id": {
+      "anyOf": [
+       {
+        "maxLength": 60,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Snapshot Id"
+     }
+    },
+    "required": [
+     "client_request_id"
+    ],
+    "title": "RunRequest",
+    "type": "object"
+   },
+   "ScenarioOut": {
+    "additionalProperties": false,
+    "properties": {
+     "digests": {
+      "$ref": "#/components/schemas/Digests"
+     },
+     "effective_plan": {
+      "$ref": "#/components/schemas/Plan"
+     },
+     "result": {
+      "$ref": "#/components/schemas/ResultOut"
+     },
+     "revision": {
+      "title": "Revision",
+      "type": "integer"
+     },
+     "run_id": {
+      "title": "Run Id",
+      "type": "string"
+     },
+     "scenario": {
+      "$ref": "#/components/schemas/ScenarioSpec"
+     },
+     "scenario_id": {
+      "title": "Scenario Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "run_id",
+     "revision",
+     "scenario_id",
+     "scenario",
+     "effective_plan",
+     "result",
+     "digests"
+    ],
+    "title": "ScenarioOut",
+    "type": "object"
+   },
+   "ScenarioRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "expected_revision": {
+      "minimum": 1.0,
+      "title": "Expected Revision",
+      "type": "integer"
+     },
+     "scenario": {
+      "$ref": "#/components/schemas/ScenarioSpec"
+     }
+    },
+    "required": [
+     "expected_revision",
+     "scenario"
+    ],
+    "title": "ScenarioRequest",
+    "type": "object"
+   },
+   "ScenarioSpec": {
+    "additionalProperties": false,
+    "description": "A what-if view over the same snapshot. At most one adjustment is active.",
+    "properties": {
+     "endpoint": {
+      "anyOf": [
+       {
+        "enum": [
+         "lower",
+         "upper"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Endpoint"
+     },
+     "kind": {
+      "enum": [
+       "observed",
+       "pooled",
+       "equal",
+       "floor",
+       "endpoint",
+       "omission"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "minimum_share": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Rational"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "omit_stratum": {
+      "anyOf": [
+       {
+        "maxLength": 60,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Omit Stratum"
+     }
+    },
+    "required": [
+     "kind"
+    ],
+    "title": "ScenarioSpec",
+    "type": "object"
+   },
+   "SelectionOut": {
+    "additionalProperties": false,
+    "properties": {
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "source": {
+      "enum": [
+       "nexus",
+       "deterministic"
+      ],
+      "title": "Source",
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "not_used",
+       "validated",
+       "degraded"
+      ],
+      "title": "Status",
+      "type": "string"
+     },
+     "trace": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/TraceOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "source",
+     "status",
+     "reason",
+     "trace"
+    ],
+    "title": "SelectionOut",
+    "type": "object"
+   },
+   "SideOut": {
+    "additionalProperties": false,
+    "properties": {
+     "eligible": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Cell"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "events": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Cell"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "share": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Cell"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "value": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Cell"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "value",
+     "events",
+     "eligible",
+     "share"
+    ],
+    "title": "SideOut",
+    "type": "object"
+   },
+   "SnapshotMetadata": {
+    "additionalProperties": false,
+    "properties": {
+     "event_label": {
+      "description": "What the events column counts, for example on-time services",
+      "maxLength": 2000,
+      "title": "Event Label",
+      "type": "string"
+     },
+     "group_label": {
+      "default": "group",
+      "maxLength": 2000,
+      "title": "Group Label",
+      "type": "string"
+     },
+     "higher_is_better": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Higher Is Better"
+     },
+     "period": {
+      "maxLength": 2000,
+      "title": "Period",
+      "type": "string"
+     },
+     "source_note": {
+      "description": "Shown as plain text. Links are never followed",
+      "maxLength": 300,
+      "title": "Source Note",
+      "type": "string"
+     },
+     "stratum_label": {
+      "description": "What each stratum is, for example time period",
+      "maxLength": 2000,
+      "title": "Stratum Label",
+      "type": "string"
+     },
+     "total_label": {
+      "default": "records",
+      "description": "What the total column counts, for example services",
+      "maxLength": 2000,
+      "title": "Total Label",
+      "type": "string"
+     }
+    },
+    "required": [
+     "event_label",
+     "stratum_label",
+     "source_note",
+     "period"
+    ],
+    "title": "SnapshotMetadata",
+    "type": "object"
+   },
+   "SnapshotOut": {
+    "additionalProperties": false,
+    "properties": {
+     "dataset": {
+      "$ref": "#/components/schemas/DatasetOut"
+     },
+     "disclosure": {
+      "title": "Disclosure",
+      "type": "string"
+     },
+     "expires_at": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Expires At"
+     },
+     "line_map": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "description": "Canonical row id to the line number in the pasted text",
+      "title": "Line Map",
+      "type": "object"
+     },
+     "preview": {
+      "items": {
+       "$ref": "#/components/schemas/PreviewRow"
+      },
+      "title": "Preview",
+      "type": "array"
+     },
+     "snapshot_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Snapshot Id"
+     }
+    },
+    "required": [
+     "snapshot_id",
+     "expires_at",
+     "dataset",
+     "line_map",
+     "preview",
+     "disclosure"
+    ],
+    "title": "SnapshotOut",
+    "type": "object"
+   },
+   "SnapshotRef": {
+    "additionalProperties": false,
+    "properties": {
+     "data_sha256": {
+      "title": "Data Sha256",
+      "type": "string"
+     },
+     "manifest_digest": {
+      "title": "Manifest Digest",
+      "type": "string"
+     },
+     "sources": {
+      "items": {
+       "$ref": "#/components/schemas/SourceOut"
+      },
+      "title": "Sources",
+      "type": "array"
+     },
+     "verified_source": {
+      "title": "Verified Source",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "data_sha256",
+     "manifest_digest",
+     "verified_source",
+     "sources"
+    ],
+    "title": "SnapshotRef",
+    "type": "object"
+   },
+   "SnapshotRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "metadata": {
+      "$ref": "#/components/schemas/SnapshotMetadata"
+     },
+     "table": {
+      "maxLength": 8192,
+      "title": "Table",
+      "type": "string"
+     },
+     "validate_only": {
+      "default": false,
+      "title": "Validate Only",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "table",
+     "metadata"
+    ],
+    "title": "SnapshotRequest",
+    "type": "object"
+   },
+   "SourceOut": {
+    "additionalProperties": false,
+    "properties": {
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Url"
+     }
+    },
+    "required": [
+     "label",
+     "url"
+    ],
+    "title": "SourceOut",
+    "type": "object"
+   },
+   "StoredFact": {
+    "additionalProperties": false,
+    "description": "A fact inside a checked clause, without the plotting value.",
+    "properties": {
+     "denominator": {
+      "title": "Denominator",
+      "type": "string"
+     },
+     "display": {
+      "title": "Display",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "inputs": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Inputs",
+      "type": "array"
+     },
+     "kind": {
+      "title": "Kind",
+      "type": "string"
+     },
+     "metric": {
+      "title": "Metric",
+      "type": "string"
+     },
+     "numerator": {
+      "title": "Numerator",
+      "type": "string"
+     },
+     "query_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Query Id"
+     },
+     "row_ids": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Row Ids",
+      "type": "array"
+     },
+     "scale": {
+      "title": "Scale",
+      "type": "string"
+     },
+     "scope": {
+      "title": "Scope",
+      "type": "string"
+     },
+     "subject": {
+      "title": "Subject",
+      "type": "string"
+     },
+     "transform": {
+      "title": "Transform",
+      "type": "string"
+     },
+     "unit": {
+      "title": "Unit",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "kind",
+     "unit",
+     "numerator",
+     "denominator",
+     "scale",
+     "display",
+     "metric",
+     "subject",
+     "scope",
+     "row_ids",
+     "query_id",
+     "transform",
+     "inputs"
+    ],
+    "title": "StoredFact",
+    "type": "object"
+   },
+   "StratumOut": {
+    "additionalProperties": false,
+    "properties": {
+     "a": {
+      "$ref": "#/components/schemas/SideOut"
+     },
+     "b": {
+      "$ref": "#/components/schemas/SideOut"
+     },
+     "direction": {
+      "enum": [
+       "lower",
+       "higher",
+       "tied",
+       "undefined"
+      ],
+      "title": "Direction",
+      "type": "string"
+     },
+     "gap": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Cell"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "key": {
+      "title": "Key",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "omission": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/OmissionOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "value": {
+      "title": "Value",
+      "type": "string"
+     }
+    },
+    "required": [
+     "key",
+     "value",
+     "label",
+     "direction",
+     "a",
+     "b",
+     "gap",
+     "omission"
+    ],
+    "title": "StratumOut",
+    "type": "object"
+   },
+   "TraceDetail": {
+    "additionalProperties": false,
+    "properties": {
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "model_anomaly": {
+      "anyOf": [
+       {
+        "enum": [
+         "missing",
+         "echoed"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Model Anomaly"
+     },
+     "reasons": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Reasons",
+      "type": "array"
+     }
+    },
+    "required": [
+     "label",
+     "model_anomaly",
+     "reasons"
+    ],
+    "title": "TraceDetail",
+    "type": "object"
+   },
+   "TraceOut": {
+    "additionalProperties": false,
+    "description": "One real provider call. Structured, cached and replayed work never appears here.",
+    "properties": {
+     "attempt": {
+      "title": "Attempt",
+      "type": "integer"
+     },
+     "detail": {
+      "$ref": "#/components/schemas/TraceDetail"
+     },
+     "duration_ms": {
+      "title": "Duration Ms",
+      "type": "integer"
+     },
+     "requested": {
+      "title": "Requested",
+      "type": "string"
+     },
+     "returned": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Returned"
+     },
+     "stage": {
+      "enum": [
+       "interpret",
+       "challenge",
+       "repair"
+      ],
+      "title": "Stage",
+      "type": "string"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "usage": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "integer"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Usage"
+     }
+    },
+    "required": [
+     "stage",
+     "attempt",
+     "duration_ms",
+     "requested",
+     "returned",
+     "status",
+     "usage",
+     "detail"
+    ],
+    "title": "TraceOut",
+    "type": "object"
+   },
+   "TreeNode": {
+    "additionalProperties": false,
+    "properties": {
+     "display": {
+      "title": "Display",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "inputs": {
+      "items": {
+       "$ref": "#/components/schemas/TreeNode"
+      },
+      "title": "Inputs",
+      "type": "array"
+     },
+     "transform": {
+      "title": "Transform",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "display",
+     "transform",
+     "inputs"
+    ],
+    "title": "TreeNode",
+    "type": "object"
+   },
+   "UnavailableDataset": {
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "reason": {
+      "title": "Reason",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "reason"
+    ],
+    "title": "UnavailableDataset",
+    "type": "object"
+   },
+   "VerdictOut": {
+    "additionalProperties": false,
+    "properties": {
+     "claim": {
+      "$ref": "#/components/schemas/ClaimOut"
+     },
+     "coverage": {
+      "$ref": "#/components/schemas/CoverageOut"
+     },
+     "findings": {
+      "items": {
+       "$ref": "#/components/schemas/FindingOut"
+      },
+      "title": "Findings",
+      "type": "array"
+     },
+     "headline": {
+      "title": "Headline",
+      "type": "string"
+     },
+     "normalized_claim": {
+      "title": "Normalized Claim",
+      "type": "string"
+     },
+     "observed": {
+      "enum": [
+       "lower",
+       "higher",
+       "tied",
+       "undefined"
+      ],
+      "title": "Observed",
+      "type": "string"
+     },
+     "qualification": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Qualification"
+     }
+    },
+    "required": [
+     "observed",
+     "claim",
+     "findings",
+     "coverage",
+     "headline",
+     "qualification",
+     "normalized_claim"
+    ],
+    "title": "VerdictOut",
+    "type": "object"
+   },
+   "ViewOut": {
+    "additionalProperties": false,
+    "properties": {
+     "a": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Cell"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "b": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Cell"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "gap": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Cell"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "kind": {
+      "title": "Kind",
+      "type": "string"
+     },
+     "range": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/RangeOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "weights": {
+      "items": {
+       "$ref": "#/components/schemas/ViewWeight"
+      },
+      "title": "Weights",
+      "type": "array"
+     }
+    },
+    "required": [
+     "kind",
+     "a",
+     "b",
+     "gap",
+     "weights"
+    ],
+    "title": "ViewOut",
+    "type": "object"
+   },
+   "ViewWeight": {
+    "additionalProperties": false,
+    "properties": {
+     "a_weight": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Cell"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "b_weight": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Cell"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "key": {
+      "title": "Key",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     }
+    },
+    "required": [
+     "key",
+     "label",
+     "a_weight",
+     "b_weight"
+    ],
+    "title": "ViewWeight",
+    "type": "object"
+   },
+   "WeightOut": {
+    "additionalProperties": false,
+    "properties": {
+     "key": {
+      "title": "Key",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "weight": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Cell"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "key",
+     "label",
+     "weight"
+    ],
+    "title": "WeightOut",
+    "type": "object"
+   }
+  }
+ },
+ "info": {
+  "title": "Rowproof API",
+  "version": "1.0.0"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/api/v1/datasets": {
+   "get": {
+    "operationId": "datasets_api_v1_datasets_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DatasetList"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Forbidden"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Not Found"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Conflict"
+     },
+     "410": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Gone"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Content Too Large"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Unprocessable Content"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Too Many Requests"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Service Unavailable"
+     }
+    },
+    "summary": "Datasets"
+   }
+  },
+  "/api/v1/healthz": {
+   "get": {
+    "operationId": "healthz_api_v1_healthz_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Health"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Forbidden"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Not Found"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Conflict"
+     },
+     "410": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Gone"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Content Too Large"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Unprocessable Content"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Too Many Requests"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Service Unavailable"
+     }
+    },
+    "summary": "Healthz"
+   }
+  },
+  "/api/v1/runs": {
+   "post": {
+    "operationId": "create_run_api_v1_runs_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RunRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RunAccepted"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Forbidden"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Not Found"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Conflict"
+     },
+     "410": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Gone"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Content Too Large"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Unprocessable Content"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Too Many Requests"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Service Unavailable"
+     }
+    },
+    "summary": "Create Run"
+   }
+  },
+  "/api/v1/runs/{run_id}": {
+   "get": {
+    "operationId": "get_run_api_v1_runs__run_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "run_id",
+      "required": true,
+      "schema": {
+       "title": "Run Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RunOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Forbidden"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Not Found"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Conflict"
+     },
+     "410": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Gone"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Content Too Large"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Unprocessable Content"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Too Many Requests"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Service Unavailable"
+     }
+    },
+    "summary": "Get Run"
+   }
+  },
+  "/api/v1/runs/{run_id}/bundle": {
+   "get": {
+    "operationId": "bundle_api_v1_runs__run_id__bundle_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "run_id",
+      "required": true,
+      "schema": {
+       "title": "Run Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "scenario_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 40,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Scenario Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/zip": {}
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Forbidden"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Not Found"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Conflict"
+     },
+     "410": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Gone"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Content Too Large"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Unprocessable Content"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Too Many Requests"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Service Unavailable"
+     }
+    },
+    "summary": "Bundle"
+   }
+  },
+  "/api/v1/runs/{run_id}/cancel": {
+   "post": {
+    "operationId": "cancel_api_v1_runs__run_id__cancel_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "run_id",
+      "required": true,
+      "schema": {
+       "title": "Run Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RunAccepted"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Forbidden"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Not Found"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Conflict"
+     },
+     "410": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Gone"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Content Too Large"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Unprocessable Content"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Too Many Requests"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Service Unavailable"
+     }
+    },
+    "summary": "Cancel"
+   }
+  },
+  "/api/v1/runs/{run_id}/challenge": {
+   "post": {
+    "operationId": "challenge_api_v1_runs__run_id__challenge_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "run_id",
+      "required": true,
+      "schema": {
+       "title": "Run Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ChallengeRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RunAccepted"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Forbidden"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Not Found"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Conflict"
+     },
+     "410": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Gone"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Content Too Large"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Unprocessable Content"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Too Many Requests"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Service Unavailable"
+     }
+    },
+    "summary": "Challenge"
+   }
+  },
+  "/api/v1/runs/{run_id}/events": {
+   "get": {
+    "operationId": "get_events_api_v1_runs__run_id__events_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "run_id",
+      "required": true,
+      "schema": {
+       "title": "Run Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "after",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "minimum": 0,
+       "title": "After",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "last-event-id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Last-Event-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "text/event-stream": {}
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Forbidden"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Not Found"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Conflict"
+     },
+     "410": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Gone"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Content Too Large"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Unprocessable Content"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Too Many Requests"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Service Unavailable"
+     }
+    },
+    "summary": "Get Events"
+   }
+  },
+  "/api/v1/runs/{run_id}/facts/{fact_id}": {
+   "get": {
+    "operationId": "fact_api_v1_runs__run_id__facts__fact_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "run_id",
+      "required": true,
+      "schema": {
+       "title": "Run Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "fact_id",
+      "required": true,
+      "schema": {
+       "title": "Fact Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "scenario_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 40,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Scenario Id"
+      }
+     },
+     {
+      "in": "query",
+      "name": "format",
+      "required": false,
+      "schema": {
+       "default": "json",
+       "enum": [
+        "json",
+        "csv"
+       ],
+       "title": "Format",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/FactDetail"
+        }
+       },
+       "text/csv": {}
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Forbidden"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Not Found"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Conflict"
+     },
+     "410": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Gone"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Content Too Large"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Unprocessable Content"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Too Many Requests"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Service Unavailable"
+     }
+    },
+    "summary": "Fact"
+   }
+  },
+  "/api/v1/runs/{run_id}/recheck": {
+   "post": {
+    "operationId": "recheck_api_v1_runs__run_id__recheck_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "run_id",
+      "required": true,
+      "schema": {
+       "title": "Run Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RecheckRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RecheckOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Forbidden"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Not Found"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Conflict"
+     },
+     "410": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Gone"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Content Too Large"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Unprocessable Content"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Too Many Requests"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Service Unavailable"
+     }
+    },
+    "summary": "Recheck"
+   }
+  },
+  "/api/v1/runs/{run_id}/repairs": {
+   "post": {
+    "operationId": "repairs_api_v1_runs__run_id__repairs_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "run_id",
+      "required": true,
+      "schema": {
+       "title": "Run Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RepairRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RepairsOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Forbidden"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Not Found"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Conflict"
+     },
+     "410": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Gone"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Content Too Large"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Unprocessable Content"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Too Many Requests"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Service Unavailable"
+     }
+    },
+    "summary": "Repairs"
+   }
+  },
+  "/api/v1/runs/{run_id}/replay": {
+   "post": {
+    "operationId": "replay_api_v1_runs__run_id__replay_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "run_id",
+      "required": true,
+      "schema": {
+       "title": "Run Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/ReplayRequest"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Body"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ReplayOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Forbidden"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Not Found"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Conflict"
+     },
+     "410": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Gone"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Content Too Large"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Unprocessable Content"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Too Many Requests"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Service Unavailable"
+     }
+    },
+    "summary": "Replay"
+   }
+  },
+  "/api/v1/runs/{run_id}/resolve": {
+   "post": {
+    "operationId": "resolve_api_v1_runs__run_id__resolve_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "run_id",
+      "required": true,
+      "schema": {
+       "title": "Run Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ResolveRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RunAccepted"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Forbidden"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Not Found"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Conflict"
+     },
+     "410": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Gone"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Content Too Large"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Unprocessable Content"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Too Many Requests"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Service Unavailable"
+     }
+    },
+    "summary": "Resolve"
+   }
+  },
+  "/api/v1/runs/{run_id}/scenarios": {
+   "post": {
+    "operationId": "scenarios_api_v1_runs__run_id__scenarios_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "run_id",
+      "required": true,
+      "schema": {
+       "title": "Run Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ScenarioRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ScenarioOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Forbidden"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Not Found"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Conflict"
+     },
+     "410": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Gone"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Content Too Large"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Unprocessable Content"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Too Many Requests"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Service Unavailable"
+     }
+    },
+    "summary": "Scenarios"
+   }
+  },
+  "/api/v1/snapshots": {
+   "post": {
+    "operationId": "create_snapshot_api_v1_snapshots_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SnapshotRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SnapshotOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Forbidden"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Not Found"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Conflict"
+     },
+     "410": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Gone"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Content Too Large"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Unprocessable Content"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Too Many Requests"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Service Unavailable"
+     }
+    },
+    "summary": "Create Snapshot"
+   }
+  },
+  "/api/v1/snapshots/{snapshot_id}": {
+   "delete": {
+    "operationId": "delete_snapshot_api_v1_snapshots__snapshot_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "snapshot_id",
+      "required": true,
+      "schema": {
+       "title": "Snapshot Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Forbidden"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Not Found"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Conflict"
+     },
+     "410": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Gone"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Content Too Large"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Unprocessable Content"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Too Many Requests"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Service Unavailable"
+     }
+    },
+    "summary": "Delete Snapshot"
+   }
+  }
+ }
+}

@@ -99,14 +99,13 @@ def check_interpretation(raw: dict, claim: str, dataset: Dataset, reading: Readi
         except (ValueError, RowproofError) as exc:
             raise Rejected([_explain(exc)]) from exc
         found = conflicts(reading, plan, dataset)
-        missing = [] if found else [i for i in local.issues if i not in found]
-        if not found and not missing:
+        if not found and not local.issues:
             return Resolution(plan, [], [], _bindings(raw.get("bindings"), claim))
         if local.issues:
             # The words themselves are unclear. The model's reading becomes an option, never the answer.
-            drift = [i for i in conflicts(reading, plan, dataset) if i not in reading.issues]
-            options = ([] if drift else [plan]) + [p for p in local.options if p != plan or drift]
-            return Resolution(None, local.issues, options, [])
+            drifted = any(i not in reading.issues for i in found)
+            options = ([] if drifted else [plan]) + [p for p in local.options if p != plan or drifted]
+            return Resolution(None, local.issues, options[:6], [])
         raise Rejected([i.message for i in found])
     if raw.get("kind") == "clarify":
         options = []
