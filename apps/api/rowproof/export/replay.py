@@ -19,8 +19,8 @@ from fractions import Fraction as F
 from pathlib import Path
 from statistics import fmean
 
-BUNDLE_VERSION = 2
-ENGINE_VERSIONS = {"1.1.0"}
+BUNDLE_VERSION = 3
+ENGINE_VERSIONS = {"1.2.0"}
 REQUIRED = (
     "manifest.json", "data.csv", "plan.json", "scenario.json", "facts.json", "checks.json", "bounds.json",
     "clauses.json", "queries.sql", "parameters.json", "trace.json", "report.md", "README.txt", "replay.py",
@@ -100,8 +100,9 @@ def show(x, unit, n=None, signed=False):
 
 
 class Study:
-    def __init__(self, manifest, rows, plan, floor):
+    def __init__(self, manifest, rows, plan, floor, spec=None):
         self.m, self.plan, self.floor = manifest, plan, floor
+        self.spec = spec or {"kind": "observed"}
         self.metric = manifest["metrics"][plan["metric"]]
         self.rate = self.metric["kind"] == "rate"
         self.by = "by_" + manifest["stratum"]["column"]
@@ -168,6 +169,7 @@ class Study:
         self.check("data_quality", "small_samples" if small else "clean")
 
         if k < 2:
+            need(self.spec["kind"] not in ("weights", "path"), "a mix needs at least two levels")
             for name in (self.by, "mix_pooled", "mix_equal", "mix_bounds"):
                 self.check(name, skipped="single_stratum" if self.rate or name == self.by else "count_metric")
             self.check("omit_one", skipped="omission_active" if self.omission() else "single_stratum")
@@ -212,13 +214,60 @@ class Study:
 
         if self.omission():
             self.check("omit_one", skipped="omission_active")
+        else:
+            for c in cats:
+                self.omitted[c["key"]] = self.pair(f"omit.{c['key']}", [x for x in cats if x is not c])[2]
+            flips = sum(sign(g) == FLIP.get(base) for g in self.omitted.values())
+            self.put("omit.tested", "tally", "count", k, everyone)
+            self.put("omit.flips", "tally", "count", flips, everyone)
+            self.check("omit_one", "flips" if flips else "no_flip")
+        if self.spec["kind"] in ("weights", "path"):
+            need(self.rate, "weights need a rate")
+            self.chosen(rates, everyone, rows_of, both)
+
+    def chosen(self, rates, everyone, rows_of, both):
+        """The reader's own mix, or a path from each group's observed mix to a shared target."""
+        path, keys = self.spec["kind"] == "path", self.keys
+        goal = self.spec["target"] if path else "custom"
+        if goal == "custom":
+            given = self.spec["weights"]
+            need(isinstance(given, dict) and set(given) == set(keys), "the chosen shares do not fit the levels")
+            w = {x: unrat(given[x]) for x in keys}
+            need(sum(w.values()) == 1 and min(w.values()) >= 0, "the chosen shares do not total 100%")
+        else:
+            w = {x: F(both[x], sum(both.values())) if goal == "pooled" else F(1, len(keys)) for x in keys}
+        name = "path.target" if path else "mix.custom"
+        self.weighted(name, w, rates, everyone, rows_of if goal != "pooled" else None)
+        end, start, base = self.mix[name], self.gap, sign(self.gap)
+        if not path:
+            now = sign(end)
+            self.check("mix_custom", "same_direction" if now == base else "flips" if FLIP.get(base) == now else "changes_tie")
             return
-        for c in cats:
-            self.omitted[c["key"]] = self.pair(f"omit.{c['key']}", [x for x in cats if x is not c])[2]
-        flips = sum(sign(g) == FLIP.get(base) for g in self.omitted.values())
-        self.put("omit.tested", "tally", "count", k, everyone)
-        self.put("omit.flips", "tally", "count", flips, everyone)
-        self.check("omit_one", "flips" if flips else "no_flip")
+        t = unrat(self.spec["position"])
+        need(0 <= t <= 1, "the position is off the path")
+        if start == 0:
+            status = "always_tied" if end == 0 else "starts_tied"
+        elif end == 0:
+            status = "ties_at_target"
+        else:
+            status = "no_crossing" if sign(start) == sign(end) else "reverses"
+        if status not in ("always_tied", "no_crossing"):
+            at = abs(start) / (abs(start) + abs(end))  # the two gaps never share a sign here
+            need(start + at * (end - start) == 0, "the tipping point does not tie", Mismatch)
+            self.put("path.tipping", "threshold", "share", at, everyone)
+        self.put("path.position", "parameter", "share", t, [])
+        value = {}
+        for i, s in enumerate("ab"):
+            whole = sum(self.cell[s, c["value"]][1] for c in self.cats)
+            rows = everyone if goal == "pooled" else rows_of[s]
+            for c in self.cats:
+                self.put(f"path.at.{s}.weight.{c['key']}", "weight", "share", (1 - t) * F(self.cell[s, c["value"]][1], whole) + t * w[c["key"]], rows)
+            value[s] = (1 - t) * (self.a, self.b)[i] + t * sum(w[x] * rates[x][i] for x in keys)
+        digits = enough([100 * v for v in value.values()])
+        for s in "ab":
+            self.put(f"path.at.{s}.rate", "weighted_rate", "percent", value[s], everyone if goal == "pooled" else rows_of[s], digits)
+        self.put("path.at.gap", "difference", "percentage_points", value["a"] - value["b"], everyone)
+        self.check("path", status)
 
     def omission(self):
         return bool(self.plan["filters"] and self.plan["filters"][0]["exclusion"])
@@ -492,7 +541,7 @@ def read_plan(plan, manifest):
 def apply_scenario(plan, spec, manifest):
     """The plan and share floor a scenario stands for, derived without trusting the bundle."""
     kind = spec["kind"]
-    need(kind in ("observed", "pooled", "equal", "floor", "endpoint", "omission"), "unsupported scenario")
+    need(kind in ("observed", "pooled", "equal", "floor", "endpoint", "omission", "weights", "path"), "unsupported scenario")
     floor = unrat(plan["minimum_share"]) if plan["minimum_share"] else F(0)
     if kind in ("floor", "endpoint"):
         floor = unrat(spec["minimum_share"])
@@ -559,10 +608,11 @@ def verify(files):
     plan, scenario = read_plan(doc["plan.json"], manifest), doc["scenario.json"]
     effective, floor = apply_scenario(plan, scenario["spec"], manifest)
     spec = scenario["spec"]
-    view = {"pooled": "mix.pooled", "equal": "mix.equal", "floor": "bounds", "endpoint": f"bounds.{spec['endpoint']}"}.get(spec["kind"], "observed")
+    view = {"pooled": "mix.pooled", "equal": "mix.equal", "floor": "bounds", "endpoint": f"bounds.{spec['endpoint']}",
+            "weights": "mix.custom", "path": "path.at"}.get(spec["kind"], "observed")
     if first_difference({"spec": spec, "effective_plan": effective, "floor": rat(floor), "view": view}, scenario):
         problems.append("the scenario does not follow from the plan")
-    study = Study(manifest, rows, read_plan(effective, manifest), floor)
+    study = Study(manifest, rows, read_plan(effective, manifest), floor, spec)
     core = study.core()
 
     stored = {f["id"]: f for f in doc["facts.json"]}

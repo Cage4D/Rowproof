@@ -154,15 +154,28 @@ class Change(Strict):
 
 
 class ScenarioSpec(Strict):
-    """A what-if view over the same snapshot. At most one adjustment is active."""
+    """A what-if view over the same snapshot. At most one adjustment is active.
 
-    kind: Literal["observed", "pooled", "equal", "floor", "endpoint", "omission"]
+    `weights` sets one shared mix by hand. `path` moves each group's own mix toward one shared target:
+    position 0 is what was observed and 1 is the target.
+    """
+
+    kind: Literal["observed", "pooled", "equal", "floor", "endpoint", "omission", "weights", "path"]
     minimum_share: Rational | None = None
     endpoint: Literal["lower", "upper"] | None = None
     omit_stratum: Annotated[str, Field(max_length=60)] | None = None
+    weights: Annotated[dict[Annotated[str, Field(max_length=40)], Rational], Field(
+        max_length=24, description="One exact share per stratum key, totalling 1")] | None = None
+    target: Annotated[Literal["equal", "pooled", "custom"] | None, Field(description="Where a path leads. custom uses weights")] = None
+    position: Annotated[Rational | None, Field(description="How far along the path, from 0 to 1")] = None
 
     @model_validator(mode="after")
     def _fields(self) -> ScenarioSpec:
+        if (self.kind == "path") != (self.target is not None and self.position is not None) or (
+                self.kind != "path" and (self.target or self.position)):
+            raise ValueError("a path needs a target and a position, and nothing else does")
+        if (self.weights is not None) != (self.kind == "weights" or self.target == "custom"):
+            raise ValueError("weights belong to a weights scenario or a custom path")
         needs = {
             "floor": (True, False, False),
             "endpoint": (True, True, False),

@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from fractions import Fraction
 
 from ..canonical import digest
+from ..errors import unsupported
 from ..registry import REGISTRY_REVISION, Category, Dataset, omission_filter, strata_in_scope
 from ..schemas import OBSERVED, SHARED_SCOPES, Plan, Rational, ScenarioSpec
 from . import ENGINE_VERSION, verdicts
@@ -15,12 +16,14 @@ from .bounds import Bounds, common_mix_bounds, mix_value
 from .compiler import SnapshotQueries, Totals
 from .provenance import Facts, display, pair_decimals
 from .verdicts import direction
-from .wording import assertion_text, group_label
+from .wording import assertion_text, group_label, percent_text
 
 log = logging.getLogger(__name__)
 
 SMALL_SAMPLE = 30  # a disclosed product heuristic with no inferential meaning
 SIDES = ("a", "b")
+# Checks that do not compare the two groups again, so they never count toward "held in every comparison".
+NOT_COMPARISONS = ("data_quality", "mix_custom", "path")
 
 
 @dataclass
@@ -56,7 +59,7 @@ def rational(value: Fraction) -> dict:
 class Analysis:
     """All checks for one plan at one share floor, over one immutable dataset."""
 
-    def __init__(self, dataset: Dataset, plan: Plan, floor: Fraction | None = None) -> None:
+    def __init__(self, dataset: Dataset, plan: Plan, floor: Fraction | None = None, spec: ScenarioSpec = OBSERVED) -> None:
         self.dataset, self.plan, self.manifest = dataset, plan, dataset.manifest
         self.metric = dataset.metric(plan)
         share = plan.minimum_share.fraction() if plan.minimum_share else None
@@ -75,6 +78,8 @@ class Analysis:
         self.mixes: dict[str, tuple[Fraction, Fraction]] = {}
         self.bounds: Bounds | None = None
         self.omissions: dict[str, Fraction | None] = {}
+        self.custom = {k: w.fraction() for k, w in spec.weights.items()} if spec.weights else None
+        self.path: dict | None = None
         noun = self.manifest.stratum.noun
         self.steps: list[tuple[str, str, Callable[[], CheckResult]]] = [
             ("baseline", "Overall comparison", self._baseline),
@@ -85,6 +90,10 @@ class Analysis:
             ("mix_bounds", f"Every shared {noun} mix", self._mix_bounds),
             ("omit_one", f"Leave one {noun} out", self._omit_one),
         ]
+        if spec.kind == "weights":
+            self.steps.append(("mix_custom", f"Your own {noun} mix", lambda: self._fixed_mix("custom")))
+        if spec.kind == "path":
+            self.steps.append(("path", "How much would have to change", lambda: self._path(spec)))
 
     # -- running ------------------------------------------------------------------------------
 
@@ -99,7 +108,7 @@ class Analysis:
             log.exception("check %s failed", check_id)
             result = CheckResult(check_id, title, "failed", "This check failed. Other results are unaffected.",
                                  reason_code="internal_error")
-        result.compares = check_id != "data_quality"
+        result.compares = check_id not in NOT_COMPARISONS
         self.results[check_id] = result
         return result
 
@@ -295,19 +304,81 @@ class Analysis:
         self._require_full_strata()
         rates, keys = self.rates(), [c.key for c in self.scope_strata]
         scope, prefix = f"mix:{name}", f"mix.{name}"
-        eligible = {c.key: sum(t.eligible or 0 for t in self.strata[c.value]) for c in self.scope_strata}  # type: ignore
-        grand = sum(eligible.values())
-        weights = {k: Fraction(eligible[k], grand) if name == "pooled" else Fraction(1, len(keys)) for k in keys}
-        for k in keys:
-            # Every row in the denominator shapes a pooled weight, so every row is part of its lineage.
-            inputs = [f"{self.by}.{j}.{s}.eligible" for j in keys for s in SIDES] if name == "pooled" else []
-            self.facts.add(f"{prefix}.weight.{k}", "weight", weights[k], "share", subject="pair", scope=scope, inputs=inputs,
-                           transform="combined stratum eligible / combined eligible" if name == "pooled" else "1 / number of strata")
+        weights = self._add_weights(prefix, scope, name, keys)
         a, b = self._add_mix(prefix, scope, weights, rates, contributions=True)
         self.mixes[name] = (a, b)
         ids = [f"{prefix}.a.rate", f"{prefix}.b.rate", f"{prefix}.gap"]
         return CheckResult(f"mix_{name}", "", "completed", self._flip_summary(a - b, f"{prefix}.gap"),
                            outcome=self._versus_baseline(a - b), fact_ids=ids)
+
+    def _add_weights(self, prefix: str, scope: str, name: str, keys: list[str]) -> dict[str, Fraction]:
+        eligible = {c.key: sum(t.eligible or 0 for t in self.strata[c.value]) for c in self.scope_strata}  # type: ignore
+        grand = sum(eligible.values())
+        weights = {"pooled": lambda k: Fraction(eligible[k], grand), "equal": lambda k: Fraction(1, len(keys)),
+                   "custom": lambda k: self.custom[k]}[name]  # type: ignore[index]
+        how = {"pooled": "combined stratum eligible / combined eligible", "equal": "1 / number of strata", "custom": "chosen share"}[name]
+        for k in keys:
+            # Every row in the denominator shapes a pooled weight, so every row is part of its lineage.
+            inputs = [f"{self.by}.{j}.{s}.eligible" for j in keys for s in SIDES] if name == "pooled" else []
+            self.facts.add(f"{prefix}.weight.{k}", "weight", weights(k), "share", subject="pair", scope=scope, inputs=inputs, transform=how)
+        return {k: weights(k) for k in keys}
+
+    def _path(self, spec: ScenarioSpec) -> CheckResult:
+        """Move each group's own mix toward one target with its stratum rates held fixed.
+
+        The gap is then a straight line from the observed gap D0 to the target gap D1, so it can
+        cross zero once, at t = D0 / (D0 - D1).
+        """
+        self._require_rate()
+        self._require_full_strata()
+        rates, keys, add = self.rates(), [c.key for c in self.scope_strata], self.facts.add
+        target = self._add_weights("path.target", "path", spec.target or "", keys)
+        a, b = self._add_mix("path.target", "path", target, rates, contributions=False)
+        start, end, t = self.baseline_gap, a - b, spec.position.fraction()  # type: ignore[union-attr]
+        if start is None:
+            raise Skip("baseline_undefined", "There is no overall gap to start from.")
+        status = ("always_tied" if start == end == 0 else "starts_tied" if start == 0 else "ties_at_target" if end == 0
+                  else "reverses" if start * end < 0 else "no_crossing")
+        tipping = None
+        if start != end and status != "no_crossing":
+            tipping = start / (start - end)
+            add("path.tipping", "threshold", tipping, "share", subject="pair", scope="path", inputs=["observed.gap", "path.target.gap"],
+                transform="observed gap / (observed gap - target gap)")
+        add("path.position", "parameter", t, "share", subject="pair", scope="path", transform="chosen position")
+        values = []
+        for index, side in enumerate(SIDES):
+            inputs = []
+            for k in keys:
+                own = self.facts[f"{self.by}.{k}.{side}.share"].value
+                add(f"path.at.{side}.weight.{k}", "weight", own + t * (target[k] - own), "share", subject=side, scope="path",
+                    inputs=[f"{self.by}.{k}.{side}.share", f"path.target.weight.{k}", "path.position"],
+                    transform="own share + position * (target share - own share)")
+                inputs += [f"path.at.{side}.weight.{k}", f"{self.by}.{k}.{side}.rate"]
+            values.append((sum(self.facts[f"path.at.{side}.weight.{k}"].value * rates[k][index] for k in keys), inputs))
+        digits = pair_decimals(values[0][0], values[1][0])
+        for side, (value, inputs) in zip(SIDES, values, strict=True):
+            add(f"path.at.{side}.rate", "weighted_rate", value, "percent", subject=side, scope="path", inputs=inputs, decimals=digits,
+                transform="sum of weight * stratum rate")
+        gap = values[0][0] - values[1][0]
+        if gap != start + t * (end - start):
+            raise ArithmeticError("the path is not a straight line")
+        add("path.at.gap", "difference", gap, "percentage_points", subject="pair", scope="path",
+            inputs=["path.at.a.rate", "path.at.b.rate"], transform="a - b")
+        self.path = {"target": spec.target, "status": status, "tipping": tipping}
+        ids = ["observed.gap", "path.target.gap", *(["path.tipping"] if tipping is not None else []), "path.at.gap"]
+        return CheckResult("path", "", "completed", self._path_summary(status, tipping, spec.target or ""), outcome=status, fact_ids=ids)
+
+    def _path_summary(self, status: str, tipping: Fraction | None, target: str) -> str:
+        goal = {"equal": "an equal", "pooled": "the pooled", "custom": "your own"}[target] + f" {self.manifest.stratum.noun} mix"
+        if status == "reverses":
+            return (f"Moving both groups toward {goal}, the first tie comes {percent_text(tipping)} of the way. "  # type: ignore[arg-type]
+                    "Any further and the ranking reverses. This is the earliest tie on this path, not the smallest change of any kind.")
+        return {
+            "no_crossing": f"Moving both groups all the way to {goal} never ties or reverses the result.",
+            "ties_at_target": f"The groups tie only on reaching {goal}. The ranking does not reverse.",
+            "starts_tied": f"The groups start tied, and any move toward {goal} breaks the tie.",
+            "always_tied": f"The groups stay tied all the way to {goal}.",
+        }[status]
 
     def _add_mix(self, prefix: str, scope: str, weights: dict[str, Fraction], rates: dict, *, contributions: bool) -> tuple:
         values = [mix_value(weights, rates, side) for side in (0, 1)]
@@ -484,11 +555,29 @@ class Resolved:
     view: str  # prefix of the facts to show: observed, mix.pooled, bounds.lower ... or bounds
 
 
+VIEWS = {"observed": "observed", "pooled": "mix.pooled", "equal": "mix.equal", "weights": "mix.custom", "path": "path.at"}
+
+
+def check_weights(spec: ScenarioSpec, dataset: Dataset, plan: Plan) -> None:
+    """Nothing is rescaled. Weights that do not add up go back to the person who set them."""
+    noun, keys = dataset.manifest.stratum, [c.key for c in strata_in_scope(dataset, plan)]
+    if set(spec.weights or {}) != set(keys):
+        raise unsupported(f"Give one share for each {noun.noun} in scope.", "weights_keys", choices=keys)
+    total = sum(w.fraction() for w in spec.weights.values())  # type: ignore[union-attr]
+    if total != 1:
+        raise unsupported(f"The shares add up to {percent_text(total)}. They must total exactly 100%.", "weights_total",
+                          details={"total": rational(total)})
+
+
 def resolve_scenario(dataset: Dataset, plan: Plan, spec: ScenarioSpec = OBSERVED) -> Resolved:
     from ..registry import check_floor, validate_plan
 
-    if spec.kind in ("observed", "pooled", "equal"):
-        return Resolved(plan, None, {"observed": "observed", "pooled": "mix.pooled", "equal": "mix.equal"}[spec.kind])
+    if spec.kind in VIEWS:
+        if spec.weights is not None:
+            check_weights(spec, dataset, plan)
+        if spec.position is not None and spec.position.fraction() > 1:
+            raise unsupported("The position on a path runs from 0% to 100%.", "invalid_position")
+        return Resolved(plan, None, VIEWS[spec.kind])
     if spec.kind == "omission":
         # Leaving a level out defines a new population. It clears any share floor.
         reset = plan.replace(scope="overall", minimum_share=None) if plan.scope in SHARED_SCOPES else plan
@@ -515,7 +604,7 @@ def computation_digest(dataset: Dataset, plan: Plan, spec: ScenarioSpec) -> str:
 
 def analyze(dataset: Dataset, plan: Plan, spec: ScenarioSpec = OBSERVED) -> Analysis:
     resolved = resolve_scenario(dataset, plan, spec)
-    return Analysis(dataset, resolved.plan, resolved.floor).run()
+    return Analysis(dataset, resolved.plan, resolved.floor, spec).run()
 
 
 def evaluate_assertion(dataset: Dataset, plan: Plan) -> Analysis:
