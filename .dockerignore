@@ -1,0 +1,14 @@
+.git
+.venv
+.env
+.env.*
+**/__pycache__
+**/node_modules
+**/dist
+.pytest_cache
+.ruff_cache
+tests
+docs
+var
+*.zip
+Rowproof_PRD_TRD.md

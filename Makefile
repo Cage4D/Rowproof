@@ -1,0 +1,37 @@
+.PHONY: setup verify-data dev test e2e smoke-live bench build openapi lint
+
+PORT ?= 8000
+ENV_FILE := $(if $(wildcard .env),--env-file .env,)
+
+setup:
+	uv sync
+
+verify-data:
+	uv run python scripts/prepare_data.py --check
+	uv run python scripts/validate_data.py
+
+dev:
+	COOKIE_SECURE=false uv run $(ENV_FILE) uvicorn rowproof.main:create_app --factory --reload --reload-dir apps/api --port $(PORT)
+
+lint:
+	uv run ruff check .
+
+test: lint
+	uv run pytest -q -n auto
+
+# The real server process over HTTP. Browser tests belong to the web client.
+e2e:
+	uv run pytest -q tests/e2e
+
+# Spends provider credit. Needs FIREWORKS_API_KEY in the environment or .env.
+smoke-live:
+	uv run $(ENV_FILE) python scripts/smoke_live.py
+
+bench:
+	uv run python scripts/benchmark.py
+
+openapi:
+	uv run python scripts/export_openapi.py
+
+build:
+	docker build -t rowproof .
