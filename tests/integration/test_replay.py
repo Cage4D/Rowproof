@@ -72,12 +72,22 @@ def cases(airlines, admissions):
     yield make_dataset([("A", "x", 80, 100), ("A", "y", 70, 100), ("B", "x", 50, 100), ("B", "y", 40, 100)]), custom_plan("A", "B"), OBSERVED
 
 
-def test_independent_verifier_agrees_on_every_case(airlines, admissions):
-    for dataset, plan, spec in cases(airlines, admissions):
-        for pick in range(max(1, len(candidates(dataset, analyze(dataset, plan))))):
-            summary, problems = replay.verify(bundle_for(dataset, plan, spec, pick).files)
-            assert problems == [], (plan, spec, problems)
-            assert summary["facts"] >= 3
+CASES = 21
+
+
+def test_case_count(airlines, admissions):
+    assert len(list(cases(airlines, admissions))) == CASES
+
+
+@pytest.mark.parametrize("index", range(CASES))
+def test_independent_verifier_agrees(airlines, admissions, index):
+    dataset, plan, spec = list(cases(airlines, admissions))[index]
+    an = analyze(dataset, plan, spec)
+    found = candidates(dataset, analyze(dataset, plan))
+    for clauses in [[c.dump() for c in f.clauses] for f in found] or [[]]:
+        summary, problems = replay.verify(build_bundle(dataset, plan, spec, clauses=clauses, analysis=an).files)
+        assert problems == [], (plan, spec, problems)
+        assert summary["facts"] >= 3 and summary["clauses"] == len(clauses)
 
 
 def test_g20_clean_bundle_then_one_edited_count(tmp_path, airlines):

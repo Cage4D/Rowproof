@@ -1,0 +1,175 @@
+"""Nothing a model returns is used until it passes these checks."""
+
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import dataclass
+from typing import Literal
+
+from pydantic import ValidationError
+
+from ..errors import RowproofError
+from ..language import ChallengeReading, Issue, Reading, challenge_conflicts, conflicts, interpret
+from ..registry import Dataset, apply_change, omission_filter, validate_plan
+from ..schemas import Change, Filter, Magnitude, Plan, Rational, Strict
+
+
+class Rejected(Exception):
+    """The reply is unusable. The reasons are safe to send back for one retry."""
+
+    def __init__(self, reasons: list[str]) -> None:
+        super().__init__("; ".join(reasons))
+        self.reasons = reasons
+
+
+def parse_json(text: str) -> dict:
+    """One JSON object, allowing a reasoning preamble or a code fence around it."""
+    text = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL)
+    start = text.find("{")
+    if start < 0:
+        raise Rejected(["the reply contained no JSON object"])
+    try:
+        value, _ = json.JSONDecoder().raw_decode(text[start:])
+    except (ValueError, RecursionError) as exc:
+        raise Rejected(["the reply was not valid JSON"]) from exc
+    if not isinstance(value, dict):
+        raise Rejected(["the reply was not a JSON object"])
+    return value
+
+
+class _ModelPlan(Strict):
+    group_a: str
+    group_b: str
+    metric: str
+    operator: Literal["lt", "gt", "compare"]
+    scope: Literal["overall", "every_stratum", "exists_shared", "every_shared"]
+    include: list[str] | None = None
+    exclude: str | None = None
+    magnitude: Magnitude | None = None
+    minimum_share: Rational | None = None
+
+
+def _build_plan(raw: object, dataset: Dataset) -> Plan:
+    """Only listed values survive. The server fills in the dataset and column names itself."""
+    p, m = _ModelPlan.model_validate(raw), dataset.manifest
+    if p.include and p.exclude:
+        raise ValueError("include and exclude cannot be combined")
+    filters = [Filter(column=m.stratum.column, op="eq" if len(p.include) == 1 else "in", values=p.include)] if p.include else []
+    plan = Plan(dataset_id=m.dataset_id, dimension=m.group.column, stratify_by=m.stratum.column, group_a=p.group_a, group_b=p.group_b,
+                metric=p.metric, operator=p.operator, scope=p.scope, filters=filters, magnitude=p.magnitude, minimum_share=p.minimum_share)
+    if p.exclude:
+        plan = plan.replace(filters=[omission_filter(dataset, plan, p.exclude)])
+    return validate_plan(plan, dataset)
+
+
+def _explain(exc: Exception) -> str:
+    if isinstance(exc, ValidationError):
+        first = exc.errors(include_input=False, include_url=False)[0]
+        return f"{'.'.join(map(str, first['loc']))}: {first['msg']}"
+    return str(exc)
+
+
+@dataclass(frozen=True)
+class Resolution:
+    """What interpretation settled on: one plan, or a question with plans to pick from."""
+
+    plan: Plan | None
+    issues: list[Issue]
+    options: list[Plan]
+    bindings: list[dict]
+
+
+def _bindings(raw: object, claim: str) -> list[dict]:
+    """Keep only phrases that are literally in the claim."""
+    out = []
+    for item in raw[:20] if isinstance(raw, list) else []:
+        if isinstance(item, dict) and isinstance(item.get("text"), str) and isinstance(item.get("field"), str) and item["text"].strip():
+            at = claim.lower().find(item["text"].lower())
+            if at >= 0 and len(item["field"]) <= 40:
+                out.append({"field": item["field"], "start": at, "end": at + len(item["text"]), "text": claim[at : at + len(item["text"])]})
+    return out
+
+
+def check_interpretation(raw: dict, claim: str, dataset: Dataset, reading: Reading) -> Resolution:
+    local = interpret(reading, dataset)
+    if raw.get("kind") == "plan":
+        try:
+            plan = _build_plan(raw.get("plan"), dataset)
+        except (ValueError, RowproofError) as exc:
+            raise Rejected([_explain(exc)]) from exc
+        found = conflicts(reading, plan, dataset)
+        missing = [] if found else [i for i in local.issues if i not in found]
+        if not found and not missing:
+            return Resolution(plan, [], [], _bindings(raw.get("bindings"), claim))
+        if local.issues:
+            # The words themselves are unclear. The model's reading becomes an option, never the answer.
+            drift = [i for i in conflicts(reading, plan, dataset) if i not in reading.issues]
+            options = ([] if drift else [plan]) + [p for p in local.options if p != plan or drift]
+            return Resolution(None, local.issues, options, [])
+        raise Rejected([i.message for i in found])
+    if raw.get("kind") == "clarify":
+        options = []
+        for item in raw.get("candidates") or [] if isinstance(raw.get("candidates") or [], list) else []:
+            try:
+                options.append(_build_plan(item, dataset))
+            except (ValueError, RowproofError):
+                continue
+        options = [p for p in options if not [i for i in conflicts(reading, p, dataset) if i not in reading.issues]]
+        options += [p for p in ([local.plan] if local.plan else local.options) if p not in options]
+        issues = local.issues or [Issue("needs_confirmation", "Confirm the comparison you mean.")]
+        return Resolution(None, issues, options[:6], [])
+    raise Rejected(["kind must be plan or clarify"])
+
+
+def check_challenge(raw: dict, dataset: Dataset, base: Plan, revision: int, reading: Reading, local: ChallengeReading) -> ChallengeReading:
+    if raw.get("kind") == "clarify":
+        issues = local.issues or [Issue("needs_confirmation", "Confirm the change you mean.")]
+        return ChallengeReading(None, issues, local.options or ([local.change] if local.change else []))
+    if raw.get("kind") != "challenge" or set(raw) - {"kind", "base_revision", "change"}:
+        raise Rejected(["kind must be challenge or clarify, with no extra fields"])
+    if raw.get("base_revision") != revision:
+        raise Rejected([f"base_revision must be {revision}"])
+    try:
+        change = Change.model_validate(raw.get("change"))
+        if change.drop_magnitude:
+            raise ValueError("a stated size can only be dropped by the reader")
+        after = apply_change(dataset, base, change)
+    except (ValueError, RowproofError) as exc:
+        if isinstance(exc, RowproofError) and exc.code == "magnitude_would_be_dropped" and local.issues:
+            return local
+        raise Rejected([_explain(exc)]) from exc
+    if local.issues:
+        extra = [] if any(apply_change(dataset, base, o) == after for o in local.options) else [change]
+        # An invented population or measure cannot be expressed as a change, so offering it is safe.
+        return ChallengeReading(None, local.issues, [*extra, *local.options][:6])
+    problems = challenge_conflicts(local, reading, change, dataset, base)
+    if problems:
+        raise Rejected([i.message for i in problems])
+    return ChallengeReading(change, [], [])
+
+
+def check_repair(raw: dict, candidates: list[dict]) -> str:
+    """Return the chosen id, if every binding the model echoed matches that candidate."""
+    if raw.get("kind") != "repair" or set(raw) - {"kind", "candidate_id", "template_ids", "changed_fields", "scope_change", "slots"}:
+        raise Rejected(["kind must be repair, with no extra fields"])
+    chosen = next((c for c in candidates if c["id"] == raw.get("candidate_id")), None)
+    if chosen is None:
+        raise Rejected(["candidate_id is not in the list"])
+    expected = {
+        "template_ids": [c["template_id"] for c in chosen["clauses"]],
+        "changed_fields": sorted({f["field"] for f in chosen["changed_fields"]}),
+        "scope_change": chosen["scope_change"],
+    }
+    given = {**raw, "changed_fields": sorted(x for x in raw.get("changed_fields") or [] if isinstance(x, str))}
+    wrong = [k for k, v in expected.items() if given.get(k) != v]
+    slots = raw.get("slots")
+    known = [set(c["fact_ids"]) for c in chosen["clauses"]]
+    ok = isinstance(slots, list) and len(slots) == len(known) and all(
+        isinstance(s, dict) and s.get("clause") == i and isinstance(s.get("fact_ids"), list) and s["fact_ids"]
+        and all(isinstance(f, str) and f in known[i] for f in s["fact_ids"]) for i, s in enumerate(slots))
+    if not ok:
+        wrong.append("slots")
+    if wrong:
+        raise Rejected([f"{', '.join(wrong)} did not match the chosen candidate"])
+    return chosen["id"]
