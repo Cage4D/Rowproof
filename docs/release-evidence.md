@@ -1,8 +1,8 @@
 # Release evidence
 
-Overall: **PARTIAL.** The backend works and is tested. No gate is complete, because there is no web client here, no one outside the team has tested it, and no live comparison has been run.
+Overall: **PARTIAL.** The backend works and is tested. Only the speed gate is complete, because there is no web client here, no one outside the team has tested it, and the live comparison covers only 20 of 100 cases.
 
-- Tested revision: `32182e7`, from a fresh clone, 19 December 2026, Linux under WSL2, Python 3.14.4.
+- Tested revision: `32182e7`, from a fresh clone. Live runs used `2a1603a`, which differs only in this file. Both 19 December 2026, Linux under WSL2, Python 3.14.4.
 - Baseline before this round: `9440d3b`, 311 tests passing.
 - This is a **self-review** by the AI coding assistant that wrote the code. It is not independent feedback.
 
@@ -16,7 +16,9 @@ Overall: **PARTIAL.** The backend works and is tested. No gate is complete, beca
 | `make eval` | 96 of 100 fully right on cases already seen. First unseen run was 33 |
 | `make bench` | Last check 92 ms after submitting, median of 100. Measured at `5c135cb` |
 | `make build` | **Could not run.** Docker is not available on this machine |
-| `make smoke-live` | **Not run at this revision.** It spends credit. It last passed around `a45ca50`, with all three model steps validated |
+| `make smoke-live` | Passed at `2a1603a`. All three model steps validated on the first try |
+| Live evaluation, 20 cases | Rowproof 18 fully right, structured prompt 15, direct question 13 |
+| Live speed test, 3 pairs | Eight claims in 2.99 s four at a time, 9.47 s one at a time |
 | Client lint, build and browser tests | **Could not run.** There is no client |
 
 ## Gates
@@ -27,13 +29,13 @@ Overall: **PARTIAL.** The backend works and is tested. No gate is complete, beca
 |---|---|---|---|---|---|---|
 | A. One full investigation | Backend, client teammate | PASS | BLOCKED | [test_api.py](../tests/integration/test_api.py), [test_replay.py](../tests/integration/test_replay.py), [test_server.py](../tests/e2e/test_server.py) | No screen to use it on | Build the client against [api.md](api.md) |
 | B. Works on new tables | Same | PASS | BLOCKED | [test_tipping.py](../tests/unit/test_tipping.py), [test_snapshots.py](../tests/unit/test_snapshots.py), [test_rate_names.py](../tests/unit/test_rate_names.py) | The fixed rules know limited English | Client, then tables from real users |
-| C. Nexus useful and inspectable | Backend, team | UNTESTED live | UNTESTED | [test_nexus.py](../tests/providers/test_nexus.py) covers failures with stubs | Column suggestions have never met a real model. No Nexus development task is recorded | Approve a live run. The team records its own Nexus work |
+| C. Nexus useful and inspectable | Backend, team | PASS | BLOCKED | Smoke test above, [live-20.json](../evaluation/results/live-20.json), failures with stubs in [test_nexus.py](../tests/providers/test_nexus.py) | Four of 22 replies hit the 650-token limit. Column suggestions have never met a real model. No Nexus development task is recorded | Raise the limit and measure again. The team records its own Nexus work |
 | D. Try to break it | Same | PASS, except Docker | BLOCKED | Checks above, defects below | Docker image and HTTPS deployment never tested | Run `make build` on a machine with Docker |
-| E. User value | Team | Kit and 100 cases ready | BLOCKED | [study](study/README.md), [evaluation](../evaluation/README.md) | No participants. No baseline results | Recruit 10 to 15 people. Approve a live budget |
+| E. User value | Team | Live comparison on 20 cases | BLOCKED | [study](study/README.md), [evaluation](../evaluation/README.md) | No participants. 80 cases not run live | Recruit 10 to 15 people |
 | F. Claim Stress Test | Backend, client teammate | PASS | BLOCKED | [test_stress.py](../tests/unit/test_stress.py) | Nothing visual exists | Draw `result.stress_test` |
 | G. Tipping point | Same | PASS | BLOCKED | [test_tipping.py](../tests/unit/test_tipping.py): 60 random paths match a hand calculation and the verifier | No controls yet | Weight and path controls, with a jump to the exact tie |
 | H. Imports and real data | Same | PASS | BLOCKED | [test_imports.py](../tests/unit/test_imports.py), [test_imports_api.py](../tests/integration/test_imports_api.py), [carriers](../data/carriers/LICENSE.md) | Tested on files we made, not on strangers' files | Import screen. Try real spreadsheets |
-| I. Speed | Backend | Simulated only | UNTESTED | [benchmarks.md](benchmarks.md) | Says nothing about Nexus | Approve 48 to 96 calls |
+| I. Speed | Backend | PASS | PASS | [benchmarks.md](benchmarks.md), [concurrency-live.json](../evaluation/results/concurrency-live.json) | Three pairs. Cost unknown. Helps batches, not one person with one claim | More pairs if credit allows |
 | J. Rehearse | Presenter | Script ready | BLOCKED | [demo.md](demo.md) | No rehearsal | Two timed rehearsals by the presenter |
 
 ## Compared with other entries
@@ -43,11 +45,11 @@ These are the proofs this project set itself. None was tested against the other 
 | Reference | What we can show today | Status | Weakness | Retest |
 |---|---|---|---|---|
 | Owly | Every figure opens its counts and rows | BLOCKED | No unfamiliar user has tried it | Run the [study](study/README.md) |
-| Photo Finish | Benchmark with matched pairs and alternating order | UNTESTED | Delays are simulated. Cost unknown | `benchmark_concurrency.py --live` |
+| Photo Finish | A batch of eight finished 3.4 times sooner with the same answers, 9% more tokens | BLOCKED | The reply carries no price, so cost is unknown | Read cost from the Fireworks usage page |
 | Ramah | One request turns the gap from −2.38 to +6.58 points | BLOCKED | No screen to record | Time it in a fresh browser |
 | DropAudit | Real October 2026 comparison rebuilt from 623,037 flights, counted two ways, with the count wording and the fairer rate wording | PASS | One month and eight airports. The result is stable, so it shows no reversal | `scripts/extract_carriers.py` |
 | ProofSheet | Messy XLSX with every figure traced to its cells, then a mix effect | PASS | Files were made by us | Use a file we have not seen |
-| Blitz | Frozen cases, commands, raw results and misses published | UNTESTED | No baseline arm has run, so we cannot say where it wins | `evaluation/run.py --live` |
+| Blitz | Frozen cases, commands, raw results and misses published | PASS | Only 20 cases live. Both baselines win one case | `evaluation/run.py --live` |
 | Rosetta | Every permitted mix bounded, tie threshold derived twice, verified offline | PASS | One path at a time | `tests/unit/test_tipping.py` |
 | Kiln | Nothing yet | BLOCKED | No client | Captures and the ten-second check |
 
@@ -78,7 +80,7 @@ Every row is owned by the backend builder, except Ramah and Kiln (client) and Ow
 
 1. Build or connect the web client. It decides 65% of the score.
 2. Recruit testers and run the kit.
-3. Approve credit for the live smoke test, evaluation and speed test.
+3. Look up the cost of the live runs of 19 December on the Fireworks usage page.
 4. Have someone outside the project review the 15 wording labels in the evaluation.
 5. Give each builder's Nexus Account ID, a real account of how they used it, and the two private screenshots. Never commit those.
 6. Check the AI assistance statement in the [README](../README.md) and name the coding agents used.

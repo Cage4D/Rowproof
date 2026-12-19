@@ -1,0 +1,57 @@
+{
+  "timings": "live Nexus Auto calls",
+  "date": "2026-12-19T20:22:12Z",
+  "python": "3.14.4",
+  "pairs": 3,
+  "claims_per_batch": 8,
+  "workers": 4,
+  "order": "alternates between pairs",
+  "cache": "calculation cache on in both arms. Replies are never cached",
+  "arms": {
+    "sequential": {
+      "batch_seconds_median": 9.47,
+      "batch_seconds_all": [
+        10.267,
+        9.471,
+        9.115
+      ],
+      "one_claim_median": 1.15,
+      "one_claim_p95": 1.56,
+      "right": "24/24",
+      "not_live": 0,
+      "calls": 24,
+      "failed_calls": 0,
+      "tokens": 24327,
+      "cost": "not measured. The provider reply carries no price",
+      "models": [
+        "deepseek-v4p1-flash-1214-ultrafast",
+        "glm-5p3"
+      ]
+    },
+    "concurrent": {
+      "batch_seconds_median": 2.99,
+      "batch_seconds_all": [
+        2.987,
+        2.431,
+        3.2
+      ],
+      "one_claim_median": 1.18,
+      "one_claim_p95": 1.66,
+      "right": "24/24",
+      "not_live": 0,
+      "calls": 24,
+      "failed_calls": 0,
+      "tokens": 26468,
+      "cost": "not measured. The provider reply carries no price",
+      "models": [
+        "deepseek-v4p1-flash-1214-ultrafast"
+      ]
+    }
+  },
+  "speedup_by_pair": [
+    3.44,
+    3.9,
+    2.85
+  ],
+  "speedup_median": 3.44
+}

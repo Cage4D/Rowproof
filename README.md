@@ -83,7 +83,9 @@ The October 2026 airports were picked by a rule committed before the file was op
 
 - **100 frozen cases, no model:** 33 fully right on the first, unseen run. 96 after fixes, on the same cases, so not a blind score. No false reassurance in either. [Details and misses](evaluation/README.md).
 - **Local speed:** all checks done 92 ms after submitting, median of 100. [Details](docs/benchmarks.md).
-- **Not measured:** Nexus against a baseline, live speed, cost, or whether it helps real people. The [tester kit](docs/study/README.md) is ready and no one has taken part.
+- **20 of those cases with live Nexus:** 18 fully right, against 13 for asking Nexus directly and 15 with a structured prompt. Small sample, and our own cases. [Caveats](evaluation/README.md#with-nexus-20-cases).
+- **Eight claims at once with live Nexus:** 3.0 s four at a time, 9.5 s one at a time, same answers. One claim on its own is no faster. [Details](docs/benchmarks.md).
+- **Not measured:** cost, or whether it helps real people. The [tester kit](docs/study/README.md) is ready and no one has taken part.
 
 ## Test it
 

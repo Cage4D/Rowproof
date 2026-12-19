@@ -32,7 +32,33 @@ The four misses that remain, kept as misses:
 
 The cases also missed a serious fault, found by hand afterwards: on a table of late deliveries, "on-time delivery rate" was answered as the late rate. It was introduced by the first version of the fix and is now [tested](../tests/unit/test_rate_names.py).
 
-**Nexus has not been measured.** The two baselines and the live arm exist but have not been run, because they cost credit. To run 20 cases on all three, 60 calls or up to 120 with retries:
+### With Nexus, 20 cases
+
+Live run on 19 December 2026 at commit 2a1603a: the first two cases of each category, the same 20 for every arm. One retry each. The other 80 have not been run live.
+
+| | Ask Nexus directly | Nexus with a structured prompt | Rowproof with Nexus |
+|---|---:|---:|---:|
+| Right verdict | 15 of 20 | 17 of 20 | 19 of 20 |
+| Fully right | 13 of 20 | 15 of 20 | 18 of 20 |
+| False reassurances among misleading cases | 1 of 6 | 0 of 6 | 0 of 6 |
+| Right to abstain | 4 of 8 | 5 of 8 | 7 of 8 |
+| Median time | 1.77 s | 1.97 s | 1.60 s |
+| 95th percentile | 3.16 s | 2.93 s | 3.09 s |
+| Calls | 21 | 21 | 22 |
+| Tokens | 15,979 | 21,117 | 22,824 |
+
+Cost is unknown, because the replies carry no price. Nexus Auto chose `deepseek-v4p1-flash-1214-ultrafast` or `glm-5p3` for every call.
+
+Read this with care:
+
+- Twenty cases is a small sample, and we wrote both the cases and the key. Rowproof's reader had already been fixed against these cases. The baselines had no such help.
+- **Both baselines beat Rowproof on `partial_contradiction-02`.** All three got `ambiguous-01` wrong.
+- Two misses for each baseline, `mix_sensitive-01` and `-02`, had the right verdict and an extra "mixed" warning that the key does not want on that kind of claim.
+- Rowproof used the most tokens. Five of its 22 replies were rejected, four of them at the 650-token limit. In `mix_sensitive-01` both tries failed and the fixed rules answered instead, so that case is not a Nexus success.
+- Two of Rowproof's cases were invalid tables, which it refused in under 20 ms without calling a model. That lowers its median time.
+- The baselines computed every gap correctly to 0.05 points. Their errors were in judgement: invalid tables, ambiguous wording and one claim of the wrong size.
+
+Raw replies and timings: [live-20.json](results/live-20.json). To repeat it, which costs credit:
 
 ```bash
 uv run --env-file .env python evaluation/run.py --live --limit 20 --confirm-spend

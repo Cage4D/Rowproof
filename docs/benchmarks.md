@@ -16,21 +16,23 @@ Earlier on the same day these were slower (submit to last check took 216.3 ms). 
 
 One investigation is a chain: read the claim, calculate, read an objection to that result. Nothing in it can run in parallel, so one person checking one claim gains nothing. A batch of unrelated claims can.
 
-`scripts/benchmark_concurrency.py` runs eight claims one at a time and then four at a time, in six pairs with alternating order. **The model delays are simulated**, at 0.6 to 2.4 seconds each, so this shows that the app does not get in the way. It says nothing about how fast Nexus is.
+`scripts/benchmark_concurrency.py` runs eight claims one at a time and then four at a time, alternating the order between pairs. This is the live run of 19 December 2026, three pairs and 48 calls to Nexus Auto, at commit 2a1603a:
 
 | | One at a time | Four at a time |
 |---|---:|---:|
-| Batch of eight, median | 12.73 s | 3.91 s |
-| One claim, median | 1.51 s | 1.52 s |
-| One claim, 95th percentile | 2.36 s | 2.36 s |
-| Right answers | 48 of 48 | 48 of 48 |
+| Batch of eight, median | 9.47 s | 2.99 s |
+| One claim, median | 1.15 s | 1.18 s |
+| One claim, 95th percentile | 1.56 s | 1.66 s |
+| Right answers | 24 of 24 | 24 of 24 |
+| Failed calls | 0 | 0 |
+| Tokens | 24,327 | 26,468 |
 
-Raw results: [concurrency-simulated.json](../evaluation/results/concurrency-simulated.json). To measure real calls, which costs credit:
+The batch finished 3.4 times sooner (2.9 to 3.9 across pairs). Each claim took about as long as before. Tokens were 9% higher, which may be chance: the replies vary, and in this run Auto used only one model for the concurrent half and two for the other. Cost is unknown, because replies carry no price. Three pairs is a small sample, and there was no warm-up.
+
+A run with simulated delays gave a similar speedup of 3.0 and is kept in [concurrency-simulated.json](../evaluation/results/concurrency-simulated.json). Live results: [concurrency-live.json](../evaluation/results/concurrency-live.json). To repeat it, which costs credit:
 
 ```bash
 uv run --env-file .env python scripts/benchmark_concurrency.py --live --pairs 3 --confirm-spend
 ```
 
-That makes 48 calls, or up to 96 with retries.
-
-Not measured yet: live model latency, cold start, page load and anything on a deployed build.
+Not measured yet: cold start, page load and anything on a deployed build.
