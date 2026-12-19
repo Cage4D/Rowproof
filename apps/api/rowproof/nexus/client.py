@@ -20,7 +20,8 @@ from .validation import Rejected, parse_json
 log = logging.getLogger(__name__)
 T = TypeVar("T")
 
-MAX_TOKENS = {"interpret": 650, "challenge": 600, "repair": 700, "mapping": 600}
+# Some routed models think before they answer, and that counts. A cut-off reply is paid for and thrown away.
+MAX_TOKENS = {"interpret": 1500, "challenge": 1500, "repair": 1500, "mapping": 1500}
 SEQUENCE_ACTIONS = 3
 SEQUENCE_SECONDS = 20.0
 MAX_REPLY_BYTES = 256 * 1024

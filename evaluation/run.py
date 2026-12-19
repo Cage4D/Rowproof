@@ -27,6 +27,7 @@ from pathlib import Path
 import httpx
 from rowproof.config import Settings
 from rowproof.main import create_app
+from rowproof.nexus.client import MAX_TOKENS as ROWPROOF_TOKENS
 from starlette.testclient import TestClient
 
 HERE = Path(__file__).resolve().parent
@@ -161,16 +162,18 @@ def main() -> int:
     args.add_argument("--estimate", action="store_true")
     args.add_argument("--confirm-spend", action="store_true")
     args.add_argument("--limit", type=int)
+    args.add_argument("--arm", choices=LIVE_ARMS, action="append", help="live arms to run. All three by default")
     args.add_argument("--out", type=Path)
     opt = args.parse_args()
     raw = (HERE / "cases.jsonl").read_bytes()
     sealed = json.loads((HERE / "MANIFEST.json").read_text())["sha256"]
     if hashlib.sha256(raw).hexdigest() != sealed:
         raise SystemExit("cases.jsonl does not match its manifest")
+    live_arms = tuple(opt.arm or LIVE_ARMS)
     cases = pick([json.loads(x) for x in raw.decode().splitlines()], opt.limit)
     if opt.live:
-        print(f"{len(cases)} cases x {len(LIVE_ARMS)} arms: {len(cases) * 3} model calls if nothing is retried, at most {len(cases) * 6}. "
-              f"Reply limits: {MAX_TOKENS} tokens (direct, structured), 650 (Rowproof).")
+        print(f"{len(cases)} cases x {len(live_arms)} arm(s): {len(cases) * len(live_arms)} model calls if nothing is retried, at most {len(cases) * len(live_arms) * 2}. "
+              f"Reply limits: {MAX_TOKENS} tokens (direct, structured), {ROWPROOF_TOKENS['interpret']} (Rowproof).")
         if opt.estimate:
             return 0
         if not opt.confirm_spend:
@@ -178,7 +181,7 @@ def main() -> int:
     base = Settings.from_env() if opt.live else Settings()
     if opt.live and not base.live_available:
         raise SystemExit("Set FIREWORKS_API_KEY first. Nothing was called.")
-    results: dict[str, list[dict]] = {a: [] for a in (LIVE_ARMS if opt.live else ("rowproof_offline",))}
+    results: dict[str, list[dict]] = {a: [] for a in (live_arms if opt.live else ("rowproof_offline",))}
 
     def keep(arm: str, case: dict, got: dict, started: float) -> None:
         results[arm].append({"id": case["id"], "category": case["category"], "expected": case["expected"], "got": got,
