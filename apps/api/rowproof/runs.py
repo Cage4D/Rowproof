@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 from functools import partial
 from typing import Any
 
-from . import present
+from . import imports, present
 from .canonical import digest
 from .config import Settings
 from .engine import ENGINE_VERSION, corrections
@@ -29,7 +29,7 @@ from .language import ChallengeReading, Issue, interpret, option_label, read, re
 from .limits import SlidingWindow
 from .nexus import prompts
 from .nexus.client import Allowance, Degraded, NexusClient
-from .nexus.validation import Resolution, check_challenge, check_interpretation, check_repair
+from .nexus.validation import Resolution, check_challenge, check_columns, check_interpretation, check_repair
 from .registry import (
     Catalog,
     Dataset,
@@ -41,11 +41,13 @@ from .registry import (
     validate_plan,
 )
 from .schemas import OBSERVED, Change, Plan, ScenarioSpec
-from .snapshots import SnapshotMetadata, TableError, custom_dataset
+from .snapshots import SnapshotMetadata, TableError, custom_dataset, dataset_from_rows
 from .storage import ACTIVE, DONE, OPEN, TERMINAL, Store, dumps
 
 log = logging.getLogger(__name__)
 CACHE_SIZE = 64
+IMPORT_SECONDS = 15 * 60
+MAX_IMPORTS, MAX_IMPORTS_EACH = 40, 3
 
 
 @dataclass(frozen=True)
@@ -61,11 +63,23 @@ class _Live:
     claim: str | None = None
     bindings: list[dict] = field(default_factory=list)
     issues: list[dict] = field(default_factory=list)  # messages may quote the claim
+    replayed: dict[str, str] = field(default_factory=dict)  # scenario id to what the last replay found
     partial: Analysis | None = None  # a result with a failed check belongs to this run alone
+
+
+@dataclass
+class _Import:
+    book: imports.Workbook
+    session: str
+    expires: float
 
 
 def new_id(prefix: str) -> str:
     return f"{prefix}_{secrets.token_urlsafe(18)}"
+
+
+def _scenario_id(spec: ScenarioSpec) -> str:
+    return "scn_" + digest(spec.model_dump(mode="json"))[:20]
 
 
 def session_hash(token: str) -> str:
@@ -82,6 +96,7 @@ class Coordinator:
         self._allowances: dict[str, Allowance] = {}
         self._cache: OrderedDict[str, Analysis] = OrderedDict()
         self._custom: dict[str, Dataset] = {}
+        self._imports: dict[str, _Import] = {}
         self._live_session = SlidingWindow(settings.live_runs_per_minute)
         self._live_repairs = SlidingWindow(settings.live_runs_per_minute)
         self._live_ip = SlidingWindow(settings.live_runs_per_minute_ip)
@@ -195,12 +210,16 @@ class Coordinator:
 
     def create_snapshot(self, session: Session, table: str, metadata: SnapshotMetadata, *, validate_only: bool) -> dict:
         self.throttle(session)
+        return self._store_snapshot(session, lambda: custom_dataset(table, metadata), validate_only)
+
+    def _store_snapshot(self, session: Session, make: Callable[[], Dataset], validate_only: bool) -> dict:
         try:
-            dataset = custom_dataset(table, metadata)
+            dataset = make()
         except TableError as exc:
             count = len(exc.problems)
             raise RowproofError(422, "invalid_table", f"The table has {count} problem{'s' if count != 1 else ''} to fix.", details=exc.problems) from exc
         out = {"snapshot_id": None, "expires_at": None, "dataset": present.dataset_summary(dataset), "line_map": dataset.line_map,
+               "imported": dataset.manifest.imported,
                "preview": [{"row_id": r.row_id, "group": r.group, "stratum": r.stratum, **r.counts} for r in dataset.rows],
                "disclosure": "The server receives this table and deletes it within 24 hours, or when you delete it. "
                              "Use public, non-sensitive counts only. Nothing is sent to a model unless you opt in."}
@@ -214,6 +233,77 @@ class Coordinator:
         self._custom = {k: v for k, v in self._custom.items() if self.store.snapshot(k)}
         self._custom[row["id"]] = dataset
         return {**out, "snapshot_id": row["id"], "expires_at": row["expires_at"]}
+
+    # -- files --------------------------------------------------------------------------------
+
+    async def open_import(self, session: Session, data: bytes) -> dict:
+        """Read a file into memory. Nothing from it is stored until the person confirms four columns."""
+        self.throttle(session)
+        book = await self._work(imports.read_file, data)
+        self._drop_old_imports()
+        mine = [k for k, v in self._imports.items() if v.session == session.hash]
+        for key in mine[: max(0, len(mine) - MAX_IMPORTS_EACH + 1)]:
+            del self._imports[key]
+        if len(self._imports) >= MAX_IMPORTS:
+            raise RowproofError(429, "busy", "Too many files are open right now. Try again in a few minutes.", retryable=True, retry_after=60)
+        import_id = new_id("imp")
+        self._imports[import_id] = _Import(book, session.hash, time.time() + IMPORT_SECONDS)
+        return {"import_id": import_id, "expires_at": self._imports[import_id].expires, "format": book.format, "file_sha256": book.sha256,
+                "sheets": [{"name": s.name, "hidden": s.hidden, "row_count": len(s.rows), "column_count": s.width} for s in book.sheets],
+                "view": imports.describe(book, book.sheet(None), None),
+                "disclosure": "The file stays in server memory for 15 minutes and is then dropped. Only the four columns you confirm are saved, "
+                              "for up to 24 hours. Nothing is sent to a model unless you ask for a suggestion, and then only the headings."}
+
+    def _drop_old_imports(self) -> None:
+        now = time.time()
+        self._imports = {k: v for k, v in self._imports.items() if v.expires > now}
+
+    def _import(self, session: Session, import_id: str) -> imports.Workbook:
+        self._drop_old_imports()
+        found = self._imports.get(import_id)
+        if found is None or found.session != session.hash:
+            raise RowproofError(404, "not_found", "That file is no longer open. Choose it again.")
+        return found.book
+
+    def close_import(self, session: Session, import_id: str) -> None:
+        self._import(session, import_id)
+        del self._imports[import_id]
+
+    def view_import(self, session: Session, import_id: str, sheet: str | None, header_row: int | None) -> dict:
+        self.throttle(session)
+        book = self._import(session, import_id)
+        return imports.describe(book, book.sheet(sheet), header_row)
+
+    async def suggest_columns(self, session: Session, import_id: str, sheet: str | None, header_row: int) -> dict:
+        """Ask Nexus about unfamiliar headings. It can only suggest. The person still confirms every column."""
+        self.throttle(session)
+        book = self._import(session, import_id)
+        cols = imports.columns(book.sheet(sheet), header_row)
+        sent, traces = imports.headings(cols), []
+        found: dict[str, str | None] = dict.fromkeys(imports.ROLES)
+        status, reason = "validated", None
+        try:
+            if self.nexus.available:
+                self._limit_repairs(session)
+            found = await self.nexus.ask("mapping", prompts.MAPPING, prompts.mapping_payload(sent),
+                                         lambda raw: check_columns(raw, {h["column"] for h in sent}, imports.numeric(cols)), Allowance(), traces.append)
+        except Degraded as exc:
+            status, reason = "degraded", exc.reason
+        return {"status": status, "reason": reason, "columns": found, "sent": sent, "trace": traces[-1] if traces else None}
+
+    def confirm_import(self, session: Session, import_id: str, *, sheet: str | None, header_row: int, columns: dict[str, str], skip_rows: list[int],
+                       metadata: SnapshotMetadata, validate_only: bool) -> dict:
+        self.throttle(session)
+        book = self._import(session, import_id)
+
+        def make() -> Dataset:
+            rows, origin = imports.extract(book, book.sheet(sheet), header_row, columns, skip_rows)
+            return dataset_from_rows(rows, metadata, origin)
+
+        out = self._store_snapshot(session, make, validate_only)
+        if not validate_only:
+            self._imports.pop(import_id, None)
+        return out
 
     def delete_snapshot(self, session: Session, snapshot_id: str) -> None:
         self._owned_snapshot(session, snapshot_id)
@@ -502,15 +592,19 @@ class Coordinator:
             self._remember(key, an)
         return an
 
+    def _replayed(self, run_id: str, scenario_id: str) -> str:
+        live = self._live.get(run_id)
+        return live.replayed.get(scenario_id, "Not yet verified") if live else "Not yet verified"
+
     def _save_scenario(self, run_id: str, dataset: Dataset, plan: Plan, spec: ScenarioSpec, an: Analysis) -> str:
-        scenario_id = "scn_" + digest(spec.model_dump(mode="json"))[:20]
+        scenario_id = _scenario_id(spec)
         if self.store.run(run_id):
             self.store.save_scenario(run_id, scenario_id, spec.model_dump(mode="json"), [f.core() for f in an.facts], an.analysis_digest())
         return scenario_id
 
     def _scenario_spec(self, run: dict, scenario_id: str | None) -> tuple[ScenarioSpec, str]:
         if scenario_id is None:
-            scenario_id = "scn_" + digest(OBSERVED.model_dump(mode="json"))[:20]
+            scenario_id = _scenario_id(OBSERVED)
         row = self.store.scenario(run["id"], scenario_id)
         if row is None:
             raise RowproofError(404, "not_found", "No such scenario for this investigation.")
@@ -539,7 +633,7 @@ class Coordinator:
         }
         if run["state"] in DONE and plan:
             an = await self._analysis(run_id, dataset, plan, OBSERVED)
-            out["result"] = present.result(dataset, an, resolve_scenario(dataset, plan))
+            out["result"] = present.result(dataset, an, resolve_scenario(dataset, plan), self._replayed(run_id, _scenario_id(OBSERVED)))
             out["digests"] = {"analysis": an.analysis_digest(), "computation": computation_digest(dataset, plan, OBSERVED),
                               "engine_version": ENGINE_VERSION}
         return out
@@ -552,14 +646,14 @@ class Coordinator:
         self.throttle(session)
         dataset = self.dataset_for(run)
         resolved = resolve_scenario(dataset, plan, spec)
-        if spec.kind in ("pooled", "equal", "endpoint", "floor") and dataset.metric(plan).kind != "rate":
+        if spec.kind in ("pooled", "equal", "endpoint", "floor", "weights", "path") and dataset.metric(plan).kind != "rate":
             raise unsupported("Shared mixes apply to rates. This comparison is a raw count.", "counts_not_weighted")
-        if spec.kind in ("pooled", "equal") and len(strata_in_scope(dataset, plan)) < 2:
+        if spec.kind in ("pooled", "equal", "weights", "path") and len(strata_in_scope(dataset, plan)) < 2:
             raise unsupported("A shared mix needs at least two levels in scope.", "single_stratum")
         an = await self._analysis(run_id, dataset, plan, spec)
         scenario_id = self._save_scenario(run_id, dataset, plan, spec, an)
         return {"run_id": run_id, "revision": run["revision"], "scenario_id": scenario_id, "scenario": spec.model_dump(mode="json"),
-                "effective_plan": resolved.plan.canonical(), "result": present.result(dataset, an, resolved),
+                "effective_plan": resolved.plan.canonical(), "result": present.result(dataset, an, resolved, self._replayed(run_id, scenario_id)),
                 "digests": {"analysis": an.analysis_digest(), "computation": computation_digest(dataset, plan, spec), "engine_version": ENGINE_VERSION}}
 
     async def fact(self, session: Session, run_id: str, fact_id: str, scenario_id: str | None) -> dict:
@@ -634,7 +728,8 @@ class Coordinator:
         self._editable(latest)
         self.store.set_repair(run_id, run["revision"], candidate_id, "failed" if reason else "checked")
         return {"run_id": run_id, "revision": run["revision"], "candidate_id": candidate_id, "checked": reason is None, "reason": reason,
-                "text": " ".join(c.text for c in clauses) if not reason else None, "clauses": [c.dump() for c in clauses]}
+                "text": " ".join(c.text for c in clauses) if not reason else None,
+                "sourced_text": present.sourced_text(self.dataset_for(run), clauses) if not reason else None, "clauses": [c.dump() for c in clauses]}
 
     # -- evidence -----------------------------------------------------------------------------
 
@@ -658,14 +753,17 @@ class Coordinator:
         self.throttle(session)
         bundle, an, stored = await self._bundle(run, scenario_id, fresh=True)
         now = an.analysis_digest()
-        before = json.loads(self.store.scenario(run_id, scenario_id or "scn_" + digest(OBSERVED.model_dump(mode="json"))[:20])["facts_json"])  # type: ignore[index]
+        before = json.loads(self.store.scenario(run_id, scenario_id or _scenario_id(OBSERVED))["facts_json"])  # type: ignore[index]
         old, new = {f["id"]: f for f in before}, {f.id: f.core() for f in an.facts}
         diff = [{"fact_id": i, "stored": old.get(i), "recomputed": new.get(i)} for i in sorted({*old, *new}) if old.get(i) != new.get(i)]
         try:
             _, problems = await self._work(replay.verify, bundle.files)
         except (replay.Malformed, replay.Mismatch) as exc:
             problems = [str(exc)]
-        return {"matched": now == stored and not diff and not problems, "original_digest": stored, "replay_digest": now, "diff": diff,
+        matched = now == stored and not diff and not problems
+        if run_id in self._live:
+            self._live[run_id].replayed[scenario_id or _scenario_id(OBSERVED)] = "Verified" if matched else "Does not match"
+        return {"matched": matched, "original_digest": stored, "replay_digest": now, "diff": diff,
                 "independent": {"matched": not problems, "problems": problems}, "facts_checked": len(new)}
 
     async def expire_forever(self, every: float = 300.0) -> None:

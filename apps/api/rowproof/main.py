@@ -26,6 +26,7 @@ from . import responses as out
 from .config import Settings
 from .engine import ENGINE_VERSION
 from .errors import RowproofError
+from .imports import MAX_FILE
 from .nexus.client import NexusClient
 from .registry import Catalog
 from .runs import Coordinator, Session, session_hash
@@ -44,6 +45,37 @@ Mode = Literal["live", "structured"]
 class SnapshotRequest(Strict):
     table: Annotated[str, Field(max_length=MAX_BODY)]
     metadata: SnapshotMetadata
+    validate_only: bool = False
+
+
+class ImportViewRequest(Strict):
+    sheet: Annotated[str, Field(max_length=100)] | None = None
+    header_row: Annotated[int, Field(ge=1)] | None = None
+
+
+class SuggestRequest(Strict):
+    sheet: Annotated[str, Field(max_length=100)] | None = None
+    header_row: Annotated[int, Field(ge=1)]
+    send_headings_to_nexus: Annotated[Literal[True], Field(description="Consent. Headings and cell kinds are sent, never cell contents")]
+
+
+Letter = Annotated[str, Field(pattern=r"^[A-Z]{1,3}$")]
+
+
+class ColumnChoice(Strict):
+    group: Letter
+    stratum: Letter
+    events: Letter
+    total: Letter
+
+
+class ConfirmRequest(Strict):
+    sheet: Annotated[str, Field(max_length=100)] | None = None
+    header_row: Annotated[int, Field(ge=1)]
+    columns: ColumnChoice
+    skip_rows: Annotated[list[int], Field(max_length=200, description="Rows to leave out, such as a totals row. They are listed in the evidence")] = []
+    metadata: SnapshotMetadata
+    confirmed: Annotated[Literal[True], Field(description="The person has seen the preview and chosen these columns")]
     validate_only: bool = False
 
 
@@ -133,7 +165,8 @@ class Guard:
             await send(message)
 
         # Read the body here, so the limit holds whatever Content-Length says.
-        body, more = b"", scope["method"] in ("POST", "PUT", "PATCH", "DELETE")
+        limit = MAX_FILE if scope["path"] == "/api/v1/imports" else MAX_BODY
+        body, more = bytearray(), scope["method"] in ("POST", "PUT", "PATCH", "DELETE")
         buffered = more
         while more:
             message = await receive()
@@ -141,8 +174,8 @@ class Guard:
                 return
             body += message.get("body", b"")
             more = message.get("more_body", False)
-            if len(body) > MAX_BODY:
-                error = RowproofError(413, "too_large", "Requests are limited to 8 KB.")
+            if len(body) > limit:
+                error = RowproofError(413, "too_large", "Files are limited to 1 MB." if limit > MAX_BODY else "Requests are limited to 8 KB.")
                 await JSONResponse(error.envelope(), 413)(scope, receive, with_headers)
                 return
 
@@ -150,7 +183,7 @@ class Guard:
             nonlocal buffered
             if buffered:
                 buffered = False
-                return {"type": "http.request", "body": body, "more_body": False}
+                return {"type": "http.request", "body": bytes(body), "more_body": False}
             return await receive()
 
         await self.app(scope, replay_body, with_headers)
@@ -216,6 +249,37 @@ async def create_snapshot(body: SnapshotRequest, session: Writer, runs: Runs, re
     if body.validate_only:
         response.status_code = 200
     return runs.create_snapshot(session, body.table, body.metadata, validate_only=body.validate_only)
+
+
+@api.post("/imports", response_model=out.ImportOut, status_code=201, openapi_extra={"requestBody": {"required": True, "content": {
+    "application/octet-stream": {"schema": {"type": "string", "format": "binary", "description": "The CSV, TSV or XLSX file itself, up to 1 MB"}}}}})
+async def open_import(request: Request, session: Writer, runs: Runs) -> dict:
+    if request.headers.get("content-type", "").split(";")[0].strip().lower() != "application/octet-stream":
+        raise RowproofError(422, "wrong_content_type", "Send the file itself as application/octet-stream.")
+    return await runs.open_import(session, await request.body())
+
+
+@api.post("/imports/{import_id}/view", response_model=out.ImportView)
+async def view_import(import_id: str, body: ImportViewRequest, session: Writer, runs: Runs) -> dict:
+    return runs.view_import(session, import_id, body.sheet, body.header_row)
+
+
+@api.post("/imports/{import_id}/suggest", response_model=out.ColumnSuggestion)
+async def suggest_columns(import_id: str, body: SuggestRequest, session: Writer, runs: Runs) -> dict:
+    return await runs.suggest_columns(session, import_id, body.sheet, body.header_row)
+
+
+@api.post("/imports/{import_id}/snapshot", response_model=out.SnapshotOut, response_model_by_alias=True, status_code=201)
+async def confirm_import(import_id: str, body: ConfirmRequest, session: Writer, runs: Runs, response: Response) -> dict:
+    if body.validate_only:
+        response.status_code = 200
+    return runs.confirm_import(session, import_id, sheet=body.sheet, header_row=body.header_row, columns=body.columns.model_dump(),
+                               skip_rows=body.skip_rows, metadata=body.metadata, validate_only=body.validate_only)
+
+
+@api.delete("/imports/{import_id}", status_code=204)
+async def close_import(import_id: str, session: Writer, runs: Runs) -> None:
+    runs.close_import(session, import_id)
 
 
 @api.delete("/snapshots/{snapshot_id}", status_code=204)

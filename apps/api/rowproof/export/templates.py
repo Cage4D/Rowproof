@@ -47,6 +47,9 @@ def scenario_text(dataset: Dataset, spec: ScenarioSpec) -> str:
         "pooled": f"Both groups get the same pooled {noun} mix.",
         "equal": f"Every {noun} gets an equal share for both groups.",
         "floor": f"Both groups share one {noun} mix, with at least {share} for each {noun}.",
+        "weights": f"Both groups get one {noun} mix chosen by the reader.",
+        "path": f"Each group's own {noun} mix moves {percent_text(spec.position.fraction()) if spec.position else ''} of the way to "
+                f"{ {'equal': 'an equal', 'pooled': 'the pooled', 'custom': 'a chosen'}.get(spec.target or '')} shared mix.",
         "endpoint": f"Shows the {spec.endpoint} extreme of every shared mix with at least {share} for each {noun}.",
     }[spec.kind]
 
@@ -56,8 +59,16 @@ def report(dataset: Dataset, plan: Plan, spec: ScenarioSpec, resolved: Resolved,
     m, verdict = dataset.manifest, an.verdict()
     a, b = m.group.by_value(plan.group_a).label, m.group.by_value(plan.group_b).label
     out = ["# Rowproof finding", ""]
+    if m.origin == "synthetic":
+        out += ["**Synthetic data, invented to demonstrate a pattern. It describes no real organisation.**", ""]
     if m.origin == "user_supplied":
         out += ["**User-supplied data. Rowproof has not verified its source.**", ""]
+    if m.imported:
+        found, where = m.imported, ", ".join(f"{role} from column {c['letter']} ({md(c['heading']) or 'no heading'})" for role, c in m.imported["columns"].items())
+        sheet = f", sheet {md(found['sheet'])}" if found["sheet"] else ""
+        out += [f"Read from a file with SHA-256 `{found['file_sha256']}`{sheet}, header on row {found['header_row']}: {where}.",
+                f"Rows left out by the author: {', '.join(map(str, found['rows_left_out'])) or 'none'}. "
+                f"Counts rewritten without separators: {', '.join(c['cell'] for c in found['conversions']) or 'none'}.", ""]
 
     out += ["## 1. The comparison", "", f"> {md(verdict['normalized_claim'])}", "",
             f"Dataset: {md(m.title)}. Period: {md(m.source_period)}.", ""]
@@ -83,6 +94,17 @@ def report(dataset: Dataset, plan: Plan, spec: ScenarioSpec, resolved: Resolved,
         out += _table([m.stratum.noun.capitalize(), "Weight at lower extreme", "Weight at upper extreme"],
                       [[md(c.label), an.facts[f"bounds.lower.weight.{c.key}"].display, an.facts[f"bounds.upper.weight.{c.key}"].display]
                        for c in an.scope_strata])
+    if resolved.view in ("mix.custom", "path.at"):
+        out += _table([m.stratum.noun.capitalize(), f"{md(a)} weight", f"{md(b)} weight"],
+                      [[md(c.label), *(an.facts[f"mix.custom.weight.{c.key}" if resolved.view == "mix.custom" else f"path.at.{s}.weight.{c.key}"].display
+                                       for s in ("a", "b"))] for c in an.scope_strata])
+        out += [f"{md(a)} {an.facts[f'{resolved.view}.a.rate'].display}, {md(b)} {an.facts[f'{resolved.view}.b.rate'].display}, "
+                f"difference {an.facts[f'{resolved.view}.gap'].display}.", ""]
+    if an.path:
+        out += [md(an.results["path"].summary), ""]
+        if an.path["tipping"] is not None:
+            out += [f"Derivation: the gap runs in a straight line from {an.facts['observed.gap'].display} to {an.facts['path.target.gap'].display}, "
+                    f"so it is zero at t = {an.path['tipping']} = {percent_text(an.path['tipping'])}.", ""]
     original = "" if spec.kind == "observed" else " for the original selection, without the assumption above"
     out += [f"Checked wording{original}:", ""] if clauses else ["No wording has been rechecked for this revision.", ""]
     for clause in clauses:

@@ -6,6 +6,7 @@ import sys
 import time
 import uuid
 import zipfile
+from fractions import Fraction
 
 import pytest
 from app_helpers import BASE, HEADLINE, META, MIX, TABLE, code, serve
@@ -26,7 +27,7 @@ def display(run, fact):
 
 def test_datasets_and_health(api):
     body = api.get("/datasets").json()
-    assert {d["id"] for d in body["datasets"]} == {"airlines", "admissions"} and body["live_available"] is False
+    assert {d["id"] for d in body["datasets"]} == {"airlines", "admissions", "carriers", "campaign"} and body["live_available"] is False
     health = api.get("/healthz").json()
     assert health["status"] == "ok" and health["live"] == "unavailable" and "key" not in json.dumps(health).lower()
 
@@ -439,3 +440,44 @@ def test_app_boots_from_the_environment(monkeypatch, tmp_path):
     monkeypatch.setenv("STATE_DIR", str(tmp_path))
     with TestClient(create_app(), base_url=BASE) as client:
         assert client.get("/api/v1/healthz").json()["live"] == "unavailable"
+
+
+def test_replay_status_changes_only_after_a_replay(api):
+    run = api.run(claim=HEADLINE)
+    def status():
+        return api.get(f"/runs/{run['run_id']}").json()["result"]["stress_test"][-1]["status"]
+    assert status() == "Not yet verified"
+    assert api.post(f"/runs/{run['run_id']}/replay").json()["matched"] is True
+    assert status() == "Verified"
+    other = api.post(f"/runs/{run['run_id']}/scenarios", {"expected_revision": run["revision"], "scenario": {"kind": "equal"}}).json()
+    assert other["result"]["stress_test"][-1]["status"] == "Not yet verified"  # this view has not been replayed
+
+
+def test_exclude_phoenix_then_require_ten_percent_each(api):
+    run = api.run(claim=HEADLINE)
+    child = api.challenge(run, change={"omit_stratum": "PHX"})
+    assert child["state"] == "complete" and child["plan"]["filters"]
+    reply = api.post(f"/runs/{child['run_id']}/scenarios", {"expected_revision": child["revision"], "scenario": {
+        "kind": "endpoint", "endpoint": "lower", "minimum_share": {"numerator": "1", "denominator": "10"}}})
+    assert reply.status_code == 200, reply.text
+    result = reply.json()["result"]
+    for end in ("lower", "upper"):
+        keys = [w["key"] for w in result["bounds"][end]["weights"]]
+        exact = [result["facts"][f"bounds.{end}.weight.{k}"] for k in keys]
+        shares = [Fraction(int(w["numerator"]), int(w["denominator"])) for w in exact]
+        assert len(shares) == 4 and "PHX" not in keys and sum(shares) == 1 and min(shares) == Fraction(1, 10)
+
+
+def test_sourced_sentence_has_both_findings_and_the_figures(api):
+    run = api.run(claim=HEADLINE)
+    found = api.post(f"/runs/{run['run_id']}/repairs", {"expected_revision": run["revision"]}).json()
+    pick = next(c for c in found["candidates"] if c["adds_qualification"])
+    text = api.post(f"/runs/{run['run_id']}/recheck", {"expected_revision": run["revision"], "candidate_id": pick["id"]}).json()["sourced_text"]
+    assert all(x in text for x in ("10.89%", "13.27%", "each of the five airports", "Source:"))
+
+
+def test_synthetic_sample_is_labelled_wherever_it_goes(api):
+    listed = {d["id"]: d["origin"] for d in api.get("/datasets").json()["datasets"]}
+    assert listed == {"airlines": "bundled", "admissions": "bundled", "carriers": "bundled", "campaign": "synthetic"}
+    run = api.run(dataset_id="campaign", claim="Campaign A had a higher conversion rate than Campaign B overall.")
+    assert api.get(f"/runs/{run['run_id']}/facts/observed.a.rate").json()["snapshot"]["verified_source"] is False

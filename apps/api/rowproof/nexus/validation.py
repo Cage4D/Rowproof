@@ -38,6 +38,30 @@ def parse_json(text: str) -> dict:
     return value
 
 
+class _ModelMapping(Strict):
+    kind: Literal["mapping"]
+    group: str | None
+    stratum: str | None
+    events: str | None
+    total: str | None
+
+
+def check_columns(raw: dict, known: set[str], counts: set[str]) -> dict[str, str | None]:
+    """A suggested mapping can only name columns that exist, once each, with counts where counts belong."""
+    try:
+        found = _ModelMapping.model_validate(raw).model_dump(exclude={"kind"})
+    except ValidationError as exc:
+        raise Rejected([_explain(exc)]) from exc
+    chosen = [v for v in found.values() if v is not None]
+    if set(chosen) - known:
+        raise Rejected(["use only the column letters that were listed"])
+    if len(set(chosen)) != len(chosen):
+        raise Rejected(["each column can be used once"])
+    if {found["events"], found["total"]} - {None} - counts:
+        raise Rejected(["events and total must be columns of whole numbers"])
+    return found
+
+
 class _ModelPlan(Strict):
     group_a: str
     group_b: str

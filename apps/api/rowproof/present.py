@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from .engine.checks import Analysis, Resolved
+from .engine import verdicts
+from .engine.checks import Analysis, Resolved, rational
 from .engine.provenance import SCALE, Fact
 from .engine.wording import percent_text
 from .registry import Dataset
@@ -48,7 +49,7 @@ def _view(an: Analysis, resolved: Resolved) -> dict:
     shared = prefix != "observed"
     strata = []
     for c in an.scope_strata:
-        weights = [f"{prefix}.weight.{c.key}"] * 2 if shared else [f"{an.by}.{c.key}.{s}.share" for s in SIDES]
+        weights = [f"path.at.{s}.weight.{c.key}" for s in SIDES] if prefix == "path.at" else [f"{prefix}.weight.{c.key}"] * 2 if shared else [f"{an.by}.{c.key}.{s}.share" for s in SIDES]
         strata.append({"key": c.key, "label": c.label, "a_weight": cell(an, weights[0]), "b_weight": cell(an, weights[1])})
     leaf = "rate" if is_rate else "events"
     out = {"kind": prefix, "a": cell(an, f"{prefix}.a.{leaf}"), "b": cell(an, f"{prefix}.b.{leaf}"), "gap": cell(an, f"{prefix}.gap"),
@@ -82,7 +83,82 @@ def _bounds(an: Analysis) -> dict | None:
     }
 
 
-def result(dataset: Dataset, an: Analysis, resolved: Resolved) -> dict:
+def _tipping(an: Analysis) -> dict | None:
+    if an.path is None:
+        return None
+    t = an.path["tipping"]
+    return {
+        "target": an.path["target"], "status": an.path["status"], "summary": an.results["path"].summary,
+        "start_gap": cell(an, "observed.gap"), "target_gap": cell(an, "path.target.gap"), "position": cell(an, "path.position"),
+        "tipping": cell(an, "path.tipping"), "exact": rational(t) if t is not None else None, "text": percent_text(t) if t is not None else None,
+        "formula": "t = D0 / (D0 - D1), where D0 is the observed gap and D1 is the gap at the target",
+    }
+
+
+def stress_test(an: Analysis, replayed: str = "Not yet verified") -> list[dict]:
+    """Six plain questions about one claim. There is no overall score, because the answers do not add up to one."""
+    m, claim = an.manifest, verdicts.judge(an)
+    noun, checks = m.stratum, an.results
+
+    def row(key: str, question: str, status: str, detail: str, fact_ids: list[str], formula: str, assumption: str) -> dict:
+        return {"id": key, "question": question, "status": status, "detail": detail, "fact_ids": [i for i in fact_ids if i in an.facts],
+                "formula": formula, "assumption": assumption}
+
+    def outcome(check_id: str, words: dict[str, str]) -> str:
+        found = checks.get(check_id)
+        return words.get(found.outcome or "", "Unavailable") if found and found.status == "completed" else "Unavailable"
+
+    def why(check_id: str) -> str:
+        return checks[check_id].summary if check_id in checks else "This check did not run."
+
+    where = {"overall": "overall", "every_stratum": f"{noun.preposition} every {noun.noun}", "exists_shared": "for some shared mix",
+             "every_shared": "for every shared mix"}[an.plan.scope]
+    accuracy = {"supported": f"Supported {where}", "contradicted": f"Not supported {where}",
+                "descriptive_only": "Not a claim to test"}.get(claim.status, "Unavailable")
+    split = {"complete_reversal": "Reverses", "opposite_direction": "Reverses", "same_direction": "Stable", "mixed": "Mixed", "partly_tied": "Mixed"}
+    base = verdicts.direction(an.baseline_gap)
+    steady, against = f"always_{base}", f"always_{verdicts.OPPOSITE.get(base)}"
+    by_ids = [f"{an.by}.{c.key}.gap" for c in an.scope_strata]
+    return [
+        row("numerical_accuracy", "Do the numbers support the claim?", accuracy, claim.reason, list(claim.fact_ids or an.observed_ids),
+            "events / eligible for each group, then A - B", "Every record in scope counts once. Counts are pooled before dividing."),
+        row("subgroup_consistency", f"Does every {noun.noun} agree?", outcome(an.by, split), why(an.by), by_ids,
+            f"A rate - B rate in each {noun.noun}", f"Each {noun.noun} is compared on its own, whatever its size."),
+        row("equal_mix", f"What if both had the same equal {noun.noun} mix?",
+            outcome("mix_equal", {"same_direction": "Stable", "flips": "Reverses", "changes_tie": "Mixed"}), why("mix_equal"),
+            ["mix.equal.a.rate", "mix.equal.b.rate", "mix.equal.gap"], "sum of rate / number of levels, then A - B",
+            "Hypothetical. The rates inside each level stay as observed."),
+        row("mix_sensitivity", f"Could some shared {noun.noun} mix change the answer?",
+            outcome("mix_bounds", {steady: "Stable", against: "Reverses", "either_side": "Mixed", "always_tied": "Stable" if base == "tied" else "Mixed"}),
+            why("mix_bounds"), ["bounds.lower.gap", "bounds.upper.gap", "bounds.floor"],
+            "floor * sum of gaps + free weight * smallest or largest gap", f"Both groups share one mix, with at least {percent_text(an.floor)} for each level."),
+        row("data_quality", "Is the data complete?", outcome("data_quality", {"clean": "No problems found", "small_samples": "Small samples",
+                                                                              "incomplete": "Incomplete"}),
+            " ".join([why("data_quality"), *(checks["data_quality"].notices if "data_quality" in checks else [])]), [],
+            "records with both counts present and a total above zero", "Structure only. It cannot show whether the source is right."),
+        row("evidence_replay", "Can someone else rebuild this?", replayed,
+            {"Not yet verified": "Run the replay, or download the evidence and verify it offline.",
+             "Verified": "A separate verifier rebuilt every fact, bound, verdict and checked sentence from the data.",
+             "Does not match": "The separate verifier found a difference."}[replayed], [],
+            "recompute from data.csv and compare", "Shows the numbers follow from the data, not who supplied it."),
+    ]
+
+
+def sourced_text(dataset: Dataset, clauses: list) -> str:
+    """A sentence ready to paste: the checked wording, its figures and where they come from."""
+    m, first = dataset.manifest, clauses[0]
+    by_id = {f["id"]: f["display"] for f in first.facts}
+    figures = ""
+    if "observed.a.rate" in by_id or "observed.a.events" in by_id:
+        leaf = "rate" if "observed.a.rate" in by_id else "events"
+        names = [m.group.by_value(g).label for g in (first.plan.group_a, first.plan.group_b)]
+        figures = f" ({names[0]} {by_id[f'observed.a.{leaf}']}, {names[1]} {by_id[f'observed.b.{leaf}']} overall.)"
+    origin = {"bundled": m.title, "synthetic": f"{m.title}. Invented data",
+              "user_supplied": f"{'; '.join(s.label for s in m.sources)}. Supplied by the author, not verified by Rowproof"}[m.origin]
+    return f"{' '.join(c.text for c in clauses)}{figures} Source: {origin}. {m.source_period.rstrip('.')}."
+
+
+def result(dataset: Dataset, an: Analysis, resolved: Resolved, replayed: str = "Not yet verified") -> dict:
     m, plan = dataset.manifest, an.plan
     leaf = "rate" if an.metric.kind == "rate" else "events"
     signs = an.directions()
@@ -107,6 +183,8 @@ def result(dataset: Dataset, an: Analysis, resolved: Resolved) -> dict:
             "gap": cell(an, "observed.gap"), "strata": strata,
         },
         "view": _view(an, resolved),
+        "stress_test": stress_test(an, replayed),
+        "tipping_point": _tipping(an),
         "bounds": _bounds(an),
         "facts": {f.id: {**f.dump(), "approx": approx(f)} for f in an.facts},
     }
@@ -129,7 +207,8 @@ def fact_detail(dataset: Dataset, an: Analysis, fact_id: str) -> dict:
     for row in dataset.rows:
         c = m.stratum.by_value(row.stratum)
         record = {"row_id": row.row_id, m.group.column: row.group, m.stratum.column: row.stratum, **row.counts,
-                  "original_line": dataset.line_map.get(row.row_id)}
+                  "original_line": dataset.line_map.get(row.row_id),
+                  "original_cells": ", ".join(m.imported["cells"][row.row_id].values()) if m.imported else None}
         if row.row_id in fact.row_ids:
             included.append(record)
             continue

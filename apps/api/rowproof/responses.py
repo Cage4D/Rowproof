@@ -96,7 +96,8 @@ class ExampleOut(Out):
 class DatasetOut(Out):
     id: str
     version: str
-    origin: Literal["bundled", "user_supplied"]
+    origin: Annotated[Literal["bundled", "synthetic", "user_supplied"], Field(
+        description="synthetic data is invented. Label it clearly")]
     title: str
     publisher: str
     sources: list[SourceOut]
@@ -136,12 +137,95 @@ class PreviewRow(Out):
     total: int
 
 
+class ImportedColumn(Out):
+    letter: str
+    heading: str
+
+
+class Conversion(Out):
+    cell: str
+    from_: Annotated[str, Field(alias="from")]
+    to: str
+
+
+class ImportedOut(Out):
+    format: Literal["xlsx", "delimited"]
+    file_sha256: str
+    sheet: str | None
+    header_row: int
+    columns: dict[str, ImportedColumn]
+    rows_left_out: list[int]
+    conversions: list[Conversion]
+    cells: dict[str, dict[str, str]]
+
+
 class SnapshotOut(Out):
     snapshot_id: str | None
     expires_at: float | None
     dataset: DatasetOut
     line_map: Annotated[dict[str, int], Field(description="Canonical row id to the line number in the pasted text")]
+    imported: Annotated[ImportedOut | None, Field(description="Where each record sits in the imported file")]
     preview: list[PreviewRow]
+    disclosure: str
+
+
+class SheetOut(Out):
+    name: str
+    hidden: bool
+    row_count: int
+    column_count: int
+
+
+class CellOut(Out):
+    cell: str
+    text: str
+    kind: Annotated[str, Field(description="blank, text, integer, decimal, percent, date, boolean, formula or error. Formulas are shown, never run")]
+
+
+class ImportRow(Out):
+    row: int
+    cells: list[CellOut]
+
+
+class ImportColumn(Out):
+    column: str
+    heading: str
+    kinds: list[str]
+
+
+class RoleOut(Out):
+    column: Annotated[str | None, Field(description="Empty when the person has to choose")]
+    confidence: Literal["exact", "likely", "ambiguous", "missing"]
+    candidates: list[str]
+
+
+class NoteOut(Out):
+    code: str
+    message: str
+
+
+class SuggestionOut(Out):
+    roles: dict[Literal["group", "stratum", "events", "total"], RoleOut]
+    notes: list[NoteOut]
+    complete: bool
+
+
+class ImportView(Out):
+    sheet: str
+    header_row: int | None
+    row_count: int
+    preview: list[ImportRow]
+    columns: list[ImportColumn]
+    suggestion: Annotated[SuggestionOut, Field(description="A starting point. Nothing is used until it is confirmed")]
+
+
+class ImportOut(Out):
+    import_id: str
+    expires_at: float
+    format: Literal["xlsx", "delimited"]
+    file_sha256: str
+    sheets: list[SheetOut]
+    view: ImportView
     disclosure: str
 
 
@@ -303,11 +387,38 @@ class BoundsOut(Out):
     explanation: str
 
 
+class StressRow(Out):
+    """One question about the claim. Open `fact_ids` for the counts behind it."""
+
+    id: Literal["numerical_accuracy", "subgroup_consistency", "equal_mix", "mix_sensitivity", "data_quality", "evidence_replay"]
+    question: str
+    status: Annotated[str, Field(description="Show as written, such as Supported overall, Reverses, Mixed, Stable, Unavailable or Not yet verified")]
+    detail: str
+    fact_ids: list[str]
+    formula: str
+    assumption: str
+
+
+class TippingOut(Out):
+    target: Literal["equal", "pooled", "custom"]
+    status: Literal["reverses", "ties_at_target", "no_crossing", "starts_tied", "always_tied"]
+    summary: str
+    start_gap: Cell
+    target_gap: Cell
+    position: Cell
+    tipping: Cell | None
+    exact: Annotated[Rational | None, Field(description="Send this back as position to jump to the exact tie")]
+    text: str | None
+    formula: str
+
+
 class ResultOut(Out):
     verdict: VerdictOut
     checks: list[CheckOut]
     comparison: ComparisonOut
     view: ViewOut
+    stress_test: list[StressRow]
+    tipping_point: Annotated[TippingOut | None, Field(description="Only for a path scenario")]
     bounds: BoundsOut | None
     facts: dict[str, Fact]
 
@@ -360,7 +471,7 @@ class TraceDetail(Out):
 class TraceOut(Out):
     """One real provider call. Structured, cached and replayed work never appears here."""
 
-    stage: Literal["interpret", "challenge", "repair"]
+    stage: Literal["interpret", "challenge", "repair", "mapping"]
     attempt: int
     duration_ms: int
     requested: str
@@ -368,6 +479,14 @@ class TraceOut(Out):
     status: str
     usage: dict[str, int] | None
     detail: TraceDetail
+
+
+class ColumnSuggestion(Out):
+    status: Literal["validated", "degraded"]
+    reason: str | None
+    columns: dict[Literal["group", "stratum", "events", "total"], str | None]
+    sent: Annotated[list[dict[str, Any]], Field(description="Everything the model was shown")]
+    trace: TraceOut | None
 
 
 class RunAccepted(Out):
@@ -455,6 +574,7 @@ class RecheckOut(Out):
     checked: bool
     reason: str | None
     text: str | None
+    sourced_text: Annotated[str | None, Field(description="The checked sentence with its figures and source, ready to copy")]
     clauses: list[ClauseOut]
 
 
