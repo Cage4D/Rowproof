@@ -21,8 +21,8 @@ class Strict(BaseModel):
 class Rational(Strict):
     """An exact nonnegative fraction. Always serialized in lowest terms."""
 
-    numerator: Annotated[str, Field(pattern=r"^(0|[1-9][0-9]{0,17})$")]
-    denominator: Annotated[str, Field(pattern=r"^[1-9][0-9]{0,17}$")]
+    numerator: Annotated[str, Field(pattern=r"^(0|[1-9][0-9]{0,239})$")]
+    denominator: Annotated[str, Field(pattern=r"^[1-9][0-9]{0,239}$")]
 
     @model_validator(mode="before")
     @classmethod
@@ -32,8 +32,8 @@ class Rational(Strict):
             if (
                 isinstance(n, str)
                 and isinstance(d, str)
-                and re.fullmatch(r"(0|[1-9][0-9]{0,17})", n)
-                and re.fullmatch(r"[1-9][0-9]{0,17}", d)
+                and re.fullmatch(r"(0|[1-9][0-9]{0,239})", n)
+                and re.fullmatch(r"[1-9][0-9]{0,239}", d)
             ):
                 reduced = Fraction(int(n), int(d))
                 return {"numerator": str(reduced.numerator), "denominator": str(reduced.denominator)}

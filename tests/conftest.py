@@ -1,6 +1,5 @@
 import pytest
 from helpers import DATA
-
 from rowproof.registry import Catalog
 
 

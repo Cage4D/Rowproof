@@ -4,7 +4,6 @@ import shutil
 import pytest
 from helpers import DATA, airline_plan
 from pydantic import ValidationError
-
 from rowproof.errors import RowproofError
 from rowproof.registry import Catalog, apply_change, validate_plan
 from rowproof.schemas import Change, Filter, Plan, Rational
