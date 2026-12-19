@@ -49,6 +49,18 @@ def group_label(m: Manifest, value: str) -> str:
     return m.group.by_value(value).label
 
 
+def _article(phrase: str) -> str:
+    number = phrase.split(".")[0].split("%")[0].split(" ")[0]
+    vowel = phrase[:1] in "aeiou" or number in ("11", "18") or number.startswith("8")
+    return f"{'an' if vowel else 'a'} {phrase}"
+
+
+def _rounding(places: int) -> str:
+    if places == 0:
+        return "rounded to the nearest whole number"
+    return f"rounded to {number_word(places)} decimal place{'s' if places > 1 else ''}"
+
+
 def assertion_text(m: Manifest, plan: Plan) -> str:
     """The normalized claim, without a closing full stop."""
     metric = m.metrics[plan.metric]
@@ -70,9 +82,9 @@ def assertion_text(m: Manifest, plan: Plan) -> str:
         return f"{a} had a {word} {metric.label} than {b} {where}{suffix}"
     g = plan.magnitude
     lead = {"rounded": "", "exact": "exactly ", "at_least": "at least ", "at_most": "at most "}[g.comparator]
-    note = f", rounded to {g.decimals} decimal places" if g.comparator == "rounded" else ""
+    note = f", {_rounding(g.decimals)}" if g.comparator == "rounded" else ""
     if g.kind == "relative_percent":
-        body = f"{a} had a delta {metric.label} than {b}".replace("delta", f"{lead}{g.value}% {word}", 1)
+        body = f"{a} had {_article(f'{lead}{g.value}% {word}')} {metric.label} than {b}"
     else:
         body = f"{a} had a {metric.label} {lead}{g.value} percentage points {word} than {b}"
     return f"{body} {where}{suffix}{note}"

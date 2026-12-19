@@ -103,10 +103,11 @@ class Analysis:
         self.results[check_id] = result
         return result
 
-    def run(self) -> Analysis:
+    def run(self, only: tuple[str, ...] | None = None) -> Analysis:
         try:
-            for index in range(len(self.steps)):
-                self.run_step(index)
+            for index, (check_id, _, _) in enumerate(self.steps):
+                if only is None or check_id in only:
+                    self.run_step(index)
         finally:
             self.queries.close()
         return self
@@ -506,3 +507,9 @@ def computation_digest(dataset: Dataset, plan: Plan, spec: ScenarioSpec) -> str:
 def analyze(dataset: Dataset, plan: Plan, spec: ScenarioSpec = OBSERVED) -> Analysis:
     resolved = resolve_scenario(dataset, plan, spec)
     return Analysis(dataset, resolved.plan, resolved.floor).run()
+
+
+def evaluate_assertion(dataset: Dataset, plan: Plan) -> Analysis:
+    """Recompute one assertion from source, running only the checks its truth depends on."""
+    needed = ("baseline", f"by_{dataset.manifest.stratum.column}")
+    return Analysis(dataset, plan).run(needed + (("mix_bounds",) if plan.scope in SHARED_SCOPES else ()))

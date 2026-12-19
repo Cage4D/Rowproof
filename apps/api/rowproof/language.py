@@ -1,0 +1,615 @@
+"""Read a claim or an objection with fixed rules, and say plainly what was not understood.
+
+This has two jobs. Without a model it is the interpreter. With a model it is the independent guard:
+a proposed plan is only accepted if it agrees with every number, scope word, direction and group found
+here. It never guesses. Anything ambiguous becomes a question for the reader.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from fractions import Fraction
+
+from .engine.wording import assertion_text
+from .errors import RowproofError
+from .registry import Dataset, Dimension, apply_change, omission_filter, strata_in_scope, validate_plan
+from .schemas import SHARED_SCOPES, Change, Filter, Magnitude, Plan, Rational
+
+MAX_OPTIONS = 6
+_WORDS = {w: i for i, w in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+    "seventeen eighteen nineteen twenty".split())}
+_WORDS |= {w: 10 * i for i, w in enumerate("thirty forty fifty sixty seventy eighty ninety".split(), start=3)}
+_NUM = r"(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|" + "|".join(sorted(_WORDS, key=len, reverse=True)) + r")(?![\w.,]*\d)"
+_PCT = r"\s*(?:%|per\s?cent\b|percent\b)"
+_PTS = r"(?:\s*(?:%|per\s?cent|percentage|percent)?[\s-]*points?\b|\s*pp\b)"
+_LT = r"(?:lower|less|fewer|smaller|below)"
+_GT = r"(?:higher|more|greater|larger|bigger|above|exceed(?:s|ed)?)"
+_APPROX = r"(?:about|around|roughly|approximately|nearly|almost|over|more than|less than|under|up to|close to|some|~)"
+_MIX = r"(?:mix(?:es|ture|tures)?|blends?|weights?|weightings?|distributions?|proportions?|compositions?)"
+_STARTERS = set(
+    "a an the who which what when where why how did do does was were is are am be been can could would will should may might must "
+    "has have had in at on of for from to by with without among across overall if and or but so then than that this these those it its "
+    "they their he she we you i now make set let give try excluding exclude remove drop leave omit ignoring only same even compare "
+    "compared considering every each all any both suppose assume what's there percent percentage rate number total still say use".split())
+
+# Words that carry no constraint of their own. Any other leftover word becomes a question, because
+# quietly dropping "morning" from "morning flights" would check a weaker claim than the one written.
+_FILLER = _STARTERS | set(
+    "as out up down with get gets got given give gives keep keeps hold holds held stay stays remain remains come comes came fly flies flown "
+    "flying had having being into onto about after before while between amid across sample samples data dataset table records recorded record "
+    "carrier carriers headline claim claims result results comparison comparisons conclusion ranking still too also just really actually true "
+    "everything else whole full group groups side sides version time show shows showed see saw look looks find found tell me us our your my "
+    "please okay ok well hmm yes right there here new one ones other others question answer test tests fair fairly equally evenly apart "
+    "possible possibly ever kind type at least most exactly floor minimum weight weights weighted share shares mix mixes allowed change "
+    "changed changes go went take takes took want need think know s t d ll re ve per under count counts counted happen happens happened apply applied used using exclude excluded "
+    "excluding omitted removed dropped left but".split())
+
+
+@dataclass(frozen=True)
+class Issue:
+    code: str
+    message: str
+
+
+@dataclass
+class Reading:
+    subject: str | None = None
+    reference: str | None = None
+    metrics: list[str] = field(default_factory=list)  # more than one means the wording is ambiguous
+    operator: str | None = None
+    win: bool = False  # "win", "lead": resolved through the metric's desirable direction
+    neutral: bool = False
+    scopes: list[str] = field(default_factory=list)
+    magnitude: Magnitude | None = None
+    floor: Fraction | None = None
+    filters: list[Filter] = field(default_factory=list)
+    omit: str | None = None
+    issues: list[Issue] = field(default_factory=list)
+    bindings: list[dict] = field(default_factory=list)
+
+    def ask(self, code: str, message: str) -> None:
+        if all(i.code != code for i in self.issues):
+            self.issues.append(Issue(code, message))
+
+
+class _Text:
+    """Lowercased text with the same offsets as the original. Matched spans are masked as they are used."""
+
+    def __init__(self, original: str) -> None:
+        self.original = original
+        table = {"\u2019": "'", "\u2018": "'", "\u201c": '"', "\u201d": '"', "\u2013": "-", "\u2014": "-", "\u00a0": " "}
+        chars = (table.get(c, c.lower() if len(c.lower()) == 1 else c) for c in original)
+        self.low = "".join(chars)
+
+    def find(self, pattern: str) -> re.Match | None:
+        return re.search(pattern, self.low)
+
+    def take(self, pattern: str, mark: str = "\x02") -> list[re.Match]:
+        found = list(re.finditer(pattern, self.low))
+        for m in found:
+            self.mask(m.start(), m.end(), mark)
+        return found
+
+    def mask(self, start: int, end: int, mark: str = "\x02") -> None:
+        self.low = self.low[:start] + mark * (end - start) + self.low[end:]
+
+
+def _phrase(words: list[str]) -> str:
+    options = sorted({re.escape(w.lower()).replace(r"\ ", r"\s+") for w in words if w}, key=len, reverse=True)
+    return r"(?<!\w)(?:" + "|".join(options) + r")(?!\w)"
+
+
+def _number(text: str) -> Fraction:
+    return Fraction(_WORDS[text]) if text in _WORDS else Fraction(text.replace(",", ""))
+
+
+def _literal(text: str) -> str:
+    return str(_WORDS[text]) if text in _WORDS else text.replace(",", "")
+
+
+def _mentions(text: _Text, dimension: Dimension, mark: str, *, bare_values: bool) -> list[tuple[str, int, int]]:
+    out = []
+    names = []
+    for c in dimension.categories:
+        words = [c.label, *c.aliases] + ([c.value] if bare_values or len(c.value) > 2 else [])
+        names += [(w, c.value) for w in words]
+    for word, value in sorted(names, key=lambda n: -len(n[0])):
+        out += [(value, m.start(), m.end()) for m in text.take(_phrase([word]), mark)]
+    return sorted(out, key=lambda x: x[1])
+
+
+def _bind(r: Reading, text: _Text, name: str, start: int, end: int) -> None:
+    raw = text.original[start:end]
+    lead = len(raw) - len(raw.lstrip())
+    r.bindings.append({"field": name, "start": start + lead, "end": start + len(raw.rstrip()), "text": raw.strip()})
+
+
+def _nouns(d: Dimension) -> str:
+    return _phrase([d.noun, d.noun_plural])
+
+
+def read(claim: str, dataset: Dataset, base: Plan | None = None) -> Reading:
+    """Extract every material phrase. `base` is the approved plan when this is a challenge."""
+    r, t, m = Reading(), _Text(claim), dataset.manifest
+    noun = _nouns(m.stratum)
+
+    groups = _mentions(t, m.group, "\x01", bare_values=True)
+    strata = _mentions(t, m.stratum, "\x03", bare_values=m.origin == "user_supplied")
+    for _, start, end in groups:
+        _bind(r, t, "group", start, end)
+    _unknown_names(r, t, dataset)
+    _subjects(r, t, groups, dataset, base)
+
+    # Numbers with a job, most specific first. Whatever is left over has no meaning we can check.
+    k = len(strata_in_scope(dataset, base)) if base else len(m.stratum.categories)
+    _magnitude(r, t)
+    _floor(r, t, noun, challenge=base is not None)
+    _scope(r, t, noun, m, k, challenge=base is not None)
+    _metric(r, t, dataset, base)
+    _direction(r, t)
+    _strata(r, t, strata, dataset, base)
+    _blockers(r, t, dataset, challenge=base is not None)
+    _leftover_numbers(r, t, dataset)
+    _leftover_words(r, t, dataset)
+    r.bindings.sort(key=lambda b: (b["start"], b["end"]))
+    return r
+
+
+def _vocabulary(dataset: Dataset) -> set[str]:
+    m = dataset.manifest
+    known: set[str] = set()
+    phrases = [m.group.noun, m.group.noun_plural, m.stratum.noun, m.stratum.noun_plural, *(x.label for x in m.metrics.values())]
+    phrases += [w for c in m.concepts for w in c.terms]
+    for phrase in phrases:
+        known.update(re.findall(r"\w+", phrase.lower()))
+    return known
+
+
+def _leftover_words(r: Reading, t: _Text, dataset: Dataset) -> None:
+    known = _FILLER | _vocabulary(dataset) | set(_WORDS)
+    # A word already explained by a more specific question does not need a second one.
+    if any(i.code in ("unknown_name", "causal", "negation", "unsupported_qualifier", "unknown_period", "multiple_assertions",
+                      "ambiguous_any", "unsupported_magnitude") for i in r.issues):
+        return
+    extra = [w for w in re.findall(r"[^\W\d_]+", t.low) if w not in known]
+    if extra:
+        words = ", ".join(f"\u201c{w}\u201d" for w in list(dict.fromkeys(extra))[:3])
+        r.ask("unbound_phrase", f"It is not clear how {words} should change the comparison. Pick the one you mean.")
+
+
+def _unknown_names(r: Reading, t: _Text, dataset: Dataset) -> None:
+    m = dataset.manifest
+    known = _STARTERS | _vocabulary(dataset)
+    for match in re.finditer(r"(?<![\w'])[A-Z][\w]*", t.original):
+        if t.low[match.start()] in "\x01\x03" or match.group().lower() in known:
+            continue
+        r.ask("unknown_name", f"\u201c{match.group()}\u201d is not a {m.group.noun} or {m.stratum.noun} in this dataset.")
+        return
+
+
+def _subjects(r: Reading, t: _Text, groups: list, dataset: Dataset, base: Plan | None) -> None:
+    m = dataset.manifest
+    names = list(dict.fromkeys(g[0] for g in groups))
+    marker = r"(?:than|versus|vs\.?|compared\s+(?:with|to)|relative\s+to|against|over|beats?)\s+(?:(?:that|those)\s+of\s+|for\s+|the\s+|at\s+)*$"
+    marked = [bool(re.search(marker, t.low[: g[1]])) for g in groups]
+    r.neutral = bool(t.find(r"^\W*(?:who|which|whose)\b")) or bool(t.find(r"\x01\s*,?\s+or\s+(?:the\s+)?\x01"))
+    if len(names) > 2:
+        r.ask("too_many_groups", f"Compare exactly two {m.group.noun_plural}.")
+    elif len(names) == 2:
+        first_is_reference = marked[0] and not marked[[g[0] for g in groups].index(names[1])]
+        r.subject, r.reference = names[::-1] if first_is_reference else names
+    elif len(names) == 1:
+        everyone = [c.value for c in m.group.categories]
+        others = [v for v in everyone if v != names[0]]
+        dangling = t.find(r"\b(?:than|versus|vs)\b(?!\s+(?:the\s+other|\d|\x01))")
+        if marked[0] and base is None:
+            r.ask("missing_subject", f"Name the {m.group.noun} being compared with {m.group.by_value(names[0]).label}.")
+        elif len(others) == 1 and not dangling:
+            r.subject, r.reference = names[0], others[0]
+        else:
+            r.ask("missing_reference", f"Name the other {m.group.noun} in the comparison.")
+    elif base is None:
+        if r.neutral and len(m.group.categories) == 2:
+            r.subject, r.reference = (c.value for c in m.group.categories)
+        else:
+            r.ask("missing_groups", f"Name the two {m.group.noun_plural} to compare.")
+
+
+def _magnitude(r: Reading, t: _Text) -> None:
+    number, pct, pts = f"(?P<n>{_NUM})", f"(?P<pct>{_PCT})", f"(?P<pts>{_PTS})"
+    lead = rf"(?:(?P<lead>exactly|at\s+least|at\s+most|{_APPROX})\s+)?(?:an?\s+)?"
+    way = rf"(?P<way>{_LT}|{_GT})"
+    patterns = (
+        rf"(?<![\w.]){lead}{number}(?:{pts}|{pct})[\s-]+(?={way}\b)",
+        rf"\s+by\s+{lead}{number}(?:{pts}|{pct})",
+    )
+    found = [x for p in patterns for x in re.finditer(p, t.low)]
+    if not found:
+        if t.find(r"\b(?:twice|double|triple|half|third|quarter|times)\b"):
+            r.ask("unsupported_magnitude", "State the size as a percentage or in percentage points.")
+        return
+    if len(found) > 1:
+        r.ask("multiple_numbers", "Check one stated size at a time.")
+    match = found[0]
+    raw, word = match["n"], re.sub(r"\s+", " ", match["lead"] or "")
+    kind = "percentage_points" if match["pts"] else "relative_percent"
+    comparator = {"exactly": "exact", "at least": "at_least", "at most": "at_most"}.get(word, "rounded")
+    if word and comparator == "rounded":
+        r.ask("approximate_size", "Approximate sizes cannot be checked. Use an exact figure, \u201cat least\u201d or \u201cat most\u201d.")
+    try:
+        literal = re.sub(r"^0+(?=\d)", "", _literal(raw))
+        r.magnitude = Magnitude(kind=kind, value=literal, comparator=comparator)  # type: ignore[arg-type]
+    except ValueError:
+        r.ask("unsupported_precision", "Use a size with no more than four decimal places.")
+    for x in found:
+        _bind(r, t, "magnitude", x.start(), x.end())
+        t.mask(x.start(), x.end())
+
+
+def _floor(r: Reading, t: _Text, noun: str, *, challenge: bool) -> None:
+    each = rf"(?:each|every|apiece|per\s+{noun}|minimum|floor|or\s+more)"
+    patterns = [
+        rf"(?:at\s+least|minimum(?:\s+share)?(?:\s+of)?|no\s+less\s+than|floor\s+(?:of|to))\s+(?P<n>{_NUM}){_PCT}",
+        rf"(?P<n>{_NUM}){_PCT}\s+(?:(?:for|in|at|of|to|from)\s+)?(?:an?\s+)?{each}",
+    ]
+    if challenge:
+        patterns.append(rf"(?P<n>{_NUM}){_PCT}")
+    for pattern in patterns:
+        found = list(re.finditer(pattern, t.low))
+        if not found:
+            continue
+        if len(found) > 1:
+            r.ask("multiple_numbers", "Give one minimum share.")
+        r.floor = _number(found[0]["n"]) / 100
+        for x in found:
+            _bind(r, t, "minimum_share", x.start(), x.end())
+            t.mask(x.start(), x.end())
+        # "for every department" here qualifies the share. It is not a claim about every department.
+        t.take(rf"(?:for|in|at|of|to|from|per)\s+(?:each|every)(?:\s+{noun})?|\beach\b")
+        t.take(rf"\b(?:every|each|all)\s+{noun}(?=[^.?!]*\x02)")
+        return
+
+
+def _scope(r: Reading, t: _Text, noun: str, m, k: int, *, challenge: bool) -> None:
+    shared = t.find(rf"\b(?:same|shared|common|identical)\s+(?:(?:kind\s+of|{noun})\s+)?{_MIX}\b") or t.find(
+        rf"\b(?:every|all|any|some|one)\s+(?:(?:allowed|possible|permitted|shared|common|{noun})\s+)*{_MIX}\b"
+    )
+    if shared or r.floor is not None:
+        every = t.find(rf"\b(?:every|all)\s+(?:(?:allowed|possible|permitted|shared|common|{noun})\s+)*{_MIX}\b") or t.find(
+            r"\b(?:must|always|necessarily|guaranteed?|no\s+matter|regardless)\b")
+        either = t.find(rf"\bany\s+(?:\w+\s+){{0,2}}{_MIX}\b") or t.find(r"\bin\s+any\s+case\b")
+        some = t.find(r"\b(?:can|could|might|possible|possibly|ever|some|is\s+there|at\s+least\s+one)\b")
+        if either and not every:
+            r.scopes = ["exists_shared", "every_shared"]
+            r.ask("ambiguous_any", "Could it happen for at least one mix, or must it happen for all mixes?")
+        elif every:
+            r.scopes = ["every_shared"]
+        elif some:
+            r.scopes = ["exists_shared"]
+        elif shared or not challenge:
+            r.scopes = ["exists_shared", "every_shared"]
+            r.ask("ambiguous_quantifier", "Should it hold for at least one shared mix, or for all of them?")
+        for x in (shared, every, some):
+            if x:
+                _bind(r, t, "scope", x.start(), x.end())
+        t.take(rf"\b(?:same|shared|common|identical|every|all|any|some|one)\s+(?:\w+\s+){{0,3}}{_MIX}(?:\s+of\s+{noun})?")
+        t.take(r"\b(?:must|always|no\s+matter|regardless)\b")
+        return
+
+    prep = r"(?:(?:at|in|for|across|within|during|on|by)\s+)?"
+    every = t.take(
+        rf"{prep}\b(?:every(?:\s+single)?(?:\s+one\s+of\s+the)?|each(?:\s+and\s+every)?(?:\s+of)?(?:\s+the)?|all(?:\s+of)?(?:\s+the)?)"
+        rf"(?:\s+(?P<n>{_NUM}))?\s+{noun}"
+    )
+    overall = t.take(r"\b(?:overall|in\s+aggregate|on\s+aggregate|in\s+total|all\s+together|altogether)\b")
+    for x in every:
+        _bind(r, t, "scope", x.start(), x.end())
+        if x["n"] and _number(x["n"]) != k:
+            r.ask("wrong_level_count", f"This selection has {k} {m.stratum.noun_plural}.")
+    for x in overall:
+        _bind(r, t, "scope", x.start(), x.end())
+    if every and overall:
+        r.ask("multiple_assertions", "That makes two claims, one overall and one for every level. Check them one at a time.")
+    r.scopes = (["overall"] if overall else []) + (["every_stratum"] if every else [])
+    if t.find(rf"\bany\s+{noun}"):
+        r.ask("ambiguous_any", f"Say whether you mean at least one {m.stratum.noun} or every {m.stratum.noun}.")
+
+
+def _metric(r: Reading, t: _Text, dataset: Dataset, base: Plan | None) -> None:
+    m = dataset.manifest
+    rate_cue = t.find(r"\b(?:rates?|percentages?|proportions?|shares?|likel(?:y|ihood))\b")
+    count_cue = t.take(r"\b(?:total\s+)?(?:raw\s+)?(?:number|count|counts|tally)(?:\s+of)?\b|\bhow\s+many\b")
+    hits = []
+    for concept in m.concepts:
+        match = t.find(_phrase(concept.terms))
+        if match and (base is None or concept.rate):  # an objection may mention traffic without changing measure
+            hits.append((concept, match))
+    # "delayed flights" names delays. The plain total only counts when nothing more specific is there.
+    specific = [h for h in hits if h[0].rate] or hits
+    if len(specific) > 1:
+        r.metrics = [x for c, _ in specific for x in (c.rate, c.count) if x]
+        r.ask("multiple_metrics", "That mentions more than one measure. Pick one.")
+    elif specific:
+        concept, match = specific[0]
+        _bind(r, t, "metric", match.start(), match.end())
+        if rate_cue and count_cue:
+            r.metrics = [x for x in (concept.rate, concept.count) if x]
+            r.ask("ambiguous_metric", "Do you mean the number or the rate?")
+        elif rate_cue and concept.rate:
+            r.metrics = [concept.rate]
+        elif count_cue and concept.count:
+            r.metrics = [concept.count]
+        else:
+            r.metrics = [x for x in (concept.rate, concept.count) if x]
+            if len(r.metrics) > 1 and base is None:
+                r.ask("ambiguous_metric", "Do you mean the number or the rate?")
+    elif rate_cue and base is None:
+        rates = {c.rate for c in m.concepts if c.rate}
+        if len(rates) == 1:
+            r.metrics = [rates.pop()]
+            _bind(r, t, "metric", rate_cue.start(), rate_cue.end())
+    if rate_cue:
+        _bind(r, t, "metric", rate_cue.start(), rate_cue.end())
+    for x in count_cue:
+        _bind(r, t, "metric", x.start(), x.end())
+    if not r.metrics and base is None:
+        r.ask("missing_metric", "Say which measure to compare.")
+    if base is not None:
+        if r.metrics and base.metric not in r.metrics:
+            r.ask("changes_metric", "A challenge keeps the same measure. Start a new investigation to change it.")
+        r.metrics = []
+
+
+def _direction(r: Reading, t: _Text) -> None:
+    low, high = t.take(rf"\b{_LT}\b"), t.take(rf"\b{_GT}\b")
+    for x in (*low, *high):
+        _bind(r, t, "operator", x.start(), x.end())
+    if low and high:
+        r.ask("multiple_assertions", "That points in two directions. Check one comparison at a time.")
+    elif low or high:
+        r.operator = "lt" if low else "gt"
+    win = t.take(r"\b(?:wins?|won|leads?|led|beats?|ahead|better|best|outperform(?:s|ed)?)\b")
+    lose = t.take(r"\b(?:loses?|lost|trails?|trailed|worse|worst)\b")
+    if (win or lose) and r.operator is None:
+        r.win = True
+        for x in (*win, *lose):
+            _bind(r, t, "operator", x.start(), x.end())
+        if lose:
+            r.ask("ambiguous_direction", "Say whether the value should be higher or lower.")
+
+
+def _strata(r: Reading, t: _Text, strata: list, dataset: Dataset, base: Plan | None) -> None:
+    dimension = dataset.manifest.stratum
+    leaving = r"\b(?:excluding|exclude|excludes|without|except(?:\s+for)?|remov(?:e|ing)|drop(?:ping)?|leav(?:e|ing)(?:\s+out)?|omit(?:ting)?|ignor(?:e|ing)|minus|take\s+out)\b"
+    if not strata:
+        return
+    values = list(dict.fromkeys(s[0] for s in strata))
+    for _, start, end in strata:
+        _bind(r, t, "filter", start, end)
+    gone = t.take(leaving)
+    if gone and len(values) == 1:
+        r.omit = values[0]
+    elif gone:
+        r.ask("multiple_omissions", f"Leave out one {dimension.noun} at a time.")
+    elif base is not None:
+        r.ask("changes_population", f"To look at one {dimension.noun} alone, start a new investigation with that filter.")
+    else:
+        r.filters = [Filter(column=dimension.column, op="eq" if len(values) == 1 else "in", values=values)]
+
+
+def _blockers(r: Reading, t: _Text, dataset: Dataset, *, challenge: bool) -> None:
+    rules = [
+        (r"\b(?:because|causes?|caused|causing|due\s+to|why|reasons?|discriminat\w*|bias(?:ed)?|thanks\s+to|led\s+to)\b", "causal",
+         "The sample can show a difference, not why it happened. Pick a descriptive comparison."),
+        (r"\b(?:not|never|no|none|neither|nor|cannot)\b|n't\b", "negation",
+         "Negative wording can be read more than one way. Pick the comparison you mean."),
+        (r"\b(?:most|many|several|majority|usually|typically|generally|sometimes|almost|nearly|consistently|on\s+average|always|some|significant(?:ly)?)\b",
+         "unsupported_qualifier", "That qualifier cannot be checked here. Choose overall or every level."),
+    ]
+    if not challenge:
+        rules.append((r"\b(?:but|while|although|though|whereas|however|yet)\b|;", "multiple_assertions",
+                      "That makes more than one claim. Check them one at a time."))
+        rules.append((r"\b(?:today|now|currently|current|(?:this|last|next)\s+(?:year|month|week|quarter))\b", "unknown_period",
+                      f"This dataset covers: {dataset.manifest.source_period}."))
+    for pattern, code, message in rules:
+        if t.find(pattern):
+            r.ask(code, message)
+
+
+def _leftover_numbers(r: Reading, t: _Text, dataset: Dataset) -> None:
+    group = _nouns(dataset.manifest.group)
+    t.take(rf"\b(?:both|two|2)\s+{group}")
+    for match in re.finditer(rf"(?<![\w.]){_NUM}", t.low):
+        token = match.group()
+        if token in dataset.manifest.period_tokens:
+            _bind(r, t, "period", match.start(), match.end())
+        elif re.fullmatch(r"1[5-9]\d\d|20\d\d", token):
+            r.ask("unknown_period", f"This dataset covers: {dataset.manifest.source_period}.")
+        elif token != "one":  # noqa: S105
+            r.ask("unbound_number", f"It is not clear what \u201c{token}\u201d refers to.")
+
+
+# --- from a reading to plans -----------------------------------------------------------------
+
+
+def _operator(r: Reading, dataset: Dataset, metric: str) -> str | None:
+    if r.neutral:
+        return "compare"
+    if r.operator:
+        return r.operator
+    if r.win:
+        return {"lower": "lt", "higher": "gt"}.get(dataset.manifest.metrics[metric].desirable or "")
+    return None
+
+
+def _plan(r: Reading, dataset: Dataset, metric: str, scope: str, operator: str) -> Plan | None:
+    m = dataset.manifest
+    first, second = m.group.categories[0].value, m.group.categories[1].value
+    shared = scope in SHARED_SCOPES
+    try:
+        plan = Plan(
+            dataset_id=m.dataset_id, dimension=m.group.column, stratify_by=m.stratum.column,
+            group_a=r.subject or first, group_b=r.reference or second, metric=metric, operator=operator,  # type: ignore[arg-type]
+            scope=scope, filters=r.filters,  # type: ignore[arg-type]
+            magnitude=r.magnitude if scope == "overall" and operator != "compare" and m.metrics[metric].kind == "rate" else None,
+            minimum_share=Rational.of(r.floor or Fraction(0)) if shared else None,
+        )
+        if r.omit:
+            plan = plan.replace(filters=[omission_filter(dataset, plan, r.omit)])
+        return validate_plan(plan, dataset)
+    except (RowproofError, ValueError):
+        return None
+
+
+@dataclass(frozen=True)
+class Interpretation:
+    plan: Plan | None
+    issues: list[Issue]
+    options: list[Plan]
+
+
+def interpret(r: Reading, dataset: Dataset) -> Interpretation:
+    """A single plan when the wording settles it, otherwise the issues and plans to choose from."""
+    m = dataset.manifest
+    issues = list(r.issues)
+    metrics = r.metrics or list(dict.fromkeys(x for c in m.concepts for x in (c.rate, c.count) if x))
+    scopes = r.scopes or ["overall"]
+    operators = {metric: _operator(r, dataset, metric) for metric in metrics}
+    if any(i.code in ("unknown_name", "missing_subject", "missing_reference", "missing_groups") for i in issues):
+        # The named comparison does not exist here. Offer a neutral one, never a direction nobody asserted.
+        operators = dict.fromkeys(metrics, "compare")
+    if not issues and len(metrics) == len(scopes) == 1:
+        operator = operators[metrics[0]]
+        if operator is None:
+            issues.append(Issue("missing_direction", "Say whether the value is lower or higher."))
+        else:
+            plan = _plan(r, dataset, metrics[0], scopes[0], operator)
+            if plan is None or (r.magnitude and plan.magnitude is None):
+                issues.append(Issue("unsupported_combination", "That combination cannot be checked. Pick one of these instead."))
+            else:
+                return Interpretation(plan, [], [])
+    options: list[Plan] = []
+    for scope in scopes:
+        for metric in metrics:
+            chosen = operators[metric]
+            directions = [chosen] if chosen else ["lt", "gt"] if scope in SHARED_SCOPES else ["compare"]
+            for operator in directions:
+                plan = _plan(r, dataset, metric, scope, operator)
+                if plan and plan not in options:
+                    options.append(plan)
+    return Interpretation(None, issues, options[:MAX_OPTIONS])
+
+
+def conflicts(r: Reading, plan: Plan, dataset: Dataset) -> list[Issue]:
+    """Why a proposed plan disagrees with the words. Empty means every phrase we can read is honoured."""
+    out = list(r.issues)
+
+    def check(ok: bool, code: str, message: str) -> None:
+        if not ok:
+            out.append(Issue(code, message))
+
+    if r.subject and r.reference:
+        pair = (plan.group_a, plan.group_b)
+        same = {*pair} == {r.subject, r.reference} if plan.operator == "compare" else pair == (r.subject, r.reference)
+        check(same, "group_mismatch", "The plan compares different groups.")
+    if r.metrics:
+        check(plan.metric in r.metrics, "metric_mismatch", "The plan uses a different measure.")
+    expected = _operator(r, dataset, plan.metric) if plan.metric in dataset.manifest.metrics else None
+    if expected:
+        check(plan.operator == expected, "direction_mismatch", "The plan changes the direction.")
+    check(plan.scope in (r.scopes or ["overall"]), "scope_mismatch", "The plan changes the scope.")
+    check(plan.magnitude == r.magnitude, "magnitude_mismatch", "The plan changes or drops a stated size.")
+    if plan.minimum_share is not None:
+        check(plan.minimum_share.fraction() == (r.floor or 0), "floor_mismatch", "The plan changes the minimum share.")
+    else:
+        check(r.floor is None, "floor_mismatch", "The plan drops the minimum share.")
+    wanted = r.filters
+    if r.omit:
+        wanted = [omission_filter(dataset, plan.replace(filters=[]), r.omit)]
+    ours = {v for f in wanted for v in f.values}
+    theirs = {v for f in plan.filters for v in f.values}
+    check(ours == theirs, "filter_mismatch", "The plan changes which records are included.")
+    return out
+
+
+@dataclass(frozen=True)
+class ChallengeReading:
+    change: Change | None
+    issues: list[Issue]
+    options: list[Change]
+
+
+def read_challenge(text: str, dataset: Dataset, base: Plan) -> tuple[Reading, ChallengeReading]:
+    """Resolve an objection against the approved plan into one permitted change, or a question."""
+    r = read(text, dataset, base)
+    issues = list(r.issues)
+    operator = r.operator
+    if operator is None and (r.win or r.neutral):
+        operator = {"lower": "lt", "higher": "gt"}.get(dataset.manifest.metrics[base.metric].desirable or "")
+        if operator is None and base.operator == "compare":
+            issues.append(Issue("missing_direction", "Say whether the value should be lower or higher."))
+    if operator and r.subject == base.group_b:
+        operator = {"lt": "gt", "gt": "lt"}[operator]  # B lower is the same as A higher
+    if operator is None and base.operator != "compare":
+        operator = base.operator
+    floor = Rational.of(r.floor) if r.floor is not None else None
+
+    changes: list[Change] = []
+    if r.omit is not None:
+        if r.floor is not None or r.scopes:
+            issues.append(Issue("combined_change", "Test an omission and a shared mix separately."))
+        changes = [Change(omit_stratum=r.omit)]
+    elif r.scopes:
+        changes = [
+            Change(scope=scope, operator=operator, minimum_share=floor if scope in SHARED_SCOPES else None)  # type: ignore[arg-type]
+            for scope in r.scopes
+        ]
+    elif floor is not None:
+        if base.scope in SHARED_SCOPES:
+            changes = [Change(minimum_share=floor)]
+        else:
+            issues.append(Issue("floor_without_mix", "Ask about a shared mix first, then set its minimum share."))
+            if operator:
+                changes = [Change(scope=s, operator=operator, minimum_share=floor) for s in ("exists_shared", "every_shared")]  # type: ignore
+    else:
+        issues.append(Issue("no_change_found", "Ask about a shared mix, a minimum share or leaving one level out."))
+        if operator and dataset.manifest.metrics[base.metric].kind == "rate":
+            changes = [Change(scope="exists_shared", operator=operator)]  # type: ignore[arg-type]
+
+    usable, refusals = [], []
+    for change in changes:
+        try:
+            apply_change(dataset, base, change)
+            usable.append(change)
+        except RowproofError as exc:
+            if exc.code == "magnitude_would_be_dropped":
+                usable.append(change.model_copy(update={"drop_magnitude": True}))
+            refusals.append(Issue(exc.code, exc.message))
+    issues += refusals
+    if not issues and len(usable) == 1:
+        return r, ChallengeReading(usable[0], [], [])
+    return r, ChallengeReading(None, issues, usable)
+
+
+def challenge_conflicts(local: ChallengeReading, r: Reading, change: Change, dataset: Dataset, base: Plan) -> list[Issue]:
+    """A model's change must lead to the same plan the words do, whenever the words settle it."""
+    if local.issues:
+        return list(local.issues)
+    if local.change is None:
+        return [Issue("unresolved", "The objection could not be confirmed.")]
+    try:
+        same = apply_change(dataset, base, change) == apply_change(dataset, base, local.change)
+    except RowproofError as exc:
+        return [Issue(exc.code, exc.message)]
+    return [] if same else [Issue("change_mismatch", "The proposed change does not match the objection.")]
+
+
+def option_label(dataset: Dataset, plan: Plan) -> str:
+    metric = dataset.manifest.metrics[plan.metric]
+    unit = "compares rates" if metric.kind == "rate" else "compares raw counts"
+    return f"{assertion_text(dataset.manifest, plan)} ({unit})"
+
+
+__all__ = ["Issue", "Reading", "challenge_conflicts", "conflicts", "interpret", "option_label", "read", "read_challenge"]
