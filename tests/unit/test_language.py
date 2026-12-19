@@ -35,6 +35,36 @@ def test_claims_that_are_understood(airlines, claim, expected):
     assert result.plan == airline_plan(**expected), result
 
 
+@pytest.mark.parametrize(
+    ("claim", "expected"),
+    [
+        ("America West had fewer delays per flight overall.", {}),
+        ("America West had fewer delays per flight than Alaska at every airport", {"scope": "every_stratum"}),
+        ("America West had 2.38 percentage points fewer delays than Alaska", {"magnitude": {"kind": "percentage_points", "value": "2.38"}}),
+        ("America West had fewer delayed flights than Alaska", {"metric": "delayed_count"}),
+        ("America West had a lower number of delays than Alaska", {"metric": "delayed_count"}),
+    ],
+)
+def test_wording_that_settles_count_or_rate(airlines, claim, expected):
+    result = understood(claim, airlines)
+    assert result.plan == airline_plan(**expected), result
+
+
+@pytest.mark.parametrize("wording", ["20% fewer delayed flights", "a 20% lower number of delays", "20% fewer delays"])
+def test_a_size_on_a_count_is_never_dropped_quietly(airlines, wording):
+    result = understood(f"America West had {wording} than Alaska", airlines)
+    assert result.plan is None and result.issues, result
+
+
+@pytest.mark.parametrize("metric", ["delay_rate", "on_time_rate", "delayed_count", "on_time_count", "total_flights"])
+def test_the_app_understands_its_own_sentences(airlines, metric):
+    from rowproof.engine.corrections import original_text
+
+    for scope in ("overall", "every_stratum") if metric != "total_flights" else ("overall",):
+        plan = airline_plan(metric=metric, scope=scope)
+        assert understood(original_text(airlines, plan), airlines).plan == plan
+
+
 def test_admissions_question(admissions):
     assert understood("Was the overall admission rate higher for men?", admissions).plan == berkeley_plan()
     assert understood("Did men have a higher admission rate than women in 1973?", admissions).plan == berkeley_plan()

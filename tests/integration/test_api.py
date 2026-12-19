@@ -40,6 +40,13 @@ def test_g01_headline_without_a_key(api):
     assert all(HEADLINE[b["start"] : b["end"]] == b["text"] for b in run["bindings"]) and run["bindings"]
 
 
+def test_the_opening_example_of_the_product_brief(api):
+    run = api.run(claim="America West had fewer delays per flight overall.")
+    assert run["state"] == "complete" and run["plan"]["metric"] == "delay_rate" and run["result"]["verdict"]["claim"]["status"] == "supported"
+    child = api.challenge(run, objection="Can you make it win if both airlines fly the same mix of airports?")
+    assert child["result"]["verdict"]["claim"]["possibility"] == "impossible"
+
+
 def test_g05_ambiguous_wording_asks_before_calculating(api):
     run = api.run(claim="America West had fewer delays")
     assert run["state"] == "awaiting_choice" and run["result"] is None and run["plan"] is None

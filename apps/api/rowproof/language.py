@@ -162,6 +162,7 @@ def _vocabulary(dataset: Dataset) -> set[str]:
     known: set[str] = set()
     phrases = [m.group.noun, m.group.noun_plural, m.stratum.noun, m.stratum.noun_plural, *(x.label for x in m.metrics.values())]
     phrases += [w for c in m.concepts for w in c.terms]
+    phrases += [m.represented_unit, m.represented_unit.removesuffix("s")]
     for phrase in phrases:
         known.update(re.findall(r"\w+", phrase.lower()))
     return known
@@ -319,7 +320,8 @@ def _scope(r: Reading, t: _Text, noun: str, m, k: int, *, challenge: bool) -> No
 
 def _metric(r: Reading, t: _Text, dataset: Dataset, base: Plan | None) -> None:
     m = dataset.manifest
-    rate_cue = t.find(r"\b(?:rates?|percentages?|proportions?|shares?|likel(?:y|ihood))\b")
+    unit = re.escape(m.represented_unit.lower().removesuffix("s"))
+    rate_cue = t.find(rf"\b(?:rates?|percentages?|proportions?|shares?|likel(?:y|ihood))\b|\b(?:per|for\s+each)\s+{unit}\b")
     count_cue = t.take(r"\b(?:total\s+)?(?:raw\s+)?(?:number|count|counts|tally)(?:\s+of)?\b|\bhow\s+many\b")
     hits = []
     for concept in m.concepts:
@@ -334,13 +336,19 @@ def _metric(r: Reading, t: _Text, dataset: Dataset, base: Plan | None) -> None:
     elif specific:
         concept, match = specific[0]
         _bind(r, t, "metric", match.start(), match.end())
+        in_points = r.magnitude is not None and r.magnitude.kind == "percentage_points"
+        # "fewer delayed flights" says what is counted. "fewer delays" does not.
+        names_count = concept.count and t.find(rf"\b{re.escape(m.metrics[concept.count].label.lower())}\b")
         if rate_cue and count_cue:
             r.metrics = [x for x in (concept.rate, concept.count) if x]
             r.ask("ambiguous_metric", "Do you mean the number or the rate?")
-        elif rate_cue and concept.rate:
+        elif (rate_cue or in_points) and concept.rate:
             r.metrics = [concept.rate]
-        elif count_cue and concept.count:
+        elif (count_cue or names_count) and concept.count:
             r.metrics = [concept.count]
+            if r.magnitude:  # sizes are only checked on rates, and one is never dropped quietly
+                r.metrics = [x for x in (concept.rate, concept.count) if x]
+                r.ask("count_magnitude", "Stated sizes can only be checked on rates. Pick the rate, or the count without a size.")
         else:
             r.metrics = [x for x in (concept.rate, concept.count) if x]
             if len(r.metrics) > 1 and base is None:
