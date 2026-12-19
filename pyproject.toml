@@ -12,7 +12,11 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.8"]
+dev = [
+    "pytest>=8",
+    "pytest-xdist>=3.9.0",
+    "ruff>=0.8",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -37,3 +41,4 @@ ignore = ["S101", "S608", "E501"]
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S", "B"]
 "scripts/*" = ["S"]
+"apps/api/rowproof/export/replay.py" = ["E702"]

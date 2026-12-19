@@ -1,0 +1,116 @@
+"""The human-readable half of the evidence bundle."""
+
+from __future__ import annotations
+
+import re
+
+from ..engine.checks import Analysis, Resolved
+from ..engine.provenance import display
+from ..engine.wording import percent_text
+from ..registry import Dataset
+from ..schemas import Plan, ScenarioSpec
+
+README = """Rowproof evidence bundle
+
+Start with report.md. To check it yourself, offline and without an account:
+
+    1. Open replay.py and read it. Never run downloaded code you have not looked at.
+    2. Run: python3 replay.py --verify      (Python 3.11 or later, no packages needed)
+
+Exit code 0 means every fact, bound, verdict and checked sentence was rebuilt from data.csv and matched.
+Exit code 1 means something differs, and the first difference is printed.
+Exit code 2 means the bundle is malformed or from an unsupported version.
+
+What this proves: the results follow from the data in this bundle.
+What it does not prove: who supplied the data, or whether it was collected correctly. A checksum is not a signature.
+report.md is covered by the checksum list only. The other results are recomputed.
+"""
+
+
+def md(text: str) -> str:
+    """Show a label as plain text, whatever characters a user put in it."""
+    return re.sub(r"([\\`*_{}\[\]<>()#+!|~])", r"\\\1", " ".join(text.split()))
+
+
+def _table(head: list[str], rows: list[list[str]]) -> list[str]:
+    return ["| " + " | ".join(head) + " |", "|" + "---|" * len(head), *("| " + " | ".join(r) + " |" for r in rows), ""]
+
+
+def scenario_text(dataset: Dataset, spec: ScenarioSpec) -> str:
+    noun = dataset.manifest.stratum.noun
+    share = percent_text(spec.minimum_share.fraction()) if spec.minimum_share else ""
+    if spec.kind == "omission":
+        return f"Leaves out {dataset.manifest.stratum.by_value(spec.omit_stratum or '').label}."
+    return {
+        "observed": f"Each group keeps its own observed {noun} mix.",
+        "pooled": f"Both groups get the same pooled {noun} mix.",
+        "equal": f"Every {noun} gets an equal share for both groups.",
+        "floor": f"Both groups share one {noun} mix, with at least {share} for each {noun}.",
+        "endpoint": f"Shows the {spec.endpoint} extreme of every shared mix with at least {share} for each {noun}.",
+    }[spec.kind]
+
+
+def report(dataset: Dataset, plan: Plan, spec: ScenarioSpec, resolved: Resolved, an: Analysis, clauses: list[dict],
+           digests: dict[str, str]) -> str:
+    m, verdict = dataset.manifest, an.verdict()
+    a, b = m.group.by_value(plan.group_a).label, m.group.by_value(plan.group_b).label
+    out = ["# Rowproof finding", ""]
+    if m.origin == "user_supplied":
+        out += ["**User-supplied data. Rowproof has not verified its source.**", ""]
+
+    out += ["## 1. The comparison", "", f"> {md(verdict['normalized_claim'])}", "",
+            f"Dataset: {md(m.title)}. Period: {md(m.source_period)}.", ""]
+
+    out += ["## 2. Observed result", "", f"**{md(verdict['headline'])}** {md(verdict['claim']['reason'])}", ""]
+    rows = []
+    for side, name in (("a", a), ("b", b)):
+        row = [md(name), an.facts[f"observed.{side}.events"].display]
+        if an.metric.kind == "rate":
+            row += [an.facts[f"observed.{side}.eligible"].display, an.facts[f"observed.{side}.rate"].display]
+        rows.append(row)
+    head = ["Group", md(an.metric.numerator)] + ([md(an.metric.denominator or ""), md(an.metric.label)] if an.metric.kind == "rate" else [])
+    out += _table(head, rows)
+    out += [f"Difference ({md(a)} minus {md(b)}): {an.facts['observed.gap'].display}.", ""]
+    active = resolved.plan.filters
+    out += [f"Active filter: {m.stratum.noun} in {md(', '.join(active[0].values))}." if active else "Active filter: none.", ""]
+
+    out += ["## 3. The assumption tested", "", scenario_text(dataset, spec), ""]
+    if an.bounds is not None:
+        lo, hi = (display(x.gap, "percentage_points") for x in (an.bounds.lower, an.bounds.upper))
+        out += [f"Across every shared {m.stratum.noun} mix with a minimum share of {percent_text(an.bounds.floor)}, the gap runs from {lo} to {hi}.",
+                "Give each level its minimum, then put all remaining weight on the smallest or largest level gap. No other shared mix can go further.", ""]
+        out += _table([m.stratum.noun.capitalize(), "Weight at lower extreme", "Weight at upper extreme"],
+                      [[md(c.label), an.facts[f"bounds.lower.weight.{c.key}"].display, an.facts[f"bounds.upper.weight.{c.key}"].display]
+                       for c in an.scope_strata])
+    out += ["Checked wording:", ""] if clauses else ["No wording has been rechecked for this revision.", ""]
+    for clause in clauses:
+        out += [f"- {md(clause['text'])} Evidence: {', '.join(f'`{i}`' for i in clause['fact_ids'])}"]
+    out += [""] if clauses else []
+
+    out += [f"## 4. By {m.stratum.noun}", ""]
+    rows = []
+    for c in an.covered():
+        prefix = f"{an.by}.{c.key}"
+        if f"{prefix}.gap" not in an.facts:
+            continue
+        cells = [md(c.label)]
+        for side in ("a", "b"):
+            events = an.facts[f"{prefix}.{side}.events"].display
+            cells.append(f"{an.facts[f'{prefix}.{side}.rate'].display} ({events} / {an.facts[f'{prefix}.{side}.eligible'].display})"
+                         if an.metric.kind == "rate" else events)
+        rows.append([*cells, an.facts[f"{prefix}.gap"].display])
+    out += _table([m.stratum.noun.capitalize(), md(a), md(b), "Difference"], rows) if rows else ["Only one level is in scope.", ""]
+
+    out += ["## 5. Every check", ""]
+    for r in an.results.values():
+        out += [f"- **{md(r.title)}** ({r.status}): {md(r.summary)}"] + [f"  - {md(n)}" for n in r.notices]
+    out += ["", f"Coverage: {verdict['coverage']['status']}.", "", "Limits:", ""]
+    out += [f"- {md(c)}" for c in m.caveats]
+    out += ["- These are descriptive comparisons inside one dataset. They do not establish causes or statistical significance.", ""]
+
+    out += ["## 6. Source and replay", "", f"- Publisher: {md(m.publisher)}", f"- Grain: {md(m.grain)}", f"- Basis for sharing: {md(m.redistribution_basis)}"]
+    # A user's source note is shown as text and never turned into a link.
+    out += [f"- Source: {md(s.label)}" + (f" <{s.url}>" if s.url and m.origin == "bundled" else "") for s in m.sources]
+    out += [f"- Data SHA-256: `{dataset.csv_digest}`", f"- Analysis digest: `{digests['analysis_digest']}`", "",
+            "Run `python3 replay.py --verify` in this folder to rebuild every result offline.", ""]
+    return "\n".join(out)
