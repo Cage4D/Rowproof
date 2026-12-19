@@ -57,3 +57,17 @@ def test_real_carriers_hold_at_every_airport(catalog):
     assert set(list(statuses(ds, plan).values())[1:4]) == {"Stable"}
     an = analyze(ds, plan)
     assert an.facts["observed.a.rate"].value == Fraction(3394, 27792) and an.facts["observed.b.rate"].value == Fraction(14574, 46322)
+
+
+def test_a_count_claim_says_the_totals_differ(catalog):
+    ds = catalog.datasets["carriers"]
+    row = stress_test(analyze(ds, airline_plan(dataset_id="carriers", group_a="DL", group_b="WN", metric="late_count")))[0]
+    assert "Delta has 27,792 flights and Southwest has 46,322. Check the late-arrival rate too." in row["assumption"]
+    one = airline_plan(dataset_id="carriers", group_a="DL", group_b="WN", metric="late_count", filters=[{"column": "airport", "op": "eq", "values": ["ATL"]}])
+    assert "Delta has 21,217 flights and Southwest has 1,376" in stress_test(analyze(ds, one))[0]["assumption"]
+
+
+def test_two_levels_read_as_both(catalog):
+    ds = catalog.datasets["campaign"]
+    plan = airline_plan(dataset_id="campaign", dimension="campaign", stratify_by="audience", group_a="A", group_b="B", metric="conversion_rate", operator="gt")
+    assert analyze(ds, plan).verdict()["qualification"] == "Campaign B had the higher conversion rate in both audiences."

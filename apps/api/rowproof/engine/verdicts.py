@@ -179,6 +179,10 @@ def _shared(an: Analysis) -> Claim:
 
 # --- sensitivity findings --------------------------------------------------------------------
 
+def _every(count: int) -> str:
+    return "both" if count == 2 else f"all {number_word(count)}"
+
+
 FAMILY = {"complete_subgroup_reversal": 0, "common_mix_flip": 1, "mixed_directions": 2,
           "single_exclusion_flip": 3, "direction_preserved": 4}
 
@@ -209,7 +213,7 @@ def findings(an: Analysis) -> list[Finding]:
     if an.is_complete_reversal():
         out.append(Finding(
             "finding.reversal", "complete_subgroup_reversal",
-            f"{group_label(m, other_group)} had the {base} {an.metric.label} {noun.preposition} all {number_word(len(signs))} {noun.noun_plural}.",
+            f"{group_label(m, other_group)} had the {base} {an.metric.label} {noun.preposition} {_every(len(signs))} {noun.noun_plural}.",
             max(abs(an.stratum_gap(s) - gap) for s in signs),  # type: ignore[operator]
             (f"{an.by}.opposite", f"{an.by}.comparable"),
         ))

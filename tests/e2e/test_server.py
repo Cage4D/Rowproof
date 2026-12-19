@@ -1,12 +1,16 @@
 """Start the real server in its own process and use it the way a browser would."""
 
+import io
 import json
 import os
+import shutil
 import socket
 import subprocess
 import sys
 import time
 import uuid
+import zipfile
+from pathlib import Path
 
 import httpx
 import pytest
@@ -64,3 +68,44 @@ def test_claim_to_bundle_over_http(server):
     assert client.post(f"/runs/{run_id}/replay").json()["matched"]
     assert client.get(f"/runs/{run_id}/bundle").content[:2] == b"PK"
     assert "fewer delays" not in log.read_text()
+
+
+ISOLATED = ["unshare", "-rn"]
+
+
+def test_messy_spreadsheet_to_offline_proof(server, tmp_path):
+    """The whole second half of the demo: open a file, confirm columns, change a number, prove it offline, reject a fake."""
+    client, log = server
+    data = (Path(__file__).resolve().parents[2] / "examples" / "synthetic-messy.xlsx").read_bytes()
+    opened = client.post("/imports", content=data, headers={"content-type": "application/octet-stream"}).raise_for_status().json()
+    view = client.post(f"/imports/{opened['import_id']}/view", json={"sheet": "Results"}).raise_for_status().json()
+    assert view["header_row"] == 3
+    columns = {role: r["column"] for role, r in view["suggestion"]["roles"].items()}
+    assert columns == {"group": "E", "stratum": "C", "events": "D", "total": "B"}, view["suggestion"]
+    body = {"sheet": "Results", "header_row": 3, "columns": columns, "confirmed": True, "metadata": {
+        "event_label": "conversions", "total_label": "visitors", "group_label": "campaign", "stratum_label": "audience",
+        "source_note": "Synthetic practice file", "period": "Invented", "higher_is_better": True}}
+    refused = client.post(f"/imports/{opened['import_id']}/snapshot", json=body)
+    assert refused.status_code == 422 and {p["cell"] for p in refused.json()["error"]["details"]} >= {"B9", "D9"}  # the formula row
+    saved = client.post(f"/imports/{opened['import_id']}/snapshot", json={**body, "skip_rows": [9]}).raise_for_status().json()
+    assert saved["imported"]["rows_left_out"] == [9]
+    run_id = client.post("/runs", json={"snapshot_id": saved["snapshot_id"], "claim": "A had a higher conversion rate than B overall.",
+                                        "client_request_id": str(uuid.uuid4())}).raise_for_status().json()["run_id"]
+    list(stream(client, run_id))
+    run = client.get(f"/runs/{run_id}").json()
+    stress = {r["id"]: r["status"] for r in run["result"]["stress_test"]}
+    assert stress["numerical_accuracy"] == "Supported overall" and stress["equal_mix"] == stress["mix_sensitivity"] == "Reverses"
+    out = tmp_path / "bundle"
+    with zipfile.ZipFile(io.BytesIO(client.get(f"/runs/{run_id}/bundle").content)) as z:
+        z.extractall(out)
+    folder = next(out.rglob("replay.py")).parent
+    blocked = subprocess.run([*ISOLATED, "true"], capture_output=True).returncode == 0 if shutil.which("unshare") else False
+    command = [*(ISOLATED if blocked else []), sys.executable, "-I", "replay.py", "--verify"]
+    done = subprocess.run(command, cwd=folder, capture_output=True, text=True)
+    assert done.returncode == 0 and "VERIFIED" in done.stdout, done.stdout + done.stderr
+    sheet = folder / "data.csv"
+    sheet.write_text(sheet.read_text().replace(",90,100", ",91,100"))
+    assert subprocess.run(command, cwd=folder, capture_output=True).returncode == 1
+    assert "conversion rate" not in log.read_text()
+    if not blocked:
+        pytest.skip("everything passed, but this machine cannot switch networking off, so the offline part is unproven")

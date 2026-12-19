@@ -95,6 +95,20 @@ def _tipping(an: Analysis) -> dict | None:
     }
 
 
+def _totals_note(an: Analysis) -> str:
+    """A bigger group collects more events. A count says nothing about that unless told."""
+    by_rate = next((v for v in an.manifest.metrics.values() if v.kind == "rate" and v.events == an.metric.events), None)
+    note = "This compares raw counts and is not adjusted for the size of each group."
+    if by_rate is None:
+        return note
+    totals = [sum(r.counts[c] or 0 for c in by_rate.eligible for r in an.dataset.rows
+                  if r.group == g and r.stratum in an.strata) for g in (an.plan.group_a, an.plan.group_b)] if an.strata else []
+    if len(totals) != 2 or totals[0] == totals[1]:
+        return note
+    names = [an.manifest.group.by_value(g).label for g in (an.plan.group_a, an.plan.group_b)]
+    return f"{note} {names[0]} has {totals[0]:,} {an.manifest.represented_unit} and {names[1]} has {totals[1]:,}. Check the {by_rate.label} too."
+
+
 def stress_test(an: Analysis, replayed: str = "Not yet verified") -> list[dict]:
     """Six plain questions about one claim. There is no overall score, because the answers do not add up to one."""
     m, claim = an.manifest, verdicts.judge(an)
@@ -121,7 +135,8 @@ def stress_test(an: Analysis, replayed: str = "Not yet verified") -> list[dict]:
     by_ids = [f"{an.by}.{c.key}.gap" for c in an.scope_strata]
     return [
         row("numerical_accuracy", "Do the numbers support the claim?", accuracy, claim.reason, list(claim.fact_ids or an.observed_ids),
-            "events / eligible for each group, then A - B", "Every record in scope counts once. Counts are pooled before dividing."),
+            *(("events / eligible for each group, then A - B", "Every record in scope counts once. Counts are pooled before dividing.")
+              if an.metric.kind == "rate" else ("events for each group, then A - B", _totals_note(an)))),
         row("subgroup_consistency", f"Does every {noun.noun} agree?", outcome(an.by, split), why(an.by), by_ids,
             f"A rate - B rate in each {noun.noun}", f"Each {noun.noun} is compared on its own, whatever its size."),
         row("equal_mix", f"What if both had the same equal {noun.noun} mix?",
@@ -155,7 +170,8 @@ def sourced_text(dataset: Dataset, clauses: list) -> str:
         figures = f" ({names[0]} {by_id[f'observed.a.{leaf}']}, {names[1]} {by_id[f'observed.b.{leaf}']} overall.)"
     origin = {"bundled": m.title, "synthetic": f"{m.title}. Invented data",
               "user_supplied": f"{'; '.join(s.label for s in m.sources)}. Supplied by the author, not verified by Rowproof"}[m.origin]
-    return f"{' '.join(c.text for c in clauses)}{figures} Source: {origin}. {m.source_period.rstrip('.')}."
+    period = "" if m.source_period in m.title else f" {m.source_period.rstrip('.')}."
+    return f"{' '.join(c.text for c in clauses)}{figures} Source: {origin}.{period}"
 
 
 def result(dataset: Dataset, an: Analysis, resolved: Resolved, replayed: str = "Not yet verified") -> dict:
