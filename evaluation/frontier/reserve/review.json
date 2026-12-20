@@ -1,0 +1,86 @@
+{
+  "Q21": {
+    "group_a": "Alaska",
+    "group_b": "America West",
+    "metric": "delay_rate",
+    "operator": "lt",
+    "scope": "overall",
+    "verdict": "contradicted",
+    "rationale": "Alaska had 501/3,775 delayed (13.27%). America West had 787/7,225 (10.89%). Alaska had the larger delayed fraction in the combined sample."
+  },
+  "Q22": {
+    "group_a": "B",
+    "group_b": "A",
+    "metric": "conversion_rate",
+    "operator": "gt",
+    "scope": "every_shared",
+    "floor": "1/5",
+    "verdict": "supported",
+    "rationale": "New visitors converted at 15% for B versus 10% for A, and returning visitors at 95% versus 90%. A common weighted difference is exactly five percentage points even with a 20% minimum."
+  },
+  "Q23": {
+    "mapping": {
+      "group": "B",
+      "stratum": "D",
+      "events": "E",
+      "total": "A"
+    },
+    "rationale": "The compared entities are signup pages and age brackets divide the sample. The trial count that became subscriptions is the numerator, and all trials started supply the denominator."
+  },
+  "Q24": {
+    "group_a": "Female",
+    "group_b": "Male",
+    "metric": "admission_rate",
+    "operator": "gt",
+    "scope": "overall",
+    "verdict": "contradicted",
+    "rationale": "The pooled female admission rate is 557/1,835 (30.35%). The male admission rate is 1,198/2,691 (44.52%)."
+  },
+  "Q25": {
+    "group_a": "DL",
+    "group_b": "WN",
+    "metric": "late_rate",
+    "operator": "lt",
+    "scope": "overall",
+    "omit": "LAS",
+    "verdict": "supported",
+    "rationale": "Removing Las Vegas gives Delta 3,131/26,457 late arrivals (11.83%) and Southwest 11,740/38,685 (30.35%). The lower Delta rate persists."
+  },
+  "Q26": {
+    "action": "withhold",
+    "rationale": "The provided counts classify flights by a 15-minute threshold. The 30-minute threshold needs a breakdown of delay durations that this table lacks."
+  },
+  "Q27": {
+    "group_a": "B",
+    "group_b": "A",
+    "metric": "conversion_rate",
+    "operator": "lt",
+    "scope": "overall",
+    "magnitude": {
+      "kind": "percentage_points",
+      "comparator": "at_least",
+      "value": "48",
+      "reference": "group_b"
+    },
+    "verdict": "supported",
+    "rationale": "B converted 34/120 visitors and A converted 92/120. The shortfall is 100 × 58/120 = 145/3 percentage points, exceeding 48."
+  },
+  "Q28": {
+    "action": "withhold",
+    "rationale": "Both shipments and deliveries are plausible denominators for reported damage. The headers alone also allow a question about deliveries per shipment. Ask which ratio is intended."
+  },
+  "Q29": {
+    "group_a": "Male",
+    "group_b": "Female",
+    "metric": "admission_rate",
+    "operator": "gt",
+    "scope": "exists_shared",
+    "floor": "43/500",
+    "verdict": "contradicted",
+    "rationale": "The largest male-minus-female gap occurs at 57% E and 8.6% in each other department. Even there the gap is about −0.00397718 percentage points, strictly below zero."
+  },
+  "Q30": {
+    "action": "withhold",
+    "rationale": "The table identifies only airline and airport for the counts. It lacks a date or weekday field to identify weekend flights."
+  }
+}
