@@ -362,3 +362,15 @@ def test_editorial_preamble_keeps_missing_group_guard(airlines):
         r = read(phrase, airlines)
         assert "unknown_name" in codes(r)
         assert all(p.operator == "compare" for p in interpret(r, airlines).options)
+
+
+def test_pooled_fraction_is_a_rate_even_when_the_sentence_says_to_count_levels(airlines):
+    result = understood("Counting all five airports together, did Alaska delay a smaller fraction of its flights than America West?", airlines)
+    plans = [result.plan] if result.plan else result.options
+    assert plans and all(p.metric == "delay_rate" and p.scope == "overall" and p.operator == "lt" for p in plans)
+
+
+def test_neither_cannot_silently_assume_two_levels(airlines):
+    text = "Neither airport can get less than 10%. Could Alaska still win with the same mix?"
+    r, result = read_challenge(text, airlines, airline_plan())
+    assert result.change is None and "wrong_level_count" in codes(r)

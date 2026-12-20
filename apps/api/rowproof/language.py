@@ -203,7 +203,7 @@ def read(claim: str, dataset: Dataset, base: Plan | None = None) -> Reading:
         r.ask("unsupported_interval", "A range has two endpoints. Check one explicit threshold at a time.")
     _signs(r, t)
     _magnitude(r, t)
-    _floor(r, t, noun, challenge=base is not None)
+    _floor(r, t, noun, k, challenge=base is not None)
     _scope(r, t, noun, m, k, challenge=base is not None)
     _metric(r, t, dataset, base)
     _direction(r, t)
@@ -274,7 +274,7 @@ def _unknown_names(r: Reading, t: _Text, dataset: Dataset) -> None:
         opening = not t.original[:match.start()].strip() or bool(re.search(r"[?!.]\s*$", t.original[:match.start()]))
         if opening and word in {"check", "verify", "recheck", "explain", "show", "consider", "ignore", "picture",
                                  "exclude", "cut", "forget", "zoom", "skip", "focus", "discard", "keep", "retain",
-                                 "split", "separate", "no", "pool", "combine", "concentrate", "strip", "imagine"}:
+                                 "split", "separate", "counting", "tallying", "no", "neither", "pool", "combine", "concentrate", "strip", "imagine"}:
             continue
         if opening and word in m.source_period.casefold().split() and word in {
             "january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
@@ -358,10 +358,10 @@ def _magnitude(r: Reading, t: _Text) -> None:
         t.mask(x.start(), x.end())
 
 
-def _floor(r: Reading, t: _Text, noun: str, *, challenge: bool) -> None:
+def _floor(r: Reading, t: _Text, noun: str, k: int, *, challenge: bool) -> None:
     each = rf"(?:each|every|apiece|per\s+{noun}|minimum|floor|or\s+more)"
     patterns = [
-        rf"\bno\s+{noun}\s+(?:(?:can|may|should|would)\s+)?(?:gets?|receives?|has|have|takes?|accounts?\s+for)\s+(?:less|fewer)\s+than\s+(?P<n>{_NUM}){_PCT}",
+        rf"\b(?:no|neither)\s+{noun}\s+(?:(?:can|may|should|would)\s+)?(?:gets?|receives?|has|have|takes?|accounts?\s+for)\s+(?:less|fewer)\s+than\s+(?P<n>{_NUM}){_PCT}",
         rf"(?:at\s+least|minimum(?:\s+share)?(?:\s+of)?|no\s+less\s+than|floor\s+(?:of|to))\s+(?P<n>{_NUM}){_PCT}",
         rf"(?P<n>{_NUM}){_PCT}\s+(?:(?:for|in|at|of|to|from)\s+)?(?:an?\s+)?{each}",
     ]
@@ -373,6 +373,8 @@ def _floor(r: Reading, t: _Text, noun: str, *, challenge: bool) -> None:
             continue
         if len(found) > 1:
             r.ask("multiple_numbers", "Give one minimum share.")
+        if found[0].group().startswith("neither") and k != 2:
+            r.ask("wrong_level_count", f"This selection has {k} levels. A two-level floor cannot be assumed.")
         if re.search(rf"(?:exactly|at\s+most|below|{_APPROX})\s+$", t.low[: found[0].start()]):
             r.ask("floor_qualifier", "Only a minimum share can be set, as in \u201cat least 5% each\u201d.")
         try:
@@ -395,11 +397,13 @@ def _scope(r: Reading, t: _Text, noun: str, m, k: int, *, challenge: bool) -> No
     )
     # Identical shares describe a shared mix, but do not determine its quantifier.
     shared = shared or t.find(r"\b(?:identical|common|shared|same)\s+shares\s+(?:of|for)\b")
+    shared = shared or t.find(r"\b(?:one|the same|a shared|a common)\s+split\s+(?:for|across)\s+both\b")
     if shared or r.floor is not None:
         every = t.find(rf"\b(?:every|all)\s+(?:(?:allowed|possible|permitted|shared|common|{noun})\s+)*{_MIX}\b") or t.find(
             r"\b(?:must|always|necessarily|guaranteed?|no\s+matter|regardless)\b")
         every = every or t.find(r"\b(?:for\s+)?every\s+(?:possible\s+)?(?:choice|set|combination)\s+of\s+(?:(?:the|those|these|common|shared)\s+)?weights\b")
         every = every or t.find(r"\b(?:whatever|every|all)\s+(?:possible\s+)?splits?\b")
+        every = every or t.find(r"\bhowever\s+(?:we|you|they)\s+(?:divide[ds]?|distribute[ds]?|allocate[ds]?|split|weight)\b")
         either = t.find(rf"\bany\s+(?:\w+\s+){{0,2}}{_MIX}\b") or t.find(r"\bin\s+any\s+case\b")
         some = t.find(r"\b(?:can|could|might|possible|possibly|ever|some|is\s+there|at\s+least\s+one)\b")
         if every and t.find(rf"\b(?:some|one)\s+(?:\w+\s+){{0,2}}{_MIX}\b"):
@@ -482,7 +486,10 @@ def _plain_rate(t: _Text, cue: re.Match) -> bool:
 def _metric(r: Reading, t: _Text, dataset: Dataset, base: Plan | None) -> None:
     m = dataset.manifest
     unit = re.escape(m.represented_unit.lower().removesuffix("s"))
-    rate_cue = t.find(rf"\b(?:rates?|percentages?|proportions?|proportional(?:ly)?|proportionately|shares?|likel(?:y|ihood))\b|\b(?:per|for\s+each)\s+{unit}\b")
+    rate_cue = t.find(rf"\b(?:rates?|percentages?|fractions?|proportions?|proportional(?:ly)?|proportionately|shares?|likel(?:y|ihood))\b|\b(?:per|for\s+each)\s+{unit}\b")
+    # "Count all levels together" describes aggregation, not the outcome unit.
+    if r.scopes == ["overall"] and rate_cue:
+        t.take(r"\b(?:count|counting|tally|tallying)\s+(?=\x02)")
     count_cue = t.take(r"\b(?:total\s+)?(?:raw\s+)?(?:number|count|counts|tally)(?:\s+of)?\b|\bhow\s+many\b")
     hits = []
     for concept in m.concepts:
