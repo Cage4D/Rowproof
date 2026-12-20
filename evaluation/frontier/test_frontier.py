@@ -174,9 +174,11 @@ def test_manifest_and_plain_python_replay(tmp_path):
     import subprocess
     import sys
     import tempfile
+    from runpy import run_path
 
     from frontier_core import HERE, ROOT, inputs, verify
-    from run import freeze
+
+    freeze = run_path(str(HERE / "run.py"))["freeze"]
 
     with tempfile.TemporaryDirectory(dir=HERE) as directory:
         folder = Path(directory)

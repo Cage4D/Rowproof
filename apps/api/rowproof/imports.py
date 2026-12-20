@@ -315,6 +315,26 @@ def numeric(cols: list[Column]) -> set[str]:
     return {c.letter for c in cols if "integer" in c.kinds and not set(c.kinds) & {"decimal", "percent"}}
 
 
+def competing_counts(cols: list[Column], found: dict[str, str | None]) -> set[str]:
+    """Require an editor when parallel headings describe different counts of the same unit."""
+    whole = numeric(cols)
+    ignored = RATE_WORDS | {"id", "identifier", "year", "code", "index"}
+    candidates = {c.letter: set(c.words) for c in cols if c.letter in whole and not ignored.intersection(c.words)}
+    spare = candidates.keys() - set(found.values())
+    uncertain = set()
+    for role in ("events", "total"):
+        chosen = found[role]
+        if not chosen or chosen not in candidates:
+            continue
+        words = candidates[chosen]
+        if words == {role} or (role == "total" and words & {"all", "total", "eligible", "denominator"}):
+            continue
+        units = words - {"the", "and", "all", "of", "per", "for", "number", "count", "in", "with", "on", "by", "from"}
+        if any(units.intersection(candidates[other]) for other in spare):
+            uncertain.add(role)
+    return uncertain
+
+
 def inconsistent_counts(sheet: Sheet, header: int, found: dict[str, str | None]) -> bool:
     """Check a proposed pair against the local rows without disclosing cells to a model."""
     events, total = found["events"], found["total"]

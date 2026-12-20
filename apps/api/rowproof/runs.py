@@ -27,7 +27,7 @@ from .export import brief, replay
 from .export.bundle import Bundle, build_bundle
 from .language import ChallengeReading, Issue, interpret, needs_rewrite, option_label, read, read_challenge
 from .limits import SlidingWindow
-from .nexus import prompts
+from .nexus import editor, prompts
 from .nexus.client import Allowance, Degraded, NexusClient
 from .nexus.validation import Resolution, check_challenge, check_columns, check_interpretation, check_repair
 from .registry import (
@@ -310,12 +310,16 @@ class Coordinator:
         try:
             if self.nexus.available:
                 self._limit_repairs(session)
-            found = await self.nexus.ask("mapping", prompts.MAPPING, prompts.mapping_payload(sent),
+            found = await self.nexus.ask("mapping", editor.MAPPING, prompts.mapping_payload(sent),
                                          lambda raw: check_columns(raw, {h["column"] for h in sent}, imports.numeric(cols)), Allowance(), traces.append)
             if imports.inconsistent_counts(book.sheet(sheet), header_row, found):
                 # Never silently reverse a proposed ratio or send private rows for a retry.
                 found.update(events=None, total=None)
                 reason = "inconsistent_counts"
+            elif competing := imports.competing_counts(cols, found):
+                for role in competing:
+                    found[role] = None
+                reason = "competing_counts"
         except Degraded as exc:
             status, reason = "degraded", exc.reason
         return {"status": status, "reason": reason, "columns": found, "sent": sent, "trace": traces[-1] if traces else None}
@@ -568,7 +572,7 @@ class Coordinator:
             return
         answer: Resolution | None = None
         if self._uses_model(run_id):
-            answer = await self._ask(run_id, "interpret", prompts.INTERPRET, prompts.interpret_payload(claim, dataset),
+            answer = await self._ask(run_id, "interpret", editor.INTERPRET, prompts.interpret_payload(claim, dataset),
                                      lambda raw: check_interpretation(raw, claim, dataset, reading))
         local = interpret(reading, dataset)
         if answer is None:
@@ -593,7 +597,7 @@ class Coordinator:
             return
         answer: ChallengeReading | None = None
         if self._uses_model(run_id):
-            answer = await self._ask(run_id, "challenge", prompts.CHALLENGE, prompts.challenge_payload(objection, dataset, base, revision),
+            answer = await self._ask(run_id, "challenge", editor.CHALLENGE, editor.challenge_payload(objection, dataset, base, revision),
                                      lambda raw: check_challenge(raw, dataset, base, revision, reading, local))
         if answer is not None:
             def plans_for(result: ChallengeReading) -> list[Plan]:

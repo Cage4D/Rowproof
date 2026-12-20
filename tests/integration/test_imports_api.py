@@ -116,3 +116,16 @@ def test_semantic_suggestion_cannot_reverse_denominator_or_disclose_rows(tmp_pat
         assert len(stub.requests) == 1
         assert "Red" not in json.dumps(stub.requests)
         assert confirm(api, import_id).json()["preview"]
+
+
+def test_parallel_count_columns_need_a_decision_even_when_either_ratio_is_possible(tmp_path):
+    data = (b"Warehouse,Orders dispatched,Orders received,Zone,Orders damaged\n"
+            b"East,90,80,Port,3\nEast,50,29,Rural,1\nWest,20,19,Port,2\nWest,20,18,Rural,3")
+    proposal = {"kind": "mapping", "group": "A", "stratum": "D", "events": "E", "total": "B"}
+    stub = Stub(proposal)
+    with serve(tmp_path, stub) as api:
+        upload = send(api, data).json()
+        answer = api.post(f"/imports/{upload['import_id']}/suggest", {"header_row": 1, "send_headings_to_nexus": True}).json()
+        assert answer["reason"] == "competing_counts"
+        assert answer["columns"]["group"] == "A" and answer["columns"]["total"] is None
+        assert len(stub.requests) == 1 and "Rural" not in json.dumps(stub.requests)
