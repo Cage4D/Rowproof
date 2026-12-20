@@ -103,7 +103,7 @@ test("mobile import, preview, exact tie and replay", async ({ page }) => {
 test("invalid counts can be corrected without reloading", async ({ page }) => {
   await page.goto("/import");
   await button(page, "Use synthetic example").click();
-  const area = page.locator("textarea");
+  const area = page.getByLabel("CSV or TSV", { exact: true });
   const valid = await area.inputValue();
   await area.fill(valid.replace("2,20", "21,20"));
   await button(page, "Preview table").click();
