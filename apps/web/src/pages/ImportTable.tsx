@@ -34,11 +34,23 @@ const passengerTemplate = {
 
 // A count correction keeps the editor's labels. A replacement table must not
 // inherit the source or column choices of a previous example.
-function sharesDataRow(current: string, next: string) {
-  if (!current || !next) return false;
-  const dataLines = (value: string) => value.split("\n").filter((line) => line.trim()).slice(1);
-  const original = new Set(dataLines(current));
-  return dataLines(next).some((line) => original.has(line));
+function correctingCounts(current: string, next: string, mapping?: Pick<Schema["ColumnChoice"], "events" | "total">) {
+  if (!current || !next || !mapping?.events || !mapping.total) return false;
+  const lines = (value: string) => value.split(/\r?\n/).filter((line) => line.trim());
+  const before = lines(current), after = lines(next);
+  if (before.length < 2 || before.length !== after.length || before[0] !== after[0]) return false;
+  const separator = before[0].includes("\t") ? "\t" : ",";
+  const counts = [mapping.events, mapping.total].map((letter) => letter.charCodeAt(0) - 65);
+  if ([mapping.events, mapping.total].some((column) => !/^[A-Z]$/.test(column))) return false;
+  const width = before[0].split(separator).length;
+  // Treat a quoted delimiter or multiline field as a fresh import. Only the server parses CSV.
+  const simple = (value: string) => /^(?:[^"]*|"(?:[^"]|"")*")$/.test(value);
+  if (!before[0].split(separator).every(simple)) return false;
+  return before.slice(1).every((line, i) => {
+    const old = line.split(separator), updated = after[i + 1].split(separator);
+    return old.length === width && updated.length === width && old.every((value, j) =>
+      simple(value) && (value === updated[j] || (counts.includes(j) && /^\d*$/.test(updated[j].trim()))));
+  });
 }
 
 function editable(snapshot: Snapshot) {
@@ -144,6 +156,8 @@ export function ImportTable({
   }, [error]);
 
   function reset(keepMapping = false) {
+    setAdvice(undefined);
+    setBeforeAdvice(undefined);
     if (!keepMapping) previous.current = undefined;
     else if (view?.header_row) previous.current = { header: headerKey(view), mapping: columns };
     if (opened) void fetch(base + url, { method: "DELETE" }).catch(() => {});
@@ -310,7 +324,9 @@ export function ImportTable({
               value={table}
               onChange={(e) => {
                 const text = e.target.value;
-                const correcting = sharesDataRow(table, text);
+                const canonical = edit && table.startsWith("group,stratum,events,total\n") ? { events: "C", total: "D" } : undefined;
+                const mapping = view ? (view.header_row === 1 ? columns : undefined) : previous.current?.mapping ?? canonical;
+                const correcting = correctingCounts(table, text, mapping);
                 reset(correcting);
                 setTable(text);
                 if (!correcting) setMeta(defaults);
@@ -456,6 +472,10 @@ export function ImportTable({
                         : providerMessage(advice.reason) + " Choose the columns manually."}{" "}
                       {advice.trace && <>Nexus Auto · {advice.trace.returned ?? "Model undisclosed"} · {advice.trace.duration_ms} ms</>}
                     </p>
+                    {advice.reason === "competing_counts" && (
+                      <p className="warn">Several columns count the same kind of item. Choose which event and
+                        population your rate should use before continuing.</p>
+                    )}
                     {advice.reason === "inconsistent_counts" && (
                       <p className="warn">We cleared the two count columns. At least one row has a negative count,
                         a nonpositive total or more events than eligible records. Check the counts before continuing.</p>

@@ -152,3 +152,26 @@ test("drop a workbook, review formula totals and recover the same sheet after pr
   await button(page, "Investigate").click();
   await expect(page.locator(".statistics")).toContainText("76.67%");
 });
+
+test("a shared row cannot carry over the old source with different headings or identities", async ({ page }) => {
+  const original = "Logistics partner,Service zone,Past promised window,Parcels handed over";
+  for (const header of [original, "group,stratum,events,total"]) {
+    await page.goto("/import?example=dispatch");
+    await button(page, "Preview table").click();
+    await field(page, "Group").selectOption("A");
+    await field(page, "Category").selectOption("B");
+    await field(page, "Events").selectOption("C");
+    await field(page, "Total").selectOption("D");
+    await expect(field(page, "Source note")).toHaveValue("Synthetic dispatch log for practice");
+    await field(page, "CSV or TSV").fill(header + "\nSwift,Central,6,100\nSwift,South,12,38\nEagle,Central,35,100\nEagle,South,1,2");
+    await button(page, "Preview table").click();
+    await expect(field(page, "Source note")).toHaveValue("User-supplied table");
+    await expect(field(page, "Rate name")).toHaveValue("event rate");
+    if (header !== original) {
+      await confirm(page);
+      await button(page, "Investigate").click();
+      await expect(page.locator(".claim")).not.toContainText("late delivery");
+      await expect(page.locator(".statistics")).toContainText("13.04%");
+    }
+  }
+});
