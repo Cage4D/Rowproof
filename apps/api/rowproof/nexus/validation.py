@@ -10,7 +10,16 @@ from typing import Literal
 from pydantic import ValidationError
 
 from ..errors import RowproofError
-from ..language import UNNAMED, ChallengeReading, Issue, Reading, challenge_conflicts, conflicts, interpret
+from ..language import (
+    UNNAMED,
+    ChallengeReading,
+    Issue,
+    Reading,
+    challenge_conflicts,
+    conflicts,
+    interpret,
+    needs_rewrite,
+)
 from ..registry import Dataset, apply_change, omission_filter, validate_plan
 from ..schemas import Change, Filter, Magnitude, Plan, Rational, Strict
 
@@ -140,6 +149,8 @@ def _anchored_scope(raw: dict, claim: str, reading: Reading, plan: Plan, extra: 
 
 def check_interpretation(raw: dict, claim: str, dataset: Dataset, reading: Reading) -> Resolution:
     local = interpret(reading, dataset)
+    if needs_rewrite(local.issues):
+        raise Rejected(["the requested measure or interval cannot be checked"])
     if raw.get("kind") == "plan":
         try:
             plan = _build_plan(raw.get("plan"), dataset)
@@ -172,6 +183,8 @@ def check_interpretation(raw: dict, claim: str, dataset: Dataset, reading: Readi
 
 
 def check_challenge(raw: dict, dataset: Dataset, base: Plan, revision: int, reading: Reading, local: ChallengeReading) -> ChallengeReading:
+    if needs_rewrite(local.issues):
+        return local
     if raw.get("kind") == "clarify":
         issues = local.issues or [Issue("needs_confirmation", "Confirm the change you mean.")]
         return ChallengeReading(None, issues, local.options or ([local.change] if local.change else []))

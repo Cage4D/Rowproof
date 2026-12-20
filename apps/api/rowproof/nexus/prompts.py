@@ -30,7 +30,9 @@ PLAN = {"group_a":group value,"group_b":group value,"metric":metric id,"operator
 "minimum_share":null or {"numerator":"1","denominator":"20"}}
 
 Rules: group_a is the subject and group_b is what it is compared with. lt means group_a is lower.
-"Which" or "who" questions use compare. Scope is overall unless the words say otherwise. every_stratum means at every level.
+Use compare only for genuinely open "Which" or "who" questions. If the writer asserts an advantage,
+convert it to the desirable direction of the requested measure. In an if-clause naming both groups, use
+the main clause to identify the subject. Preserve reported qualifications even if phrased as a copy edit. Scope is overall unless the words say otherwise. every_stratum means at every level.
 exists_shared means some identical mix for both groups, every_shared means all of them; both need minimum_share, where "0"/"1" means none was stated.
 "20% lower" is relative_percent. "2 percentage points lower" is percentage_points. A plain number uses comparator rounded."""
 

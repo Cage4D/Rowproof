@@ -339,3 +339,16 @@ def test_explicit_followup_from_structured_parent_records_agreement(tmp_path):
         assert child["reader_comparison"]["effect"] == "same"
         assert child["reader_comparison"]["assisted_first"] == child["reader_comparison"]["fixed_first"]
         assert child["provider"]["status"] == "live" and len(stub.requests) == 1
+
+
+def test_no_model_or_substitute_comparison_for_a_range_or_unavailable_measure(tmp_path):
+    stub = Stub()
+    with serve(tmp_path, stub) as api:
+        for text, issue_code in [
+            ("Was Alaska's delay rate two to four percentage points above America West?", "unsupported_interval"),
+            ("Did Alaska have a higher refund rate than America West?", "unknown_measure"),
+        ]:
+            result = api.run(claim=text)
+            assert result["state"] == "awaiting_choice" and issue_code in {i["code"] for i in result["issues"]}
+            assert result["provider"]["status"] == "not_used" and not result["choices"] and not result["trace"]
+        assert not stub.requests

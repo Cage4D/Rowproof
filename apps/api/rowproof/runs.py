@@ -25,7 +25,7 @@ from .errors import RowproofError, unsupported
 from .events import EventBroker
 from .export import brief, replay
 from .export.bundle import Bundle, build_bundle
-from .language import ChallengeReading, Issue, interpret, option_label, read, read_challenge
+from .language import ChallengeReading, Issue, interpret, needs_rewrite, option_label, read, read_challenge
 from .limits import SlidingWindow
 from .nexus import prompts
 from .nexus.client import Allowance, Degraded, NexusClient
@@ -555,8 +555,17 @@ class Coordinator:
             fixed_choices=0 if was_immediate else len(fixed), assisted_choices=0 if immediate else len(assisted),
         )
 
+    def _stop_before_inference(self, run_id: str, dataset: Dataset, issues: list[Issue]) -> bool:
+        if not needs_rewrite(issues):
+            return False
+        self.store.update_run(run_id, provider_json=dumps({"status": "not_used", "reason": None}))
+        self._await_choice(run_id, dataset, issues, [])
+        return True
+
     async def _interpret(self, run_id: str, dataset: Dataset, claim: str) -> None:
         reading = read(claim, dataset)
+        if self._stop_before_inference(run_id, dataset, reading.issues):
+            return
         answer: Resolution | None = None
         if self._uses_model(run_id):
             answer = await self._ask(run_id, "interpret", prompts.INTERPRET, prompts.interpret_payload(claim, dataset),
@@ -580,6 +589,8 @@ class Coordinator:
 
     async def _read_challenge(self, run_id: str, dataset: Dataset, objection: str, base: Plan, revision: int) -> None:
         reading, local = read_challenge(objection, dataset, base)
+        if self._stop_before_inference(run_id, dataset, local.issues):
+            return
         answer: ChallengeReading | None = None
         if self._uses_model(run_id):
             answer = await self._ask(run_id, "challenge", prompts.CHALLENGE, prompts.challenge_payload(objection, dataset, base, revision),

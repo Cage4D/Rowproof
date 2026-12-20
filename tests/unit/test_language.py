@@ -331,3 +331,34 @@ def test_cannot_introduce_an_unnamed_airport_during_clarification(airlines):
     assert local.issues and not local.options
     proposal = {"kind": "challenge", "base_revision": 1, "change": {"omit_stratum": "LAX"}}
     assert check_challenge(proposal, airlines, original, 1, reading, local) == local
+
+
+def test_share_floor_does_not_swallow_the_quantifier_of_the_next_question(airlines):
+    for text in (
+        "No airport gets less than 8% of the weight. Does that hold for every mix?",
+        "At least 8% per airport. Is that guaranteed for every possible mix?",
+    ):
+        r, answer = read_challenge(text, airlines, airline_plan())
+        assert r.floor == Rational(numerator="2", denominator="25").fraction()
+        assert r.scopes == ["every_shared"]
+        assert (answer.change or answer.options[0]).scope == "every_shared"
+
+
+def test_counted_levels_and_pronoun_reference_are_checked_against_parent(admissions):
+    r, result = read_challenge("Look at departments. Is that true for all six of them individually?", admissions, berkeley_plan())
+    assert r.scopes == ["every_stratum"] and result.change and result.change.scope == "every_stratum"
+    r, result = read_challenge("Look at departments. Is that true for all five of them individually?", admissions, berkeley_plan())
+    assert result.change is None and "wrong_level_count" in codes(result)
+
+
+def test_conditional_claim_retains_main_subject_and_requires_confirmation(airlines):
+    r = read("If Alaska and America West had the same airport mix, could America West have a lower delay rate?", airlines)
+    assert r.subject == "America West" and r.reference == "Alaska"
+    assert interpret(r, airlines).plan is None and "repeated_group" in codes(r)
+
+
+def test_editorial_preamble_keeps_missing_group_guard(airlines):
+    for phrase in ("Verify Delta had a lower delay rate than Alaska", "Imagine Delta had a higher delay rate than Alaska"):
+        r = read(phrase, airlines)
+        assert "unknown_name" in codes(r)
+        assert all(p.operator == "compare" for p in interpret(r, airlines).options)

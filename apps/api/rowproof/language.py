@@ -199,6 +199,8 @@ def read(claim: str, dataset: Dataset, base: Plan | None = None) -> Reading:
 
     # Numbers with a job, most specific first. Whatever is left over has no meaning we can check.
     k = len(strata_in_scope(dataset, base)) if base else len(m.stratum.categories)
+    if t.find(rf"\b(?:between\s+{_NUM}\s+and\s+|{_NUM}\s*(?:to\b|-)\s*){_NUM}(?:{_PCT}|{_PTS})"):
+        r.ask("unsupported_interval", "A range has two endpoints. Check one explicit threshold at a time.")
     _signs(r, t)
     _magnitude(r, t)
     _floor(r, t, noun, challenge=base is not None)
@@ -266,6 +268,19 @@ def _unknown_names(r: Reading, t: _Text, dataset: Dataset) -> None:
             continue
         if word == "strike" and re.match(r"strike\s+\x03+\s+from\b", t.low[match.start():]):
             continue
+        # An imperative or question at a sentence boundary can introduce a
+        # request. Keep unfamiliar words for confirmation instead of treating
+        # the first capital letter as evidence of another group.
+        opening = not t.original[:match.start()].strip() or bool(re.search(r"[?!.]\s*$", t.original[:match.start()]))
+        if opening and word in {"check", "verify", "recheck", "explain", "show", "consider", "ignore", "picture",
+                                 "exclude", "cut", "forget", "zoom", "skip", "focus", "discard", "keep", "retain",
+                                 "split", "separate", "no", "pool", "combine", "concentrate", "strip", "imagine"}:
+            continue
+        if opening and word in m.source_period.casefold().split() and word in {
+            "january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
+            "november", "december"
+        }:
+            continue
         article = "an" if m.group.noun[:1].lower() in "aeiou" else "a"
         r.ask("unknown_name", f"\u201c{match.group()}\u201d is not {article} {m.group.noun} or {m.stratum.noun} in this dataset.")
         return
@@ -284,6 +299,16 @@ def _subjects(r: Reading, t: _Text, groups: list, dataset: Dataset, base: Plan |
     elif len(names) == 2:
         first_is_reference = marked[0] and not marked[[g[0] for g in groups].index(names[1])]
         r.subject, r.reference = names[::-1] if first_is_reference else names
+        # In a conditional premise both groups may be listed before the actual
+        # subject. Keep the repeat issue so this reading must still be approved.
+        if len(groups) > 2 and re.match(r"\s*(?:if|suppose|assuming|when|given)\b", t.low):
+            boundary = t.low.find(",")
+            before = {v for v, i, _ in groups if i < boundary}
+            after = [(v, flag) for (v, i, _), flag in zip(groups, marked, strict=True) if i > boundary]
+            if len(before) == 2 and len(after) == 1:
+                subject, is_reference = after[0]
+                other = next(v for v in names if v != subject)
+                r.subject, r.reference = (other, subject) if is_reference else (subject, other)
     elif len(names) == 1:
         everyone = [c.value for c in m.group.categories]
         others = [v for v in everyone if v != names[0]]
@@ -336,6 +361,7 @@ def _magnitude(r: Reading, t: _Text) -> None:
 def _floor(r: Reading, t: _Text, noun: str, *, challenge: bool) -> None:
     each = rf"(?:each|every|apiece|per\s+{noun}|minimum|floor|or\s+more)"
     patterns = [
+        rf"\bno\s+{noun}\s+(?:(?:can|may|should|would)\s+)?(?:gets?|receives?|has|have|takes?|accounts?\s+for)\s+(?:less|fewer)\s+than\s+(?P<n>{_NUM}){_PCT}",
         rf"(?:at\s+least|minimum(?:\s+share)?(?:\s+of)?|no\s+less\s+than|floor\s+(?:of|to))\s+(?P<n>{_NUM}){_PCT}",
         rf"(?P<n>{_NUM}){_PCT}\s+(?:(?:for|in|at|of|to|from)\s+)?(?:an?\s+)?{each}",
     ]
@@ -357,7 +383,8 @@ def _floor(r: Reading, t: _Text, noun: str, *, challenge: bool) -> None:
             _bind(r, t, "minimum_share", x.start(), x.end())
             t.mask(x.start(), x.end())
         # "for every department" here qualifies the share. It is not a claim about every department.
-        t.take(rf"(?:for|in|at|of|to|from|per)\s+(?:each|every)(?:\s+{noun})?|\beach\b")
+        # Do not consume the quantifier of "for every possible mix".
+        t.take(rf"(?:for|in|at|of|to|from|per)\s+(?:each|every)\s+{noun}\b|\beach\b")
         t.take(rf"\b(?:every|each|all)\s+{noun}(?=[^.?!]*\x02)")
         return
 
@@ -411,6 +438,13 @@ def _scope(r: Reading, t: _Text, noun: str, m, k: int, *, challenge: bool) -> No
         rf"{prep}\b(?:every(?:\s+single)?(?:\s+one\s+of\s+the)?|each(?:\s+and\s+every)?(?:\s+of)?(?:\s+the)?|all(?:\s+of)?(?:\s+the)?)"
         rf"(?:\s+(?P<n>{_NUM}))?\s+{noun}"
     )
+    separate = r"(?:separately|individually|one\s+by\s+one|in\s+turn)"
+    both = t.take(rf"\bboth\s+{noun}\s*,?\s*(?:taken\s+)?{separate}\b")
+    if both and k != 2:
+        r.ask("wrong_level_count", f"This selection has {k} {m.stratum.noun_plural}.")
+    every.extend(both)
+    if challenge and t.find(rf"\b{noun}\b"):
+        every.extend(t.take(rf"\ball\s+(?P<n>{_NUM})\s+of\s+them\s+{separate}\b"))
     overall = t.take(r"\b(?:overall|in\s+aggregate|on\s+aggregate|in\s+total|all\s+together|altogether)\b")
     overall.extend(t.take(rf"\ball\s+(?:(?:these|those|the)\s+)?{re.escape(m.represented_unit.lower())}\s+{aggregate}\b"))
     overall.extend(t.take(r"\b(?:for|in|across)\s+(?:the\s+)?sample\s+as\s+a\s+whole\b"))
@@ -489,6 +523,8 @@ def _metric(r: Reading, t: _Text, dataset: Dataset, base: Plan | None) -> None:
         _bind(r, t, "metric", rate_cue.start(), rate_cue.end())
     for x in count_cue:
         _bind(r, t, "metric", x.start(), x.end())
+    if not hits and rate_cue and not _plain_rate(t, rate_cue) and re.fullmatch(r"rates?", rate_cue.group()):
+        r.ask("unknown_measure", "That rate is not a measure in this table. Check the column definitions or use a different table.")
     if not r.metrics and base is None:
         r.ask("missing_metric", "Say which measure to compare.")
     if base is not None:
@@ -509,6 +545,7 @@ def _direction(r: Reading, t: _Text) -> None:
         r.operator = "lt" if low else "gt"
     # "win rate" names a measure. It is only known when the table says what it is.
     win = t.take(r"\b(?!(?:wins?|lead)\s+(?:rates?|percentages?|proportions?)\b)(?:wins?|won|leads?|led|beats?|ahead|better|best|outperform(?:s|ed)?)\b")
+    win.extend(t.take(r"\b(?:have|has|had|hold|holds|held)\s+(?:an?|the)\s+(?:edge|advantage)\s+over\b"))
     lose = t.take(r"\b(?:loses?|lost|trails?|trailed|worse|worst)\b")
     if (win and lose) or (r.operator and (win or lose) and t.find(r"\b(?:and|or|but|while)\b|[.;:] +\S")):
         r.ask("multiple_assertions", "Check the numerical comparison and the claim about who won separately.")
@@ -528,6 +565,9 @@ def _strata(r: Reading, t: _Text, strata: list, dataset: Dataset, base: Plan | N
     marked = r"\x03+(?:(?:,\s*|\s+)(?:and\s+)?\x03+)*"
     phrasal = rf"\b(?:(?:take|took|taking|leave|leaving|left)\s+{marked}\s+out|set\s+{marked}\s+aside|strike\s+{marked}\s+from)\b"
     passive = rf"{marked}\s+(?:were\s+|was\s+)?(?:taken|left)\s+out\b"
+    # Imperatives with a named level express exclusion. A question to cut a
+    # rate or limit activity to one level must never silently drop the level.
+    imperative = rf"^\s*(?:please\s+)?(?:forget|skip|discard|ignore|eliminate|exclude|disregard|cut)\s+(?:the\s+)?{marked}(?=\s+(?:from|out|for\s+(?:now|a\s+moment))\b|[.,?!]|$)"
     if not strata:
         if t.find(leaving):
             r.ask("missing_omission", f"Name the {dimension.noun} to leave out.")
@@ -535,7 +575,7 @@ def _strata(r: Reading, t: _Text, strata: list, dataset: Dataset, base: Plan | N
     values = list(dict.fromkeys(s[0] for s in strata))
     for _, start, end in strata:
         _bind(r, t, "filter", start, end)
-    gone = t.take(phrasal) or t.take(passive) or t.take(leaving)
+    gone = t.take(imperative) or t.take(phrasal) or t.take(passive) or t.take(leaving)
     if gone and len(values) == 1:
         r.omit = values[0]
     elif gone:
@@ -626,10 +666,17 @@ class Interpretation:
     options: list[Plan]
 
 
+def needs_rewrite(issues: list[Issue]) -> bool:
+    """An alternative comparison would discard an explicit part of the request."""
+    return any(i.code in {"unsupported_interval", "unknown_measure"} for i in issues)
+
+
 def interpret(r: Reading, dataset: Dataset) -> Interpretation:
     """A single plan when the wording settles it, otherwise the issues and plans to choose from."""
     m = dataset.manifest
     issues = list(r.issues)
+    if needs_rewrite(issues):
+        return Interpretation(None, issues, [])
     metrics = r.metrics or list(dict.fromkeys(x for c in m.concepts for x in (c.rate, c.count) if x))
     scopes = r.scopes or ["overall"]
     operators = {metric: _operator(r, dataset, metric) for metric in metrics}
@@ -701,6 +748,8 @@ def read_challenge(text: str, dataset: Dataset, base: Plan) -> tuple[Reading, Ch
     """Resolve an objection against the approved plan into one permitted change, or a question."""
     r = read(text, dataset, base)
     issues = list(r.issues)
+    if needs_rewrite(issues):
+        return r, ChallengeReading(None, issues, [])
     operator = r.operator
     if operator is None and (r.win or r.neutral):
         operator = {"lower": "lt", "higher": "gt"}.get(dataset.manifest.metrics[base.metric].desirable or "")
