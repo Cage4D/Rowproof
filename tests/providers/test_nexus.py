@@ -352,3 +352,24 @@ def test_no_model_or_substitute_comparison_for_a_range_or_unavailable_measure(tm
             assert result["state"] == "awaiting_choice" and issue_code in {i["code"] for i in result["issues"]}
             assert result["provider"]["status"] == "not_used" and not result["choices"] and not result["trace"]
         assert not stub.requests
+
+
+def test_no_substituted_route_or_inverted_direction_even_with_model_enabled(tmp_path):
+    stub = Stub()
+    with serve(tmp_path, stub) as api:
+        lead = "Delta had a lower late-arrival rate than Southwest on flights "
+        for dataset, text, issue_code in [
+            ("carriers", lead + "from Atlanta to Denver.", "unsupported_route"),
+            ("carriers", lead + "to Denver.", "unsupported_route"),
+            ("carriers", lead + "arriving at Atlanta.", "unsupported_route"),
+            ("airlines", "Alaska had a lower delay rate than America West between Los Angeles and Phoenix.", "unsupported_route"),
+            ("campaign", "Campaign B trailed Campaign A on conversion rates by at most 49 percentage points overall.", "ambiguous_direction"),
+        ]:
+            result = api.run(dataset_id=dataset, claim=text, mode="live")
+            assert result["state"] == "awaiting_choice" and issue_code in {i["code"] for i in result["issues"]}
+            assert not result["result"] and not result["choices"] and not result["trace"]
+        parent = api.run(dataset_id="carriers", claim=lead + "at Atlanta and Denver.", mode="structured")
+        assert parent["state"] == "complete"
+        objection = api.challenge(parent, objection="How about flights from Atlanta to Denver?", mode="live")
+        assert objection["state"] == "awaiting_choice" and not objection["choices"]
+        assert not stub.requests

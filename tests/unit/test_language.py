@@ -374,3 +374,19 @@ def test_neither_cannot_silently_assume_two_levels(airlines):
     text = "Neither airport can get less than 10%. Could Alaska still win with the same mix?"
     r, result = read_challenge(text, airlines, airline_plan())
     assert result.change is None and "wrong_level_count" in codes(r)
+
+
+def test_departure_is_not_an_exclusion(airlines, catalog):
+    lead = "America West had a lower delay rate than Alaska on flights "
+    from_seattle = understood(lead + "from Seattle.", airlines)
+    assert from_seattle.plan and from_seattle.plan.filters[0].values == ["SEA"]
+    for verbs in ["leaving", "that leave", "departing", "that left"]:
+        assert understood(lead + verbs + " Seattle.", airlines).plan == from_seattle.plan
+    without = understood(lead + "leaving Seattle out.", airlines)
+    assert without.plan and "SEA" not in without.plan.filters[0].values
+    carriers = catalog.datasets["carriers"]
+    assertion = "Delta had a lower late-arrival rate than Southwest on flights "
+    assert understood(assertion + "leaving Denver.", carriers).plan == understood(assertion + "from Denver.", carriers).plan
+    for cities in ["Atlanta & Denver", "Atlanta and Denver", "Atlanta&Denver"]:
+        result = understood(assertion + "between " + cities + ".", carriers)
+        assert not result.plan and not result.options and "unsupported_route" in codes(result)

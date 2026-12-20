@@ -186,6 +186,15 @@ def read(claim: str, dataset: Dataset, base: Plan | None = None) -> Reading:
 
     groups = _mentions(t, m.group, "\x01", bare_values=True)
     strata = _mentions(t, m.stratum, "\x03", bare_values=m.origin == "user_supplied")
+    if m.origin == "bundled" and m.dataset_id in {"airlines", "carriers"}:
+        # The airport spans have just been marked. A route is not the union of its endpoints.
+        route = t.find(r"\x03+\s*(?:to\b|[-→/])\s*\x03+|\bbetween\s+\x03+\s*(?:and|&)\s*\x03+")
+        destination = t.find(r"\b(?:to|into|bound for|arriv(?:e|ing|als?) (?:at|in)|landing (?:in|at))\s+\x03+|\x03+[- ]bound\b")
+        # In flight descriptions, leaving an airport is a departure. "Leaving X out" still omits X.
+        for departure in re.finditer(r"\bflights?\s+(?:(?:that|which)\s+)?(leav(?:e|es|ing)|left|depart(?:s|ing|ed)?)\s+(?=\x03+(?!\x03)(?!\s+out\b))", t.low):
+            t.mask(*departure.span(1))
+        if route or destination:
+            r.ask("unsupported_route", "This table groups flights by airport. It cannot identify a route or destination.")
     for _, start, end in groups:
         _bind(r, t, "group", start, end)
     # Mask only explicit framing phrases, preserving unknown names and qualifiers.
@@ -675,7 +684,7 @@ class Interpretation:
 
 def needs_rewrite(issues: list[Issue]) -> bool:
     """An alternative comparison would discard an explicit part of the request."""
-    return any(i.code in {"unsupported_interval", "unknown_measure"} for i in issues)
+    return any(i.code in {"unsupported_interval", "unknown_measure", "unsupported_route", "ambiguous_direction"} for i in issues)
 
 
 def interpret(r: Reading, dataset: Dataset) -> Interpretation:
