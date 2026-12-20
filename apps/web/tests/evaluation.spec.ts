@@ -16,8 +16,12 @@ for (const width of [1440, 390]) {
     const choose = page.getByLabel("Choose a case");
     await expect(choose.locator("option")).toHaveCount(24);
     await expect(page.locator(".reader-question")).toContainText("Seattle");
-    await expect(page.locator(".reader-response").last()).toContainText("Matched after selection");
-    await expect(page.locator(".reader-response").last()).toContainText("934 tokens");
+    const nexus = page.locator(".reader-response").filter({ hasText: "Nexus Auto" });
+    await expect(nexus).toContainText("Matched after selection");
+    await expect(nexus).toContainText("934 tokens");
+    await page.getByText("Inspect the revised fixed rules on R08").click();
+    await expect(page.locator(".reader-update .reader-response")).toContainText("excluding Seattle");
+    await page.getByText("Inspect the revised fixed rules on R08").click();
     const output = process.env.EVIDENCE_DIR;
     if (output) await page.screenshot({ path: join(output, String(width), "comparison.png"), fullPage: true });
     await filter.selectOption("missed");

@@ -215,7 +215,9 @@ export function Investigation({
         <p>{claim}</p>
         {run.state in stages && <p role="status">{stage || stages[run.state]}</p>}
         {baseline && <p role="status">{baseline} Remaining checks are still running.</p>}
-        {run.reason && <p className="warn">{run.reason}</p>}
+        {run.reason === "interrupted" ? (
+          <p className="warn">The server restarted before this check finished. Reopen the editor and check the wording again.</p>
+        ) : run.reason && <p className="warn">{run.reason}</p>}
         {run.issues.map((item) => (
           <p key={item.code}>{item.message || item.code}</p>
         ))}
