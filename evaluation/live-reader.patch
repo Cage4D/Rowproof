@@ -9,7 +9,7 @@
  _APPROX = r"(?:about|around|roughly|approximately|nearly|almost|over|more than|less than|under|up to|close to|some|~)"
  _MIX = r"(?:mix(?:es|ture|tures)?|blends?|weights?|weightings?|distributions?|proportions?|compositions?)"
  # Scope words that were not used up by a rule. Each would change what is being claimed.
-@@ -179,43 +179,18 @@
+@@ -179,44 +179,18 @@
      r, t, m = Reading(), _Text(claim), dataset.manifest
      noun = _nouns(m.stratum)
 
@@ -24,13 +24,14 @@
 -        # The airport spans have just been marked. A route is not the union of its endpoints.
 -        route = t.find(r"\x03+\s*(?:to\b|[-→/])\s*\x03+|\bbetween\s+\x03+\s*(?:and|&)\s*\x03+")
 -        destination = t.find(
--            r"\b(?:into|bound\s+for|via|through|(?:end(?:s|ing|ed)?|arriv(?:e|ing|als?)|land(?:s|ing|ed)?|connect(?:s|ing|ed)?)\s+(?:at|in))\s+\x03+"
+-            r"\b(?:into|bound\s+for|via|connect(?:ing|ions?)(?:\s+flights?)?\s+through|(?:end(?:s|ing|ed)?|arriv(?:e|ing|als?)|land(?:s|ing|ed)?|connect(?:s|ing|ed)?)\s+(?:at|in))\s+\x03+"
 -            r"|\x03+[- ]bound\b|\b(?:flights?|fly|flying|travel(?:ing)?|headed|routes?)\s+to\s+\x03+"
 -        )
 -        # In flight descriptions, leaving an airport is a departure. "Leaving X out" still omits X.
 -        for departure in re.finditer(r"\bflights?\s+(?:(?:that|which)\s+)?(leav(?:e|es|ing)|left|depart(?:s|ing|ed)?)\s+(?=\x03+(?!\x03)(?!\s+out\b))", t.low):
 -            t.mask(*departure.span(1))
--        if route or destination:
+-        departure_only = m.dataset_id == "carriers" and t.find(r"\bthrough\s+\x03+")
+-        if route or destination or departure_only:
 -            r.ask("unsupported_route", "This table groups flights by airport. It cannot identify a route or destination.")
      for _, start, end in groups:
          _bind(r, t, "group", start, end)
@@ -54,7 +55,7 @@
      _scope(r, t, noun, m, k, challenge=base is not None)
      _metric(r, t, dataset, base)
      _direction(r, t)
-@@ -276,22 +251,7 @@
+@@ -277,22 +251,7 @@
      known = _FILLER | _vocabulary(dataset) | set(_WORDS)
      for match in re.finditer(r"(?<![\w'])[A-Z][\w]*", t.original):
          word = match.group().lower()
@@ -78,7 +79,7 @@
              continue
          article = "an" if m.group.noun[:1].lower() in "aeiou" else "a"
          r.ask("unknown_name", f"\u201c{match.group()}\u201d is not {article} {m.group.noun} or {m.stratum.noun} in this dataset.")
-@@ -311,16 +271,6 @@
+@@ -312,16 +271,6 @@
      elif len(names) == 2:
          first_is_reference = marked[0] and not marked[[g[0] for g in groups].index(names[1])]
          r.subject, r.reference = names[::-1] if first_is_reference else names
@@ -95,7 +96,7 @@
      elif len(names) == 1:
          everyone = [c.value for c in m.group.categories]
          others = [v for v in everyone if v != names[0]]
-@@ -345,7 +295,6 @@
+@@ -346,7 +295,6 @@
      patterns = (
          rf"(?<![\w.]){lead}{number}(?:{pts}|{pct})[\s-]+(?={way}\b)",
          rf"\s+by\s+{lead}{number}(?:{pts}|{pct})",
@@ -103,7 +104,7 @@
      )
      found = [x for p in patterns for x in re.finditer(p, t.low)]
      if not found:
-@@ -370,10 +319,9 @@
+@@ -371,10 +319,9 @@
          t.mask(x.start(), x.end())
 
 
@@ -115,7 +116,7 @@
          rf"(?:at\s+least|minimum(?:\s+share)?(?:\s+of)?|no\s+less\s+than|floor\s+(?:of|to))\s+(?P<n>{_NUM}){_PCT}",
          rf"(?P<n>{_NUM}){_PCT}\s+(?:(?:for|in|at|of|to|from)\s+)?(?:an?\s+)?{each}",
      ]
-@@ -385,20 +333,14 @@
+@@ -386,20 +333,14 @@
              continue
          if len(found) > 1:
              r.ask("multiple_numbers", "Give one minimum share.")
@@ -138,7 +139,7 @@
          t.take(rf"\b(?:every|each|all)\s+{noun}(?=[^.?!]*\x02)")
          return
 
-@@ -407,15 +349,9 @@
+@@ -408,15 +349,9 @@
      shared = t.find(rf"\b(?:same|shared|common|identical)\s+(?:(?:kind\s+of|{noun})\s+)?{_MIX}\b") or t.find(
          rf"\b(?:every|all|any|some|one)\s+(?:(?:allowed|possible|permitted|shared|common|{noun})\s+)*{_MIX}\b"
      )
@@ -154,7 +155,7 @@
          either = t.find(rf"\bany\s+(?:\w+\s+){{0,2}}{_MIX}\b") or t.find(r"\bin\s+any\s+case\b")
          some = t.find(r"\b(?:can|could|might|possible|possibly|ever|some|is\s+there|at\s+least\s+one)\b")
          if every and t.find(rf"\b(?:some|one)\s+(?:\w+\s+){{0,2}}{_MIX}\b"):
-@@ -441,49 +377,24 @@
+@@ -442,49 +377,24 @@
          return
 
      prep = r"(?:(?:at|in|for|across|within|during|on|by)\s+)?"
@@ -207,7 +208,7 @@
              r.scopes = ["overall", "exists_shared"]
      if t.find(rf"\bany\s+{noun}"):
          r.ask("ambiguous_any", f"Say whether you mean at least one {m.stratum.noun} or every {m.stratum.noun}.")
-@@ -498,10 +409,7 @@
+@@ -499,10 +409,7 @@
  def _metric(r: Reading, t: _Text, dataset: Dataset, base: Plan | None) -> None:
      m = dataset.manifest
      unit = re.escape(m.represented_unit.lower().removesuffix("s"))
@@ -219,7 +220,7 @@
      count_cue = t.take(r"\b(?:total\s+)?(?:raw\s+)?(?:number|count|counts|tally)(?:\s+of)?\b|\bhow\s+many\b")
      hits = []
      for concept in m.concepts:
-@@ -542,8 +450,6 @@
+@@ -543,8 +450,6 @@
          _bind(r, t, "metric", rate_cue.start(), rate_cue.end())
      for x in count_cue:
          _bind(r, t, "metric", x.start(), x.end())
@@ -228,7 +229,7 @@
      if not r.metrics and base is None:
          r.ask("missing_metric", "Say which measure to compare.")
      if base is not None:
-@@ -564,9 +470,8 @@
+@@ -565,9 +470,8 @@
          r.operator = "lt" if low else "gt"
      # "win rate" names a measure. It is only known when the table says what it is.
      win = t.take(r"\b(?!(?:wins?|lead)\s+(?:rates?|percentages?|proportions?)\b)(?:wins?|won|leads?|led|beats?|ahead|better|best|outperform(?:s|ed)?)\b")
@@ -239,7 +240,7 @@
          r.ask("multiple_assertions", "Check the numerical comparison and the claim about who won separately.")
      if (win or lose) and r.operator is None:
          r.win = True
-@@ -579,22 +484,12 @@
+@@ -580,22 +484,12 @@
  def _strata(r: Reading, t: _Text, strata: list, dataset: Dataset, base: Plan | None) -> None:
      dimension = dataset.manifest.stratum
      leaving = r"\b(?:apart\s+from|other\s+than|exclud(?:ing|ed?|es)|without|except(?:\s+for)?|remov(?:ed?|ing)|drop(?:ped|ping)?|leav(?:e|ing)(?:\s+out)?|left\s+out|omit(?:ted|ting)?|ignor(?:ed?|ing)|minus|take\s+out)\b"
@@ -263,7 +264,7 @@
      if gone and len(values) == 1:
          r.omit = values[0]
      elif gone:
-@@ -609,14 +504,14 @@
+@@ -610,14 +504,14 @@
 
  def _blockers(r: Reading, t: _Text, dataset: Dataset, *, challenge: bool) -> None:
      rules = [
@@ -280,7 +281,7 @@
           "The sample can show a difference, not why it happened. Pick a descriptive comparison."),
          (r"\b(?:not|never|no|none|neither|nor|cannot)\b|n't\b", "negation",
           "Negative wording can be read more than one way. Pick the comparison you mean."),
-@@ -685,17 +580,10 @@
+@@ -686,17 +580,10 @@
      options: list[Plan]
 
 
@@ -298,7 +299,7 @@
      metrics = r.metrics or list(dict.fromkeys(x for c in m.concepts for x in (c.rate, c.count) if x))
      scopes = r.scopes or ["overall"]
      operators = {metric: _operator(r, dataset, metric) for metric in metrics}
-@@ -767,8 +655,6 @@
+@@ -768,8 +655,6 @@
      """Resolve an objection against the approved plan into one permitted change, or a question."""
      r = read(text, dataset, base)
      issues = list(r.issues)
@@ -307,7 +308,7 @@
      operator = r.operator
      if operator is None and (r.win or r.neutral):
          operator = {"lower": "lt", "higher": "gt"}.get(dataset.manifest.metrics[base.metric].desirable or "")
-@@ -801,12 +687,10 @@
+@@ -802,12 +687,10 @@
              issues.append(Issue("floor_without_mix", "Ask about a shared mix first, then set its minimum share."))
              if operator:
                  changes = [Change(scope=s, operator=operator, minimum_share=floor) for s in ("exists_shared", "every_shared")]  # type: ignore

@@ -364,6 +364,7 @@ def test_no_substituted_route_or_inverted_direction_even_with_model_enabled(tmp_
             ("carriers", lead + "arriving at Atlanta.", "unsupported_route"),
             ("carriers", lead + "ending in Denver.", "unsupported_route"),
             ("carriers", lead + "connecting through Denver.", "unsupported_route"),
+            ("airlines", "Did Alaska have a lower delay rate than America West on connecting flights through Seattle?", "unsupported_route"),
             ("airlines", "Alaska had a lower delay rate than America West between Los Angeles and Phoenix.", "unsupported_route"),
             ("campaign", "Campaign B trailed Campaign A on conversion rates by at most 49 percentage points overall.", "ambiguous_direction"),
         ]:
