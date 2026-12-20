@@ -3,7 +3,8 @@
 Base path `/api/v1`. The exact shapes are in [openapi.json](openapi.json). Generate types from it:
 
 ```bash
-npx openapi-typescript docs/openapi.json -o apps/web/src/api.d.ts
+make openapi
+npm --prefix apps/web run api
 ```
 
 A test fails if that file is out of date. Run `make openapi` after changing the API.
@@ -14,9 +15,17 @@ A test fails if that file is out of date. Run `make openapi` after changing the 
 
 In production the API serves the built client from `apps/web/dist`. The content policy allows only same-origin scripts, so inline `<script>` tags will not run. Bundle fonts locally.
 
+## Preview and restore
+
+`POST /preview` accepts a claim and one dataset or snapshot ID. It uses the local reader to return bindings, a draft plan or clarification options. It performs no analysis and creates no run. Confirm an edited plan through `POST /runs`. A prior run may be superseded only on the same data and snapshot.
+
+`GET /snapshots/{id}` returns the confirmed table, original line map, provenance and active flag to its owning session. `GET /runs/{id}/scenarios/{scenario_id}` restores a saved comparison and checks its analysis digest. The browser stores opaque run, snapshot and scenario IDs within the tab. Typed drafts stay in memory.
+
+`GET /runs/{id}` includes the parent claim, field changes, table currency and checked candidate ID. A new recheck or edit invalidates previous replay badges. `view.direction` and `bounds.constant` come from exact values. The scenario's `cached` field reports reuse of analysis.
+
 ## One investigation
 
-1. `GET /datasets` fills the pickers, example claims, source notes and units. `live_available` says whether Nexus can be used.
+1. `GET /datasets` fills the pickers, example claims, source notes and units. `live_available` means the server has a key and live mode enabled. This endpoint never contacts Nexus to test access.
 2. `POST /runs` with one of `dataset_id` or `snapshot_id`, one of `claim` or `plan`, and a new UUID as `client_request_id`. It returns 202 with `run_id` and `events_url`. Sending the same UUID again returns the same run.
 3. Open `EventSource(events_url)`. Use each event to show progress, then `GET /runs/{id}` for the full state. Browsers resend the last sequence number when they reconnect. Polling `GET /runs/{id}` also works.
 4. If the state is `awaiting_choice`, show `issues` and `choices`, then `POST /runs/{id}/resolve` with a `choice_id`. Nothing is calculated before that. `choices` can be empty, in which case the person needs to rewrite the claim.
@@ -41,6 +50,7 @@ States: `accepted`, `interpreting`, `awaiting_choice`, `computing`, `complete`, 
 - Every number comes as `{fact_id, display, approx}`. Clicking it opens `GET /runs/{id}/facts/{fact_id}`, with `scenario_id` when a scenario is showing. Add `format=csv` for the source rows.
 - `facts` is keyed by ID. An absent ID means the value is undefined. Show the reason, not a zero.
 - `provider.status` is `live`, `degraded` or `not_used`. When degraded, say so and use `reason`. Never describe a degraded or structured run as a Nexus result.
+- `credentials_rejected` means HTTP 401. Check the key. For `provider_access_denied` (HTTP 403), check that the account and key can use Nexus Auto. Neither response triggers a retry. Provider error bodies stay out of the trace.
 - `trace[].returned` is null when the provider did not name a model. Show `trace[].detail.label`.
 - `bindings` are character spans in the submitted text. They are kept in memory, so they are empty after a restart.
 - `claim.possibility` answers "could it happen?" questions only. It is null for every other scope, including "under every mix". Use `headline` for those.
