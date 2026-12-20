@@ -10,6 +10,10 @@ The paired numbers above describe the reader before the fixes. The [fixed-rule r
 
 Immediate correct answers rose from 1/8 to 2/8. Correct answers with at most one selection rose from 3/8 to 5/8. All four requests that warranted a stop still stopped. These are regression results on known examples. The retest sent zero provider requests, so the updated difference between readers remains unmeasured.
 
+### Targeted production check
+
+After deploying `8a71688`, we [checked F1 on public HTTPS](checks/production-objection.json) with the same explicit parent plan. Both readers withheld a verdict. Fixed rules offered no option. Nexus offered the exact four-airport selection and the answer key confirmed it. The resulting verdict was supported. One validated Auto call took 832 ms at the provider stage and reported 898 tokens. The first response took 1,018.8 ms over HTTPS, then resolution took 361.1 ms. This was a repeat of one known case. Together with the paired run, it brought this evaluation to 14 requests and 15,549 reported tokens.
+
 ## What changed for an editor
 
 The editor starts with America West's lower overall delay rate and asks, “Run that again with all flights through Seattle taken out.”

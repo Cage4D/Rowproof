@@ -1,0 +1,287 @@
+{
+  "date_utc": "2026-12-20",
+  "runtime": "8a7168865f132dea0b781808db9381e66fa8b811",
+  "origin": "https://userowproof.xyz",
+  "health": {
+    "status": "ok",
+    "engine_version": "1.2.1",
+    "datasets": {
+      "airlines": "ready",
+      "admissions": "ready",
+      "carriers": "ready",
+      "campaign": "ready"
+    },
+    "live": "available"
+  },
+  "automated": true,
+  "provider_requests_in_browser_tests": 0,
+  "real_study_submissions_by_tests": 0,
+  "distribution": "installed Chrome on macOS, desktop and emulated tablet and phone viewports",
+  "checks": [
+    {
+      "test": "tests/acceptance.spec.ts:20:1 › direct editor, no inference on load, keyboard, scope recovery and source rows",
+      "duration": "11.4s"
+    },
+    {
+      "test": "tests/acceptance.spec.ts:63:1 › simulated Nexus access denial explains the fallback and preserves evidence",
+      "duration": "3.9s"
+    },
+    {
+      "test": "tests/acceptance.spec.ts:79:1 › clarification cannot attribute a verdict to a rejected draft, edit supersedes old wording",
+      "duration": "7.8s"
+    },
+    {
+      "test": "tests/acceptance.spec.ts:117:1 › structured admission bounds lose the witness when the floor rises",
+      "duration": "4.4s"
+    },
+    {
+      "test": "tests/acceptance.spec.ts:138:1 › synthetic paste persists, supports named exclusions and edits, rejects 21/20 and deletes",
+      "duration": "14.4s"
+    },
+    {
+      "test": "tests/acceptance.spec.ts:186:1 › exact path crossing, pooled and custom targets with validation and refresh",
+      "duration": "10.2s"
+    },
+    {
+      "test": "tests/acceptance.spec.ts:220:1 › reordered spreadsheet, cells and duplicate mapping, narrow viewport",
+      "duration": "3.6s"
+    },
+    {
+      "test": "tests/acceptance.spec.ts:239:1 › TSV, long labels, reversed group order, count-only reset and polling fallback",
+      "duration": "3.9s"
+    },
+    {
+      "test": "tests/acceptance.spec.ts:268:1 › preview grammar, select a filter, inspect a trace, and recover from invalid input",
+      "duration": "3.5s"
+    },
+    {
+      "test": "tests/acceptance.spec.ts:286:1 › cancel an unresolved claim, edit, and recover from clipboard denial",
+      "duration": "8.6s"
+    },
+    {
+      "test": "tests/acceptance.spec.ts:312:1 › simulated expiration message allows a fresh check",
+      "duration": "3.2s"
+    },
+    {
+      "test": "tests/acceptance.spec.ts:323:1 › a duplicate submit creates one run and a new browser session cannot read it",
+      "duration": "3.8s"
+    },
+    {
+      "test": "tests/acceptance.spec.ts:345:1 › pending adjustments cannot verify or download the previous view",
+      "duration": "5.1s"
+    },
+    {
+      "test": "tests/decision.spec.ts:7:3 › fresh headline to rechecked copy at 1440",
+      "duration": "6.5s"
+    },
+    {
+      "test": "tests/decision.spec.ts:7:3 › fresh headline to rechecked copy at 390",
+      "duration": "7.0s"
+    },
+    {
+      "test": "tests/handoff.spec.ts:9:1 › a second editor can check and reject a changed archive with no network",
+      "duration": "26.5s"
+    },
+    {
+      "test": "tests/handoff.spec.ts:88:3 › editorial PDF and wording review for reversal",
+      "duration": "5.5s"
+    },
+    {
+      "test": "tests/handoff.spec.ts:88:3 › editorial PDF and wording review for stable comparison",
+      "duration": "5.9s"
+    },
+    {
+      "test": "tests/handoff.spec.ts:88:3 › editorial PDF and wording review for private spreadsheet",
+      "duration": "6.3s"
+    },
+    {
+      "test": "tests/importer.spec.ts:16:1 › an invalid replacement keeps the pasted draft, source and manual column choices",
+      "duration": "3.4s"
+    },
+    {
+      "test": "tests/importer.spec.ts:48:1 › replacing the example keeps its source out of an unrelated comparison",
+      "duration": "2.9s"
+    },
+    {
+      "test": "tests/importer.spec.ts:60:1 › missing totals remain visible at the edge of the mobile preview",
+      "duration": "2.9s"
+    },
+    {
+      "test": "tests/importer.spec.ts:69:1 › historical workbook stays local until preview, with editable definitions and source",
+      "duration": "4.4s"
+    },
+    {
+      "test": "tests/importer.spec.ts:105:1 › drop a workbook, review formula totals and recover the same sheet after preview expiry",
+      "duration": "6.2s"
+    },
+    {
+      "test": "tests/publication.spec.ts:23:5 › Publication at 1280 › airline headline through checked wording",
+      "duration": "7.2s"
+    },
+    {
+      "test": "tests/publication.spec.ts:57:5 › Publication at 1280 › download and import an independent historical spreadsheet",
+      "duration": "7.6s"
+    },
+    {
+      "test": "tests/publication.spec.ts:88:5 › Publication at 1280 › navigation and supporting pages",
+      "duration": "21.9s"
+    },
+    {
+      "test": "tests/publication.spec.ts:23:5 › Publication at 820 › airline headline through checked wording",
+      "duration": "9.6s"
+    },
+    {
+      "test": "tests/publication.spec.ts:57:5 › Publication at 820 › download and import an independent historical spreadsheet",
+      "duration": "5.5s"
+    },
+    {
+      "test": "tests/publication.spec.ts:88:5 › Publication at 820 › navigation and supporting pages",
+      "duration": "14.0s"
+    },
+    {
+      "test": "tests/publication.spec.ts:23:5 › Publication at 390 › airline headline through checked wording",
+      "duration": "9.3s"
+    },
+    {
+      "test": "tests/publication.spec.ts:57:5 › Publication at 390 › download and import an independent historical spreadsheet",
+      "duration": "6.6s"
+    },
+    {
+      "test": "tests/publication.spec.ts:88:5 › Publication at 390 › navigation and supporting pages",
+      "duration": "15.6s"
+    },
+    {
+      "test": "tests/publication.spec.ts:99:1 › animated mix moves the signed gap and weights together, reduced motion skips both",
+      "duration": "4.2s"
+    },
+    {
+      "test": "tests/study.spec.ts:21:1 › Study preview uses the structured engine, resumes and keeps test answers out of reports",
+      "duration": "13.2s"
+    },
+    {
+      "test": "tests/study.spec.ts:95:1 › Study layout fits touch devices and withdrawal works during a task",
+      "duration": "10.0s"
+    },
+    {
+      "test": "tests/walkthrough.spec.ts:14:3 › fresh session walkthrough 1440x900",
+      "duration": "16.6s"
+    },
+    {
+      "test": "tests/walkthrough.spec.ts:14:3 › fresh session walkthrough 390x844",
+      "duration": "19.7s"
+    },
+    {
+      "test": "tests/workspace.spec.ts:8:1 › home and about lead to the direct editor without starting an investigation",
+      "duration": "3.7s"
+    },
+    {
+      "test": "tests/workspace.spec.ts:30:1 › landing, navigation, airline reversal, source, adjustments and checked export",
+      "duration": "12.6s"
+    },
+    {
+      "test": "tests/workspace.spec.ts:81:1 › mobile import, preview, exact tie and replay",
+      "duration": "6.0s"
+    },
+    {
+      "test": "tests/workspace.spec.ts:103:1 › invalid counts can be corrected without reloading",
+      "duration": "4.3s"
+    },
+    {
+      "test": "tests/workspace.spec.ts:118:1 › choose an Excel sheet, skip totals and verify counts",
+      "duration": "4.6s"
+    },
+    {
+      "test": "tests/workspace.spec.ts:133:1 › clarification, keyboard submission and session history",
+      "duration": "5.1s"
+    },
+    {
+      "test": "tests/workspace.spec.ts:146:1 › other samples and small screens stay usable",
+      "duration": "10.2s"
+    }
+  ],
+  "violations_by_viewport": {
+    "1280": {
+      "check": [],
+      "checked": [],
+      "columns": [],
+      "dashboard": [],
+      "datasets": [],
+      "evidence": [],
+      "guide": [],
+      "history": [],
+      "inspector": [],
+      "landing": [],
+      "method": [],
+      "original": [],
+      "passengers": [],
+      "study-results": [],
+      "study": [],
+      "upload": [],
+      "weights": []
+    },
+    "820": {
+      "check": [],
+      "checked": [],
+      "columns": [],
+      "dashboard": [],
+      "datasets": [],
+      "evidence": [],
+      "guide": [],
+      "history": [],
+      "inspector": [],
+      "landing": [],
+      "method": [],
+      "original": [],
+      "passengers": [],
+      "study-results": [],
+      "study": [],
+      "upload": [],
+      "weights": []
+    },
+    "390": {
+      "check": [],
+      "checked": [],
+      "columns": [],
+      "dashboard": [],
+      "datasets": [],
+      "evidence": [],
+      "guide": [],
+      "history": [],
+      "inspector": [],
+      "landing": [],
+      "method": [],
+      "original": [],
+      "passengers": [],
+      "study-results": [],
+      "study": [],
+      "upload": [],
+      "weights": []
+    }
+  },
+  "replays": {
+    "1440-airlines": [
+      "VERIFIED: 148 facts and 2 checked clause(s) rebuilt from data.csv",
+      "Temporary copy only, first count 497 -> 496",
+      "MISMATCH",
+      "PASS. Original verified offline, edited count rejected using /usr/bin/sandbox-exec."
+    ],
+    "1440-custom": [
+      "VERIFIED: 90 facts and 2 checked clause(s) rebuilt from data.csv",
+      "Temporary copy only, first count 2 -> 1",
+      "MISMATCH",
+      "PASS. Original verified offline, edited count rejected using /usr/bin/sandbox-exec."
+    ],
+    "390-airlines": [
+      "VERIFIED: 148 facts and 2 checked clause(s) rebuilt from data.csv",
+      "Temporary copy only, first count 497 -> 496",
+      "MISMATCH",
+      "PASS. Original verified offline, edited count rejected using /usr/bin/sandbox-exec."
+    ],
+    "390-custom": [
+      "VERIFIED: 90 facts and 2 checked clause(s) rebuilt from data.csv",
+      "Temporary copy only, first count 2 -> 1",
+      "MISMATCH",
+      "PASS. Original verified offline, edited count rejected using /usr/bin/sandbox-exec."
+    ]
+  }
+}

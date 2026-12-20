@@ -2,7 +2,15 @@
 
 [Live service](https://userowproof.xyz/) · [Claim editor](https://userowproof.xyz/check) · [Health](https://userowproof.xyz/api/v1/healthz) · [Study preview](https://userowproof.xyz/study/preview) · [Measurement protocol](evaluation.md)
 
-Runtime [7733193](https://github.com/Cage4D/Rowproof/commit/7733193cad6cf83c88cd676418473f29944b2513) runs engine 1.2.1. The compiled workspace JavaScript matched between the local and Ubuntu builds, SHA-256 `18ee0668ffa1c4e3ce481fb384a739fb35fa56afc4d9587fa4c65b629c160dea`. All four datasets were ready and Nexus was configured. HTTP and www redirected to the requested HTTPS path. The hosted limit is 100 provider attempts per UTC day. Server availability indicates configuration, not a paid request.
+Runtime [8a71688](https://github.com/Cage4D/Rowproof/commit/8a7168865f132dea0b781808db9381e66fa8b811) runs engine 1.2.1. The compiled workspace JavaScript matched between the local and Ubuntu builds, SHA-256 `f0609970758a861e5c7af08990848caa43c62df23109204f740bec0beede9418`. All four datasets were ready and Nexus was configured. HTTP and www redirected to the requested HTTPS path. The hosted limit is 100 provider attempts per UTC day. A [production follow-up](checks/production-objection.json) recorded a validated Nexus response and a successful four-airport exclusion.
+
+## Editorial handoff
+
+- **See a headline that holds up.** Choose **Compare Delta and Southwest** from the [homepage](https://userowproof.xyz/). The lower late-arrival rate for Delta holds overall (12.21% versus 31.46%) and in all eight selected airports.
+- **Check the inputs.** The [spreadsheet preview](screenshots/columns.png) ties each column role to its original cells. The example uses a historical Excel workbook. Its preview and confirmation follow the same route as a local upload.
+- **Read the change.** Review the [wording changes](screenshots/checked-revision.png), then inspect the [sample PDF](checks/airline-review.pdf). The correction describes the original question. The equal-mix assumption has its own line.
+- **Verify the handoff.** In the [second-editor test](../apps/web/tests/handoff.spec.ts), a new browser session loaded [Verify](https://userowproof.xyz/verify), went offline and rebuilt 148 facts and two clauses without any further requests. A copy with 4,840 changed to 4,841 and an updated CSV checksum [failed verification](screenshots/verification-mismatch.png). The verifier also recovered from a malformed ZIP.
+- **Test another phrasing.** The [reader comparison](reader-comparison.md) covers the original paired run, a fixed-rule retest after the fixes and the separate production check. The two workflows had identical first-turn accuracy in the original experiment.
 
 ## What a visitor can reproduce
 
@@ -17,14 +25,14 @@ Runtime [7733193](https://github.com/Cage4D/Rowproof/commit/7733193cad6cf83c88cd
 
 ## Automated browser timings
 
-Two new Chrome sessions opened the public homepage with animation enabled. Times are cumulative from navigation, including screen rendering and automation. These are single observations, not distributions. Neither run used paid inference. The device sizes are browser viewports on a Mac.
+Two new Chrome sessions opened the public homepage with animation enabled. Times are cumulative from navigation, including screen rendering and automation. Each viewport had one timed observation. Neither run used paid inference. The device sizes are browser viewports on a Mac.
 
 | Viewport | Launch available | Qualification visible | Mix animation ended | Rechecked, sourced wording |
 |---|---:|---:|---:|---:|
-| [1440 × 900](checks/1440-decision.json) | 1.247 s | 2.597 s | 5.467 s | 7.160 s |
-| [390 × 844](checks/390-decision.json) | 1.591 s | 2.931 s | 4.853 s | 6.080 s |
+| [1440 × 900](checks/1440-handoff.json) | 1.588 s | 3.007 s | 4.964 s | 6.229 s |
+| [390 × 844](checks/390-handoff.json) | 1.450 s | 2.897 s | 5.183 s | 6.574 s |
 
-[Decision test](../apps/web/tests/decision.spec.ts) checks the 30-second reveal and 90-second sourced wording targets. The longer [desktop](checks/1440-timing.json) and [phone](checks/390-timing.json) runs started at the local editor with reduced motion. These scripts cannot tell how quickly people understand a comparison or how often they choose the right wording.
+[Decision test](../apps/web/tests/decision.spec.ts) checks the 30-second reveal and 90-second sourced wording targets. The longer [desktop](checks/1440-handoff-walk.json) and [phone](checks/390-handoff-walk.json) runs started at the public editor with reduced motion. These scripts cannot tell how quickly people understand a comparison or how often they choose the right wording.
 
 ## Reproducing the checks
 
@@ -41,23 +49,28 @@ make test
 make e2e
 uv run pytest -q evaluation
 make eval
+uv run python evaluation/reader/reader_bench.py --rescore evaluation/reader/paired.json
+uv run python evaluation/reader/reader_bench.py --rescore evaluation/reader/retest.json
 uv run python evaluation/challenge/check.py
 uv run python evaluation/challenge.py --rescore evaluation/results/challenge-live.json
 PW_CHANNEL=chrome npm --prefix apps/web test
 ```
 
-Set `EVIDENCE_DIR` to an absolute private directory to retain bundles and run the [network-isolated verifier](../scripts/check_demo_bundle.py). Set `REVIEW_DIR` for screenshots and axe findings. To test your own running instance, set `PW_BASE_URL` to its origin. The test suite uses disposable public and synthetic counts and sends study answers to preview only. Provider failure tests label their simulated conditions.
+Set `HANDOFF_DIR` to save the PDF and ZIP pairs and compare their identifiers with `pdftotext` installed. Set `EVIDENCE_DIR` to an absolute private directory to retain bundles and run the [network-isolated verifier](../scripts/check_demo_bundle.py). Set `REVIEW_DIR` for screenshots and axe findings. To test your own running instance, set `PW_BASE_URL` to its origin. The test suite uses disposable public and synthetic counts and sends study answers to preview only. Provider failure tests label their simulated conditions.
 
 | Check | Result |
 |---|---|
 | Native clean checkout | Locked dependencies installed, regenerated OpenAPI and TypeScript had no drift, lint and build passed. All four source manifests matched. |
-| Python | 459 tests passed, including the service integration and paired-study checks. Both external-process tests also passed when rerun separately. All 18 evaluation tests passed. Starlette warned about future TestClient HTTP transport changes. |
+| Python | 472 tests passed, including the service integration and paired-study checks. Both external-process tests also passed when rerun separately. All 28 evaluation tests passed. Starlette warned about future TestClient HTTP transport changes. |
 | Independent numeric cross-check | [66 generated tables in both group orders](../tests/test_exact_sweep.py) gave 132 matching extrema and interpolation checks, 33 exact ties, 132 successful bundle replays and 258 checked clauses. This is an engineering test, independent of the model cases. |
-| Browser | All 34 tests in the application revision passed in a clean checkout, against Docker and on [public HTTPS](checks/production.json). The two additional [decision tests](../apps/web/tests/decision.spec.ts) passed in all three environments. Four public ZIPs produced the same verification and rejection logs as local exports. The public counter was unchanged after these tests. |
-| Accessibility | The [51 page and state checks](checks/production.json) using axe at 1280, 820 and 390 pixels found no violations in the selected WCAG rules. Study tests also covered tablet and phone. Keyboard, touch emulation and reduced motion were exercised. Automated scans cannot establish full accessibility. |
+| Browser | 45/45 passed in Docker and on [production HTTPS](checks/handoff-production.json). Each of four exported ZIPs was checked with networking disabled. Each changed copy failed. The [earlier release](checks/production.json) had a smaller test suite. |
+| Accessibility | The [51 page and state checks](checks/handoff-production.json) using axe at 1280, 820 and 390 pixels found no violations in the selected WCAG rules. Study tests also covered tablet and phone. Keyboard, touch emulation and reduced motion were exercised. Automated scans cannot establish full accessibility. |
 | Model evaluation | [18 new cases](evaluation.md) per approach, 55 live sends including retries, 48,888 reported tokens, no verified cost. The final reader was retested offline. The [original 100 cases](../evaluation/README.md) were reused and all passed after warning changes. |
 
 ## What failed and changed
+
+- Three Firefox checks timed out when launched with a cached browser from an older Playwright release. A page with a single button also failed in that setup. With the Firefox build selected by this project’s Playwright version, all 13 targeted checks passed. These covered the decision path, evidence handoff, importer and study. The same 13 passed in WebKit.
+- The PDF initially risked mixing a changed minimum share with the original wording. [Regression tests](../tests/unit/test_editorial_pdf.py) check that the report recomputes the original comparison, labels the separate scenario and identifies the calculation that belongs to the ZIP.
 
 - The earlier release led with a weighting result on two mixed-direction cases. The new rule prioritizes the subgroup conflict for observed questions and retains weighting priority for shared-mix questions. The historical scores remain available.
 - Reproduced malformed imports, ambiguous exclusions, extreme rounding and altered-bundle problems are now covered by [adversarial tests](../tests/test_adversarial_release.py). Abandoned previews now expire without further traffic. Three earlier 1.2.0 exports remained readable by the updated verifier.

@@ -1,0 +1,16 @@
+{
+  "width": 390,
+  "height": 844,
+  "automated": true,
+  "elapsedMs": {
+    "editor": 2172,
+    "observed": 3094,
+    "equal": 3979,
+    "exclusionResetAndFloor": 5803,
+    "airlineProof": 11218,
+    "importAndTie": 14900,
+    "customProof": 17784,
+    "edit": 19496
+  },
+  "errors": []
+}

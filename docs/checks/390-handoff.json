@@ -1,0 +1,14 @@
+{
+  "automated": true,
+  "origin": "https://userowproof.xyz",
+  "width": 390,
+  "height": 844,
+  "mode": "structured",
+  "motion": true,
+  "elapsedMs": {
+    "interactive": 1450,
+    "revelation": 2897,
+    "mixSettled": 5183,
+    "sourced": 6574
+  }
+}
