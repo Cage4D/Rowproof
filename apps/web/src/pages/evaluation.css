@@ -59,6 +59,7 @@
 @media (max-width: 840px) {
   .trial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .trial-reader b { display: block; min-height: 3em; }
+  .trial-reader { overflow-wrap: anywhere; }
   .trial-stats { grid-template-columns: minmax(0, 1fr); }
   .trial-part { grid-template-columns: 1fr auto; padding: 12px 14px; }
   .trial-part small { grid-column: 1 / -1; }

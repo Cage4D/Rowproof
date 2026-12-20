@@ -12,9 +12,10 @@ export default function Comparison() {
   return (
     <article className="comparison">
       <p>
-        The clearest gain was matching unfamiliar spreadsheet headings. In the first test, Rowproof with
-        Nexus found all three clear mappings and fixed rules found one. On a fresh sheet, adding Nexus let Rowproof match
-        all four columns. Both paused when the outcome column was ambiguous.
+        Nexus helped match unfamiliar spreadsheet headings. Given just headings and cell types, Rowproof
+        with Nexus found all three clear mappings in the first test. Fixed rules found one. On a new set of
+        headings, Nexus matched all four roles. Both Rowproof modes paused when two parcel counts could
+        serve as the denominator.
       </p>
       <Link to="/import?example=dispatch">Try a synthetic dispatch log</Link>
       <div className="trial-switch" role="group" aria-label="Choose a recorded comparison">
@@ -23,6 +24,7 @@ export default function Comparison() {
             onClick={() => { select(i); pick(i ? "Q23" : "Q08"); }}>{s}</button>
         ))}
       </div>
+      <p><b>Tasks completed with up to one selection</b></p>
       <div className="trial-grid">
         {data.rows.map((row) => (
           <div key={row.label} className="trial-reader">
@@ -31,6 +33,7 @@ export default function Comparison() {
             <div className="reader-track" aria-hidden="true">
               {Array.from({ length: data.n }, (_, i) => <i key={i} className={i < row.completed ? "hit" : ""} />)}
             </div>
+            <div>{row.first}/{data.n} before selection</div>
             <div>{row.clear}/{data.clear} clear tasks</div>
             <div>{row.stops}/{data.stops} required stops</div>
             <div className={row.unsupported ? "unsupported" : ""}>{row.unsupported} unsupported</div>
@@ -46,7 +49,8 @@ export default function Comparison() {
       </p>
       <p className="muted">
         A script confirmed the first suggestion at most once. A correct pause counts only when the task
-        called for one. Mappings are proposals for review. No person was timed.
+        called for one. Rowproof with Nexus still offered suggestions on {index ? "1 of 3" : "3 of 5"} required
+        stops. Those suggestions could change the question. No person was timed.
       </p>
       <details>
         <summary>First responses, timing and estimated cost</summary>

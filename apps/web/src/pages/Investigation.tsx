@@ -645,7 +645,7 @@ const evidenceLabel = {
   added_option: "Nexus added an interpretation the fixed rules missed.",
   reordered: "Nexus moved another interpretation to the top.",
   confirmation: "Nexus asked you to confirm a reading the fixed rules accepted.",
-  withheld: "Neither reader produced a usable interpretation.",
+  withheld: "The assisted reader returned no usable interpretation.",
 };
 
 function ReaderImpact({ run }: { run: Run }) {
