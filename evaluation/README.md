@@ -1,91 +1,85 @@
 # Evaluation
 
-100 synthetic cases, frozen on 19 December 2026 before the import, tipping-point and custom-mix features were written. The claim reader already existed, and the same team wrote it and these claims, so this is **regression evidence, not a blind test or user research**.
+Run `make eval` from the repository root after `make setup`. It regenerates the public inputs in memory, checks their digest and labels, then submits all 100 synthetic cases to the API without a provider. The report goes to `/tmp/rowproof-eval.json` by default. The command lists every miss. It runs to completion even if some answers miss the key.
 
-```bash
-python3 evaluation/build_cases.py --check
-python3 evaluation/check_labels.py
-```
-
-The first command rebuilds the cases from their seeds. The second derives 85 labels again by a different method: counting expanded records and trying mixes on a grid. The other 15 labels are judgements about wording (ambiguous, causal, unsupported) and still need a human reviewer outside the project.
+The team wrote both the reader and the cases. These are regression measurements. They cannot establish how an unfamiliar editor performs. The [user study](../docs/study/README.md) measures that separately.
 
 ## Results
 
-Rowproof's fixed rules, no model, all 100 cases:
+The latest run used `3e77df5` with local edits, Python 3.14.4 on arm64. Other release checks were running at the same time. Each case had a new session against a single in-process server. Times include table validation, submission and polling, with no warm-up or browser.
 
-| | First run | After fixes |
-|---|---:|---:|
-| Product code | aae72cf | 5c135cb |
-| Fully right | 33 of 100 | 96 of 100 |
-| False reassurances among misleading cases | 0 of 45 | 0 of 45 |
-| Right to abstain | 24 of 25 | 23 of 25 |
-| Asked when it could have answered | 66 of 75 | 0 of 75 |
-| Median time, in process | 37.5 ms | 60.3 ms |
+| Offline rules | [First run](results/offline-first-run.json) | [Earlier fixes](results/offline-after-fixes.json) | [20 Dec before clarification fixes](results/offline-2026-12-20-before.json) | [20 Dec after fixes](results/offline-2026-12-20.json) |
+|---|---:|---:|---:|---:|
+| Revision reported by the harness | aae72cf | ec06829 | 3e77df5 + edits | 3e77df5 + edits |
+| Right verdict | 33/100 | 98/100 | 98/100 | 100/100 |
+| Fully right | 33/100 | 96/100 | 96/100 | 98/100 |
+| False reassurances among misleading cases | 0/45 | 0/45 | 0/45 | 0/45 |
+| Right to abstain | 24/25 | 23/25 | 23/25 | 25/25 |
+| Asked when it could have answered | 66/75 | 0/75 | 0/75 | 0/75 |
+| Median | 37.5 ms | 60.2 ms | 22.2 ms | 18.9 ms |
+| p95 | 174.8 ms | 72.1 ms | 54.5 ms | 44.2 ms |
+| Range | 6.4–634.7 ms | 3.1–84.6 ms | 1.0–764.4 ms | 0.9–121.4 ms |
 
-**Only the first run was unseen.** Its failures showed that the reader did not know names such as "renewal rate" on a new table. The fix is general, but the second run uses cases the code was fixed against, so it is a regression result and not a blind score.
+- In `complete_reversal-01`, Eastside had 91/195 missed appointments and Westgate 327/975. Eastside was 512/39 percentage points higher overall and lower for both routine and urgent appointments. The answer included both findings.
+- The first run exposed missing measure names such as “renewal rate”. A later manual review also caught a [complement error](../tests/unit/test_rate_names.py) on “on-time” versus “late” that these cases missed.
+- In `ambiguous-01`, the reader interpreted “fewer returned orders” as a count. In `ambiguous-03`, it inferred an unnamed comparison group. The current structured reader asks for clarification in both. The implementation team knew the cases before these fixes.
+- The two remaining misses are `partial_contradiction-02` and `-04`. Both answers lead with a shared-mix reversal. The frozen key requires mixed subgroup directions first. Both corrected sentences include the subgroup breakdown. Each still loses the warning point and the fully right result.
+- The latest offline run made zero provider calls. All three current live arms remain unmeasured on this build. The historical measurements below cover 20/100 cases each.
 
-The four misses that remain, kept as misses:
+### Checking the suggested sentence
 
-- `partial_contradiction-02` and `-04`: both warnings are shown, but Rowproof puts "a shared mix reverses this" first and the key expects "mixed".
-- `ambiguous-03`: "Leith had a lower late delivery rate." There are two depots, so it compares with the other one. The key says to ask.
-- `ambiguous-01`: "fewer returned orders" was read as a count. The key says to ask whether a rate was meant.
+`uv run python evaluation/audit_copy.py` submits the same 100 structured cases separately. It checks the expected group order, rate, direction, scope, magnitude and floor from the fixed wording, asks for the default correction, rechecks every clause and replays the evidence with the separate verifier through the API. This additional check leaves the frozen score unchanged.
 
-The cases also missed a serious fault, found by hand afterwards: on a table of late deliveries, "on-time delivery rate" was answered as the late rate. It was introduced by the first version of the fix and is now [tested](../tests/unit/test_rate_names.py).
+In the [20 December audit](results/copy-2026-12-20.json), 75/75 answerable cases matched the plan and exact pooled gap, the original CSV lines and counts, the supplied source note, the checked correction and both replay calculations. All 16/16 required reversal or mixed qualifications appeared in the rechecked clauses. All 10/10 shared-mix intervals matched both exact limits. The API stopped for all 25/25 cases requiring abstention. The audit checks internal agreement with synthetic input. It cannot authenticate a source, evaluate editorial clarity or establish citation accuracy for the live baselines.
 
 ### With Nexus, 20 cases
 
-Live run on 19 December 2026 at commit 2a1603a: the first two cases of each category, the same 20 for every arm. One retry each. The other 80 have not been run live.
+Historical live run on 19 December 2026 at `2a1603a`, using the first two cases of each category and rotating order. The [sanitized answers, timing and traces](results/live-20.json) cover the same 20 cases for every arm. The other 80 in each arm were unattempted. These small-sample p95 values are descriptive only.
 
-| | Ask Nexus directly | Nexus with a structured prompt | Rowproof with Nexus |
+| Measure | Direct Auto | Auto with a structured prompt | Rowproof with Auto |
 |---|---:|---:|---:|
-| Right verdict | 15 of 20 | 17 of 20 | 19 of 20 |
-| Fully right | 13 of 20 | 15 of 20 | 18 of 20 |
-| False reassurances among misleading cases | 1 of 6 | 0 of 6 | 0 of 6 |
-| Right to abstain | 4 of 8 | 5 of 8 | 7 of 8 |
-| Median time | 1.77 s | 1.97 s | 1.60 s |
-| 95th percentile | 3.16 s | 2.93 s | 3.09 s |
-| Calls | 21 | 21 | 22 |
+| Right verdict | 15/20 | 17/20 | 19/20 |
+| Fully right | 13/20 | 15/20 | 18/20 |
+| False reassurances among misleading cases | 1/6 | 0/6 | 0/6 |
+| Valid abstentions | 4/8 | 5/8 | 7/8 |
+| Cases with an accepted provider reply | 20/20 | 20/20 | 17/20 |
+| Local invalid-table rejections | 0 | 0 | 2 |
+| Fallback after failed attempts | 0 | 0 | 1 |
+| Cases with no final answer | 0 | 0 | 0 |
+| Median | 1.77 s | 1.97 s | 1.60 s |
+| p95 | 3.16 s | 2.93 s | 3.09 s |
+| Range | 1.34–3.91 s | 1.31–4.53 s | 0.017–3.18 s |
+| Failed or rejected attempts | 1/21 | 1/21 | 5/22 |
+| Timeouts | 0 | 0 | 0 |
 | Tokens | 15,979 | 21,117 | 22,824 |
 
-Cost is unknown, because the replies carry no price. Nexus Auto chose `deepseek-v4p1-flash-1214-ultrafast` or `glm-5p3` for every call.
+Both baselines beat Rowproof on `partial_contradiction-02`. All three missed `ambiguous-01`. On `mix_sensitive-01` and `-02` each baseline added a mixed warning to an already scoped claim. Both baselines computed the scored gaps correctly. Their errors involved invalid tables, ambiguity, unnecessary warnings and a wrong magnitude.
 
-Read this with care:
-
-- Twenty cases is a small sample, and we wrote both the cases and the key. Rowproof's reader had already been fixed against these cases. The baselines had no such help.
-- **Both baselines beat Rowproof on `partial_contradiction-02`.** All three got `ambiguous-01` wrong.
-- Two misses for each baseline, `mix_sensitive-01` and `-02`, had the right verdict and an extra "mixed" warning that the key does not want on that kind of claim.
-- Rowproof used the most tokens. Five of its 22 replies were rejected, four of them at the 650-token limit. In `mix_sensitive-01` both tries failed and the fixed rules answered instead, so that case is not a Nexus success.
-- Two of Rowproof's cases were invalid tables, which it refused in under 20 ms without calling a model. That lowers its median time.
-- The baselines computed every gap correctly to 0.05 points. Their errors were in judgement: invalid tables, ambiguous wording and one claim of the wrong size.
+The baselines received the claim and table. Rowproof also received the synthetic dataset metadata. Rowproof's reader had already been tuned against these cases. Each baseline could retry once, with a 1,500-token reply allowance and a 60-second client timeout. Rowproof had one retry, 650 reply tokens and an 8-second call timeout. Four Rowproof replies were cut off. Both attempts failed on `mix_sensitive-01` and the local rules answered. Two invalid tables were rejected in under 20 ms without a call, lowering the median. The product had the highest token usage. The traces show `deepseek-v4p1-flash-1214-ultrafast` and `glm-5p3` with no price. The sample and resource differences preclude a general performance or cost claim.
 
 #### Rowproof again, with a higher reply limit
 
-The limit was then raised from 650 to 1,500 tokens, the same as the baselines had, and the Rowproof arm ran again at commit 53c6fce. The baselines were not rerun, so the table above stays the matched comparison.
+[Rowproof alone at 53c6fce](results/live-20-rowproof-1500.json) used 1,500 tokens. The same two misses left 18/20 fully right. The stored trace shows 4/21 rejected replies, including one cutoff. Both replies for `wrong_number-02` failed validation, so the fixed rules answered. There were 21,778 tokens. The median was 1.60 s with a 0.016–6.54 s range and a descriptive p95 of 4.64 s. The baselines were not rerun. One run per budget cannot establish a timing effect.
 
-| | 650 tokens | 1,500 tokens |
-|---|---:|---:|
-| Fully right | 18 of 20 | 18 of 20, same two misses |
-| Replies rejected | 5 of 22 | 3 of 21 |
-| Rejected at the limit | 4 | 1 |
-| Cases where fixed rules answered instead of Nexus | 1 | 1 |
-| Median time | 1.60 s | 1.60 s |
-| 95th percentile | 3.09 s | 4.64 s |
-| Tokens | 22,824 | 21,778 |
+## Reproducing the comparison
 
-Fewer replies were cut off, but the answers did not change and the slowest cases got slower. One run of each is too few to call the timing difference real. In `wrong_number-02` both replies failed validation without reaching the limit, so the fixed rules answered. Raw results: [live-20-rowproof-1500.json](results/live-20-rowproof-1500.json).
-
-Raw replies and timings for the matched run: [live-20.json](results/live-20.json). To repeat it, which costs credit:
+All commands below work without a provider key. Re-scoring reads the stored answers, rejects mismatched case IDs and labels, and recomputes scores against the sealed key. It cannot prove that an archived trace came from any particular server.
 
 ```bash
-uv run --env-file .env python evaluation/run.py --live --limit 20 --confirm-spend
+make eval
+uv run python evaluation/audit_copy.py
+uv run python evaluation/run.py --rescore evaluation/results/live-20.json
+uv run python evaluation/run.py --rescore evaluation/results/live-20-rowproof-1500.json
+uv run pytest -q evaluation
+uv run python evaluation/run.py --live --limit 20 --estimate
 ```
+
+The [current prompts and scorer](run.py) supply identical synthetic claims, tables and metadata to the three workflows. The [product prompt](../apps/api/rowproof/nexus/prompts.py) limits what the interpreter receives. The engine checks the counts locally. Direct and structured baselines compute the answer themselves. Every arm requests `auto` at temperature zero with at most one retry, 1,500 completion tokens per attempt and an 8-second timeout per call. The product has an additional 20-second sequence limit. The harness rotates the first arm, creates a new baseline HTTP client per case and reuses the app's provider client. An echoed route is recorded as undisclosed.
+
+For 20 cases, expect 58 calls before retries if both invalid tables stop locally. The conservative ceiling is 120 calls and 180,000 completion tokens, plus inputs. For 100 cases the corresponding figures are 290 expected, 600 maximum and 900,000 completion tokens plus inputs. Dollar cost needs verified account pricing and the actual routing mix. After confirming authorization, credit and those limits, a paid run uses `uv run --env-file .env python evaluation/run.py --live --limit 20 --confirm-spend --out /tmp/rowproof-live.json`.
 
 ## Scoring
 
-| Field | Right when |
-|---|---|
-| `verdict` | Equals `supported`, `contradicted` or `abstain` |
-| `warning` | Equals the strongest qualification an overall claim needs: `complete_reversal`, `mixed`, `mix_sensitive` or `none` |
-| `gap_pp` | Within 0.05 percentage points of the exact gap, A minus B |
+The [100 synthetic cases](cases.jsonl) were frozen on 19 December 2026. [The manifest](MANIFEST.json) records the SHA-256 digest, ten category quotas and exact verdict and warning requirements. [The generator](build_cases.py) uses integer and fractional arithmetic. [The independent label check](check_labels.py) expands records, counts again and enumerates a grid containing the minimum-share corners. It agrees on 85/85 numerical and validity labels, including all ten floors and both endpoints per floor. The other 15 wording judgments still need an external reader.
 
-A **false reassurance** is a misleading case answered `supported` with no warning, or a wrong claim answered `supported`.
+A fully right answer has the required verdict, the strongest required warning, and an overall first-named minus second-named gap within 0.05 percentage points when applicable. Warnings are `complete_reversal`, `mixed`, `mix_sensitive` or `none`. A false reassurance means supporting a wrong claim or supporting a misleading claim with no warning. Wrong warning priority is scored separately. Timeouts, missing answers and fallback outcomes stay in the denominator. The historical three-arm format did not request citations or a checked sentence. The [local speed tests](../docs/benchmarks.md) measure API work and independent batches separately.
