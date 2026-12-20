@@ -28,7 +28,11 @@ def test_spend_requires_flags(tmp_path):
         check_ledger({"mode": "simulation"}, [TASK])
 
 
-def test_isolation(tmp_path, monkeypatch):
+@pytest.mark.parametrize(("question", "assisted"), [
+    (TASK["question"], "clarify"),  # A dispatch date does not specify the population.
+    ("Compare couriers on parcels coming back out of all items sent, by district.", "answer"),
+])
+def test_isolation(tmp_path, monkeypatch, question, assisted):
     calls = []
 
     def mock(req):
@@ -38,11 +42,13 @@ def test_isolation(tmp_path, monkeypatch):
 
     monkeypatch.setattr(runner, "digest", lambda _: "mock")
     output = tmp_path / "simulated.json"
-    result = runner.collect([TASK], Settings(api_key="mock-secret"), output, 3, mock)
+    result = runner.collect([{**TASK, "question": question}], Settings(api_key="mock-secret"), output, 3, mock)
     assert result["mode"] == "simulation" and len(calls) == result["budget"]["sent"] == 3
     assert len({req["messages"][1]["content"] for req in calls}) == 1
     assert "Robin" not in str(calls) and "mock-secret" not in output.read_text()
-    assert [r["answer"]["action"] for r in result["records"]] == ["clarify", "answer", "answer", "answer"]
+    assert [r["answer"]["action"] for r in result["records"]] == ["clarify", assisted, "answer", "answer"]
+    if assisted == "clarify":
+        assert result["records"][1]["answer"]["reason"] == "total"
     with pytest.raises(FileExistsError):
         runner.collect([TASK], Settings(api_key="mock-secret"), output, 3, mock)
 

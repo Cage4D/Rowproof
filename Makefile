@@ -56,7 +56,7 @@ compare:
 # Regrade every saved rate question and compare the site against the raw records.
 .PHONY: sheets
 sheets:
-	@python3 evaluation/sheets/publish.py
+	@python3 evaluation/sheets/publish_sheets.py
 
 .PHONY: replay-sheets
 replay-sheets:
