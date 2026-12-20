@@ -40,6 +40,7 @@ Use the actual downloaded filename. The helper requires macOS sandbox-exec or Li
 uv run python scripts/check_demo_bundle.py path/to/airlines.zip
 ```
 
+- The [recorded parcel comparison](screenshots/production-rates.png) shows the source counts, two formulas and served model in one frame. Use the [recorded response and checked wording](checks/production-rates.json) for a network outage and label the capture as a previous run.
 - The [recorded Phoenix check](screenshots/phoenix-followup.png) and [dispatch mapping](screenshots/dispatch-columns.png) used two live calls. A fresh recording uses credits. If the exclusion is absent, leave the clarification visible and show the saved trace as a past result. A no-call alternative on the original result is **All shared mixes** with **10% minimum**. Under this assumption America West’s delay rate is at least 4.66 points higher.
 - If the network fails, use the [local setup](../README.md#run-it) prepared before recording. Identify local operation. If inference fails, keep the visible reason and continue with fixed rules. Never replay a saved response as live.
 - If network isolation is unavailable, show the [saved offline check](checks/airlines-verification.txt) as recorded evidence. If a fresh ZIP unexpectedly fails, stop and investigate. Do not replace it with a passing file.
@@ -48,4 +49,4 @@ uv run python scripts/check_demo_bundle.py path/to/airlines.zip
 
 ## Automated rehearsals
 
-Use `PW_CHANNEL=chrome EVIDENCE_DIR="$PWD/var/rehearsal" npm --prefix apps/web test -- walkthrough.spec.ts` after building. [Desktop](checks/1440-timing.json) and [phone](checks/390-timing.json) record cumulative browser automation times from the direct editor. The script also tests an invented campaign, a tie and an edited cell. [Publication checks](../apps/web/tests/publication.spec.ts) cover the homepage, weight animation and passenger upload. These tests establish that the interactions work. A human must still rehearse the spoken timing and record the take.
+Use `PW_CHANNEL=chrome EVIDENCE_DIR="$PWD/var/rehearsal" npm --prefix apps/web test -- walkthrough.spec.ts` after building. [Current desktop and phone runs](checks/93fba7c-walkthroughs.json) record cumulative browser automation times from the direct editor. The script also tests an invented campaign, a tie and an edited cell. [Publication checks](../apps/web/tests/publication.spec.ts) cover the homepage, weight animation and passenger upload. These tests establish that the interactions work. A human must still rehearse the spoken timing and record the take.

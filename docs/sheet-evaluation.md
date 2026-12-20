@@ -4,6 +4,16 @@
 
 Choosing a formula can change an editorial conclusion. On [S01](https://userowproof.xyz/evaluation?sheet=S01), Meadow had more upgrades per signup than Peak, 72/421 (17.10%) against 69/503 (13.72%). On [S16](https://userowproof.xyz/evaluation?sheet=S16), use the same file and count upgrades per trial started. Peak now leads, 69/188 (36.70%) against 72/325 (22.15%). The spreadsheet is synthetic. The difference is which people count.
 
+## Try the difference in production
+
+[Open the returns log](https://userowproof.xyz/import?example=returns) and choose **Preview table**, then **Try fixed rules**. With all parcels sent underneath the line, Pine leads. Choose **Only delivered parcels**, then **Try fixed rules** again. The reader leaves the columns open. You can map them yourself or choose **Ask Nexus if needed** to share the question, headings and cell types.
+
+In a [separate production check](checks/production-rates.json), Nexus mapped “packages that reached the customer” to parcels delivered. Cedar's 16 returns were divided by 100 delivered parcels instead of 200 sent. Pine's 20 returns were divided by 180 instead of 200. The same rows now supported the opposite ranking. Rowproof calculated the rates locally, required confirmation and verified the corrected sentence against the confirmed counts.
+
+![Cedar goes from 8% to 16% and Pine goes from 10% to 11.11% when the population changes.](screenshots/production-rates.png)
+
+That single automated run on a synthetic example used one request, 565 tokens and 989 ms of provider time. The sample is outside the 24 tasks. A correct reading of one question cannot establish how reliably a model will resolve new headings.
+
 ## What went live in the test
 
 On 20 December we compared four ways to read 24 requests. **Nexus resolved language that the frozen fixed reader could not handle. Direct Nexus matched the assisted product on every decision.** A model reads headings, cell types and a question. All four approaches share Rowproof's actual snapshot, typed comparison, calculation and evidence code. Here “Direct Nexus” means a short mapping prompt with the same local checker. No model was asked to compute a rate.
@@ -41,6 +51,17 @@ The [revised reader](../apps/api/rowproof/rate_question.py) recognizes more infl
 
 On the **same known cases**, revised rules completed 7/18 clear tasks including one pair. Reusing 17 recorded assisted replies completed 18/18, including all six pairs. The new guard withheld S13 and left its population open. All six required stops held on replay. [Changed answers](../evaluation/sheets/regression.json) are separated from the frozen result. This is an offline regression after seeing failures, with no fresh accuracy, latency or billing claim. There is no basis for treating 24/24 on replay as a new live score.
 
+### Resolve the missed question without a model
+
+[Open S13 in the importer](https://userowproof.xyz/import?sheet=S13). Choose **Preview table** and **Try fixed rules**. The original question leaves confirmation locked. The local reader flags the first unknown role, “group,” so it does not explain the denominator error on its own. Try each wording in turn and choose **Try fixed rules** after each change.
+
+| Revised question | Flame | Stone |
+|---|---:|---:|
+| Compare stores on completed orders per visitor by channel. | 111 / 291 | 107 / 282 |
+| Compare stores on completed orders per checkout start by channel. | 111 / 148 | 107 / 169 |
+
+Flame leads overall either way. On the app channel, Stone leads per visitor (57/124 versus 63/150), while Flame leads per checkout start (63/85 versus 57/82). That is why a correct overall winner alone does not earn credit. The [production browser record](checks/production-s13.json) used these exact questions and verified the second interpretation. No model was called.
+
 ## Reproduction
 
 Run from the repository root with Python 3.14. The first command uses only the standard library. The second requires the locked dependencies. The third checks the older, different experiments.
@@ -52,6 +73,21 @@ make replay-sheets
 make compare
 ```
 
-The [manifest](../evaluation/sheets/manifest.json) pins the inputs, both keys, collector, grader and original backend. The [collection revision](https://github.com/Cage4D/Rowproof/commit/3adb593) used the same frozen sources as [95f9579](https://github.com/Cage4D/Rowproof/commit/95f9579). To replay all 70 replies against the original backend, use a separate checkout of [16e6e37](https://github.com/Cage4D/Rowproof/commit/16e6e37), run `uv sync --frozen` and `make replay-sheets`. The original replay reproduced all 96 decisions. The current command repeats the regression, consuming 68 saved replies across the three model paths and skipping the calls the improved rules no longer need. No API key is necessary. This verifies consistency, without authenticating provider logs.
+The [manifest](../evaluation/sheets/manifest.json) pins the inputs, both keys, collector, grader and original backend. The [collection revision](https://github.com/Cage4D/Rowproof/commit/3adb593) used the same frozen sources as [95f9579](https://github.com/Cage4D/Rowproof/commit/95f9579). To replay all 70 replies against the original backend, use a separate checkout of [16e6e37](https://github.com/Cage4D/Rowproof/commit/16e6e37), run `uv sync --frozen` and `make replay-sheets`. The original replay reproduced all 96 decisions. The current command repeats the regression, using 65 saved replies. That includes 24 direct, 24 structured and 17 assisted. Five additional tasks bypassed inference under the revised rules. No API key is necessary. This verifies consistency, without authenticating provider logs.
+
+### Check the current baseline through Chrome
+
+A [separate browser regression](../evaluation/sheets/browser_check.cjs) opened all 24 report links at phone width, checked the CSV and question against each frozen input, and ran the real fixed reader. Seven clear tasks reached verification. Confirmation stayed disabled for the other 11 clear tasks and six required stops. [Inspect every preview and pause](checks/93fba7c-fixed-browser.json). This exercises the revised UI on known cases, with zero model requests.
+
+With Chrome installed, follow the [local setup](../README.md#run-it) to build the web client. Start an isolated, keyless service from the repository root.
+
+```sh
+STATE_DIR="$(mktemp -d)" COOKIE_SECURE=false LIVE_ENABLED=false FIREWORKS_API_KEY= \
+  uv run uvicorn rowproof.main:create_app --factory --host 127.0.0.1 --port 8383
+```
+
+In a second terminal run `PW_CHANNEL=chrome node evaluation/sheets/browser_check.cjs` from the same directory. It writes JSON to standard output and progress to standard error. Stop the local server when done.
+
+### Collect a different live run
 
 A fresh live comparison consumes credit. Use the collection revision, a separate unused output path and explicit authorization for up to 72 calls. With server credentials in the environment, the command is `uv run --frozen python evaluation/sheets/collect_sheets.py --live --confirm-spend --max-calls 72 --out /tmp/rowproof-new-sheets.json`. Regrade with `python3 evaluation/sheets/score_sheets.py /tmp/rowproof-new-sheets.json`. Routing and results may vary. Never replace the published observations.

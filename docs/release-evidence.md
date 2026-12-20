@@ -4,6 +4,19 @@
 
 ## Current production release
 
+[Runtime 93fba7c](https://github.com/Cage4D/Rowproof/commit/93fba7c48b8a65bcddad1a9dd542cf0310f29395) runs engine 1.2.1. All 108 checked service, data and client files matched the Ubuntu staging build. An isolated startup loaded four datasets without a provider. After the switch, HTTPS health reported all four ready and live Nexus available. HTTP and www redirected to the requested paths. The public entry, workspace and evaluation scripts matched the local build byte for byte. Workspace SHA-256 was `3091bc42b0168df982fb599edbd7ac9e1bf546e837117d1e111e9dcc784ca960`.
+
+- **Production check with one live request.** [Compare the same returns two ways](https://userowproof.xyz/import?example=returns). Fixed rules mapped returns per parcel sent and paused on “packages that reached the customer.” [Nexus Auto](checks/production-rates.json) proposed delivered parcels in 989 ms using 565 tokens. The served model was `deepseek-v4p1-flash-1214-ultrafast`. The [two formulas](screenshots/production-rates.png) put Pine ahead by return rate per parcel sent and Cedar ahead per delivery. A clean Chrome session confirmed the second formula, ran the comparison, applied and rechecked sourced wording, and verified the evidence. The 14.425 seconds include browser automation and network time. Human completion time is unmeasured.
+- **Frozen comparison.** [96 decisions](sheet-evaluation.md) across 24 synthetic tasks used 70 requests before the production check. Fixed rules completed 2/18 clear tasks. Assisted and direct Nexus each completed 18/18. Both failed the same [ambiguous conversion rate](https://userowproof.xyz/evaluation?sheet=S13). The revised guard paused on that case in offline replay. [Desktop results](screenshots/rate-benchmark.png) and [paired examples on mobile](screenshots/rate-benchmark-phone.png) show the inputs behind the scores.
+- **Recovery without inference.** A [separate phone-width check](checks/production-s13.json) opened S13 from the public report. Fixed rules left all four roles blank. Explicit wording using visitors and then checkout starts produced separate previews. The second comparison verified at 75.00% versus 63.31%. No question was sent to a provider. This checks manual recovery independently of the offline model replay.
+- **Clean build.** A fresh checkout of [ae22ee5](https://github.com/Cage4D/Rowproof/commit/ae22ee58a754cd82894884410699cc238e216581) from GitHub installed locked dependencies without credentials. Data checks, schema generation, client generation, lint, type checks and the production build passed. The tree remained clean. All 526 backend tests passed, including both external-process tests, which also passed separately. The evaluation suite passed 88 tests and reported 77 passing subtests. The offline regression matched all 100 cases with no false reassurance on 45 misleading claims.
+- **[Browser checks](checks/93fba7c-browser.json).** Chrome passed 59 checks on HTTPS and 59 against the local container. Firefox and WebKit passed 27 targeted checks each locally. Scans reported no axe violations on 17 page states at each of three widths. The suites used fixed rules and simulated provider states. A [separate keyless run](checks/93fba7c-fixed-browser.json) tested all 24 spreadsheet questions at phone width against the current rules. Seven clear tasks reached verified evidence. Eleven clear and six ambiguous tasks paused.
+- **[Walkthroughs](checks/93fba7c-walkthroughs.json).** On desktop and at phone width, the downloaded airline and campaign bundles verified offline. Changing a count in each disposable copy caused rejection. The scripts reached the final edit in 20.594 s on desktop and 17.612 s on mobile. Early container checks exposed a test selector that matched two text areas. Selecting the CSV input by its label fixed the test. During evaluation testing two output modules also shared a name. The spreadsheet exporter now has its own module.
+- **Study continuity.** The switch waited for active timed tasks and current investigations to finish. A read-only check found the same study record count before and after the restart. The database integrity check passed after the browser suite. The [report](https://userowproof.xyz/study/results) keeps prior builds separate from study build `93c02b1d592afc3d`. Two old investigations were awaiting clarification. Their wording was in memory and would need to be entered again. Prior static assets were retained for open tabs.
+- **Timing.** [100 warm loopback investigations](checks/93fba7c-loopback.json) reached the last check in 31.5 ms median and 61.4 ms p95 with no provider requests. The [timing report](benchmarks.md) includes the faster previous observation.
+
+## Previous production release
+
 [Runtime f4d45da](https://github.com/Cage4D/Rowproof/commit/f4d45da64102c48f221b5026ed22a090660880d0) runs engine 1.2.1. All 107 checked service, data and client files matched the Ubuntu stage. An isolated process loaded four datasets with inference disabled. Once switched, the public health check reported four ready datasets and live Nexus available. HTTP and www preserved the requested paths on redirect. The public entry, workspace and evaluation scripts matched the local build byte for byte. Workspace SHA-256 was `eef38e6f0216973ee3df8d32788d8e548bafba17f3d945c512a1a1b7d9591024`.
 
 - **Two live checks.** [Recorded actions](checks/production-reader.json) include an objection the rules could not resolve and an unfamiliar sheet with four empty assignments. The [Phoenix proposal](screenshots/phoenix-followup.png) required a click. After selection, verification reproduced 18.88% versus 13.81%. The [dispatch sheet](screenshots/dispatch-columns.png) had all four roles proposed correctly. The resulting sourced sentence verified, and editing two deliveries removed the across-zone reversal. Both calls validated on the first attempt. The production cap remains 100 provider attempts per UTC day.
@@ -40,6 +53,15 @@ Runtime [8a71688](https://github.com/Cage4D/Rowproof/commit/8a7168865f132dea0b78
 
 ## Automated browser timings
 
+Chrome started on the public homepage with animation enabled. The [test](../apps/web/tests/decision.spec.ts) measures elapsed time from navigation through each action. There was one observation at each size on a Mac. Neither session called a model. These are automated times including network requests and rendering. They cannot measure reading or comprehension.
+
+| Viewport at 93fba7c | Launch available | Airport exception visible | Mix animation ended | Rechecked, sourced wording |
+|---|---:|---:|---:|---:|
+| [1440 × 900](checks/93fba7c-1440.json) | 1.890 s | 3.763 s | 5.781 s | 7.005 s |
+| [390 × 844](checks/93fba7c-390.json) | 1.695 s | 3.046 s | 4.943 s | 6.641 s |
+
+## Earlier automated browser timings at f4d45da
+
 Two new Chrome sessions opened the public homepage with animation enabled. Times are cumulative from navigation, including screen rendering and automation. Each viewport had one timed observation. Neither run used paid inference. The device sizes are browser viewports on a Mac.
 
 | Viewport | Launch available | Qualification visible | Mix animation ended | Rechecked, sourced wording |
@@ -66,6 +88,11 @@ make test
 make e2e
 uv run pytest -q evaluation
 make eval
+make sheets
+make replay-sheets
+make compare
+make audit-readers
+make bench
 uv run python evaluation/reader/reader_bench.py --rescore evaluation/reader/paired.json
 uv run python evaluation/reader/reader_bench.py --rescore evaluation/reader/retest.json
 uv run python evaluation/challenge/check.py

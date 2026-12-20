@@ -1,0 +1,76 @@
+{
+  "site": "https://userowproof.xyz",
+  "automated": true,
+  "when": "2026-12-20T14:25:50.483Z",
+  "revision": "93fba7c",
+  "case": "S13",
+  "mode": "fixed rules only",
+  "checks": [
+    {
+      "question": "How do store conversion rates compare across sales channels?",
+      "status": "rules",
+      "reason": "group",
+      "columns": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "preview": [],
+      "trace": null,
+      "sent": []
+    },
+    {
+      "question": "Compare stores on completed orders per visitor by channel.",
+      "status": "rules",
+      "reason": null,
+      "columns": {
+        "group": "A",
+        "stratum": "B",
+        "events": "E",
+        "total": "C"
+      },
+      "preview": [
+        {
+          "group": "Flame",
+          "events": 111,
+          "total": 291
+        },
+        {
+          "group": "Stone",
+          "events": 107,
+          "total": 282
+        }
+      ],
+      "trace": null,
+      "sent": []
+    },
+    {
+      "question": "Compare stores on completed orders per checkout start by channel.",
+      "status": "rules",
+      "reason": null,
+      "columns": {
+        "group": "A",
+        "stratum": "B",
+        "events": "E",
+        "total": "D"
+      },
+      "preview": [
+        {
+          "group": "Flame",
+          "events": 111,
+          "total": 148
+        },
+        {
+          "group": "Stone",
+          "events": 107,
+          "total": 169
+        }
+      ],
+      "trace": null,
+      "sent": []
+    }
+  ],
+  "stats": "Flame\n75.00%\n111 / 148\nStone\n63.31%\n107 / 169\nObserved gap\n+11.69 pp",
+  "verified": true
+}

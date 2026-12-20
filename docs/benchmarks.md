@@ -1,5 +1,9 @@
 # Timings and model usage
 
+## Spreadsheet questions
+
+The [24-task comparison](sheet-evaluation.md) measures choosing the right columns before calculating a rate. The assisted path completed 18/18 clear checks and paused on 5/6 ambiguous requests. Direct Nexus with the same local checker tied that result. Median times across the 24 tasks were 1,056 ms and 1,004 ms respectively. With only one pass and different model routing, these timings cannot establish a speed advantage. The [separate browser check](checks/production-rates.json) includes confirmation, a wording change and verification.
+
 ## Dispatch comparison
 
 The [20 December live comparison](../evaluation/results/challenge-live.json) ran all 18 synthetic cases per arm in rotated order. It used local application code and live Nexus Auto calls without a warm-up. The [method and answer key](evaluation.md) explain the cases, scoring, coverage, fallback and retry policy. The [reader retest](../evaluation/results/challenge-retest.json) used no provider calls.
@@ -27,7 +31,9 @@ Every request reported token usage. The total was 48,888 tokens over 55 sends, i
 
 Run `make bench` from the repository root after `make setup`. The script starts Uvicorn on an ephemeral loopback port with temporary storage, one HTTP client, no provider and the airline example in structured mode. Five warm-ups are excluded. All 100 timed investigations returned a supported verdict and matched both replay checks. Quantiles use nearest rank.
 
-The [latest pass](../evaluation/results/http-280b539.json) used engine 1.2.1 on `280b539` with local edits, arm64, Python 3.14.4 and other local checks running. Timings are separate from browser paint, network-deployed and human measurements.
+The [93fba7c release pass](checks/93fba7c-loopback.json) recorded 31.5 ms median and 61.4 ms p95 from submission to the last check. This was slower than the [previous release](checks/f4d45da-loopback.json) at 22.8 ms median and 56.2 ms p95. The release checks ran alongside other tests, with no controlled comparison of host load. These requests bypass the spreadsheet reader and Nexus.
+
+The [earlier pass](../evaluation/results/http-280b539.json) used engine 1.2.1 on `280b539` with local edits, arm64, Python 3.14.4 and other local checks running. Timings are separate from browser paint, network-deployed and human measurements.
 
 | Step, 100 observations | Median | p95 | Range |
 |---|---:|---:|---:|
@@ -72,7 +78,9 @@ uv run python scripts/benchmark_concurrency.py --live --pairs 3 --estimate
 
 ### Simulated delays on 20 December
 
-The [latest six-pair retest](../evaluation/results/concurrency-simulated-280b539.json) used `280b539` with local edits and the same mock, one excluded warm-up batch, Python 3.14.4 and arm64. Sequential versus concurrent batch medians were 12.57 s and 3.83 s, with ranges of 10.63–13.33 s and 3.34–4.44 s. The median paired ratio was 3.04×, range 2.93–3.69×. Both arms returned 48/48 correct verdicts and no failed attempts. Individual median times rose from 1.48 s to 1.51 s and p95 from 2.32 s to 2.33 s. No provider traffic, token usage or cost was measured. This tests scheduling, with no new claim about live batch speed.
+The [93fba7c simulated run](checks/93fba7c-simulated-batches.json) completed six alternating pairs after one warm-up. For batches of eight independent claims, median wall time went from 12.61 s sequentially to 3.83 s with four workers. The median of the six paired ratios was 3.06× (2.90–3.64×). Both arms scored 48/48. The median for **one** claim stayed at 1.51 s, with p95 of 2.34 s and 2.33 s respectively. This tests scheduling with artificial delays. There were no provider calls or token charges, and no live speed claim follows.
+
+The [earlier six-pair retest](../evaluation/results/concurrency-simulated-280b539.json) used `280b539` with local edits and the same mock, one excluded warm-up batch, Python 3.14.4 and arm64. Sequential versus concurrent batch medians were 12.57 s and 3.83 s, with ranges of 10.63–13.33 s and 3.34–4.44 s. The median paired ratio was 3.04×, range 2.93–3.69×. Both arms returned 48/48 correct verdicts and no failed attempts. Individual median times rose from 1.48 s to 1.51 s and p95 from 2.32 s to 2.33 s. No provider traffic, token usage or cost was measured. This tests scheduling, with no new claim about live batch speed.
 
 #### Earlier simulation
 
