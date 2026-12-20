@@ -101,3 +101,38 @@ def test_batches_match_frozen_application():
     for batch in report["batches"]:
         assert sum(r["calls"] for r in report["records"] if batch["first"] <= r["id"] <= batch["last"]) == batch["sent"]
     assert rescore(report)["paired"] == 24
+
+
+def test_published_plans_match_independent_rows_and_numbers(tmp_path):
+    from uuid import uuid4
+
+    from capture import ROOT, TestClient, create_app, get_result, record
+    from publish import OUTPUT, build
+    from score import correct
+
+    published = build()
+    assert load(OUTPUT) == published
+    app = create_app(Settings(live_enabled=False, state_dir=tmp_path, data_dir=ROOT / "data"))
+    with TestClient(app, base_url="https://localhost") as client:
+        for item, case in zip(published["cases"], cases(), strict=True):
+            assert item["id"] == case["id"]
+            if item["verdict"] == "withhold":
+                assert not item["plan"] and "action" in case["expected"]
+                continue
+            answer = get_result(client, "/runs", {"mode": "structured", "client_request_id": str(uuid4()),
+                                "dataset_id": case["dataset"], "plan": item["plan"], "interpret_with_nexus": False})
+            assert not answer["trace"]
+            assert correct(case, record(answer)), item["id"]
+
+
+def test_offline_audit_exposes_misses_by_table():
+    from audit import audit
+
+    result = audit()["recorded"]
+    tables = result["by_table_clear_requests"]
+    assert all(group["n"] == 4 for group in tables.values()) and len(tables) == 4
+    for arm in ("fixed", "auto"):
+        correct = sum(group[arm] for group in tables.values())
+        assert correct == result[arm]["clear"]["after_first_option"]
+        assert len(result["missed_clear_requests"][arm]) == 16 - correct
+        assert result["first_response_p95_ms"][arm] >= result[arm]["median_ms"]

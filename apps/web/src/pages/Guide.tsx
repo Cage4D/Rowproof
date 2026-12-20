@@ -79,6 +79,10 @@ export function Guide({ page }: { page: string }) {
         <article id="testing">
           <h3>How we tested this</h3>
           <p>
+            <Link to="/evaluation">Inspect all 24 reader comparisons</Link>. See the first suggestion each
+            reader made, review missed questions and recalculate a reference answer without calling Nexus.
+          </p>
+          <p>
             In a repeat test of 100 frozen examples using fixed rules, 75 comparisons had the correct verdict and
             numerical gap. The other 25 stopped for clarification. After correcting the order of competing
             warnings, all 100 passed. These examples were used during development.

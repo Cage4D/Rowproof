@@ -219,6 +219,21 @@ export function Investigation({
         {run.issues.map((item) => (
           <p key={item.code}>{item.message || item.code}</p>
         ))}
+        {run.state === "awaiting_choice" && (
+          <>
+            {run.provider.status === "degraded" && (
+              <p className="warn">{providerMessage(run.provider.reason)} Rowproof used fixed rules.</p>
+            )}
+            {run.choices.length > 0 && (
+              <p>Check the groups, filters and direction before choosing. Selecting a reading starts the calculation.</p>
+            )}
+            <details>
+              <summary>{run.provider.status === "live" ? "Nexus assisted" : "Fixed rules"} · Reading details</summary>
+              {run.trace.length ? <ReaderTrace run={run} /> : <p>No model call for this reading.</p>}
+              <Link to="/evaluation">Compare the readers</Link>
+            </details>
+          </>
+        )}
         <div className="actions">
           {run.choices.map((choice) => (
             <button key={choice.id} disabled={busy} onClick={() => update("resolve", { choice_id: choice.id })}>
@@ -566,7 +581,7 @@ function Results({
           }}
         />
         {data && <Source data={data} />}
-        <Link to="/method#testing">How we tested this</Link>
+        <Link to="/method#testing">How we tested this</Link> · <Link to="/evaluation">Compare the readers</Link>
         <details>
           <summary>Calculation and model details</summary>
           <p>{verdict.normalized_claim}</p>
@@ -583,13 +598,7 @@ function Results({
             {run.provider.status === "live" ? "Nexus" : "Fixed rules"} · {verdict.coverage.completed} of{" "}
             {verdict.coverage.eligible} eligible checks completed
           </p>
-          {run.trace.map((trace, i) => (
-            <p key={i}>
-              {trace.stage} · attempt {trace.attempt} · {trace.detail.label} · {trace.status} ·{" "}
-              {trace.detail.reasons.join(", ")} · Requested {trace.requested} · Returned{" "}
-              {trace.returned ?? "unavailable"} · {trace.duration_ms} ms
-            </p>
-          ))}
+          <ReaderTrace run={run} />
           {current.checks.map((check) => (
             <p key={check.check_id}>
               {check.title} · {check.status} · {check.summary}
@@ -601,4 +610,15 @@ function Results({
       {fact && <FactDialog path={path} inspect={fact} onClose={() => setFact(undefined)} />}
     </section>
   );
+}
+
+function ReaderTrace({ run }: { run: Run }) {
+  return run.trace.map((trace, i) => (
+    <p key={i}>
+      {trace.stage} · attempt {trace.attempt} · {trace.detail.label} · {trace.status} ·{" "}
+      {trace.detail.reasons.join(", ")} · Requested {trace.requested} · Returned{" "}
+      {trace.returned ?? "unavailable"} · {trace.duration_ms} ms
+      {trace.usage?.total_tokens != null && ` · ${trace.usage.total_tokens} tokens`}
+    </p>
+  ));
 }

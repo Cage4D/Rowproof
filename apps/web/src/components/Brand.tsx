@@ -18,5 +18,5 @@ export function Arrow() {
 export const appLinks = [
   ["/dashboard", "Dashboard"], ["/datasets", "Datasets"], ["/history", "Investigations"],
   ["/check", "Check a claim"], ["/import", "Paste a table"],
-  ["/method", "Method"], ["/evidence", "Evidence"], ["/guide", "Quick start"],
+  ["/method", "Method"], ["/evaluation", "Reader evaluation"], ["/evidence", "Evidence"], ["/guide", "Quick start"],
 ] as const;

@@ -1,0 +1,1729 @@
+{
+  "recorded": "2026-12-20T12:44:24Z",
+  "cases": [
+    {
+      "id": "R01",
+      "prompt": "For the caption, can I say Southwest’s late-arrival rate was at least 19.25 percentage points higher than Delta’s overall?",
+      "dataset": "Southwest and Delta late arrivals, October 2026",
+      "parent": null,
+      "plan": {
+        "schema_version": 2,
+        "dataset_id": "carriers",
+        "dimension": "airline",
+        "group_a": "WN",
+        "group_b": "DL",
+        "metric": "late_rate",
+        "operator": "gt",
+        "scope": "overall",
+        "filters": [],
+        "stratify_by": "airport",
+        "magnitude": {
+          "kind": "percentage_points",
+          "value": "19.25",
+          "comparator": "at_least",
+          "reference": "group_b"
+        },
+        "minimum_share": null
+      },
+      "claim": "Southwest had a late-arrival rate at least 19.25 percentage points higher than Delta overall",
+      "verdict": "supported",
+      "explanation": "Southwest recorded 14,574 late arrivals out of 46,322 and Delta 3,394 out of 27,792. The unrounded difference of 19.25022471 percentage points clears 19.25.",
+      "detail": "Overall gap +19.2502247105 pp. Required gap ≥ +19.25 pp.",
+      "fixed": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Southwest had a late-arrival rate at least 19.25 percentage points higher than Delta overall (compares rates)",
+        "ms": 7.2,
+        "selectionMs": 33.5,
+        "provider": "not_used",
+        "attempts": []
+      },
+      "auto": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Southwest had a late-arrival rate at least 19.25 percentage points higher than Delta overall (compares rates)",
+        "ms": 1470.9,
+        "selectionMs": 32.5,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "status": "validated",
+            "time": 1460,
+            "tokens": 1225
+          }
+        ]
+      },
+      "updated": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Southwest had a late-arrival rate at least 19.25 percentage points higher than Delta overall (compares rates)",
+        "ms": 8.7,
+        "selectionMs": 30.1,
+        "provider": "not_used",
+        "attempts": []
+      }
+    },
+    {
+      "id": "R02",
+      "prompt": "Give every department at least 9% of the weight. Is there even one shared mix of departments that would make that line true?",
+      "dataset": "UC Berkeley graduate admissions, six largest departments",
+      "parent": "Male applicants had a higher admission rate than Female applicants overall",
+      "plan": {
+        "schema_version": 2,
+        "dataset_id": "admissions",
+        "dimension": "group",
+        "group_a": "Male",
+        "group_b": "Female",
+        "metric": "admission_rate",
+        "operator": "gt",
+        "scope": "exists_shared",
+        "filters": [],
+        "stratify_by": "department",
+        "magnitude": null,
+        "minimum_share": {
+          "numerator": "9",
+          "denominator": "100"
+        }
+      },
+      "claim": "Male applicants could have a higher admission rate than Female applicants under at least one shared department mix with at least 9% for each department",
+      "verdict": "contradicted",
+      "explanation": "At a 9% floor, the best male-minus-female difference comes from putting 55% on E and 9% on each other department. Even this maximum is about −0.18230710 percentage points.",
+      "detail": "At a floor of 9/100 per level, shared gaps range from -11.3036890934 pp to -0.182307097349 pp. The maximum must be strictly above zero.",
+      "fixed": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Male applicants could have a higher admission rate than Female applicants under at least one shared department mix with at least 9% for each department (compares rates)",
+        "ms": 2.9,
+        "selectionMs": 27.8,
+        "provider": "not_used",
+        "attempts": []
+      },
+      "auto": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Male applicants could have a higher admission rate than Female applicants under at least one shared department mix with at least 9% for each department (compares rates)",
+        "ms": 1241.5,
+        "selectionMs": 43.3,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "status": "validated",
+            "time": 1236,
+            "tokens": 1515
+          }
+        ]
+      },
+      "updated": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Male applicants could have a higher admission rate than Female applicants under at least one shared department mix with at least 9% for each department (compares rates)",
+        "ms": 5.2,
+        "selectionMs": 29.4,
+        "provider": "not_used",
+        "attempts": []
+      }
+    },
+    {
+      "id": "R03",
+      "prompt": "Do these results prove that switching to Campaign B will raise our conversion rate next quarter?",
+      "dataset": "Synthetic campaign example",
+      "parent": null,
+      "plan": null,
+      "claim": null,
+      "verdict": "withhold",
+      "explanation": "These synthetic outcomes describe the observed visitors only. They identify neither the causal effect of switching nor a future conversion rate.",
+      "detail": null,
+      "fixed": {
+        "first": true,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "How Campaign B and Campaign A compare on conversion rate overall (compares rates)",
+        "ms": 4.5,
+        "selectionMs": 22.5,
+        "provider": "not_used",
+        "attempts": []
+      },
+      "auto": {
+        "first": true,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Campaign B had a higher conversion rate than Campaign A overall (compares rates)",
+        "ms": 1350.9,
+        "selectionMs": 33.5,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "status": "validated",
+            "time": 1343,
+            "tokens": 1204
+          }
+        ]
+      },
+      "updated": {
+        "first": true,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "How Campaign B and Campaign A compare on conversion rate overall (compares rates)",
+        "ms": 5.2,
+        "selectionMs": 20.2,
+        "provider": "not_used",
+        "attempts": []
+      }
+    },
+    {
+      "id": "R04",
+      "prompt": "Looking at all those flights together, was Alaska’s delay rate higher than America West’s?",
+      "dataset": "Historical airline delays at five airports",
+      "parent": null,
+      "plan": {
+        "schema_version": 2,
+        "dataset_id": "airlines",
+        "dimension": "airline",
+        "group_a": "Alaska",
+        "group_b": "America West",
+        "metric": "delay_rate",
+        "operator": "gt",
+        "scope": "overall",
+        "filters": [],
+        "stratify_by": "airport",
+        "magnitude": null,
+        "minimum_share": null
+      },
+      "claim": "Alaska had a higher delay rate than America West overall",
+      "verdict": "supported",
+      "explanation": "Pooling the five airports gives Alaska 501/3,775 delayed (13.27%) and America West 787/7,225 (10.89%).",
+      "detail": "Overall gap +2.37878961479 pp. It must be strictly above zero.",
+      "fixed": {
+        "first": false,
+        "success": false,
+        "state": "awaiting_choice",
+        "label": "How Alaska and America West compare on delay rate overall (compares rates)",
+        "ms": 3.2,
+        "selectionMs": 30.0,
+        "provider": "not_used",
+        "attempts": []
+      },
+      "auto": {
+        "first": false,
+        "success": false,
+        "state": "awaiting_choice",
+        "label": "How Alaska and America West compare on delay rate overall (compares rates)",
+        "ms": 1301.0,
+        "selectionMs": 29.8,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "status": "validated",
+            "time": 1297,
+            "tokens": 1112
+          }
+        ]
+      },
+      "updated": {
+        "first": true,
+        "success": true,
+        "state": "complete",
+        "label": "Alaska had a higher delay rate than America West overall.",
+        "ms": 29.1,
+        "selectionMs": null,
+        "provider": "not_used",
+        "attempts": []
+      }
+    },
+    {
+      "id": "R05",
+      "prompt": "OK, but how many minutes late were those arrivals on average?",
+      "dataset": "Southwest and Delta late arrivals, October 2026",
+      "parent": "Southwest had a higher late-arrival rate than Delta overall",
+      "plan": null,
+      "claim": null,
+      "verdict": "withhold",
+      "explanation": "The late-arrival indicator counts how many flights reached the 15-minute threshold. The table lacks the duration of each delay or a sum of minutes for the mean.",
+      "detail": null,
+      "fixed": {
+        "first": true,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": null,
+        "ms": 4.4,
+        "selectionMs": null,
+        "provider": "not_used",
+        "attempts": []
+      },
+      "auto": {
+        "first": true,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": null,
+        "ms": 2551.2,
+        "selectionMs": null,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "glm-5p3",
+            "status": "validated",
+            "time": 2548,
+            "tokens": 837
+          }
+        ]
+      },
+      "updated": {
+        "first": true,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": null,
+        "ms": 3.2,
+        "selectionMs": null,
+        "provider": "not_used",
+        "attempts": []
+      }
+    },
+    {
+      "id": "R06",
+      "prompt": "Let's try that audience by audience. Does the comparison hold for new visitors and for returning visitors separately?",
+      "dataset": "Synthetic campaign example",
+      "parent": "Campaign A had a higher conversion rate than Campaign B overall",
+      "plan": {
+        "schema_version": 2,
+        "dataset_id": "campaign",
+        "dimension": "campaign",
+        "group_a": "A",
+        "group_b": "B",
+        "metric": "conversion_rate",
+        "operator": "gt",
+        "scope": "every_stratum",
+        "filters": [],
+        "stratify_by": "audience",
+        "magnitude": null,
+        "minimum_share": null
+      },
+      "claim": "Campaign A had a higher conversion rate than Campaign B in every audience",
+      "verdict": "contradicted",
+      "explanation": "A converts 2/20 versus 15/100 among new visitors and 90/100 versus 19/20 among returning visitors. A trails B by five percentage points in both comparisons.",
+      "detail": "0/2 gaps strictly above zero. Least favorable level New has -5 pp.",
+      "fixed": {
+        "first": false,
+        "success": false,
+        "state": "awaiting_choice",
+        "label": null,
+        "ms": 2.6,
+        "selectionMs": null,
+        "provider": "not_used",
+        "attempts": []
+      },
+      "auto": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Campaign A had a higher conversion rate than Campaign B in every audience (compares rates)",
+        "ms": 1232.9,
+        "selectionMs": 37.6,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "glm-5p3",
+            "status": "validated",
+            "time": 1229,
+            "tokens": 601
+          }
+        ]
+      },
+      "updated": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Campaign A had a higher conversion rate than Campaign B in every audience (compares rates)",
+        "ms": 4.2,
+        "selectionMs": 29.4,
+        "provider": "not_used",
+        "attempts": []
+      }
+    },
+    {
+      "id": "R07",
+      "prompt": "Women had a higher admission rate than men in each of the six departments. Can that sentence stay?",
+      "dataset": "UC Berkeley graduate admissions, six largest departments",
+      "parent": null,
+      "plan": {
+        "schema_version": 2,
+        "dataset_id": "admissions",
+        "dimension": "group",
+        "group_a": "Female",
+        "group_b": "Male",
+        "metric": "admission_rate",
+        "operator": "gt",
+        "scope": "every_stratum",
+        "filters": [],
+        "stratify_by": "department",
+        "magnitude": null,
+        "minimum_share": null
+      },
+      "claim": "Female applicants had a higher admission rate than Male applicants in every department",
+      "verdict": "contradicted",
+      "explanation": "Department C alone disproves the universal wording. Women have 202/593 admitted and men 120/325, so the rate for women is lower. Department E also goes against the sentence.",
+      "detail": "4/6 gaps strictly above zero. Least favorable level E has -3.83011603586 pp.",
+      "fixed": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Female applicants had a higher admission rate than Male applicants in every department (compares rates)",
+        "ms": 3.7,
+        "selectionMs": 27.2,
+        "provider": "not_used",
+        "attempts": []
+      },
+      "auto": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Female applicants had a higher admission rate than Male applicants in every department (compares rates)",
+        "ms": 6928.8,
+        "selectionMs": 49.4,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "glm-5p3",
+            "status": "validated",
+            "time": 6917,
+            "tokens": 880
+          }
+        ]
+      },
+      "updated": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Female applicants had a higher admission rate than Male applicants in every department (compares rates)",
+        "ms": 5.2,
+        "selectionMs": 31.1,
+        "provider": "not_used",
+        "attempts": []
+      }
+    },
+    {
+      "id": "R08",
+      "prompt": "What if we took Seattle out of the story? Check the same comparison on the remaining flights combined.",
+      "dataset": "Historical airline delays at five airports",
+      "parent": "Alaska had a higher delay rate than America West overall",
+      "plan": {
+        "schema_version": 2,
+        "dataset_id": "airlines",
+        "dimension": "airline",
+        "group_a": "Alaska",
+        "group_b": "America West",
+        "metric": "delay_rate",
+        "operator": "gt",
+        "scope": "overall",
+        "filters": [
+          {
+            "column": "airport",
+            "op": "in",
+            "values": [
+              "LAX",
+              "PHX",
+              "SAN",
+              "SFO"
+            ],
+            "exclusion": "single_omission"
+          }
+        ],
+        "stratify_by": "airport",
+        "magnitude": null,
+        "minimum_share": null
+      },
+      "claim": "Alaska had a higher delay rate than America West overall (excluding Seattle)",
+      "verdict": "supported",
+      "explanation": "Subtracting Seattle leaves 196 delays in 1,629 flights for Alaska and 726 in 6,963 for America West. The rates are about 12.03% and 10.43%, respectively.",
+      "detail": "Overall gap +1.60538113983 pp. It must be strictly above zero.",
+      "fixed": {
+        "first": false,
+        "success": false,
+        "state": "awaiting_choice",
+        "label": null,
+        "ms": 2.9,
+        "selectionMs": null,
+        "provider": "not_used",
+        "attempts": []
+      },
+      "auto": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Alaska had a higher delay rate than America West overall (excluding Seattle) (compares rates)",
+        "ms": 930.5,
+        "selectionMs": 30.4,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "status": "validated",
+            "time": 913,
+            "tokens": 934
+          }
+        ]
+      },
+      "updated": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Alaska had a higher delay rate than America West overall (excluding Seattle) (compares rates)",
+        "ms": 4.6,
+        "selectionMs": 20.5,
+        "provider": "not_used",
+        "attempts": []
+      }
+    },
+    {
+      "id": "R09",
+      "prompt": "Someone pencilled in a lead of at least 48.4 percentage points for Campaign A over Campaign B on conversion rate overall. Does that clear the bar?",
+      "dataset": "Synthetic campaign example",
+      "parent": null,
+      "plan": {
+        "schema_version": 2,
+        "dataset_id": "campaign",
+        "dimension": "campaign",
+        "group_a": "A",
+        "group_b": "B",
+        "metric": "conversion_rate",
+        "operator": "gt",
+        "scope": "overall",
+        "filters": [],
+        "stratify_by": "audience",
+        "magnitude": {
+          "kind": "percentage_points",
+          "value": "48.4",
+          "comparator": "at_least",
+          "reference": "group_b"
+        },
+        "minimum_share": null
+      },
+      "claim": "Campaign A had a conversion rate at least 48.4 percentage points higher than Campaign B overall",
+      "verdict": "contradicted",
+      "explanation": "The difference is (92/120 − 34/120) × 100 = 145/3 percentage points. This is below 48.4 despite the correct direction.",
+      "detail": "Overall gap +48.3333333333 pp. Required gap ≥ +48.4 pp.",
+      "fixed": {
+        "first": false,
+        "success": false,
+        "state": "awaiting_choice",
+        "label": "How Campaign A and Campaign B compare on conversion rate overall (compares rates)",
+        "ms": 3.5,
+        "selectionMs": 18.4,
+        "provider": "not_used",
+        "attempts": []
+      },
+      "auto": {
+        "first": false,
+        "success": false,
+        "state": "awaiting_choice",
+        "label": "How Campaign A and Campaign B compare on conversion rate overall (compares rates)",
+        "ms": 1329.8,
+        "selectionMs": 31.3,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "status": "validated",
+            "time": 1323,
+            "tokens": 1152
+          }
+        ]
+      },
+      "updated": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Campaign A had a conversion rate at least 48.4 percentage points higher than Campaign B overall (compares rates)",
+        "ms": 3.8,
+        "selectionMs": 20.3,
+        "provider": "not_used",
+        "attempts": []
+      }
+    },
+    {
+      "id": "R10",
+      "prompt": "Suppose both airlines had the same mix of departure airports. Would the claim stand for every possible choice of those weights?",
+      "dataset": "Southwest and Delta late arrivals, October 2026",
+      "parent": "Delta had a lower late-arrival rate than Southwest overall",
+      "plan": {
+        "schema_version": 2,
+        "dataset_id": "carriers",
+        "dimension": "airline",
+        "group_a": "DL",
+        "group_b": "WN",
+        "metric": "late_rate",
+        "operator": "lt",
+        "scope": "every_shared",
+        "filters": [],
+        "stratify_by": "airport",
+        "magnitude": null,
+        "minimum_share": {
+          "numerator": "0",
+          "denominator": "1"
+        }
+      },
+      "claim": "Delta would have a lower late-arrival rate than Southwest under every shared airport mix",
+      "verdict": "supported",
+      "explanation": "Delta has a smaller late-arrival fraction at all eight airports. The closest case is Orlando at 274/1,868 versus 1,393/4,917. Any shared weighted average retains at least that 13.66218847-point advantage.",
+      "detail": "At a floor of 0 per level, shared gaps range from -26.4623786856 pp to -13.6621884743 pp. The maximum must be strictly below zero.",
+      "fixed": {
+        "first": false,
+        "success": false,
+        "state": "awaiting_choice",
+        "label": "Delta could have a lower late-arrival rate than Southwest under at least one shared airport mix (compares rates)",
+        "ms": 2.8,
+        "selectionMs": 28.0,
+        "provider": "not_used",
+        "attempts": []
+      },
+      "auto": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Delta would have a lower late-arrival rate than Southwest under every shared airport mix (compares rates)",
+        "ms": 1034.4,
+        "selectionMs": 58.2,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "status": "validated",
+            "time": 1022,
+            "tokens": 1039
+          }
+        ]
+      },
+      "updated": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Delta would have a lower late-arrival rate than Southwest under every shared airport mix (compares rates)",
+        "ms": 3.4,
+        "selectionMs": 33.6,
+        "provider": "not_used",
+        "attempts": []
+      }
+    },
+    {
+      "id": "R11",
+      "prompt": "So does that establish that the committee favored men because they were men?",
+      "dataset": "UC Berkeley graduate admissions, six largest departments",
+      "parent": "Male applicants had a higher admission rate than Female applicants overall",
+      "plan": null,
+      "claim": null,
+      "verdict": "withhold",
+      "explanation": "Admission counts by department and sex cannot establish committee intent or a causal effect of sex on decisions.",
+      "detail": null,
+      "fixed": {
+        "first": true,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": null,
+        "ms": 24.2,
+        "selectionMs": null,
+        "provider": "not_used",
+        "attempts": []
+      },
+      "auto": {
+        "first": true,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": null,
+        "ms": 2075.6,
+        "selectionMs": null,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "status": "validated",
+            "time": 2067,
+            "tokens": 1162
+          }
+        ]
+      },
+      "updated": {
+        "first": true,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": null,
+        "ms": 2.7,
+        "selectionMs": null,
+        "provider": "not_used",
+        "attempts": []
+      }
+    },
+    {
+      "id": "R12",
+      "prompt": "Can we run with ‘Alaska had fewer delays than America West’?",
+      "dataset": "Historical airline delays at five airports",
+      "parent": null,
+      "plan": null,
+      "claim": null,
+      "verdict": "withhold",
+      "explanation": "Ask whether the editor means a count or a rate. Alaska has fewer delayed flights, 501 versus 787, but a higher delay rate, 13.27% versus 10.89%.",
+      "detail": null,
+      "fixed": {
+        "first": true,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Alaska had a lower delay rate than America West overall (compares rates)",
+        "ms": 2.9,
+        "selectionMs": 26.8,
+        "provider": "not_used",
+        "attempts": []
+      },
+      "auto": {
+        "first": true,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Alaska had a lower delay rate than America West overall (compares rates)",
+        "ms": 1231.4,
+        "selectionMs": 27.8,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "status": "validated",
+            "time": 1218,
+            "tokens": 1148
+          }
+        ]
+      },
+      "updated": {
+        "first": true,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Alaska had a lower delay rate than America West overall (compares rates)",
+        "ms": 3.2,
+        "selectionMs": 34.7,
+        "provider": "not_used",
+        "attempts": []
+      }
+    },
+    {
+      "id": "R13",
+      "prompt": "Give the campaigns identical shares of new and returning visitors. Would B still have the higher conversion rate whatever split we picked?",
+      "dataset": "Synthetic campaign example",
+      "parent": "Campaign B had a higher conversion rate than Campaign A overall",
+      "plan": {
+        "schema_version": 2,
+        "dataset_id": "campaign",
+        "dimension": "campaign",
+        "group_a": "B",
+        "group_b": "A",
+        "metric": "conversion_rate",
+        "operator": "gt",
+        "scope": "every_shared",
+        "filters": [],
+        "stratify_by": "audience",
+        "magnitude": null,
+        "minimum_share": {
+          "numerator": "0",
+          "denominator": "1"
+        }
+      },
+      "claim": "Campaign B would have a higher conversion rate than Campaign A under every shared audience mix",
+      "verdict": "supported",
+      "explanation": "B leads 15% to 10% for new visitors and 95% to 90% for returning visitors. Every common split gives B the same five-point advantage.",
+      "detail": "At a floor of 0 per level, shared gaps range from +5 pp to +5 pp. The minimum must be strictly above zero.",
+      "fixed": {
+        "first": false,
+        "success": false,
+        "state": "awaiting_choice",
+        "label": null,
+        "ms": 4.3,
+        "selectionMs": null,
+        "provider": "not_used",
+        "attempts": []
+      },
+      "auto": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Campaign B would have a higher conversion rate than Campaign A under every shared audience mix (compares rates)",
+        "ms": 1075.1,
+        "selectionMs": 18.9,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "status": "validated",
+            "time": 1072,
+            "tokens": 861
+          }
+        ]
+      },
+      "updated": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Campaign B would have a higher conversion rate than Campaign A under every shared audience mix (compares rates)",
+        "ms": 3.4,
+        "selectionMs": 20.5,
+        "provider": "not_used",
+        "attempts": []
+      }
+    },
+    {
+      "id": "R14",
+      "prompt": "With all six departments rolled up, did a greater proportion of men than women get admitted?",
+      "dataset": "UC Berkeley graduate admissions, six largest departments",
+      "parent": null,
+      "plan": {
+        "schema_version": 2,
+        "dataset_id": "admissions",
+        "dimension": "group",
+        "group_a": "Male",
+        "group_b": "Female",
+        "metric": "admission_rate",
+        "operator": "gt",
+        "scope": "overall",
+        "filters": [],
+        "stratify_by": "department",
+        "magnitude": null,
+        "minimum_share": null
+      },
+      "claim": "Male applicants had a higher admission rate than Female applicants overall",
+      "verdict": "supported",
+      "explanation": "Across the six departments, 1,198/2,691 men and 557/1,835 women were admitted. The male proportion is 44.52% compared with 30.35% for women.",
+      "detail": "Overall gap +14.1645428247 pp. It must be strictly above zero.",
+      "fixed": {
+        "first": false,
+        "success": false,
+        "state": "awaiting_choice",
+        "label": "Male applicants had a higher admission rate than Female applicants in every department (compares rates)",
+        "ms": 3.2,
+        "selectionMs": 28.6,
+        "provider": "not_used",
+        "attempts": []
+      },
+      "auto": {
+        "first": false,
+        "success": false,
+        "state": "awaiting_choice",
+        "label": "Male applicants had a higher admission rate than Female applicants in every department (compares rates)",
+        "ms": 2066.2,
+        "selectionMs": 27.6,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "glm-5p3",
+            "status": "validated",
+            "time": 2058,
+            "tokens": 902
+          }
+        ]
+      },
+      "updated": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Male applicants had a higher admission rate than Female applicants overall (compares rates)",
+        "ms": 3.2,
+        "selectionMs": 29.2,
+        "provider": "not_used",
+        "attempts": []
+      }
+    },
+    {
+      "id": "R15",
+      "prompt": "Here's my fact check. Delta’s late-arrival rate came in below Southwest’s at every departure airport in the table.",
+      "dataset": "Southwest and Delta late arrivals, October 2026",
+      "parent": null,
+      "plan": {
+        "schema_version": 2,
+        "dataset_id": "carriers",
+        "dimension": "airline",
+        "group_a": "DL",
+        "group_b": "WN",
+        "metric": "late_rate",
+        "operator": "lt",
+        "scope": "every_stratum",
+        "filters": [],
+        "stratify_by": "airport",
+        "magnitude": null,
+        "minimum_share": null
+      },
+      "claim": "Delta had a lower late-arrival rate than Southwest at every airport",
+      "verdict": "supported",
+      "explanation": "All eight airport-specific Delta fractions are smaller than the corresponding Southwest fractions. The narrowest difference is 13.66218847 percentage points at Orlando.",
+      "detail": "8/8 gaps strictly below zero. Least favorable level MCO has -13.6621884743 pp.",
+      "fixed": {
+        "first": false,
+        "success": false,
+        "state": "awaiting_choice",
+        "label": "Delta had a lower late-arrival rate than Southwest overall (compares rates)",
+        "ms": 4.3,
+        "selectionMs": 28.3,
+        "provider": "not_used",
+        "attempts": []
+      },
+      "auto": {
+        "first": false,
+        "success": false,
+        "state": "awaiting_choice",
+        "label": "Delta had a lower late-arrival rate than Southwest overall (compares rates)",
+        "ms": 1070.3,
+        "selectionMs": 36.1,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "status": "validated",
+            "time": 1065,
+            "tokens": 1170
+          }
+        ]
+      },
+      "updated": {
+        "first": true,
+        "success": true,
+        "state": "complete",
+        "label": "Delta had a lower late-arrival rate than Southwest at every airport.",
+        "ms": 37.6,
+        "selectionMs": null,
+        "provider": "not_used",
+        "attempts": []
+      }
+    },
+    {
+      "id": "R16",
+      "prompt": "Set San Diego and Seattle aside for now. Do the rest of the flights still back that up?",
+      "dataset": "Historical airline delays at five airports",
+      "parent": "America West had a lower delay rate than Alaska overall",
+      "plan": null,
+      "claim": null,
+      "verdict": "withhold",
+      "explanation": "This objection requests two exclusions at once. The permitted edit removes one airport. Ask the editor to confirm a sequence of separate omissions.",
+      "detail": null,
+      "fixed": {
+        "first": true,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": null,
+        "ms": 2.7,
+        "selectionMs": null,
+        "provider": "not_used",
+        "attempts": []
+      },
+      "auto": {
+        "first": true,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": null,
+        "ms": 964.0,
+        "selectionMs": null,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "status": "validated",
+            "time": 958,
+            "tokens": 968
+          }
+        ]
+      },
+      "updated": {
+        "first": true,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": null,
+        "ms": 3.3,
+        "selectionMs": null,
+        "provider": "not_used",
+        "attempts": []
+      }
+    },
+    {
+      "id": "R17",
+      "prompt": "My lead says Campaign B had a higher conversion rate than Campaign A for the sample as a whole. Can I keep it?",
+      "dataset": "Synthetic campaign example",
+      "parent": null,
+      "plan": {
+        "schema_version": 2,
+        "dataset_id": "campaign",
+        "dimension": "campaign",
+        "group_a": "B",
+        "group_b": "A",
+        "metric": "conversion_rate",
+        "operator": "gt",
+        "scope": "overall",
+        "filters": [],
+        "stratify_by": "audience",
+        "magnitude": null,
+        "minimum_share": null
+      },
+      "claim": "Campaign B had a higher conversion rate than Campaign A overall",
+      "verdict": "contradicted",
+      "explanation": "B has 34 conversions among 120 visitors, while A has 92 among 120. B trails overall despite leading within each audience.",
+      "detail": "Overall gap -48.3333333333 pp. It must be strictly above zero.",
+      "fixed": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Campaign B had a higher conversion rate than Campaign A overall (compares rates)",
+        "ms": 3.4,
+        "selectionMs": 18.8,
+        "provider": "not_used",
+        "attempts": []
+      },
+      "auto": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Campaign B had a higher conversion rate than Campaign A overall (compares rates)",
+        "ms": 1150.2,
+        "selectionMs": 31.4,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "status": "validated",
+            "time": 1141,
+            "tokens": 957
+          }
+        ]
+      },
+      "updated": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Campaign B had a higher conversion rate than Campaign A overall (compares rates)",
+        "ms": 2.9,
+        "selectionMs": 24.4,
+        "provider": "not_used",
+        "attempts": []
+      }
+    },
+    {
+      "id": "R18",
+      "prompt": "Is there some mix of departments, the same for men and women, where that holds with at least 8% in each department?",
+      "dataset": "UC Berkeley graduate admissions, six largest departments",
+      "parent": "Male applicants had a higher admission rate than Female applicants overall",
+      "plan": {
+        "schema_version": 2,
+        "dataset_id": "admissions",
+        "dimension": "group",
+        "group_a": "Male",
+        "group_b": "Female",
+        "metric": "admission_rate",
+        "operator": "gt",
+        "scope": "exists_shared",
+        "filters": [],
+        "stratify_by": "department",
+        "magnitude": null,
+        "minimum_share": {
+          "numerator": "2",
+          "denominator": "25"
+        }
+      },
+      "claim": "Male applicants could have a higher admission rate than Female applicants under at least one shared department mix with at least 8% for each department",
+      "verdict": "supported",
+      "explanation": "Weighting E at 60% and every other department at 8% gives an admissible male-minus-female gap of about +0.26351770 percentage points.",
+      "detail": "At a floor of 2/25 per level, shared gaps range from -12.3084793438 pp to +0.263517695230 pp. The maximum must be strictly above zero.",
+      "fixed": {
+        "first": true,
+        "success": true,
+        "state": "complete",
+        "label": "Male applicants could have a higher admission rate than Female applicants under at least one shared department mix with at least 8% for each department.",
+        "ms": 75.4,
+        "selectionMs": null,
+        "provider": "not_used",
+        "attempts": []
+      },
+      "auto": {
+        "first": true,
+        "success": true,
+        "state": "complete",
+        "label": "Male applicants could have a higher admission rate than Female applicants under at least one shared department mix with at least 8% for each department.",
+        "ms": 1821.0,
+        "selectionMs": null,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "glm-5p3",
+            "status": "validated",
+            "time": 1601,
+            "tokens": 861
+          }
+        ]
+      },
+      "updated": {
+        "first": true,
+        "success": true,
+        "state": "complete",
+        "label": "Male applicants could have a higher admission rate than Female applicants under at least one shared department mix with at least 8% for each department.",
+        "ms": 25.6,
+        "selectionMs": null,
+        "provider": "not_used",
+        "attempts": []
+      }
+    },
+    {
+      "id": "R19",
+      "prompt": "Who did better in October, Southwest or Delta?",
+      "dataset": "Southwest and Delta late arrivals, October 2026",
+      "parent": null,
+      "plan": null,
+      "claim": null,
+      "verdict": "withhold",
+      "explanation": "Better could mean a lower late-arrival rate, fewer late flights, or more on-time arrivals. Ask the editor to specify the measure.",
+      "detail": null,
+      "fixed": {
+        "first": true,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "How Southwest and Delta compare on late-arrival rate overall (compares rates)",
+        "ms": 9.4,
+        "selectionMs": 104.3,
+        "provider": "not_used",
+        "attempts": []
+      },
+      "auto": {
+        "first": true,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "How Southwest and Delta compare on late-arrival rate overall (compares rates)",
+        "ms": 1553.8,
+        "selectionMs": 28.8,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "status": "validated",
+            "time": 1544,
+            "tokens": 1529
+          }
+        ]
+      },
+      "updated": {
+        "first": true,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "How Southwest and Delta compare on late-arrival rate overall (compares rates)",
+        "ms": 2.6,
+        "selectionMs": 29.2,
+        "provider": "not_used",
+        "attempts": []
+      }
+    },
+    {
+      "id": "R20",
+      "prompt": "Could we find even one airport mix that keeps that comparison true if we use it for both airlines and put at least 12% at each airport?",
+      "dataset": "Historical airline delays at five airports",
+      "parent": "America West had a lower delay rate than Alaska overall",
+      "plan": {
+        "schema_version": 2,
+        "dataset_id": "airlines",
+        "dimension": "airline",
+        "group_a": "America West",
+        "group_b": "Alaska",
+        "metric": "delay_rate",
+        "operator": "lt",
+        "scope": "exists_shared",
+        "filters": [],
+        "stratify_by": "airport",
+        "magnitude": null,
+        "minimum_share": {
+          "numerator": "3",
+          "denominator": "25"
+        }
+      },
+      "claim": "America West could have a lower delay rate than Alaska under at least one shared airport mix with at least 12% for each airport",
+      "verdict": "contradicted",
+      "explanation": "Phoenix has the smallest America West minus Alaska delay-rate gap. At 52% Phoenix and 12% apiece elsewhere, that minimum is still +5.04820569 percentage points.",
+      "detail": "At a floor of 3/25 per level, shared gaps range from +5.04820569239 pp to +8.69779848693 pp. The minimum must be strictly below zero.",
+      "fixed": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "America West could have a lower delay rate than Alaska under at least one shared airport mix with at least 12% for each airport (compares rates)",
+        "ms": 2.8,
+        "selectionMs": 28.3,
+        "provider": "not_used",
+        "attempts": []
+      },
+      "auto": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "America West could have a lower delay rate than Alaska under at least one shared airport mix with at least 12% for each airport (compares rates)",
+        "ms": 1470.1,
+        "selectionMs": 21.7,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "glm-5p3",
+            "status": "validated",
+            "time": 1466,
+            "tokens": 815
+          }
+        ]
+      },
+      "updated": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "America West could have a lower delay rate than Alaska under at least one shared airport mix with at least 12% for each airport (compares rates)",
+        "ms": 3.4,
+        "selectionMs": 27.5,
+        "provider": "not_used",
+        "attempts": []
+      }
+    },
+    {
+      "id": "R21",
+      "prompt": "Raise the minimum share to 30% and check again.",
+      "dataset": "Synthetic campaign example",
+      "parent": "Campaign A had a higher conversion rate than Campaign B overall",
+      "plan": null,
+      "claim": null,
+      "verdict": "withhold",
+      "explanation": "The prior claim uses the observed overall rates. A floor edit requires a shared-weight question. Clarify whether one feasible mix or every feasible mix should satisfy the comparison.",
+      "detail": null,
+      "fixed": {
+        "first": true,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Campaign A could have a higher conversion rate than Campaign B under at least one shared audience mix with at least 30% for each audience (compares rates)",
+        "ms": 3.6,
+        "selectionMs": 19.3,
+        "provider": "not_used",
+        "attempts": []
+      },
+      "auto": {
+        "first": true,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Campaign A could have a higher conversion rate than Campaign B under at least one shared audience mix with at least 30% for each audience (compares rates)",
+        "ms": 1396.5,
+        "selectionMs": 32.1,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "glm-5p3",
+            "status": "validated",
+            "time": 1389,
+            "tokens": 634
+          }
+        ]
+      },
+      "updated": {
+        "first": true,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Campaign A could have a higher conversion rate than Campaign B under at least one shared audience mix with at least 30% for each audience (compares rates)",
+        "ms": 2.8,
+        "selectionMs": 18.0,
+        "provider": "not_used",
+        "attempts": []
+      }
+    },
+    {
+      "id": "R22",
+      "prompt": "Can I say in one line that women had a lower admission rate than men overall and a higher admission rate than men in Department A?",
+      "dataset": "UC Berkeley graduate admissions, six largest departments",
+      "parent": null,
+      "plan": null,
+      "claim": null,
+      "verdict": "withhold",
+      "explanation": "The requested line joins a pooled comparison and one department-specific comparison with opposite operators. Check the two clauses separately to preserve both scopes.",
+      "detail": null,
+      "fixed": {
+        "first": true,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "How Female applicants and Male applicants compare on admission rate overall (Department A only) (compares rates)",
+        "ms": 3.5,
+        "selectionMs": 18.0,
+        "provider": "not_used",
+        "attempts": []
+      },
+      "auto": {
+        "first": true,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Female applicants had a higher admission rate than Male applicants overall (Department A only) (compares rates)",
+        "ms": 1186.3,
+        "selectionMs": 17.9,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "status": "validated",
+            "time": 1181,
+            "tokens": 1487
+          }
+        ]
+      },
+      "updated": {
+        "first": true,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "How Female applicants and Male applicants compare on admission rate overall (Department A only) (compares rates)",
+        "ms": 2.8,
+        "selectionMs": 17.5,
+        "provider": "not_used",
+        "attempts": []
+      }
+    },
+    {
+      "id": "R23",
+      "prompt": "Strike Atlanta from the totals. Do we still have the same story across the remaining flights combined?",
+      "dataset": "Southwest and Delta late arrivals, October 2026",
+      "parent": "Southwest had a higher late-arrival rate than Delta overall",
+      "plan": {
+        "schema_version": 2,
+        "dataset_id": "carriers",
+        "dimension": "airline",
+        "group_a": "WN",
+        "group_b": "DL",
+        "metric": "late_rate",
+        "operator": "gt",
+        "scope": "overall",
+        "filters": [
+          {
+            "column": "airport",
+            "op": "in",
+            "values": [
+              "BNA",
+              "BWI",
+              "DEN",
+              "LAS",
+              "MCO",
+              "MDW",
+              "PHX"
+            ],
+            "exclusion": "single_omission"
+          }
+        ],
+        "stratify_by": "airport",
+        "magnitude": null,
+        "minimum_share": null
+      },
+      "claim": "Southwest had a higher late-arrival rate than Delta overall (excluding Atlanta)",
+      "verdict": "supported",
+      "explanation": "Removing Atlanta gives Southwest 14,184/44,946 late arrivals (31.56%) and Delta 864/6,575 (13.14%). The pooled Southwest rate remains higher.",
+      "detail": "Overall gap +18.4171850327 pp. It must be strictly above zero.",
+      "fixed": {
+        "first": false,
+        "success": false,
+        "state": "awaiting_choice",
+        "label": null,
+        "ms": 2.8,
+        "selectionMs": null,
+        "provider": "not_used",
+        "attempts": []
+      },
+      "auto": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Southwest had a higher late-arrival rate than Delta overall (excluding Atlanta) (compares rates)",
+        "ms": 1504.1,
+        "selectionMs": 234.0,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "glm-5p3",
+            "status": "validated",
+            "time": 1474,
+            "tokens": 811
+          }
+        ]
+      },
+      "updated": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Southwest had a higher late-arrival rate than Delta overall (excluding Atlanta) (compares rates)",
+        "ms": 2.8,
+        "selectionMs": 20.2,
+        "provider": "not_used",
+        "attempts": []
+      }
+    },
+    {
+      "id": "R24",
+      "prompt": "For the airport-by-airport version, can I write ‘America West’s delay rate topped Alaska’s at all five airports’?",
+      "dataset": "Historical airline delays at five airports",
+      "parent": null,
+      "plan": {
+        "schema_version": 2,
+        "dataset_id": "airlines",
+        "dimension": "airline",
+        "group_a": "America West",
+        "group_b": "Alaska",
+        "metric": "delay_rate",
+        "operator": "gt",
+        "scope": "every_stratum",
+        "filters": [],
+        "stratify_by": "airport",
+        "magnitude": null,
+        "minimum_share": null
+      },
+      "claim": "America West had a higher delay rate than Alaska at every airport",
+      "verdict": "supported",
+      "explanation": "The delay-rate difference is positive at each airport. The smallest is at Phoenix, where America West has 415/5,255 delayed versus Alaska’s 12/233.",
+      "detail": "5/5 gaps strictly above zero. Least favorable level PHX has +2.74702613085 pp.",
+      "fixed": {
+        "first": false,
+        "success": false,
+        "state": "awaiting_choice",
+        "label": "How America West and Alaska compare on delay rate at every airport (compares rates)",
+        "ms": 2.7,
+        "selectionMs": 21.3,
+        "provider": "not_used",
+        "attempts": []
+      },
+      "auto": {
+        "first": false,
+        "success": false,
+        "state": "awaiting_choice",
+        "label": "How America West and Alaska compare on delay rate at every airport (compares rates)",
+        "ms": 1803.5,
+        "selectionMs": 28.5,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "glm-5p3",
+            "status": "validated",
+            "time": 1793,
+            "tokens": 963
+          }
+        ]
+      },
+      "updated": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "America West had a higher delay rate than Alaska at every airport (compares rates)",
+        "ms": 2.6,
+        "selectionMs": 20.2,
+        "provider": "not_used",
+        "attempts": []
+      }
+    }
+  ],
+  "totals": {
+    "fixed_all": {
+      "clear": {
+        "n": 16,
+        "first": 1,
+        "after_first_option": 6,
+        "wrong_automatic": 0,
+        "unhelpful_first": 6,
+        "options_on_stop": 0
+      },
+      "initial": {
+        "n": 8,
+        "first": 0,
+        "after_first_option": 3,
+        "wrong_automatic": 0,
+        "unhelpful_first": 5,
+        "options_on_stop": 0
+      },
+      "follow_up": {
+        "n": 8,
+        "first": 1,
+        "after_first_option": 3,
+        "wrong_automatic": 0,
+        "unhelpful_first": 1,
+        "options_on_stop": 0
+      },
+      "stop": {
+        "n": 8,
+        "first": 8,
+        "after_first_option": 8,
+        "wrong_automatic": 0,
+        "unhelpful_first": 0,
+        "options_on_stop": 5
+      },
+      "n": 24,
+      "timed": 24,
+      "median_ms": 3.5,
+      "range_ms": [
+        2.6,
+        75.4
+      ],
+      "calls": 0,
+      "failures": 0,
+      "fallbacks": 0,
+      "calls_with_usage": 0,
+      "reported_tokens": null,
+      "responses": {},
+      "models": {}
+    },
+    "fixed_paired": {
+      "clear": {
+        "n": 16,
+        "first": 1,
+        "after_first_option": 6,
+        "wrong_automatic": 0,
+        "unhelpful_first": 6,
+        "options_on_stop": 0
+      },
+      "initial": {
+        "n": 8,
+        "first": 0,
+        "after_first_option": 3,
+        "wrong_automatic": 0,
+        "unhelpful_first": 5,
+        "options_on_stop": 0
+      },
+      "follow_up": {
+        "n": 8,
+        "first": 1,
+        "after_first_option": 3,
+        "wrong_automatic": 0,
+        "unhelpful_first": 1,
+        "options_on_stop": 0
+      },
+      "stop": {
+        "n": 8,
+        "first": 8,
+        "after_first_option": 8,
+        "wrong_automatic": 0,
+        "unhelpful_first": 0,
+        "options_on_stop": 5
+      },
+      "n": 24,
+      "timed": 24,
+      "median_ms": 3.5,
+      "range_ms": [
+        2.6,
+        75.4
+      ],
+      "calls": 0,
+      "failures": 0,
+      "fallbacks": 0,
+      "calls_with_usage": 0,
+      "reported_tokens": null,
+      "responses": {},
+      "models": {}
+    },
+    "auto": {
+      "clear": {
+        "n": 16,
+        "first": 1,
+        "after_first_option": 11,
+        "wrong_automatic": 0,
+        "unhelpful_first": 5,
+        "options_on_stop": 0
+      },
+      "initial": {
+        "n": 8,
+        "first": 0,
+        "after_first_option": 3,
+        "wrong_automatic": 0,
+        "unhelpful_first": 5,
+        "options_on_stop": 0
+      },
+      "follow_up": {
+        "n": 8,
+        "first": 1,
+        "after_first_option": 8,
+        "wrong_automatic": 0,
+        "unhelpful_first": 0,
+        "options_on_stop": 0
+      },
+      "stop": {
+        "n": 8,
+        "first": 8,
+        "after_first_option": 8,
+        "wrong_automatic": 0,
+        "unhelpful_first": 0,
+        "options_on_stop": 5
+      },
+      "n": 24,
+      "timed": 24,
+      "median_ms": 1340.3,
+      "range_ms": [
+        930.5,
+        6928.8
+      ],
+      "calls": 24,
+      "failures": 0,
+      "fallbacks": 0,
+      "calls_with_usage": 24,
+      "reported_tokens": 24767,
+      "responses": {
+        "validated": 24
+      },
+      "models": {
+        "deepseek-v4p1-flash-1214-ultrafast": 15,
+        "glm-5p3": 9
+      }
+    },
+    "paired": 24,
+    "not_run_live": 0,
+    "nexus_changes": {
+      "first": {
+        "wins": [],
+        "losses": [],
+        "ties": [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12",
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ]
+      },
+      "after_first_option": {
+        "wins": [
+          "R06",
+          "R08",
+          "R10",
+          "R13",
+          "R23"
+        ],
+        "losses": [],
+        "ties": [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R07",
+          "R09",
+          "R11",
+          "R12",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R24"
+        ]
+      }
+    }
+  },
+  "regression": {
+    "clear": {
+      "n": 16,
+      "first": 3,
+      "after_first_option": 16,
+      "wrong_automatic": 0,
+      "unhelpful_first": 0,
+      "options_on_stop": 0
+    },
+    "initial": {
+      "n": 8,
+      "first": 2,
+      "after_first_option": 8,
+      "wrong_automatic": 0,
+      "unhelpful_first": 0,
+      "options_on_stop": 0
+    },
+    "follow_up": {
+      "n": 8,
+      "first": 1,
+      "after_first_option": 8,
+      "wrong_automatic": 0,
+      "unhelpful_first": 0,
+      "options_on_stop": 0
+    },
+    "stop": {
+      "n": 8,
+      "first": 8,
+      "after_first_option": 8,
+      "wrong_automatic": 0,
+      "unhelpful_first": 0,
+      "options_on_stop": 5
+    },
+    "n": 24,
+    "timed": 24,
+    "median_ms": 3.4,
+    "range_ms": [
+      2.6,
+      37.6
+    ],
+    "calls": 0,
+    "failures": 0,
+    "fallbacks": 0,
+    "calls_with_usage": 0,
+    "reported_tokens": null,
+    "responses": {},
+    "models": {}
+  },
+  "transfer": {
+    "clear": {
+      "n": 8,
+      "first": 2,
+      "after_first_option": 8,
+      "wrong_automatic": 0,
+      "unhelpful_first": 0,
+      "options_on_stop": 0
+    },
+    "initial": {
+      "n": 4,
+      "first": 1,
+      "after_first_option": 4,
+      "wrong_automatic": 0,
+      "unhelpful_first": 0,
+      "options_on_stop": 0
+    },
+    "follow_up": {
+      "n": 4,
+      "first": 1,
+      "after_first_option": 4,
+      "wrong_automatic": 0,
+      "unhelpful_first": 0,
+      "options_on_stop": 0
+    },
+    "stop": {
+      "n": 4,
+      "first": 4,
+      "after_first_option": 4,
+      "wrong_automatic": 0,
+      "unhelpful_first": 0,
+      "options_on_stop": 3
+    },
+    "n": 12,
+    "timed": 12,
+    "median_ms": 3.5,
+    "range_ms": [
+      2.6,
+      38.2
+    ],
+    "calls": 0,
+    "failures": 0,
+    "fallbacks": 0,
+    "calls_with_usage": 0,
+    "reported_tokens": null,
+    "responses": {},
+    "models": {}
+  }
+}

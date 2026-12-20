@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, useEffect, useState } from "react";
 import { Link, Route, Routes, useLocation } from "react-router-dom";
 import FileUploadIcon from "@hugeicons/core-free-icons/FileUploadIcon";
 import { Icon } from "./components/Icon";
@@ -11,6 +11,8 @@ import { activeTable, request, type Schema, type Snapshot } from "./client";
 import "./workspace.css";
 import "./pages/dashboard.css";
 import "./pages/investigation.css";
+
+const Evaluation = lazy(() => import("./pages/Evaluation"));
 
 export default function Workspace() {
   const [catalog, setCatalog] = useState<Schema["DatasetList"]>();
@@ -67,7 +69,7 @@ export default function Workspace() {
         ) : !catalog ? (
           <p role="status">Loading datasets…</p>
         ) : (
-          <Routes key={pathname + search}>
+          <Routes key={pathname === "/evaluation" ? pathname : pathname + search}>
             {["/dashboard", "/check"].map((path) => (
               <Route
                 key={path}
@@ -89,6 +91,7 @@ export default function Workspace() {
                 />
               }
             />
+            <Route path="/evaluation" element={<Evaluation />} />
             <Route path="/history" element={<History catalog={catalog} />} />
             {["/method", "/evidence", "/guide"].map((path) => (
               <Route key={path} path={path} element={<Guide page={path} />} />

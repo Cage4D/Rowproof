@@ -5,6 +5,7 @@ import { Icon } from "./Icon";
 import BookOpen01Icon from "@hugeicons/core-free-icons/BookOpen01Icon";
 import Database01Icon from "@hugeicons/core-free-icons/Database01Icon";
 import Calculator01Icon from "@hugeicons/core-free-icons/Calculator01Icon";
+import ChartAnalysisIcon from "@hugeicons/core-free-icons/ChartAnalysisIcon";
 import Layers01Icon from "@hugeicons/core-free-icons/Layers01Icon";
 import DashboardSquare01Icon from "@hugeicons/core-free-icons/DashboardSquare01Icon";
 import Menu01Icon from "@hugeicons/core-free-icons/Menu01Icon";
@@ -22,6 +23,7 @@ const icons = {
   "/check": PencilEdit01Icon,
   "/import": FileUploadIcon,
   "/method": Calculator01Icon,
+  "/evaluation": ChartAnalysisIcon,
   "/evidence": Layers01Icon,
   "/guide": BookOpen01Icon,
 };

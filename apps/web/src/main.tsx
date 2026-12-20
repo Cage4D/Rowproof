@@ -19,6 +19,7 @@ function Pages() {
     document.title =
       pathname === "/" || pathname === "/about"
         ? "Rowproof — Catch misleading headlines before publication"
+        : pathname === "/evaluation" ? "Reader evaluation — Rowproof"
         : pathname === "/verify" ? "Verify evidence — Rowproof"
         : pathname.startsWith("/study") ? "Rowproof — Editorial study" : "Rowproof — Workspace";
   }, [pathname, hash]);

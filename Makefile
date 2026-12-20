@@ -41,3 +41,8 @@ openapi:
 
 build:
 	docker build -t rowproof .
+
+# Regrade the archived answers and recompute exact reference values without inference.
+.PHONY: audit-readers
+audit-readers:
+	@python3 evaluation/blind/audit.py
