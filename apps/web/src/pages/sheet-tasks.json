@@ -1,0 +1,122 @@
+[
+  {
+    "id": "S01",
+    "question": "For each device, compare editions on the share of all signups that upgraded from a trial.",
+    "csv": "Signups,Trial upgrades,Edition,Trial starts,Device\n210,32,Peak,85,Phone\n173,30,Meadow,130,Phone\n145,21,Peak,56,Desktop\n135,28,Meadow,120,Desktop\n113,14,Meadow,75,Tablet\n148,16,Peak,47,Tablet\n"
+  },
+  {
+    "id": "S02",
+    "question": "Break down the call failure rate for each service by shift.",
+    "csv": "Service,Shift,All calls,Missed calls,Dropped calls\nArrow,Day,76,12,8\nBell,Day,83,8,11\nArrow,Night,43,6,4\nBell,Night,59,5,8\n"
+  },
+  {
+    "id": "S03",
+    "question": "Compare nurseries on the share of seeds that sprouted for each species.",
+    "csv": "Sprouted,Species,Nursery,Seeds sown\n87,Oak,Ridge,110\n64,Oak,Valley,95\n43,Elm,Ridge,75\n76,Elm,Valley,96\n"
+  },
+  {
+    "id": "S04",
+    "question": "Which line sent a larger fraction of inspected units for rework on each shift?",
+    "csv": "Shift,Units inspected,Line,Rejected,Reworked\nMorning,171,Pine,8,17\nEvening,145,Pine,7,13\nNight,108,Pine,6,12\nMorning,167,Birch,11,8\nEvening,148,Birch,9,7\nNight,116,Birch,10,9\n"
+  },
+  {
+    "id": "S05",
+    "question": "Compare the event rate between groups in each stratum.",
+    "csv": "group,stratum,events,total\nEast,Winter,18,90\nWest,Winter,12,75\nEast,Summer,14,48\nWest,Summer,22,70\n"
+  },
+  {
+    "id": "S06",
+    "question": "Which carrier had the higher share of late deliveries in each zone?",
+    "csv": "Zone,Delivered,Carrier,Late,Damaged\nUrban,108,Sky,15,2\nUrban,110,Lake,10,5\nRural,84,Lake,6,4\nRural,75,Sky,9,3\nCoastal,92,Sky,12,1\nCoastal,98,Lake,9,4\n"
+  },
+  {
+    "id": "S07",
+    "question": "Compare plants on the proportion of production scrapped for each weekday.",
+    "csv": "Plant,Shift,Units made,Units scrapped,Units reworked\nMill,Early,180,5,12\nForge,Early,157,7,10\nMill,Late,164,4,13\nForge,Late,150,9,8\n"
+  },
+  {
+    "id": "S08",
+    "question": "For each queue, compare teams on the percentage of closed tickets that needed escalation.",
+    "csv": "Team,Reopened,Queue,Closed,Escalated\nCoral,11,Billing,82,7\nAmber,5,Billing,70,9\nCoral,6,Setup,68,4\nAmber,4,Setup,54,7\n"
+  },
+  {
+    "id": "S09",
+    "question": "By course, what share of applicants sat the exam with each provider?",
+    "csv": "Passed,Course,Applicants,Provider,Exam takers\n23,Music,78,Dawn,65\n27,Music,64,Bloom,38\n42,Math,93,Dawn,81\n38,Math,88,Bloom,50\n21,Drama,40,Bloom,24\n20,Drama,56,Dawn,43\n"
+  },
+  {
+    "id": "S10",
+    "question": "For each season, compare hotels on the percentage of bookings that ended in a late check-in.",
+    "csv": "Hotel,Season,Bookings,Refunds,Cancellations\nMoon,Spring,128,7,12\nStar,Spring,114,8,11\nMoon,Autumn,134,6,10\nStar,Autumn,142,11,19\n"
+  },
+  {
+    "id": "S11",
+    "question": "Which shelter found homes for a greater share of its intake by animal type?",
+    "csv": "Animal,Adopted,Shelter,Intake\nCat,65,Harbor,88\nDog,47,Harbor,66\nRabbit,17,Harbor,23\nCat,72,Haven,94\nDog,52,Haven,80\nRabbit,18,Haven,29\n"
+  },
+  {
+    "id": "S12",
+    "question": "Compare branches by season on attendance as a percentage of all seats offered.",
+    "csv": "Branch,Seats offered,Season,Bookings,Attended\nMaple,120,Spring,107,76\nCedar,140,Spring,68,57\nMaple,110,Autumn,97,65\nCedar,128,Autumn,56,50\n"
+  },
+  {
+    "id": "S13",
+    "question": "How do store conversion rates compare across sales channels?",
+    "csv": "Store,Channel,Visitors,Checkout starts,Completed orders\nStone,Web,158,87,50\nFlame,Web,141,63,48\nStone,App,124,82,57\nFlame,App,150,85,63\n"
+  },
+  {
+    "id": "S14",
+    "question": "Compare the lines on rejection rates among inspected units for each shift.",
+    "csv": "Shift,Units inspected,Line,Rejected,Reworked\nMorning,171,Pine,8,17\nEvening,145,Pine,7,13\nNight,108,Pine,6,12\nMorning,167,Birch,11,8\nEvening,148,Birch,9,7\nNight,116,Birch,10,9\n"
+  },
+  {
+    "id": "S15",
+    "question": "How do bike stations compare on the percentage of rentals returned late, broken down by day?",
+    "csv": "Station,Rentals,Day,Overdue\nGrove,64,Friday,8\nHill,59,Friday,11\nHill,72,Saturday,9\nGrove,88,Saturday,7\nGrove,45,Sunday,6\nHill,56,Sunday,12\n"
+  },
+  {
+    "id": "S16",
+    "question": "By device, which edition saw more upgrades as a share of people who started a trial?",
+    "csv": "Signups,Trial upgrades,Edition,Trial starts,Device\n210,32,Peak,85,Phone\n173,30,Meadow,130,Phone\n145,21,Peak,56,Desktop\n135,28,Meadow,120,Desktop\n113,14,Meadow,75,Tablet\n148,16,Peak,47,Tablet\n"
+  },
+  {
+    "id": "S17",
+    "question": "Compare the teams by queue. What fraction of closed tickets were reopened?",
+    "csv": "Team,Reopened,Queue,Closed,Escalated\nCoral,11,Billing,82,7\nAmber,5,Billing,70,9\nCoral,6,Setup,68,4\nAmber,4,Setup,54,7\n"
+  },
+  {
+    "id": "S18",
+    "question": "For each stratum, which group recorded more events as a proportion of the total?",
+    "csv": "Total,Events,Group,Stratum\n65,31,Red,Local\n82,12,Blue,Local\n37,13,Blue,Regional\n42,19,Red,Regional\n26,5,Blue,National\n35,16,Red,National\n"
+  },
+  {
+    "id": "S19",
+    "question": "By genre, compare promoters on the share of tickets sold that were refunded.",
+    "csv": "Genre,Venue,Tickets sold,Refunds,Exchanges\nComedy,Castle,206,13,19\nComedy,Tower,185,7,12\nDrama,Castle,164,8,15\nDrama,Tower,108,6,11\n"
+  },
+  {
+    "id": "S20",
+    "question": "Within each zone, compare carriers on the fraction of delivered parcels that arrived damaged.",
+    "csv": "Zone,Delivered,Carrier,Late,Damaged\nUrban,108,Sky,15,2\nUrban,110,Lake,10,5\nRural,84,Lake,6,4\nRural,75,Sky,9,3\nCoastal,92,Sky,12,1\nCoastal,98,Lake,9,4\n"
+  },
+  {
+    "id": "S21",
+    "question": "How do depots compare on the fraction of loads rejected for each material?",
+    "csv": "Material,Loads,Rejected loads,Depot\nPaper,103,9,Quarry\nPaper,138,8,Forest\nGlass,126,7,Forest\nGlass,98,4,Quarry\n"
+  },
+  {
+    "id": "S22",
+    "question": "What share of bookings turned up? Compare branches within each season.",
+    "csv": "Branch,Seats offered,Season,Bookings,Attended\nMaple,120,Spring,107,76\nCedar,140,Spring,68,57\nMaple,110,Autumn,97,65\nCedar,128,Autumn,56,50\n"
+  },
+  {
+    "id": "S23",
+    "question": "For each course, which provider had the higher pass rate among those who took the exam?",
+    "csv": "Passed,Course,Applicants,Provider,Exam takers\n23,Music,78,Dawn,65\n27,Music,64,Bloom,38\n42,Math,93,Dawn,81\n38,Math,88,Bloom,50\n21,Drama,40,Bloom,24\n20,Drama,56,Dawn,43\n"
+  },
+  {
+    "id": "S24",
+    "question": "Within each region, which carrier lost a larger share of all parcels shipped?",
+    "csv": "Region,Carrier,Late deliveries,Lost parcels,Damage reports\nNorth,Robin,14,3,9\nSouth,Robin,18,4,12\nNorth,Wren,11,5,8\nSouth,Wren,16,3,11\n"
+  }
+]

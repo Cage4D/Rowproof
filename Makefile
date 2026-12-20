@@ -52,3 +52,12 @@ audit-readers:
 compare:
 	@python3 evaluation/frontier/report.py
 	@python3 evaluation/frontier/outcomes.py
+
+# Regrade every saved rate question and compare the site against the raw records.
+.PHONY: sheets
+sheets:
+	@python3 evaluation/sheets/publish.py
+
+.PHONY: replay-sheets
+replay-sheets:
+	@uv run --frozen python evaluation/sheets/replay_sheets.py

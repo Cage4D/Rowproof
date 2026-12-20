@@ -1,0 +1,5817 @@
+{
+  "mode": "live",
+  "commit": "3adb59327564d8c2244975f529da63524debc7f9",
+  "manifest": "f3fa2435a1c8cd7e60c34fcc1598d9d066eae6d28e7f55e6c76b13060a428054",
+  "budget": {
+    "limit": 72,
+    "sent": 70,
+    "blocked": 0,
+    "denied": false
+  },
+  "timeout_seconds": 8.0,
+  "started_utc": "2026-12-20T14:10:00Z",
+  "records": [
+    {
+      "id": "S01",
+      "arm": "fixed",
+      "ms": 21.86,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S01",
+      "arm": "auto",
+      "ms": 1521.4,
+      "choice": {
+        "group": "C",
+        "stratum": "E",
+        "events": "B",
+        "total": "A"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "E",
+          "events": "B",
+          "total": "A"
+        },
+        "rates": [
+          {
+            "group": "Meadow",
+            "events": 72,
+            "total": 421,
+            "lines": [
+              3,
+              5,
+              6
+            ]
+          },
+          {
+            "group": "Peak",
+            "events": 69,
+            "total": 503,
+            "lines": [
+              2,
+              4,
+              7
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1468,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 371,
+            "completion_tokens": 169,
+            "total_tokens": 540
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 1,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 371,
+          "completion_tokens": 169,
+          "total_tokens": 540
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"C\",\"stratum\":\"E\",\"events\":\"B\",\"total\":\"A\"}",
+        "finish": "stop",
+        "duration_ms": 1468.04
+      }
+    },
+    {
+      "id": "S01",
+      "arm": "direct",
+      "ms": 1602.55,
+      "choice": {
+        "group": "C",
+        "stratum": "E",
+        "events": "B",
+        "total": "A"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "E",
+          "events": "B",
+          "total": "A"
+        },
+        "rates": [
+          {
+            "group": "Meadow",
+            "events": 72,
+            "total": 421,
+            "lines": [
+              3,
+              5,
+              6
+            ]
+          },
+          {
+            "group": "Peak",
+            "events": 69,
+            "total": 503,
+            "lines": [
+              2,
+              4,
+              7
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1537,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 284,
+            "completion_tokens": 155,
+            "total_tokens": 439
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 2,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 284,
+          "completion_tokens": 155,
+          "total_tokens": 439
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"C\",\"stratum\":\"E\",\"events\":\"B\",\"total\":\"A\"}",
+        "finish": "stop",
+        "duration_ms": 1536.34
+      }
+    },
+    {
+      "id": "S01",
+      "arm": "structured",
+      "ms": 1535.16,
+      "choice": {
+        "group": "C",
+        "stratum": "E",
+        "events": "B",
+        "total": "A"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "E",
+          "events": "B",
+          "total": "A"
+        },
+        "rates": [
+          {
+            "group": "Meadow",
+            "events": 72,
+            "total": 421,
+            "lines": [
+              3,
+              5,
+              6
+            ]
+          },
+          {
+            "group": "Peak",
+            "events": 69,
+            "total": 503,
+            "lines": [
+              2,
+              4,
+              7
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1476,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 337,
+            "completion_tokens": 258,
+            "total_tokens": 595
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 3,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 337,
+          "completion_tokens": 258,
+          "total_tokens": 595
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"C\",\"stratum\":\"E\",\"events\":\"B\",\"total\":\"A\"}",
+        "finish": "stop",
+        "duration_ms": 1475.52
+      }
+    },
+    {
+      "id": "S02",
+      "arm": "auto",
+      "ms": 1087.03,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "validated",
+      "answer": {
+        "action": "clarify",
+        "reason": "events"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1083,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 365,
+            "completion_tokens": 362,
+            "total_tokens": 727
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 4,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 365,
+          "completion_tokens": 362,
+          "total_tokens": 727
+        },
+        "content": "{\"kind\":\"clarify\",\"reason\":\"events\"}",
+        "finish": "stop",
+        "duration_ms": 1082.95
+      }
+    },
+    {
+      "id": "S02",
+      "arm": "direct",
+      "ms": 847.85,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "validated",
+      "answer": {
+        "action": "clarify",
+        "reason": "events"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 845,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 278,
+            "completion_tokens": 167,
+            "total_tokens": 445
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 5,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 278,
+          "completion_tokens": 167,
+          "total_tokens": 445
+        },
+        "content": "{\"kind\":\"clarify\",\"reason\":\"events\"}",
+        "finish": "stop",
+        "duration_ms": 844.4
+      }
+    },
+    {
+      "id": "S02",
+      "arm": "structured",
+      "ms": 879.66,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "validated",
+      "answer": {
+        "action": "clarify",
+        "reason": "events"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 877,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 331,
+            "completion_tokens": 201,
+            "total_tokens": 532
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 6,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 331,
+          "completion_tokens": 201,
+          "total_tokens": 532
+        },
+        "content": "{\"kind\":\"clarify\",\"reason\":\"events\"}",
+        "finish": "stop",
+        "duration_ms": 877.17
+      }
+    },
+    {
+      "id": "S02",
+      "arm": "fixed",
+      "ms": 3.46,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S03",
+      "arm": "direct",
+      "ms": 966.49,
+      "choice": {
+        "group": "C",
+        "stratum": "B",
+        "events": "A",
+        "total": "D"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "B",
+          "events": "A",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "Ridge",
+            "events": 130,
+            "total": 185,
+            "lines": [
+              2,
+              4
+            ]
+          },
+          {
+            "group": "Valley",
+            "events": 140,
+            "total": 191,
+            "lines": [
+              3,
+              5
+            ]
+          }
+        ],
+        "warning": "mixed"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 944,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 261,
+            "completion_tokens": 58,
+            "total_tokens": 319
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 7,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 261,
+          "completion_tokens": 58,
+          "total_tokens": 319
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"C\",\"stratum\":\"B\",\"events\":\"A\",\"total\":\"D\"}",
+        "finish": "stop",
+        "duration_ms": 943.87
+      }
+    },
+    {
+      "id": "S03",
+      "arm": "structured",
+      "ms": 750.23,
+      "choice": {
+        "group": "C",
+        "stratum": "B",
+        "events": "A",
+        "total": "D"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "B",
+          "events": "A",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "Ridge",
+            "events": 130,
+            "total": 185,
+            "lines": [
+              2,
+              4
+            ]
+          },
+          {
+            "group": "Valley",
+            "events": 140,
+            "total": 191,
+            "lines": [
+              3,
+              5
+            ]
+          }
+        ],
+        "warning": "mixed"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 728,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 314,
+            "completion_tokens": 59,
+            "total_tokens": 373
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 8,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 314,
+          "completion_tokens": 59,
+          "total_tokens": 373
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"C\",\"stratum\":\"B\",\"events\":\"A\",\"total\":\"D\"}",
+        "finish": "stop",
+        "duration_ms": 727.71
+      }
+    },
+    {
+      "id": "S03",
+      "arm": "fixed",
+      "ms": 22.96,
+      "choice": {
+        "group": "C",
+        "stratum": "B",
+        "events": "A",
+        "total": "D"
+      },
+      "status": "rules",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "B",
+          "events": "A",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "Ridge",
+            "events": 130,
+            "total": 185,
+            "lines": [
+              2,
+              4
+            ]
+          },
+          {
+            "group": "Valley",
+            "events": 140,
+            "total": 191,
+            "lines": [
+              3,
+              5
+            ]
+          }
+        ],
+        "warning": "mixed"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S03",
+      "arm": "auto",
+      "ms": 24.64,
+      "choice": {
+        "group": "C",
+        "stratum": "B",
+        "events": "A",
+        "total": "D"
+      },
+      "status": "rules",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "B",
+          "events": "A",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "Ridge",
+            "events": 130,
+            "total": 185,
+            "lines": [
+              2,
+              4
+            ]
+          },
+          {
+            "group": "Valley",
+            "events": 140,
+            "total": 191,
+            "lines": [
+              3,
+              5
+            ]
+          }
+        ],
+        "warning": "mixed"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S04",
+      "arm": "structured",
+      "ms": 982.95,
+      "choice": {
+        "group": "C",
+        "stratum": "A",
+        "events": "E",
+        "total": "B"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "A",
+          "events": "E",
+          "total": "B"
+        },
+        "rates": [
+          {
+            "group": "Birch",
+            "events": 24,
+            "total": 431,
+            "lines": [
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "group": "Pine",
+            "events": 42,
+            "total": 424,
+            "lines": [
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 948,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 333,
+            "completion_tokens": 117,
+            "total_tokens": 450
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 9,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 333,
+          "completion_tokens": 117,
+          "total_tokens": 450
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"C\",\"stratum\":\"A\",\"events\":\"E\",\"total\":\"B\"}",
+        "finish": "stop",
+        "duration_ms": 947.53
+      }
+    },
+    {
+      "id": "S04",
+      "arm": "fixed",
+      "ms": 2.17,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S04",
+      "arm": "auto",
+      "ms": 1257.66,
+      "choice": {
+        "group": "C",
+        "stratum": "A",
+        "events": "E",
+        "total": "B"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "A",
+          "events": "E",
+          "total": "B"
+        },
+        "rates": [
+          {
+            "group": "Birch",
+            "events": 24,
+            "total": 431,
+            "lines": [
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "group": "Pine",
+            "events": 42,
+            "total": 424,
+            "lines": [
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1221,
+          "requested": "auto",
+          "returned": "glm-5p3",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 348,
+            "completion_tokens": 44,
+            "total_tokens": 392
+          },
+          "detail": {
+            "label": "Auto · glm-5p3",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 10,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "glm-5p3",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 348,
+          "completion_tokens": 44,
+          "total_tokens": 392
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"C\",\"stratum\":\"A\",\"events\":\"E\",\"total\":\"B\"}",
+        "finish": "stop",
+        "duration_ms": 1221.14
+      }
+    },
+    {
+      "id": "S04",
+      "arm": "direct",
+      "ms": 1575.62,
+      "choice": {
+        "group": "C",
+        "stratum": "A",
+        "events": "E",
+        "total": "B"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "A",
+          "events": "E",
+          "total": "B"
+        },
+        "rates": [
+          {
+            "group": "Birch",
+            "events": 24,
+            "total": 431,
+            "lines": [
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "group": "Pine",
+            "events": 42,
+            "total": 424,
+            "lines": [
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1553,
+          "requested": "auto",
+          "returned": "glm-5p3-flash",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 261,
+            "completion_tokens": 44,
+            "total_tokens": 305
+          },
+          "detail": {
+            "label": "Auto · glm-5p3-flash",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 11,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "glm-5p3-flash",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 261,
+          "completion_tokens": 44,
+          "total_tokens": 305
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"C\",\"stratum\":\"A\",\"events\":\"E\",\"total\":\"B\"}",
+        "finish": "stop",
+        "duration_ms": 1552.43
+      }
+    },
+    {
+      "id": "S05",
+      "arm": "fixed",
+      "ms": 31.6,
+      "choice": {
+        "group": "A",
+        "stratum": "B",
+        "events": "C",
+        "total": "D"
+      },
+      "status": "rules",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "A",
+          "stratum": "B",
+          "events": "C",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "East",
+            "events": 32,
+            "total": 138,
+            "lines": [
+              2,
+              4
+            ]
+          },
+          {
+            "group": "West",
+            "events": 34,
+            "total": 145,
+            "lines": [
+              3,
+              5
+            ]
+          }
+        ],
+        "warning": "mixed"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S05",
+      "arm": "auto",
+      "ms": 22.03,
+      "choice": {
+        "group": "A",
+        "stratum": "B",
+        "events": "C",
+        "total": "D"
+      },
+      "status": "rules",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "A",
+          "stratum": "B",
+          "events": "C",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "East",
+            "events": 32,
+            "total": 138,
+            "lines": [
+              2,
+              4
+            ]
+          },
+          {
+            "group": "West",
+            "events": 34,
+            "total": 145,
+            "lines": [
+              3,
+              5
+            ]
+          }
+        ],
+        "warning": "mixed"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S05",
+      "arm": "direct",
+      "ms": 1243.99,
+      "choice": {
+        "group": "A",
+        "stratum": "B",
+        "events": "C",
+        "total": "D"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "A",
+          "stratum": "B",
+          "events": "C",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "East",
+            "events": 32,
+            "total": 138,
+            "lines": [
+              2,
+              4
+            ]
+          },
+          {
+            "group": "West",
+            "events": 34,
+            "total": 145,
+            "lines": [
+              3,
+              5
+            ]
+          }
+        ],
+        "warning": "mixed"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1204,
+          "requested": "auto",
+          "returned": "glm-5p3-flash",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 235,
+            "completion_tokens": 24,
+            "total_tokens": 259
+          },
+          "detail": {
+            "label": "Auto · glm-5p3-flash",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 12,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "glm-5p3-flash",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 235,
+          "completion_tokens": 24,
+          "total_tokens": 259
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"A\",\"stratum\":\"B\",\"events\":\"C\",\"total\":\"D\"}",
+        "finish": "stop",
+        "duration_ms": 1203.56
+      }
+    },
+    {
+      "id": "S05",
+      "arm": "structured",
+      "ms": 844.51,
+      "choice": {
+        "group": "A",
+        "stratum": "B",
+        "events": "C",
+        "total": "D"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "A",
+          "stratum": "B",
+          "events": "C",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "East",
+            "events": 32,
+            "total": 138,
+            "lines": [
+              2,
+              4
+            ]
+          },
+          {
+            "group": "West",
+            "events": 34,
+            "total": 145,
+            "lines": [
+              3,
+              5
+            ]
+          }
+        ],
+        "warning": "mixed"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 821,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 305,
+            "completion_tokens": 44,
+            "total_tokens": 349
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 13,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 305,
+          "completion_tokens": 44,
+          "total_tokens": 349
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"A\",\"stratum\":\"B\",\"events\":\"C\",\"total\":\"D\"}",
+        "finish": "stop",
+        "duration_ms": 820.42
+      }
+    },
+    {
+      "id": "S06",
+      "arm": "auto",
+      "ms": 987.72,
+      "choice": {
+        "group": "C",
+        "stratum": "A",
+        "events": "D",
+        "total": "B"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "A",
+          "events": "D",
+          "total": "B"
+        },
+        "rates": [
+          {
+            "group": "Lake",
+            "events": 25,
+            "total": 292,
+            "lines": [
+              3,
+              4,
+              7
+            ]
+          },
+          {
+            "group": "Sky",
+            "events": 36,
+            "total": 275,
+            "lines": [
+              2,
+              5,
+              6
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 964,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 363,
+            "completion_tokens": 88,
+            "total_tokens": 451
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 14,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 363,
+          "completion_tokens": 88,
+          "total_tokens": 451
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"C\",\"stratum\":\"A\",\"events\":\"D\",\"total\":\"B\"}",
+        "finish": "stop",
+        "duration_ms": 963.34
+      }
+    },
+    {
+      "id": "S06",
+      "arm": "direct",
+      "ms": 882.3,
+      "choice": {
+        "group": "C",
+        "stratum": "A",
+        "events": "D",
+        "total": "B"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "A",
+          "events": "D",
+          "total": "B"
+        },
+        "rates": [
+          {
+            "group": "Lake",
+            "events": 25,
+            "total": 292,
+            "lines": [
+              3,
+              4,
+              7
+            ]
+          },
+          {
+            "group": "Sky",
+            "events": 36,
+            "total": 275,
+            "lines": [
+              2,
+              5,
+              6
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 855,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 276,
+            "completion_tokens": 123,
+            "total_tokens": 399
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 15,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 276,
+          "completion_tokens": 123,
+          "total_tokens": 399
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"C\",\"stratum\":\"A\",\"events\":\"D\",\"total\":\"B\"}",
+        "finish": "stop",
+        "duration_ms": 854.61
+      }
+    },
+    {
+      "id": "S06",
+      "arm": "structured",
+      "ms": 1143.8,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "validated",
+      "answer": {
+        "action": "clarify",
+        "reason": "total"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1142,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 329,
+            "completion_tokens": 323,
+            "total_tokens": 652
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 16,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 329,
+          "completion_tokens": 323,
+          "total_tokens": 652
+        },
+        "content": "{\"kind\":\"clarify\",\"reason\":\"total\"}",
+        "finish": "stop",
+        "duration_ms": 1141.78
+      }
+    },
+    {
+      "id": "S06",
+      "arm": "fixed",
+      "ms": 3.28,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S07",
+      "arm": "direct",
+      "ms": 1025.13,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "validated",
+      "answer": {
+        "action": "clarify",
+        "reason": "stratum"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1023,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 278,
+            "completion_tokens": 167,
+            "total_tokens": 445
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 17,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 278,
+          "completion_tokens": 167,
+          "total_tokens": 445
+        },
+        "content": "{\"kind\":\"clarify\",\"reason\":\"stratum\"}",
+        "finish": "stop",
+        "duration_ms": 1022.74
+      }
+    },
+    {
+      "id": "S07",
+      "arm": "structured",
+      "ms": 1099.4,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "validated",
+      "answer": {
+        "action": "clarify",
+        "reason": "stratum"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1098,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 331,
+            "completion_tokens": 175,
+            "total_tokens": 506
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 18,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 331,
+          "completion_tokens": 175,
+          "total_tokens": 506
+        },
+        "content": "{\"kind\":\"clarify\",\"reason\":\"stratum\"}",
+        "finish": "stop",
+        "duration_ms": 1097.55
+      }
+    },
+    {
+      "id": "S07",
+      "arm": "fixed",
+      "ms": 2.82,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S07",
+      "arm": "auto",
+      "ms": 1127.03,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "validated",
+      "answer": {
+        "action": "clarify",
+        "reason": "stratum"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1124,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 365,
+            "completion_tokens": 129,
+            "total_tokens": 494
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 19,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 365,
+          "completion_tokens": 129,
+          "total_tokens": 494
+        },
+        "content": "{\"kind\":\"clarify\",\"reason\":\"stratum\"}",
+        "finish": "stop",
+        "duration_ms": 1123.79
+      }
+    },
+    {
+      "id": "S08",
+      "arm": "structured",
+      "ms": 937.16,
+      "choice": {
+        "group": "A",
+        "stratum": "C",
+        "events": "E",
+        "total": "D"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "A",
+          "stratum": "C",
+          "events": "E",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "Amber",
+            "events": 16,
+            "total": 124,
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "group": "Coral",
+            "events": 11,
+            "total": 150,
+            "lines": [
+              2,
+              4
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 890,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 333,
+            "completion_tokens": 67,
+            "total_tokens": 400
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 20,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 333,
+          "completion_tokens": 67,
+          "total_tokens": 400
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"A\",\"stratum\":\"C\",\"events\":\"E\",\"total\":\"D\"}",
+        "finish": "stop",
+        "duration_ms": 889.54
+      }
+    },
+    {
+      "id": "S08",
+      "arm": "fixed",
+      "ms": 5.2,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S08",
+      "arm": "auto",
+      "ms": 1029.0,
+      "choice": {
+        "group": "A",
+        "stratum": "C",
+        "events": "E",
+        "total": "D"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "A",
+          "stratum": "C",
+          "events": "E",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "Amber",
+            "events": 16,
+            "total": 124,
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "group": "Coral",
+            "events": 11,
+            "total": 150,
+            "lines": [
+              2,
+              4
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1002,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 367,
+            "completion_tokens": 112,
+            "total_tokens": 479
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 21,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 367,
+          "completion_tokens": 112,
+          "total_tokens": 479
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"A\",\"stratum\":\"C\",\"events\":\"E\",\"total\":\"D\"}",
+        "finish": "stop",
+        "duration_ms": 1002.2
+      }
+    },
+    {
+      "id": "S08",
+      "arm": "direct",
+      "ms": 881.33,
+      "choice": {
+        "group": "A",
+        "stratum": "C",
+        "events": "E",
+        "total": "D"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "A",
+          "stratum": "C",
+          "events": "E",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "Amber",
+            "events": 16,
+            "total": 124,
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "group": "Coral",
+            "events": 11,
+            "total": 150,
+            "lines": [
+              2,
+              4
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 844,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 280,
+            "completion_tokens": 63,
+            "total_tokens": 343
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 22,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 280,
+          "completion_tokens": 63,
+          "total_tokens": 343
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"A\",\"stratum\":\"C\",\"events\":\"E\",\"total\":\"D\"}",
+        "finish": "stop",
+        "duration_ms": 843.79
+      }
+    },
+    {
+      "id": "S09",
+      "arm": "fixed",
+      "ms": 2.61,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S09",
+      "arm": "auto",
+      "ms": 1133.69,
+      "choice": {
+        "group": "D",
+        "stratum": "B",
+        "events": "E",
+        "total": "C"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "D",
+          "stratum": "B",
+          "events": "E",
+          "total": "C"
+        },
+        "rates": [
+          {
+            "group": "Bloom",
+            "events": 112,
+            "total": 192,
+            "lines": [
+              3,
+              5,
+              6
+            ]
+          },
+          {
+            "group": "Dawn",
+            "events": 189,
+            "total": 227,
+            "lines": [
+              2,
+              4,
+              7
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1109,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 365,
+            "completion_tokens": 191,
+            "total_tokens": 556
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 23,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 365,
+          "completion_tokens": 191,
+          "total_tokens": 556
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"D\",\"stratum\":\"B\",\"events\":\"E\",\"total\":\"C\"}",
+        "finish": "stop",
+        "duration_ms": 1108.9
+      }
+    },
+    {
+      "id": "S09",
+      "arm": "direct",
+      "ms": 1247.46,
+      "choice": {
+        "group": "D",
+        "stratum": "B",
+        "events": "E",
+        "total": "C"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "D",
+          "stratum": "B",
+          "events": "E",
+          "total": "C"
+        },
+        "rates": [
+          {
+            "group": "Bloom",
+            "events": 112,
+            "total": 192,
+            "lines": [
+              3,
+              5,
+              6
+            ]
+          },
+          {
+            "group": "Dawn",
+            "events": 189,
+            "total": 227,
+            "lines": [
+              2,
+              4,
+              7
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1224,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 278,
+            "completion_tokens": 201,
+            "total_tokens": 479
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 24,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 278,
+          "completion_tokens": 201,
+          "total_tokens": 479
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"D\",\"stratum\":\"B\",\"events\":\"E\",\"total\":\"C\"}",
+        "finish": "stop",
+        "duration_ms": 1224.13
+      }
+    },
+    {
+      "id": "S09",
+      "arm": "structured",
+      "ms": 909.9,
+      "choice": {
+        "group": "D",
+        "stratum": "B",
+        "events": "E",
+        "total": "C"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "D",
+          "stratum": "B",
+          "events": "E",
+          "total": "C"
+        },
+        "rates": [
+          {
+            "group": "Bloom",
+            "events": 112,
+            "total": 192,
+            "lines": [
+              3,
+              5,
+              6
+            ]
+          },
+          {
+            "group": "Dawn",
+            "events": 189,
+            "total": 227,
+            "lines": [
+              2,
+              4,
+              7
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 886,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 331,
+            "completion_tokens": 186,
+            "total_tokens": 517
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 25,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 331,
+          "completion_tokens": 186,
+          "total_tokens": 517
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"D\",\"stratum\":\"B\",\"events\":\"E\",\"total\":\"C\"}",
+        "finish": "stop",
+        "duration_ms": 885.36
+      }
+    },
+    {
+      "id": "S10",
+      "arm": "auto",
+      "ms": 978.62,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "validated",
+      "answer": {
+        "action": "clarify",
+        "reason": "events"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 976,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 369,
+            "completion_tokens": 157,
+            "total_tokens": 526
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 26,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 369,
+          "completion_tokens": 157,
+          "total_tokens": 526
+        },
+        "content": "{\"kind\":\"clarify\",\"reason\":\"events\"}",
+        "finish": "stop",
+        "duration_ms": 975.54
+      }
+    },
+    {
+      "id": "S10",
+      "arm": "direct",
+      "ms": 997.05,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "validated",
+      "answer": {
+        "action": "clarify",
+        "reason": "events"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 994,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 282,
+            "completion_tokens": 152,
+            "total_tokens": 434
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 27,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 282,
+          "completion_tokens": 152,
+          "total_tokens": 434
+        },
+        "content": "{\"kind\":\"clarify\",\"reason\":\"events\"}",
+        "finish": "stop",
+        "duration_ms": 994.13
+      }
+    },
+    {
+      "id": "S10",
+      "arm": "structured",
+      "ms": 1009.98,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "validated",
+      "answer": {
+        "action": "clarify",
+        "reason": "events"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1008,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 335,
+            "completion_tokens": 151,
+            "total_tokens": 486
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 28,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 335,
+          "completion_tokens": 151,
+          "total_tokens": 486
+        },
+        "content": "{\"kind\":\"clarify\",\"reason\":\"events\"}",
+        "finish": "stop",
+        "duration_ms": 1007.27
+      }
+    },
+    {
+      "id": "S10",
+      "arm": "fixed",
+      "ms": 2.83,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S11",
+      "arm": "direct",
+      "ms": 977.63,
+      "choice": {
+        "group": "C",
+        "stratum": "A",
+        "events": "B",
+        "total": "D"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "A",
+          "events": "B",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "Harbor",
+            "events": 129,
+            "total": 177,
+            "lines": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "group": "Haven",
+            "events": 142,
+            "total": 203,
+            "lines": [
+              5,
+              6,
+              7
+            ]
+          }
+        ],
+        "warning": "mixed"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 954,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 259,
+            "completion_tokens": 128,
+            "total_tokens": 387
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 29,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 259,
+          "completion_tokens": 128,
+          "total_tokens": 387
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"C\",\"stratum\":\"A\",\"events\":\"B\",\"total\":\"D\"}",
+        "finish": "stop",
+        "duration_ms": 954.05
+      }
+    },
+    {
+      "id": "S11",
+      "arm": "structured",
+      "ms": 1311.71,
+      "choice": {
+        "group": "C",
+        "stratum": "A",
+        "events": "B",
+        "total": "D"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "A",
+          "events": "B",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "Harbor",
+            "events": 129,
+            "total": 177,
+            "lines": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "group": "Haven",
+            "events": 142,
+            "total": 203,
+            "lines": [
+              5,
+              6,
+              7
+            ]
+          }
+        ],
+        "warning": "mixed"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1286,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 312,
+            "completion_tokens": 124,
+            "total_tokens": 436
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 30,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 312,
+          "completion_tokens": 124,
+          "total_tokens": 436
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"C\",\"stratum\":\"A\",\"events\":\"B\",\"total\":\"D\"}",
+        "finish": "stop",
+        "duration_ms": 1285.98
+      }
+    },
+    {
+      "id": "S11",
+      "arm": "fixed",
+      "ms": 2.3,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S11",
+      "arm": "auto",
+      "ms": 1196.15,
+      "choice": {
+        "group": "C",
+        "stratum": "A",
+        "events": "B",
+        "total": "D"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "A",
+          "events": "B",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "Harbor",
+            "events": 129,
+            "total": 177,
+            "lines": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "group": "Haven",
+            "events": 142,
+            "total": 203,
+            "lines": [
+              5,
+              6,
+              7
+            ]
+          }
+        ],
+        "warning": "mixed"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1169,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 346,
+            "completion_tokens": 148,
+            "total_tokens": 494
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 31,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 346,
+          "completion_tokens": 148,
+          "total_tokens": 494
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"C\",\"stratum\":\"A\",\"events\":\"B\",\"total\":\"D\"}",
+        "finish": "stop",
+        "duration_ms": 1168.59
+      }
+    },
+    {
+      "id": "S12",
+      "arm": "structured",
+      "ms": 1340.01,
+      "choice": {
+        "group": "A",
+        "stratum": "C",
+        "events": "E",
+        "total": "B"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "A",
+          "stratum": "C",
+          "events": "E",
+          "total": "B"
+        },
+        "rates": [
+          {
+            "group": "Cedar",
+            "events": 107,
+            "total": 268,
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "group": "Maple",
+            "events": 141,
+            "total": 230,
+            "lines": [
+              2,
+              4
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1315,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 331,
+            "completion_tokens": 81,
+            "total_tokens": 412
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 32,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 331,
+          "completion_tokens": 81,
+          "total_tokens": 412
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"A\",\"stratum\":\"C\",\"events\":\"E\",\"total\":\"B\"}",
+        "finish": "stop",
+        "duration_ms": 1315.07
+      }
+    },
+    {
+      "id": "S12",
+      "arm": "fixed",
+      "ms": 2.42,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S12",
+      "arm": "auto",
+      "ms": 1060.33,
+      "choice": {
+        "group": "A",
+        "stratum": "C",
+        "events": "E",
+        "total": "B"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "A",
+          "stratum": "C",
+          "events": "E",
+          "total": "B"
+        },
+        "rates": [
+          {
+            "group": "Cedar",
+            "events": 107,
+            "total": 268,
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "group": "Maple",
+            "events": 141,
+            "total": 230,
+            "lines": [
+              2,
+              4
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1029,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 365,
+            "completion_tokens": 135,
+            "total_tokens": 500
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 33,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 365,
+          "completion_tokens": 135,
+          "total_tokens": 500
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"A\",\"stratum\":\"C\",\"events\":\"E\",\"total\":\"B\"}",
+        "finish": "stop",
+        "duration_ms": 1028.73
+      }
+    },
+    {
+      "id": "S12",
+      "arm": "direct",
+      "ms": 1010.08,
+      "choice": {
+        "group": "A",
+        "stratum": "C",
+        "events": "E",
+        "total": "B"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "A",
+          "stratum": "C",
+          "events": "E",
+          "total": "B"
+        },
+        "rates": [
+          {
+            "group": "Cedar",
+            "events": 107,
+            "total": 268,
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "group": "Maple",
+            "events": 141,
+            "total": 230,
+            "lines": [
+              2,
+              4
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 988,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 278,
+            "completion_tokens": 84,
+            "total_tokens": 362
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 34,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 278,
+          "completion_tokens": 84,
+          "total_tokens": 362
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"A\",\"stratum\":\"C\",\"events\":\"E\",\"total\":\"B\"}",
+        "finish": "stop",
+        "duration_ms": 988.18
+      }
+    },
+    {
+      "id": "S13",
+      "arm": "fixed",
+      "ms": 2.5,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S13",
+      "arm": "auto",
+      "ms": 871.9,
+      "choice": {
+        "group": "A",
+        "stratum": "B",
+        "events": "E",
+        "total": "C"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "A",
+          "stratum": "B",
+          "events": "E",
+          "total": "C"
+        },
+        "rates": [
+          {
+            "group": "Flame",
+            "events": 111,
+            "total": 291,
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "group": "Stone",
+            "events": 107,
+            "total": 282,
+            "lines": [
+              2,
+              4
+            ]
+          }
+        ],
+        "warning": "mixed"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 847,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 361,
+            "completion_tokens": 218,
+            "total_tokens": 579
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 35,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 361,
+          "completion_tokens": 218,
+          "total_tokens": 579
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"A\",\"stratum\":\"B\",\"events\":\"E\",\"total\":\"C\"}",
+        "finish": "stop",
+        "duration_ms": 846.34
+      }
+    },
+    {
+      "id": "S13",
+      "arm": "direct",
+      "ms": 943.9,
+      "choice": {
+        "group": "A",
+        "stratum": "B",
+        "events": "E",
+        "total": "C"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "A",
+          "stratum": "B",
+          "events": "E",
+          "total": "C"
+        },
+        "rates": [
+          {
+            "group": "Flame",
+            "events": 111,
+            "total": 291,
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "group": "Stone",
+            "events": 107,
+            "total": 282,
+            "lines": [
+              2,
+              4
+            ]
+          }
+        ],
+        "warning": "mixed"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 922,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 274,
+            "completion_tokens": 235,
+            "total_tokens": 509
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 36,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 274,
+          "completion_tokens": 235,
+          "total_tokens": 509
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"A\",\"stratum\":\"B\",\"events\":\"E\",\"total\":\"C\"}",
+        "finish": "stop",
+        "duration_ms": 921.97
+      }
+    },
+    {
+      "id": "S13",
+      "arm": "structured",
+      "ms": 940.96,
+      "choice": {
+        "group": "A",
+        "stratum": "B",
+        "events": "E",
+        "total": "C"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "A",
+          "stratum": "B",
+          "events": "E",
+          "total": "C"
+        },
+        "rates": [
+          {
+            "group": "Flame",
+            "events": 111,
+            "total": 291,
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "group": "Stone",
+            "events": 107,
+            "total": 282,
+            "lines": [
+              2,
+              4
+            ]
+          }
+        ],
+        "warning": "mixed"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 918,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 327,
+            "completion_tokens": 229,
+            "total_tokens": 556
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 37,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 327,
+          "completion_tokens": 229,
+          "total_tokens": 556
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"A\",\"stratum\":\"B\",\"events\":\"E\",\"total\":\"C\"}",
+        "finish": "stop",
+        "duration_ms": 917.82
+      }
+    },
+    {
+      "id": "S14",
+      "arm": "auto",
+      "ms": 989.26,
+      "choice": {
+        "group": "C",
+        "stratum": "A",
+        "events": "D",
+        "total": "B"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "A",
+          "events": "D",
+          "total": "B"
+        },
+        "rates": [
+          {
+            "group": "Birch",
+            "events": 30,
+            "total": 431,
+            "lines": [
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "group": "Pine",
+            "events": 21,
+            "total": 424,
+            "lines": [
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 965,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 364,
+            "completion_tokens": 139,
+            "total_tokens": 503
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 38,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 364,
+          "completion_tokens": 139,
+          "total_tokens": 503
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"C\",\"stratum\":\"A\",\"events\":\"D\",\"total\":\"B\"}",
+        "finish": "stop",
+        "duration_ms": 964.47
+      }
+    },
+    {
+      "id": "S14",
+      "arm": "direct",
+      "ms": 881.04,
+      "choice": {
+        "group": "C",
+        "stratum": "A",
+        "events": "D",
+        "total": "B"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "A",
+          "events": "D",
+          "total": "B"
+        },
+        "rates": [
+          {
+            "group": "Birch",
+            "events": 30,
+            "total": 431,
+            "lines": [
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "group": "Pine",
+            "events": 21,
+            "total": 424,
+            "lines": [
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 856,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 277,
+            "completion_tokens": 66,
+            "total_tokens": 343
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 39,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 277,
+          "completion_tokens": 66,
+          "total_tokens": 343
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"C\",\"stratum\":\"A\",\"events\":\"D\",\"total\":\"B\"}",
+        "finish": "stop",
+        "duration_ms": 856.28
+      }
+    },
+    {
+      "id": "S14",
+      "arm": "structured",
+      "ms": 803.43,
+      "choice": {
+        "group": "C",
+        "stratum": "A",
+        "events": "D",
+        "total": "B"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "A",
+          "events": "D",
+          "total": "B"
+        },
+        "rates": [
+          {
+            "group": "Birch",
+            "events": 30,
+            "total": 431,
+            "lines": [
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "group": "Pine",
+            "events": 21,
+            "total": 424,
+            "lines": [
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 765,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 330,
+            "completion_tokens": 62,
+            "total_tokens": 392
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 40,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 330,
+          "completion_tokens": 62,
+          "total_tokens": 392
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"C\",\"stratum\":\"A\",\"events\":\"D\",\"total\":\"B\"}",
+        "finish": "stop",
+        "duration_ms": 764.66
+      }
+    },
+    {
+      "id": "S14",
+      "arm": "fixed",
+      "ms": 3.15,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S15",
+      "arm": "direct",
+      "ms": 1429.53,
+      "choice": {
+        "group": "A",
+        "stratum": "C",
+        "events": "D",
+        "total": "B"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "A",
+          "stratum": "C",
+          "events": "D",
+          "total": "B"
+        },
+        "rates": [
+          {
+            "group": "Grove",
+            "events": 21,
+            "total": 197,
+            "lines": [
+              2,
+              5,
+              6
+            ]
+          },
+          {
+            "group": "Hill",
+            "events": 32,
+            "total": 187,
+            "lines": [
+              3,
+              4,
+              7
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1408,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 262,
+            "completion_tokens": 84,
+            "total_tokens": 346
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 41,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 262,
+          "completion_tokens": 84,
+          "total_tokens": 346
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"A\",\"stratum\":\"C\",\"events\":\"D\",\"total\":\"B\"}",
+        "finish": "stop",
+        "duration_ms": 1407.55
+      }
+    },
+    {
+      "id": "S15",
+      "arm": "structured",
+      "ms": 1040.39,
+      "choice": {
+        "group": "A",
+        "stratum": "C",
+        "events": "D",
+        "total": "B"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "A",
+          "stratum": "C",
+          "events": "D",
+          "total": "B"
+        },
+        "rates": [
+          {
+            "group": "Grove",
+            "events": 21,
+            "total": 197,
+            "lines": [
+              2,
+              5,
+              6
+            ]
+          },
+          {
+            "group": "Hill",
+            "events": 32,
+            "total": 187,
+            "lines": [
+              3,
+              4,
+              7
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1017,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 315,
+            "completion_tokens": 86,
+            "total_tokens": 401
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 42,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 315,
+          "completion_tokens": 86,
+          "total_tokens": 401
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"A\",\"stratum\":\"C\",\"events\":\"D\",\"total\":\"B\"}",
+        "finish": "stop",
+        "duration_ms": 1016.77
+      }
+    },
+    {
+      "id": "S15",
+      "arm": "fixed",
+      "ms": 2.63,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S15",
+      "arm": "auto",
+      "ms": 1052.08,
+      "choice": {
+        "group": "A",
+        "stratum": "C",
+        "events": "D",
+        "total": "B"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "A",
+          "stratum": "C",
+          "events": "D",
+          "total": "B"
+        },
+        "rates": [
+          {
+            "group": "Grove",
+            "events": 21,
+            "total": 197,
+            "lines": [
+              2,
+              5,
+              6
+            ]
+          },
+          {
+            "group": "Hill",
+            "events": 32,
+            "total": 187,
+            "lines": [
+              3,
+              4,
+              7
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1014,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 349,
+            "completion_tokens": 110,
+            "total_tokens": 459
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 43,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 349,
+          "completion_tokens": 110,
+          "total_tokens": 459
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"A\",\"stratum\":\"C\",\"events\":\"D\",\"total\":\"B\"}",
+        "finish": "stop",
+        "duration_ms": 1013.44
+      }
+    },
+    {
+      "id": "S16",
+      "arm": "structured",
+      "ms": 974.29,
+      "choice": {
+        "group": "C",
+        "stratum": "E",
+        "events": "B",
+        "total": "D"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "E",
+          "events": "B",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "Meadow",
+            "events": 72,
+            "total": 325,
+            "lines": [
+              3,
+              5,
+              6
+            ]
+          },
+          {
+            "group": "Peak",
+            "events": 69,
+            "total": 188,
+            "lines": [
+              2,
+              4,
+              7
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 939,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 336,
+            "completion_tokens": 213,
+            "total_tokens": 549
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 44,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 336,
+          "completion_tokens": 213,
+          "total_tokens": 549
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"C\",\"stratum\":\"E\",\"events\":\"B\",\"total\":\"D\"}",
+        "finish": "stop",
+        "duration_ms": 938.67
+      }
+    },
+    {
+      "id": "S16",
+      "arm": "fixed",
+      "ms": 4.2,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S16",
+      "arm": "auto",
+      "ms": 6226.88,
+      "choice": {
+        "group": "C",
+        "stratum": "E",
+        "events": "B",
+        "total": "D"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "E",
+          "events": "B",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "Meadow",
+            "events": 72,
+            "total": 325,
+            "lines": [
+              3,
+              5,
+              6
+            ]
+          },
+          {
+            "group": "Peak",
+            "events": 69,
+            "total": 188,
+            "lines": [
+              2,
+              4,
+              7
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 6199,
+          "requested": "auto",
+          "returned": "glm-5p3",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 350,
+            "completion_tokens": 51,
+            "total_tokens": 401
+          },
+          "detail": {
+            "label": "Auto · glm-5p3",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 45,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "glm-5p3",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 350,
+          "completion_tokens": 51,
+          "total_tokens": 401
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"C\",\"stratum\":\"E\",\"events\":\"B\",\"total\":\"D\"}",
+        "finish": "stop",
+        "duration_ms": 6198.22
+      }
+    },
+    {
+      "id": "S16",
+      "arm": "direct",
+      "ms": 1366.61,
+      "choice": {
+        "group": "C",
+        "stratum": "E",
+        "events": "B",
+        "total": "D"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "E",
+          "events": "B",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "Meadow",
+            "events": 72,
+            "total": 325,
+            "lines": [
+              3,
+              5,
+              6
+            ]
+          },
+          {
+            "group": "Peak",
+            "events": 69,
+            "total": 188,
+            "lines": [
+              2,
+              4,
+              7
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1342,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 283,
+            "completion_tokens": 179,
+            "total_tokens": 462
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 46,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 283,
+          "completion_tokens": 179,
+          "total_tokens": 462
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"C\",\"stratum\":\"E\",\"events\":\"B\",\"total\":\"D\"}",
+        "finish": "stop",
+        "duration_ms": 1341.36
+      }
+    },
+    {
+      "id": "S17",
+      "arm": "fixed",
+      "ms": 2.45,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S17",
+      "arm": "auto",
+      "ms": 921.68,
+      "choice": {
+        "group": "A",
+        "stratum": "C",
+        "events": "B",
+        "total": "D"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "A",
+          "stratum": "C",
+          "events": "B",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "Amber",
+            "events": 9,
+            "total": 124,
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "group": "Coral",
+            "events": 17,
+            "total": 150,
+            "lines": [
+              2,
+              4
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 899,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 365,
+            "completion_tokens": 118,
+            "total_tokens": 483
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 47,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 365,
+          "completion_tokens": 118,
+          "total_tokens": 483
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"A\",\"stratum\":\"C\",\"events\":\"B\",\"total\":\"D\"}",
+        "finish": "stop",
+        "duration_ms": 898.37
+      }
+    },
+    {
+      "id": "S17",
+      "arm": "direct",
+      "ms": 1382.2,
+      "choice": {
+        "group": "A",
+        "stratum": "C",
+        "events": "B",
+        "total": "D"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "A",
+          "stratum": "C",
+          "events": "B",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "Amber",
+            "events": 9,
+            "total": 124,
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "group": "Coral",
+            "events": 17,
+            "total": 150,
+            "lines": [
+              2,
+              4
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1359,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 278,
+            "completion_tokens": 59,
+            "total_tokens": 337
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 48,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 278,
+          "completion_tokens": 59,
+          "total_tokens": 337
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"A\",\"stratum\":\"C\",\"events\":\"B\",\"total\":\"D\"}",
+        "finish": "stop",
+        "duration_ms": 1358.39
+      }
+    },
+    {
+      "id": "S17",
+      "arm": "structured",
+      "ms": 1659.78,
+      "choice": {
+        "group": "A",
+        "stratum": "C",
+        "events": "B",
+        "total": "D"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "A",
+          "stratum": "C",
+          "events": "B",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "Amber",
+            "events": 9,
+            "total": 124,
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "group": "Coral",
+            "events": 17,
+            "total": 150,
+            "lines": [
+              2,
+              4
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1625,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 331,
+            "completion_tokens": 245,
+            "total_tokens": 576
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 49,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 331,
+          "completion_tokens": 245,
+          "total_tokens": 576
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"A\",\"stratum\":\"C\",\"events\":\"B\",\"total\":\"D\"}",
+        "finish": "stop",
+        "duration_ms": 1624.46
+      }
+    },
+    {
+      "id": "S18",
+      "arm": "auto",
+      "ms": 797.02,
+      "choice": {
+        "group": "C",
+        "stratum": "D",
+        "events": "B",
+        "total": "A"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "D",
+          "events": "B",
+          "total": "A"
+        },
+        "rates": [
+          {
+            "group": "Blue",
+            "events": 30,
+            "total": 145,
+            "lines": [
+              3,
+              4,
+              6
+            ]
+          },
+          {
+            "group": "Red",
+            "events": 66,
+            "total": 142,
+            "lines": [
+              2,
+              5,
+              7
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 764,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 346,
+            "completion_tokens": 50,
+            "total_tokens": 396
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 50,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 346,
+          "completion_tokens": 50,
+          "total_tokens": 396
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"C\",\"stratum\":\"D\",\"events\":\"B\",\"total\":\"A\"}",
+        "finish": "stop",
+        "duration_ms": 763.48
+      }
+    },
+    {
+      "id": "S18",
+      "arm": "direct",
+      "ms": 1012.68,
+      "choice": {
+        "group": "C",
+        "stratum": "D",
+        "events": "B",
+        "total": "A"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "D",
+          "events": "B",
+          "total": "A"
+        },
+        "rates": [
+          {
+            "group": "Blue",
+            "events": 30,
+            "total": 145,
+            "lines": [
+              3,
+              4,
+              6
+            ]
+          },
+          {
+            "group": "Red",
+            "events": 66,
+            "total": 142,
+            "lines": [
+              2,
+              5,
+              7
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 986,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 259,
+            "completion_tokens": 78,
+            "total_tokens": 337
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 51,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 259,
+          "completion_tokens": 78,
+          "total_tokens": 337
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"C\",\"stratum\":\"D\",\"events\":\"B\",\"total\":\"A\"}",
+        "finish": "stop",
+        "duration_ms": 986.14
+      }
+    },
+    {
+      "id": "S18",
+      "arm": "structured",
+      "ms": 868.37,
+      "choice": {
+        "group": "C",
+        "stratum": "D",
+        "events": "B",
+        "total": "A"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "D",
+          "events": "B",
+          "total": "A"
+        },
+        "rates": [
+          {
+            "group": "Blue",
+            "events": 30,
+            "total": 145,
+            "lines": [
+              3,
+              4,
+              6
+            ]
+          },
+          {
+            "group": "Red",
+            "events": 66,
+            "total": 142,
+            "lines": [
+              2,
+              5,
+              7
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 842,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 312,
+            "completion_tokens": 115,
+            "total_tokens": 427
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 52,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 312,
+          "completion_tokens": 115,
+          "total_tokens": 427
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"C\",\"stratum\":\"D\",\"events\":\"B\",\"total\":\"A\"}",
+        "finish": "stop",
+        "duration_ms": 842.18
+      }
+    },
+    {
+      "id": "S18",
+      "arm": "fixed",
+      "ms": 2.76,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S19",
+      "arm": "direct",
+      "ms": 1090.39,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "validated",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1089,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 281,
+            "completion_tokens": 199,
+            "total_tokens": 480
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 53,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 281,
+          "completion_tokens": 199,
+          "total_tokens": 480
+        },
+        "content": "{\"kind\":\"clarify\",\"reason\":\"group\"}",
+        "finish": "stop",
+        "duration_ms": 1088.41
+      }
+    },
+    {
+      "id": "S19",
+      "arm": "structured",
+      "ms": 2077.54,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "validated",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 2075,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 334,
+            "completion_tokens": 283,
+            "total_tokens": 617
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 54,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 334,
+          "completion_tokens": 283,
+          "total_tokens": 617
+        },
+        "content": "{\"kind\":\"clarify\",\"reason\":\"group\"}",
+        "finish": "stop",
+        "duration_ms": 2074.68
+      }
+    },
+    {
+      "id": "S19",
+      "arm": "fixed",
+      "ms": 5.78,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S19",
+      "arm": "auto",
+      "ms": 1829.13,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "validated",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1824,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 368,
+            "completion_tokens": 232,
+            "total_tokens": 600
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 55,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 368,
+          "completion_tokens": 232,
+          "total_tokens": 600
+        },
+        "content": "{\"kind\":\"clarify\",\"reason\":\"group\"}",
+        "finish": "stop",
+        "duration_ms": 1824.22
+      }
+    },
+    {
+      "id": "S20",
+      "arm": "structured",
+      "ms": 1140.52,
+      "choice": {
+        "group": "C",
+        "stratum": "A",
+        "events": "E",
+        "total": "B"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "A",
+          "events": "E",
+          "total": "B"
+        },
+        "rates": [
+          {
+            "group": "Lake",
+            "events": 13,
+            "total": 292,
+            "lines": [
+              3,
+              4,
+              7
+            ]
+          },
+          {
+            "group": "Sky",
+            "events": 6,
+            "total": 275,
+            "lines": [
+              2,
+              5,
+              6
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1102,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 332,
+            "completion_tokens": 56,
+            "total_tokens": 388
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 56,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 332,
+          "completion_tokens": 56,
+          "total_tokens": 388
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"C\",\"stratum\":\"A\",\"events\":\"E\",\"total\":\"B\"}",
+        "finish": "stop",
+        "duration_ms": 1101.39
+      }
+    },
+    {
+      "id": "S20",
+      "arm": "fixed",
+      "ms": 2.91,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S20",
+      "arm": "auto",
+      "ms": 913.02,
+      "choice": {
+        "group": "C",
+        "stratum": "A",
+        "events": "E",
+        "total": "B"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "A",
+          "events": "E",
+          "total": "B"
+        },
+        "rates": [
+          {
+            "group": "Lake",
+            "events": 13,
+            "total": 292,
+            "lines": [
+              3,
+              4,
+              7
+            ]
+          },
+          {
+            "group": "Sky",
+            "events": 6,
+            "total": 275,
+            "lines": [
+              2,
+              5,
+              6
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 883,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 366,
+            "completion_tokens": 62,
+            "total_tokens": 428
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 57,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 366,
+          "completion_tokens": 62,
+          "total_tokens": 428
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"C\",\"stratum\":\"A\",\"events\":\"E\",\"total\":\"B\"}",
+        "finish": "stop",
+        "duration_ms": 882.55
+      }
+    },
+    {
+      "id": "S20",
+      "arm": "direct",
+      "ms": 1194.8,
+      "choice": {
+        "group": "C",
+        "stratum": "A",
+        "events": "E",
+        "total": "B"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "A",
+          "events": "E",
+          "total": "B"
+        },
+        "rates": [
+          {
+            "group": "Lake",
+            "events": 13,
+            "total": 292,
+            "lines": [
+              3,
+              4,
+              7
+            ]
+          },
+          {
+            "group": "Sky",
+            "events": 6,
+            "total": 275,
+            "lines": [
+              2,
+              5,
+              6
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1161,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 279,
+            "completion_tokens": 60,
+            "total_tokens": 339
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 58,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 279,
+          "completion_tokens": 60,
+          "total_tokens": 339
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"C\",\"stratum\":\"A\",\"events\":\"E\",\"total\":\"B\"}",
+        "finish": "stop",
+        "duration_ms": 1160.68
+      }
+    },
+    {
+      "id": "S21",
+      "arm": "fixed",
+      "ms": 2.99,
+      "choice": {
+        "group": "D",
+        "stratum": "A",
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "events"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S21",
+      "arm": "auto",
+      "ms": 1095.04,
+      "choice": {
+        "group": "D",
+        "stratum": "A",
+        "events": "C",
+        "total": "B"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "D",
+          "stratum": "A",
+          "events": "C",
+          "total": "B"
+        },
+        "rates": [
+          {
+            "group": "Forest",
+            "events": 15,
+            "total": 264,
+            "lines": [
+              3,
+              4
+            ]
+          },
+          {
+            "group": "Quarry",
+            "events": 13,
+            "total": 201,
+            "lines": [
+              2,
+              5
+            ]
+          }
+        ],
+        "warning": "mixed"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1070,
+          "requested": "auto",
+          "returned": "glm-5p3",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 327,
+            "completion_tokens": 24,
+            "total_tokens": 351
+          },
+          "detail": {
+            "label": "Auto · glm-5p3",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 59,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "glm-5p3",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 327,
+          "completion_tokens": 24,
+          "total_tokens": 351
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"D\",\"stratum\":\"A\",\"events\":\"C\",\"total\":\"B\"}",
+        "finish": "stop",
+        "duration_ms": 1069.91
+      }
+    },
+    {
+      "id": "S21",
+      "arm": "direct",
+      "ms": 805.35,
+      "choice": {
+        "group": "D",
+        "stratum": "A",
+        "events": "C",
+        "total": "B"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "D",
+          "stratum": "A",
+          "events": "C",
+          "total": "B"
+        },
+        "rates": [
+          {
+            "group": "Forest",
+            "events": 15,
+            "total": 264,
+            "lines": [
+              3,
+              4
+            ]
+          },
+          {
+            "group": "Quarry",
+            "events": 13,
+            "total": 201,
+            "lines": [
+              2,
+              5
+            ]
+          }
+        ],
+        "warning": "mixed"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 767,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 260,
+            "completion_tokens": 58,
+            "total_tokens": 318
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 60,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 260,
+          "completion_tokens": 58,
+          "total_tokens": 318
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"D\",\"stratum\":\"A\",\"events\":\"C\",\"total\":\"B\"}",
+        "finish": "stop",
+        "duration_ms": 766.28
+      }
+    },
+    {
+      "id": "S21",
+      "arm": "structured",
+      "ms": 807.37,
+      "choice": {
+        "group": "D",
+        "stratum": "A",
+        "events": "C",
+        "total": "B"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "D",
+          "stratum": "A",
+          "events": "C",
+          "total": "B"
+        },
+        "rates": [
+          {
+            "group": "Forest",
+            "events": 15,
+            "total": 264,
+            "lines": [
+              3,
+              4
+            ]
+          },
+          {
+            "group": "Quarry",
+            "events": 13,
+            "total": 201,
+            "lines": [
+              2,
+              5
+            ]
+          }
+        ],
+        "warning": "mixed"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 778,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 313,
+            "completion_tokens": 57,
+            "total_tokens": 370
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 61,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 313,
+          "completion_tokens": 57,
+          "total_tokens": 370
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"D\",\"stratum\":\"A\",\"events\":\"C\",\"total\":\"B\"}",
+        "finish": "stop",
+        "duration_ms": 777.43
+      }
+    },
+    {
+      "id": "S22",
+      "arm": "auto",
+      "ms": 1191.19,
+      "choice": {
+        "group": "A",
+        "stratum": "C",
+        "events": "E",
+        "total": "D"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "A",
+          "stratum": "C",
+          "events": "E",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "Cedar",
+            "events": 107,
+            "total": 124,
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "group": "Maple",
+            "events": 141,
+            "total": 204,
+            "lines": [
+              2,
+              4
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1168,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 364,
+            "completion_tokens": 101,
+            "total_tokens": 465
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 62,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 364,
+          "completion_tokens": 101,
+          "total_tokens": 465
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"A\",\"stratum\":\"C\",\"events\":\"E\",\"total\":\"D\"}",
+        "finish": "stop",
+        "duration_ms": 1167.49
+      }
+    },
+    {
+      "id": "S22",
+      "arm": "direct",
+      "ms": 941.06,
+      "choice": {
+        "group": "A",
+        "stratum": "C",
+        "events": "E",
+        "total": "D"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "A",
+          "stratum": "C",
+          "events": "E",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "Cedar",
+            "events": 107,
+            "total": 124,
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "group": "Maple",
+            "events": 141,
+            "total": 204,
+            "lines": [
+              2,
+              4
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 907,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 277,
+            "completion_tokens": 62,
+            "total_tokens": 339
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 63,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 277,
+          "completion_tokens": 62,
+          "total_tokens": 339
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"A\",\"stratum\":\"C\",\"events\":\"E\",\"total\":\"D\"}",
+        "finish": "stop",
+        "duration_ms": 906.37
+      }
+    },
+    {
+      "id": "S22",
+      "arm": "structured",
+      "ms": 1063.62,
+      "choice": {
+        "group": "A",
+        "stratum": "C",
+        "events": "E",
+        "total": "D"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "A",
+          "stratum": "C",
+          "events": "E",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "Cedar",
+            "events": 107,
+            "total": 124,
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "group": "Maple",
+            "events": 141,
+            "total": 204,
+            "lines": [
+              2,
+              4
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1027,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 330,
+            "completion_tokens": 92,
+            "total_tokens": 422
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 64,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 330,
+          "completion_tokens": 92,
+          "total_tokens": 422
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"A\",\"stratum\":\"C\",\"events\":\"E\",\"total\":\"D\"}",
+        "finish": "stop",
+        "duration_ms": 1026.63
+      }
+    },
+    {
+      "id": "S22",
+      "arm": "fixed",
+      "ms": 4.09,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S23",
+      "arm": "direct",
+      "ms": 920.45,
+      "choice": {
+        "group": "D",
+        "stratum": "B",
+        "events": "A",
+        "total": "E"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "D",
+          "stratum": "B",
+          "events": "A",
+          "total": "E"
+        },
+        "rates": [
+          {
+            "group": "Bloom",
+            "events": 86,
+            "total": 112,
+            "lines": [
+              3,
+              5,
+              6
+            ]
+          },
+          {
+            "group": "Dawn",
+            "events": 85,
+            "total": 189,
+            "lines": [
+              2,
+              4,
+              7
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 895,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 282,
+            "completion_tokens": 133,
+            "total_tokens": 415
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 65,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 282,
+          "completion_tokens": 133,
+          "total_tokens": 415
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"D\",\"stratum\":\"B\",\"events\":\"A\",\"total\":\"E\"}",
+        "finish": "stop",
+        "duration_ms": 894.6
+      }
+    },
+    {
+      "id": "S23",
+      "arm": "structured",
+      "ms": 899.13,
+      "choice": {
+        "group": "D",
+        "stratum": "B",
+        "events": "A",
+        "total": "E"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "D",
+          "stratum": "B",
+          "events": "A",
+          "total": "E"
+        },
+        "rates": [
+          {
+            "group": "Bloom",
+            "events": 86,
+            "total": 112,
+            "lines": [
+              3,
+              5,
+              6
+            ]
+          },
+          {
+            "group": "Dawn",
+            "events": 85,
+            "total": 189,
+            "lines": [
+              2,
+              4,
+              7
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 866,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 335,
+            "completion_tokens": 74,
+            "total_tokens": 409
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 66,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 335,
+          "completion_tokens": 74,
+          "total_tokens": 409
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"D\",\"stratum\":\"B\",\"events\":\"A\",\"total\":\"E\"}",
+        "finish": "stop",
+        "duration_ms": 865.36
+      }
+    },
+    {
+      "id": "S23",
+      "arm": "fixed",
+      "ms": 3.2,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S23",
+      "arm": "auto",
+      "ms": 792.91,
+      "choice": {
+        "group": "D",
+        "stratum": "B",
+        "events": "A",
+        "total": "E"
+      },
+      "status": "validated",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "D",
+          "stratum": "B",
+          "events": "A",
+          "total": "E"
+        },
+        "rates": [
+          {
+            "group": "Bloom",
+            "events": 86,
+            "total": 112,
+            "lines": [
+              3,
+              5,
+              6
+            ]
+          },
+          {
+            "group": "Dawn",
+            "events": 85,
+            "total": 189,
+            "lines": [
+              2,
+              4,
+              7
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 768,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 369,
+            "completion_tokens": 115,
+            "total_tokens": 484
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 67,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 369,
+          "completion_tokens": 115,
+          "total_tokens": 484
+        },
+        "content": "{\"kind\":\"mapping\",\"group\":\"D\",\"stratum\":\"B\",\"events\":\"A\",\"total\":\"E\"}",
+        "finish": "stop",
+        "duration_ms": 767.73
+      }
+    },
+    {
+      "id": "S24",
+      "arm": "structured",
+      "ms": 996.56,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "validated",
+      "answer": {
+        "action": "clarify",
+        "reason": "total"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 995,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 332,
+            "completion_tokens": 131,
+            "total_tokens": 463
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 68,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 332,
+          "completion_tokens": 131,
+          "total_tokens": 463
+        },
+        "content": "{\"kind\":\"clarify\",\"reason\":\"total\"}",
+        "finish": "stop",
+        "duration_ms": 994.95
+      }
+    },
+    {
+      "id": "S24",
+      "arm": "fixed",
+      "ms": 2.49,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S24",
+      "arm": "auto",
+      "ms": 1066.17,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "validated",
+      "answer": {
+        "action": "clarify",
+        "reason": "total"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 1063,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 366,
+            "completion_tokens": 115,
+            "total_tokens": 481
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 69,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 366,
+          "completion_tokens": 115,
+          "total_tokens": 481
+        },
+        "content": "{\"kind\":\"clarify\",\"reason\":\"total\"}",
+        "finish": "stop",
+        "duration_ms": 1063.23
+      }
+    },
+    {
+      "id": "S24",
+      "arm": "direct",
+      "ms": 998.55,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "validated",
+      "answer": {
+        "action": "clarify",
+        "reason": "total"
+      },
+      "trace": [
+        {
+          "stage": "mapping",
+          "attempt": 1,
+          "duration_ms": 996,
+          "requested": "auto",
+          "returned": "deepseek-v4p1-flash-1214-ultrafast",
+          "status": "validated",
+          "usage": {
+            "prompt_tokens": 279,
+            "completion_tokens": 112,
+            "total_tokens": 391
+          },
+          "detail": {
+            "label": "Auto · deepseek-v4p1-flash-1214-ultrafast",
+            "model_anomaly": null,
+            "reasons": []
+          }
+        }
+      ],
+      "wire": {
+        "sent": true,
+        "index": 70,
+        "requested": "auto",
+        "status": "response",
+        "http": 200,
+        "returned": "deepseek-v4p1-flash-1214-ultrafast",
+        "anomaly": null,
+        "usage": {
+          "prompt_tokens": 279,
+          "completion_tokens": 112,
+          "total_tokens": 391
+        },
+        "content": "{\"kind\":\"clarify\",\"reason\":\"total\"}",
+        "finish": "stop",
+        "duration_ms": 996.16
+      }
+    }
+  ]
+}

@@ -1,0 +1,547 @@
+{
+  "mode": "fixed",
+  "commit": "95f957971fa00a56f0f0a207d108578efbdd4f64",
+  "manifest": "f3fa2435a1c8cd7e60c34fcc1598d9d066eae6d28e7f55e6c76b13060a428054",
+  "budget": {
+    "limit": 0,
+    "sent": 0,
+    "blocked": 0,
+    "denied": false
+  },
+  "timeout_seconds": 8.0,
+  "started_utc": "2026-12-20T14:03:58Z",
+  "records": [
+    {
+      "id": "S01",
+      "arm": "fixed",
+      "ms": 21.57,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S02",
+      "arm": "fixed",
+      "ms": 2.3,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S03",
+      "arm": "fixed",
+      "ms": 30.89,
+      "choice": {
+        "group": "C",
+        "stratum": "B",
+        "events": "A",
+        "total": "D"
+      },
+      "status": "rules",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "B",
+          "events": "A",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "Ridge",
+            "events": 130,
+            "total": 185,
+            "lines": [
+              2,
+              4
+            ]
+          },
+          {
+            "group": "Valley",
+            "events": 140,
+            "total": 191,
+            "lines": [
+              3,
+              5
+            ]
+          }
+        ],
+        "warning": "mixed"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S04",
+      "arm": "fixed",
+      "ms": 2.32,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S05",
+      "arm": "fixed",
+      "ms": 24.21,
+      "choice": {
+        "group": "A",
+        "stratum": "B",
+        "events": "C",
+        "total": "D"
+      },
+      "status": "rules",
+      "answer": {
+        "action": "answer",
+        "mapping": {
+          "group": "A",
+          "stratum": "B",
+          "events": "C",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "East",
+            "events": 32,
+            "total": 138,
+            "lines": [
+              2,
+              4
+            ]
+          },
+          {
+            "group": "West",
+            "events": 34,
+            "total": 145,
+            "lines": [
+              3,
+              5
+            ]
+          }
+        ],
+        "warning": "mixed"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S06",
+      "arm": "fixed",
+      "ms": 2.24,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S07",
+      "arm": "fixed",
+      "ms": 2.06,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S08",
+      "arm": "fixed",
+      "ms": 2.03,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S09",
+      "arm": "fixed",
+      "ms": 1.83,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S10",
+      "arm": "fixed",
+      "ms": 2.21,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S11",
+      "arm": "fixed",
+      "ms": 4.23,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S12",
+      "arm": "fixed",
+      "ms": 4.65,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S13",
+      "arm": "fixed",
+      "ms": 2.95,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S14",
+      "arm": "fixed",
+      "ms": 3.52,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S15",
+      "arm": "fixed",
+      "ms": 2.72,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S16",
+      "arm": "fixed",
+      "ms": 3.41,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S17",
+      "arm": "fixed",
+      "ms": 4.87,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S18",
+      "arm": "fixed",
+      "ms": 4.56,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S19",
+      "arm": "fixed",
+      "ms": 2.52,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S20",
+      "arm": "fixed",
+      "ms": 2.11,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S21",
+      "arm": "fixed",
+      "ms": 2.96,
+      "choice": {
+        "group": "D",
+        "stratum": "A",
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "events"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S22",
+      "arm": "fixed",
+      "ms": 2.03,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S23",
+      "arm": "fixed",
+      "ms": 1.99,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    },
+    {
+      "id": "S24",
+      "arm": "fixed",
+      "ms": 2.83,
+      "choice": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "status": "rules",
+      "answer": {
+        "action": "clarify",
+        "reason": "group"
+      },
+      "trace": [],
+      "wire": {
+        "sent": false
+      }
+    }
+  ]
+}

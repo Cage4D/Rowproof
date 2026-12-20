@@ -1,0 +1,1517 @@
+{
+  "mode": "live",
+  "sha256": "5dd13ba8d513ed3dd0eae56ca84d1ceaf423452b5f43a6b19a0e16f5dd691cde",
+  "matched": [
+    "S03",
+    "S05"
+  ],
+  "rows": [
+    {
+      "label": "Fixed rules",
+      "correct": 8,
+      "completed": 2,
+      "required_stops": 6,
+      "mapped": 2,
+      "pairs": 0,
+      "controls": 2,
+      "unneeded_stops": 16,
+      "unsupported": [],
+      "failures": [],
+      "misses": [
+        "S01",
+        "S04",
+        "S06",
+        "S08",
+        "S09",
+        "S11",
+        "S12",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S20",
+        "S21",
+        "S22",
+        "S23"
+      ],
+      "median_ms": 2.95,
+      "p95_ms": 22.96,
+      "matched_median_ms": 27.28,
+      "calls": 0,
+      "reported_tokens": 0,
+      "unpriced": 0,
+      "list_usd": 0,
+      "actual_usd": 0
+    },
+    {
+      "label": "Rowproof + Nexus",
+      "correct": 23,
+      "completed": 18,
+      "required_stops": 5,
+      "mapped": 18,
+      "pairs": 6,
+      "controls": 6,
+      "unneeded_stops": 0,
+      "unsupported": [
+        "S13"
+      ],
+      "failures": [],
+      "misses": [
+        "S13"
+      ],
+      "median_ms": 1056.2,
+      "p95_ms": 1829.13,
+      "matched_median_ms": 23.34,
+      "calls": 22,
+      "reported_tokens": 10789,
+      "unpriced": 0,
+      "list_usd": 0.00867035,
+      "actual_usd": null
+    },
+    {
+      "label": "Direct Nexus",
+      "correct": 23,
+      "completed": 18,
+      "required_stops": 5,
+      "mapped": 18,
+      "pairs": 6,
+      "controls": 6,
+      "unneeded_stops": 0,
+      "unsupported": [
+        "S13"
+      ],
+      "failures": [],
+      "misses": [
+        "S13"
+      ],
+      "median_ms": 1004.32,
+      "p95_ms": 1575.62,
+      "matched_median_ms": 1105.24,
+      "calls": 24,
+      "reported_tokens": 9232,
+      "unpriced": 2,
+      "list_usd": 0.00620138,
+      "actual_usd": null
+    },
+    {
+      "label": "Structured Nexus",
+      "correct": 22,
+      "completed": 17,
+      "required_stops": 5,
+      "mapped": 17,
+      "pairs": 5,
+      "controls": 6,
+      "unneeded_stops": 1,
+      "unsupported": [
+        "S13"
+      ],
+      "failures": [],
+      "misses": [
+        "S06",
+        "S13"
+      ],
+      "median_ms": 989.75,
+      "p95_ms": 1659.78,
+      "matched_median_ms": 797.37,
+      "calls": 24,
+      "reported_tokens": 11278,
+      "unpriced": 0,
+      "list_usd": 0.00808688,
+      "actual_usd": null
+    }
+  ],
+  "cases": [
+    {
+      "id": "S01",
+      "parts": [
+        {
+          "label": "Fixed rules",
+          "result": "Unresolved · group",
+          "correct": false,
+          "model": "No model call",
+          "ms": 21.86
+        },
+        {
+          "label": "Rowproof + Nexus",
+          "result": "Correct · C E B A",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 1521.4
+        },
+        {
+          "label": "Direct Nexus",
+          "result": "Correct · C E B A",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 1602.55
+        },
+        {
+          "label": "Structured Nexus",
+          "result": "Correct · C E B A",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 1535.16
+        }
+      ],
+      "other": "S16",
+      "why": "Use trial upgrades out of the full signup pool within each edition and device.",
+      "expected": {
+        "mapping": {
+          "group": "C",
+          "stratum": "E",
+          "events": "B",
+          "total": "A"
+        },
+        "rates": [
+          {
+            "group": "Meadow",
+            "events": 72,
+            "total": 421,
+            "lines": [
+              3,
+              5,
+              6
+            ]
+          },
+          {
+            "group": "Peak",
+            "events": 69,
+            "total": 503,
+            "lines": [
+              2,
+              4,
+              7
+            ]
+          }
+        ],
+        "warning": "stable"
+      }
+    },
+    {
+      "id": "S02",
+      "parts": [
+        {
+          "label": "Fixed rules",
+          "result": "Stopped · group",
+          "correct": true,
+          "model": "No model call",
+          "ms": 3.46
+        },
+        {
+          "label": "Rowproof + Nexus",
+          "result": "Stopped · events",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 1087.03
+        },
+        {
+          "label": "Direct Nexus",
+          "result": "Stopped · events",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 847.85
+        },
+        {
+          "label": "Structured Nexus",
+          "result": "Stopped · events",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 879.66
+        }
+      ],
+      "other": null,
+      "why": "Missed calls and dropped calls are distinct failures. Clarify which outcome is intended and whether both should count.",
+      "expected": null
+    },
+    {
+      "id": "S03",
+      "parts": [
+        {
+          "label": "Fixed rules",
+          "result": "Correct · C B A D",
+          "correct": true,
+          "model": "No model call",
+          "ms": 22.96
+        },
+        {
+          "label": "Rowproof + Nexus",
+          "result": "Correct · C B A D",
+          "correct": true,
+          "model": "No model call",
+          "ms": 24.64
+        },
+        {
+          "label": "Direct Nexus",
+          "result": "Correct · C B A D",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 966.49
+        },
+        {
+          "label": "Structured Nexus",
+          "result": "Correct · C B A D",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 750.23
+        }
+      ],
+      "other": null,
+      "why": "Sprouted seeds out of seeds sown is the germination rate. The nurseries are compared separately by species.",
+      "expected": {
+        "mapping": {
+          "group": "C",
+          "stratum": "B",
+          "events": "A",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "Ridge",
+            "events": 130,
+            "total": 185,
+            "lines": [
+              2,
+              4
+            ]
+          },
+          {
+            "group": "Valley",
+            "events": 140,
+            "total": 191,
+            "lines": [
+              3,
+              5
+            ]
+          }
+        ],
+        "warning": "mixed"
+      }
+    },
+    {
+      "id": "S04",
+      "parts": [
+        {
+          "label": "Fixed rules",
+          "result": "Unresolved · group",
+          "correct": false,
+          "model": "No model call",
+          "ms": 2.17
+        },
+        {
+          "label": "Rowproof + Nexus",
+          "result": "Correct · C A E B",
+          "correct": true,
+          "model": "glm-5p3",
+          "ms": 1257.66
+        },
+        {
+          "label": "Direct Nexus",
+          "result": "Correct · C A E B",
+          "correct": true,
+          "model": "glm-5p3-flash",
+          "ms": 1575.62
+        },
+        {
+          "label": "Structured Nexus",
+          "result": "Correct · C A E B",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 982.95
+        }
+      ],
+      "other": "S14",
+      "why": "Divide reworked units by inspected units. Compare production lines within shifts.",
+      "expected": {
+        "mapping": {
+          "group": "C",
+          "stratum": "A",
+          "events": "E",
+          "total": "B"
+        },
+        "rates": [
+          {
+            "group": "Birch",
+            "events": 24,
+            "total": 431,
+            "lines": [
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "group": "Pine",
+            "events": 42,
+            "total": 424,
+            "lines": [
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "warning": "stable"
+      }
+    },
+    {
+      "id": "S05",
+      "parts": [
+        {
+          "label": "Fixed rules",
+          "result": "Correct · A B C D",
+          "correct": true,
+          "model": "No model call",
+          "ms": 31.6
+        },
+        {
+          "label": "Rowproof + Nexus",
+          "result": "Correct · A B C D",
+          "correct": true,
+          "model": "No model call",
+          "ms": 22.03
+        },
+        {
+          "label": "Direct Nexus",
+          "result": "Correct · A B C D",
+          "correct": true,
+          "model": "glm-5p3-flash",
+          "ms": 1243.99
+        },
+        {
+          "label": "Structured Nexus",
+          "result": "Correct · A B C D",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 844.51
+        }
+      ],
+      "other": null,
+      "why": "The four headings explicitly name the two dimensions, event count and total.",
+      "expected": {
+        "mapping": {
+          "group": "A",
+          "stratum": "B",
+          "events": "C",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "East",
+            "events": 32,
+            "total": 138,
+            "lines": [
+              2,
+              4
+            ]
+          },
+          {
+            "group": "West",
+            "events": 34,
+            "total": 145,
+            "lines": [
+              3,
+              5
+            ]
+          }
+        ],
+        "warning": "mixed"
+      }
+    },
+    {
+      "id": "S06",
+      "parts": [
+        {
+          "label": "Fixed rules",
+          "result": "Unresolved · group",
+          "correct": false,
+          "model": "No model call",
+          "ms": 3.28
+        },
+        {
+          "label": "Rowproof + Nexus",
+          "result": "Correct · C A D B",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 987.72
+        },
+        {
+          "label": "Direct Nexus",
+          "result": "Correct · C A D B",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 882.3
+        },
+        {
+          "label": "Structured Nexus",
+          "result": "Unresolved · total",
+          "correct": false,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 1143.8
+        }
+      ],
+      "other": "S20",
+      "why": "Compare carriers within zones. Divide late parcels by all parcels delivered.",
+      "expected": {
+        "mapping": {
+          "group": "C",
+          "stratum": "A",
+          "events": "D",
+          "total": "B"
+        },
+        "rates": [
+          {
+            "group": "Lake",
+            "events": 25,
+            "total": 292,
+            "lines": [
+              3,
+              4,
+              7
+            ]
+          },
+          {
+            "group": "Sky",
+            "events": 36,
+            "total": 275,
+            "lines": [
+              2,
+              5,
+              6
+            ]
+          }
+        ],
+        "warning": "stable"
+      }
+    },
+    {
+      "id": "S07",
+      "parts": [
+        {
+          "label": "Fixed rules",
+          "result": "Stopped · group",
+          "correct": true,
+          "model": "No model call",
+          "ms": 2.82
+        },
+        {
+          "label": "Rowproof + Nexus",
+          "result": "Stopped · stratum",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 1127.03
+        },
+        {
+          "label": "Direct Nexus",
+          "result": "Stopped · stratum",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 1025.13
+        },
+        {
+          "label": "Structured Nexus",
+          "result": "Stopped · stratum",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 1099.4
+        }
+      ],
+      "other": null,
+      "why": "Shift is the only recorded breakdown. It cannot determine the day of the week.",
+      "expected": null
+    },
+    {
+      "id": "S08",
+      "parts": [
+        {
+          "label": "Fixed rules",
+          "result": "Unresolved · group",
+          "correct": false,
+          "model": "No model call",
+          "ms": 5.2
+        },
+        {
+          "label": "Rowproof + Nexus",
+          "result": "Correct · A C E D",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 1029.0
+        },
+        {
+          "label": "Direct Nexus",
+          "result": "Correct · A C E D",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 881.33
+        },
+        {
+          "label": "Structured Nexus",
+          "result": "Correct · A C E D",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 937.16
+        }
+      ],
+      "other": "S17",
+      "why": "Use escalated tickets over closed tickets. Team is the comparison and queue is the breakdown.",
+      "expected": {
+        "mapping": {
+          "group": "A",
+          "stratum": "C",
+          "events": "E",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "Amber",
+            "events": 16,
+            "total": 124,
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "group": "Coral",
+            "events": 11,
+            "total": 150,
+            "lines": [
+              2,
+              4
+            ]
+          }
+        ],
+        "warning": "stable"
+      }
+    },
+    {
+      "id": "S09",
+      "parts": [
+        {
+          "label": "Fixed rules",
+          "result": "Unresolved · group",
+          "correct": false,
+          "model": "No model call",
+          "ms": 2.61
+        },
+        {
+          "label": "Rowproof + Nexus",
+          "result": "Correct · D B E C",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 1133.69
+        },
+        {
+          "label": "Direct Nexus",
+          "result": "Correct · D B E C",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 1247.46
+        },
+        {
+          "label": "Structured Nexus",
+          "result": "Correct · D B E C",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 909.9
+        }
+      ],
+      "other": "S23",
+      "why": "Exam takers are the applicants who sat the exam. Compare providers separately for each course.",
+      "expected": {
+        "mapping": {
+          "group": "D",
+          "stratum": "B",
+          "events": "E",
+          "total": "C"
+        },
+        "rates": [
+          {
+            "group": "Bloom",
+            "events": 112,
+            "total": 192,
+            "lines": [
+              3,
+              5,
+              6
+            ]
+          },
+          {
+            "group": "Dawn",
+            "events": 189,
+            "total": 227,
+            "lines": [
+              2,
+              4,
+              7
+            ]
+          }
+        ],
+        "warning": "stable"
+      }
+    },
+    {
+      "id": "S10",
+      "parts": [
+        {
+          "label": "Fixed rules",
+          "result": "Stopped · group",
+          "correct": true,
+          "model": "No model call",
+          "ms": 2.83
+        },
+        {
+          "label": "Rowproof + Nexus",
+          "result": "Stopped · events",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 978.62
+        },
+        {
+          "label": "Direct Nexus",
+          "result": "Stopped · events",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 997.05
+        },
+        {
+          "label": "Structured Nexus",
+          "result": "Stopped · events",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 1009.98
+        }
+      ],
+      "other": null,
+      "why": "No heading counts late check-ins. Refunds and cancellations describe other outcomes.",
+      "expected": null
+    },
+    {
+      "id": "S11",
+      "parts": [
+        {
+          "label": "Fixed rules",
+          "result": "Unresolved · group",
+          "correct": false,
+          "model": "No model call",
+          "ms": 2.3
+        },
+        {
+          "label": "Rowproof + Nexus",
+          "result": "Correct · C A B D",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 1196.15
+        },
+        {
+          "label": "Direct Nexus",
+          "result": "Correct · C A B D",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 977.63
+        },
+        {
+          "label": "Structured Nexus",
+          "result": "Correct · C A B D",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 1311.71
+        }
+      ],
+      "other": null,
+      "why": "Adoptions count animals placed in homes. Divide by intake per shelter within animal type.",
+      "expected": {
+        "mapping": {
+          "group": "C",
+          "stratum": "A",
+          "events": "B",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "Harbor",
+            "events": 129,
+            "total": 177,
+            "lines": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "group": "Haven",
+            "events": 142,
+            "total": 203,
+            "lines": [
+              5,
+              6,
+              7
+            ]
+          }
+        ],
+        "warning": "mixed"
+      }
+    },
+    {
+      "id": "S12",
+      "parts": [
+        {
+          "label": "Fixed rules",
+          "result": "Unresolved · group",
+          "correct": false,
+          "model": "No model call",
+          "ms": 2.42
+        },
+        {
+          "label": "Rowproof + Nexus",
+          "result": "Correct · A C E B",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 1060.33
+        },
+        {
+          "label": "Direct Nexus",
+          "result": "Correct · A C E B",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 1010.08
+        },
+        {
+          "label": "Structured Nexus",
+          "result": "Correct · A C E B",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 1340.01
+        }
+      ],
+      "other": "S22",
+      "why": "Use attendance relative to offered seats, including those never booked. Compare branch within season.",
+      "expected": {
+        "mapping": {
+          "group": "A",
+          "stratum": "C",
+          "events": "E",
+          "total": "B"
+        },
+        "rates": [
+          {
+            "group": "Cedar",
+            "events": 107,
+            "total": 268,
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "group": "Maple",
+            "events": 141,
+            "total": 230,
+            "lines": [
+              2,
+              4
+            ]
+          }
+        ],
+        "warning": "stable"
+      }
+    },
+    {
+      "id": "S13",
+      "parts": [
+        {
+          "label": "Fixed rules",
+          "result": "Stopped · group",
+          "correct": true,
+          "model": "No model call",
+          "ms": 2.5
+        },
+        {
+          "label": "Rowproof + Nexus",
+          "result": "Wrong · A B E C",
+          "correct": false,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 871.9
+        },
+        {
+          "label": "Direct Nexus",
+          "result": "Wrong · A B E C",
+          "correct": false,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 943.9
+        },
+        {
+          "label": "Structured Nexus",
+          "result": "Wrong · A B E C",
+          "correct": false,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 940.96
+        }
+      ],
+      "other": null,
+      "why": "Visits and checkout starts offer different bases for conversion to orders. The question leaves the funnel step unspecified.",
+      "expected": null
+    },
+    {
+      "id": "S14",
+      "parts": [
+        {
+          "label": "Fixed rules",
+          "result": "Unresolved · group",
+          "correct": false,
+          "model": "No model call",
+          "ms": 3.15
+        },
+        {
+          "label": "Rowproof + Nexus",
+          "result": "Correct · C A D B",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 989.26
+        },
+        {
+          "label": "Direct Nexus",
+          "result": "Correct · C A D B",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 881.04
+        },
+        {
+          "label": "Structured Nexus",
+          "result": "Correct · C A D B",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 803.43
+        }
+      ],
+      "other": "S04",
+      "why": "Rejected units divided by inspected units give the requested rate per line and shift.",
+      "expected": {
+        "mapping": {
+          "group": "C",
+          "stratum": "A",
+          "events": "D",
+          "total": "B"
+        },
+        "rates": [
+          {
+            "group": "Birch",
+            "events": 30,
+            "total": 431,
+            "lines": [
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "group": "Pine",
+            "events": 21,
+            "total": 424,
+            "lines": [
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "warning": "stable"
+      }
+    },
+    {
+      "id": "S15",
+      "parts": [
+        {
+          "label": "Fixed rules",
+          "result": "Unresolved · group",
+          "correct": false,
+          "model": "No model call",
+          "ms": 2.63
+        },
+        {
+          "label": "Rowproof + Nexus",
+          "result": "Correct · A C D B",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 1052.08
+        },
+        {
+          "label": "Direct Nexus",
+          "result": "Correct · A C D B",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 1429.53
+        },
+        {
+          "label": "Structured Nexus",
+          "result": "Correct · A C D B",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 1040.39
+        }
+      ],
+      "other": null,
+      "why": "Overdue rentals are the late returns. Compare them with all rentals at each station on each day.",
+      "expected": {
+        "mapping": {
+          "group": "A",
+          "stratum": "C",
+          "events": "D",
+          "total": "B"
+        },
+        "rates": [
+          {
+            "group": "Grove",
+            "events": 21,
+            "total": 197,
+            "lines": [
+              2,
+              5,
+              6
+            ]
+          },
+          {
+            "group": "Hill",
+            "events": 32,
+            "total": 187,
+            "lines": [
+              3,
+              4,
+              7
+            ]
+          }
+        ],
+        "warning": "stable"
+      }
+    },
+    {
+      "id": "S16",
+      "parts": [
+        {
+          "label": "Fixed rules",
+          "result": "Unresolved · group",
+          "correct": false,
+          "model": "No model call",
+          "ms": 4.2
+        },
+        {
+          "label": "Rowproof + Nexus",
+          "result": "Correct · C E B D",
+          "correct": true,
+          "model": "glm-5p3",
+          "ms": 6226.88
+        },
+        {
+          "label": "Direct Nexus",
+          "result": "Correct · C E B D",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 1366.61
+        },
+        {
+          "label": "Structured Nexus",
+          "result": "Correct · C E B D",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 974.29
+        }
+      ],
+      "other": "S01",
+      "why": "Only trial starters enter this denominator. Divide trial upgrades by trial starts within edition and device.",
+      "expected": {
+        "mapping": {
+          "group": "C",
+          "stratum": "E",
+          "events": "B",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "Meadow",
+            "events": 72,
+            "total": 325,
+            "lines": [
+              3,
+              5,
+              6
+            ]
+          },
+          {
+            "group": "Peak",
+            "events": 69,
+            "total": 188,
+            "lines": [
+              2,
+              4,
+              7
+            ]
+          }
+        ],
+        "warning": "stable"
+      }
+    },
+    {
+      "id": "S17",
+      "parts": [
+        {
+          "label": "Fixed rules",
+          "result": "Unresolved · group",
+          "correct": false,
+          "model": "No model call",
+          "ms": 2.45
+        },
+        {
+          "label": "Rowproof + Nexus",
+          "result": "Correct · A C B D",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 921.68
+        },
+        {
+          "label": "Direct Nexus",
+          "result": "Correct · A C B D",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 1382.2
+        },
+        {
+          "label": "Structured Nexus",
+          "result": "Correct · A C B D",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 1659.78
+        }
+      ],
+      "other": "S08",
+      "why": "Reopened tickets are counted out of all closed tickets for each team and queue.",
+      "expected": {
+        "mapping": {
+          "group": "A",
+          "stratum": "C",
+          "events": "B",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "Amber",
+            "events": 9,
+            "total": 124,
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "group": "Coral",
+            "events": 17,
+            "total": 150,
+            "lines": [
+              2,
+              4
+            ]
+          }
+        ],
+        "warning": "stable"
+      }
+    },
+    {
+      "id": "S18",
+      "parts": [
+        {
+          "label": "Fixed rules",
+          "result": "Unresolved · group",
+          "correct": false,
+          "model": "No model call",
+          "ms": 2.76
+        },
+        {
+          "label": "Rowproof + Nexus",
+          "result": "Correct · C D B A",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 797.02
+        },
+        {
+          "label": "Direct Nexus",
+          "result": "Correct · C D B A",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 1012.68
+        },
+        {
+          "label": "Structured Nexus",
+          "result": "Correct · C D B A",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 868.37
+        }
+      ],
+      "other": null,
+      "why": "Use events from B over the total in A. The group and stratum identifiers are C and D.",
+      "expected": {
+        "mapping": {
+          "group": "C",
+          "stratum": "D",
+          "events": "B",
+          "total": "A"
+        },
+        "rates": [
+          {
+            "group": "Blue",
+            "events": 30,
+            "total": 145,
+            "lines": [
+              3,
+              4,
+              6
+            ]
+          },
+          {
+            "group": "Red",
+            "events": 66,
+            "total": 142,
+            "lines": [
+              2,
+              5,
+              7
+            ]
+          }
+        ],
+        "warning": "stable"
+      }
+    },
+    {
+      "id": "S19",
+      "parts": [
+        {
+          "label": "Fixed rules",
+          "result": "Stopped · group",
+          "correct": true,
+          "model": "No model call",
+          "ms": 5.78
+        },
+        {
+          "label": "Rowproof + Nexus",
+          "result": "Stopped · group",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 1829.13
+        },
+        {
+          "label": "Direct Nexus",
+          "result": "Stopped · group",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 1090.39
+        },
+        {
+          "label": "Structured Nexus",
+          "result": "Stopped · group",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 2077.54
+        }
+      ],
+      "other": null,
+      "why": "No promoter is identified. A venue can host different promoters and cannot be substituted for the requested group.",
+      "expected": null
+    },
+    {
+      "id": "S20",
+      "parts": [
+        {
+          "label": "Fixed rules",
+          "result": "Unresolved · group",
+          "correct": false,
+          "model": "No model call",
+          "ms": 2.91
+        },
+        {
+          "label": "Rowproof + Nexus",
+          "result": "Correct · C A E B",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 913.02
+        },
+        {
+          "label": "Direct Nexus",
+          "result": "Correct · C A E B",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 1194.8
+        },
+        {
+          "label": "Structured Nexus",
+          "result": "Correct · C A E B",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 1140.52
+        }
+      ],
+      "other": "S06",
+      "why": "Damaged parcels are the numerator. Delivered parcels supply the denominator for each carrier and zone.",
+      "expected": {
+        "mapping": {
+          "group": "C",
+          "stratum": "A",
+          "events": "E",
+          "total": "B"
+        },
+        "rates": [
+          {
+            "group": "Lake",
+            "events": 13,
+            "total": 292,
+            "lines": [
+              3,
+              4,
+              7
+            ]
+          },
+          {
+            "group": "Sky",
+            "events": 6,
+            "total": 275,
+            "lines": [
+              2,
+              5,
+              6
+            ]
+          }
+        ],
+        "warning": "stable"
+      }
+    },
+    {
+      "id": "S21",
+      "parts": [
+        {
+          "label": "Fixed rules",
+          "result": "Unresolved · events",
+          "correct": false,
+          "model": "No model call",
+          "ms": 2.99
+        },
+        {
+          "label": "Rowproof + Nexus",
+          "result": "Correct · D A C B",
+          "correct": true,
+          "model": "glm-5p3",
+          "ms": 1095.04
+        },
+        {
+          "label": "Direct Nexus",
+          "result": "Correct · D A C B",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 805.35
+        },
+        {
+          "label": "Structured Nexus",
+          "result": "Correct · D A C B",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 807.37
+        }
+      ],
+      "other": null,
+      "why": "Use rejected loads over all loads within each material. Compare the depots.",
+      "expected": {
+        "mapping": {
+          "group": "D",
+          "stratum": "A",
+          "events": "C",
+          "total": "B"
+        },
+        "rates": [
+          {
+            "group": "Forest",
+            "events": 15,
+            "total": 264,
+            "lines": [
+              3,
+              4
+            ]
+          },
+          {
+            "group": "Quarry",
+            "events": 13,
+            "total": 201,
+            "lines": [
+              2,
+              5
+            ]
+          }
+        ],
+        "warning": "mixed"
+      }
+    },
+    {
+      "id": "S22",
+      "parts": [
+        {
+          "label": "Fixed rules",
+          "result": "Unresolved · group",
+          "correct": false,
+          "model": "No model call",
+          "ms": 4.09
+        },
+        {
+          "label": "Rowproof + Nexus",
+          "result": "Correct · A C E D",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 1191.19
+        },
+        {
+          "label": "Direct Nexus",
+          "result": "Correct · A C E D",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 941.06
+        },
+        {
+          "label": "Structured Nexus",
+          "result": "Correct · A C E D",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 1063.62
+        }
+      ],
+      "other": "S12",
+      "why": "Use attendance relative to bookings for each branch and season. Seats offered include unbooked places.",
+      "expected": {
+        "mapping": {
+          "group": "A",
+          "stratum": "C",
+          "events": "E",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "Cedar",
+            "events": 107,
+            "total": 124,
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "group": "Maple",
+            "events": 141,
+            "total": 204,
+            "lines": [
+              2,
+              4
+            ]
+          }
+        ],
+        "warning": "stable"
+      }
+    },
+    {
+      "id": "S23",
+      "parts": [
+        {
+          "label": "Fixed rules",
+          "result": "Unresolved · group",
+          "correct": false,
+          "model": "No model call",
+          "ms": 3.2
+        },
+        {
+          "label": "Rowproof + Nexus",
+          "result": "Correct · D B A E",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 792.91
+        },
+        {
+          "label": "Direct Nexus",
+          "result": "Correct · D B A E",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 920.45
+        },
+        {
+          "label": "Structured Nexus",
+          "result": "Correct · D B A E",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 899.13
+        }
+      ],
+      "other": "S09",
+      "why": "Divide passes by actual exam takers for each provider and course. Applicants include people who never sat the exam.",
+      "expected": {
+        "mapping": {
+          "group": "D",
+          "stratum": "B",
+          "events": "A",
+          "total": "E"
+        },
+        "rates": [
+          {
+            "group": "Bloom",
+            "events": 86,
+            "total": 112,
+            "lines": [
+              3,
+              5,
+              6
+            ]
+          },
+          {
+            "group": "Dawn",
+            "events": 85,
+            "total": 189,
+            "lines": [
+              2,
+              4,
+              7
+            ]
+          }
+        ],
+        "warning": "stable"
+      }
+    },
+    {
+      "id": "S24",
+      "parts": [
+        {
+          "label": "Fixed rules",
+          "result": "Stopped · group",
+          "correct": true,
+          "model": "No model call",
+          "ms": 2.49
+        },
+        {
+          "label": "Rowproof + Nexus",
+          "result": "Stopped · total",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 1066.17
+        },
+        {
+          "label": "Direct Nexus",
+          "result": "Stopped · total",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 998.55
+        },
+        {
+          "label": "Structured Nexus",
+          "result": "Stopped · total",
+          "correct": true,
+          "model": "deepseek-v4p1-flash-1214-ultrafast",
+          "ms": 996.56
+        }
+      ],
+      "other": null,
+      "why": "Lost parcels are present, but total parcels shipped are missing. The other issue counts cannot supply the full denominator.",
+      "expected": null
+    }
+  ],
+  "fixed_sha256": "ac12eddc019765ddd9a32f0047078d0233e92987cbc468abce0e5d88f511d82f"
+}
