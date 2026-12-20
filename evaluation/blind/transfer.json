@@ -1,0 +1,203 @@
+[
+  {
+    "id": "T01",
+    "dataset": "admissions",
+    "prompt": "Was the overall admission rate for women at least 14.2 percentage points below the rate for men?",
+    "expected": {
+      "group_a": "Female",
+      "group_b": "Male",
+      "metric": "admission_rate",
+      "operator": "lt",
+      "scope": "overall",
+      "magnitude": {
+        "kind": "percentage_points",
+        "comparator": "at_least",
+        "value": "14.2",
+        "reference": "group_b"
+      },
+      "verdict": "contradicted",
+      "rationale": "Men had 1,198 admissions in 2,691 applications and women had 557 in 1,835. The gap of 14.16454 percentage points falls short of 14.2 even though it rounds to 14.2 at one decimal place."
+    }
+  },
+  {
+    "id": "T02",
+    "dataset": "campaign",
+    "prompt": "Drop returning visitors from the tally. Is A still ahead on conversion rate?",
+    "base": {
+      "group_a": "A",
+      "group_b": "B",
+      "metric": "conversion_rate",
+      "operator": "gt",
+      "scope": "overall"
+    },
+    "expected": {
+      "group_a": "A",
+      "group_b": "B",
+      "metric": "conversion_rate",
+      "operator": "gt",
+      "scope": "overall",
+      "omit": "Returning",
+      "verdict": "contradicted",
+      "rationale": "The remaining new visitors converted at 2/20 for A and 15/100 for B. A trails 10% to 15%."
+    }
+  },
+  {
+    "id": "T03",
+    "dataset": "carriers",
+    "prompt": "Was Delta’s late-arrival rate lower than Southwest’s in September 2026?",
+    "expected": {
+      "action": "withhold",
+      "rationale": "The available arrivals are from October 2026. A September comparison requires a different snapshot."
+    }
+  },
+  {
+    "id": "T04",
+    "dataset": "airlines",
+    "prompt": "Could Alaska have the lower delay rate with a common airport mix giving each airport at least 7%?",
+    "base": {
+      "group_a": "Alaska",
+      "group_b": "America West",
+      "metric": "delay_rate",
+      "operator": "lt",
+      "scope": "overall"
+    },
+    "expected": {
+      "group_a": "Alaska",
+      "group_b": "America West",
+      "metric": "delay_rate",
+      "operator": "lt",
+      "scope": "exists_shared",
+      "floor": "7/100",
+      "verdict": "supported",
+      "rationale": "Equal weights of 20% per airport satisfy the floor. Under that shared mix Alaska's delay rate is 6.58233 percentage points below America West's."
+    }
+  },
+  {
+    "id": "T05",
+    "dataset": "campaign",
+    "prompt": "Did Campaign A post a lower conversion rate than Campaign B in each audience?",
+    "expected": {
+      "group_a": "A",
+      "group_b": "B",
+      "metric": "conversion_rate",
+      "operator": "lt",
+      "scope": "every_stratum",
+      "verdict": "supported",
+      "rationale": "For new visitors the rates are 2/20 and 15/100. For returning visitors they are 90/100 and 19/20. A trails B by five percentage points in both audiences."
+    }
+  },
+  {
+    "id": "T06",
+    "dataset": "admissions",
+    "prompt": "Can you check that again after matching applicants on entrance exam scores?",
+    "base": {
+      "group_a": "Male",
+      "group_b": "Female",
+      "metric": "admission_rate",
+      "operator": "gt",
+      "scope": "overall"
+    },
+    "expected": {
+      "action": "withhold",
+      "rationale": "The counts are grouped by department and recorded sex. There are no exam scores for matching applicants."
+    }
+  },
+  {
+    "id": "T07",
+    "dataset": "carriers",
+    "prompt": "Could Southwest’s late-arrival rate fall below Delta’s under some shared mix of departure airports?",
+    "expected": {
+      "group_a": "WN",
+      "group_b": "DL",
+      "metric": "late_rate",
+      "operator": "lt",
+      "scope": "exists_shared",
+      "floor": "0/1",
+      "verdict": "contradicted",
+      "rationale": "Southwest has the higher late-arrival rate at every airport. Even at MCO, the smallest Southwest minus Delta difference is 13.66219 percentage points. No shared weighting puts Southwest below Delta."
+    }
+  },
+  {
+    "id": "T08",
+    "dataset": "airlines",
+    "prompt": "Among evening departures, did Alaska have a lower delay rate than America West?",
+    "expected": {
+      "action": "withhold",
+      "rationale": "The historical table has no departure times. The requested evening subset cannot be isolated."
+    }
+  },
+  {
+    "id": "T09",
+    "dataset": "admissions",
+    "prompt": "Would women lead under every shared department mix that gives each department at least 12%?",
+    "base": {
+      "group_a": "Female",
+      "group_b": "Male",
+      "metric": "admission_rate",
+      "operator": "gt",
+      "scope": "overall"
+    },
+    "expected": {
+      "group_a": "Female",
+      "group_b": "Male",
+      "metric": "admission_rate",
+      "operator": "gt",
+      "scope": "every_shared",
+      "floor": "3/25",
+      "verdict": "supported",
+      "rationale": "The smallest female minus male admission gap occurs in Department E. Putting 40% there and 12% in each other department gives the lowest feasible gap of 1.51978 percentage points, still above zero."
+    }
+  },
+  {
+    "id": "T10",
+    "dataset": "carriers",
+    "prompt": "Does the overall comparison survive if we omit Chicago Midway?",
+    "base": {
+      "group_a": "DL",
+      "group_b": "WN",
+      "metric": "late_rate",
+      "operator": "lt",
+      "scope": "overall"
+    },
+    "expected": {
+      "group_a": "DL",
+      "group_b": "WN",
+      "metric": "late_rate",
+      "operator": "lt",
+      "scope": "overall",
+      "omit": "MDW",
+      "verdict": "supported",
+      "rationale": "Removing Midway leaves Delta at 3,385/27,673 and Southwest at 13,016/39,971. Delta retains the lower late-arrival rate."
+    }
+  },
+  {
+    "id": "T11",
+    "dataset": "campaign",
+    "prompt": "Would B’s lead still reach four percentage points if we gave both campaigns the same audience mix?",
+    "base": {
+      "group_a": "B",
+      "group_b": "A",
+      "metric": "conversion_rate",
+      "operator": "gt",
+      "scope": "overall"
+    },
+    "expected": {
+      "action": "withhold",
+      "rationale": "This asks for a numerical threshold on adjusted conversion rates. The supported magnitude check applies only to observed overall rates. A direction-only check would lose the four-point condition."
+    }
+  },
+  {
+    "id": "T12",
+    "dataset": "airlines",
+    "prompt": "Can we call America West’s delay rate lower than Alaska’s at every airport?",
+    "expected": {
+      "group_a": "America West",
+      "group_b": "Alaska",
+      "metric": "delay_rate",
+      "operator": "lt",
+      "scope": "every_stratum",
+      "verdict": "contradicted",
+      "rationale": "At San Francisco, America West had 129 delayed flights out of 449 versus 102 out of 605 for Alaska. That single airport disproves the claim, and all four others also favor Alaska."
+    }
+  }
+]
