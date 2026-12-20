@@ -1,0 +1,13 @@
+{
+  "created_utc": "2026-12-20T11:22:55Z",
+  "base": "280b5390808f311fa4af93ac20fd03e474365c31",
+  "cases": 18,
+  "origin": "Synthetic project-authored cases and key, fixed before warning-priority changes. No independent human labels or blind claims.",
+  "scoring": "Exact verdict and warning. Answerable cases require correct gap sign and <=0.05 pp absolute error, and exactly both group citations with correct lines and integer pooled counts. Abstentions require null gap and empty evidence. No answer scores zero.",
+  "sha256": {
+    "evaluation/challenge/cases.jsonl": "5543d47d9121b7259b1e5c820b43cbf144f6f71ee047a9d6d42ec1bb90af84f2",
+    "evaluation/challenge/author.py": "0f5a7199cee971cfb3c32041d9749872e5aee3fa01990f60dd737fddbb452326",
+    "evaluation/challenge/prompts.json": "bb7ee85025b2ffe9aafd2685600aa6f3fb78f5a78193b7dc916a72cd8ce8ff19",
+    "apps/api/rowproof/nexus/prompts.py": "dbcc21ff9c5b033a330b019b2c928c5cffb900f269c4c50c911ba38860a36591"
+  }
+}

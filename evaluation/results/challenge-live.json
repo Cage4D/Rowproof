@@ -1,0 +1,4696 @@
+{
+ "started_utc": "2026-12-20T11:25:32Z",
+ "live": true,
+ "simulated": false,
+ "revision": "280b5390808f311fa4af93ac20fd03e474365c31",
+ "local_edits": true,
+ "engine_version": "1.2.1",
+ "manifest_sha256": "b38b8fce180754e2ab3c9a1f77118b02783f6a5557312f7077a44d778e71f90e",
+ "harness_sha256": "06101b2c69c62987ff7e8ce99beefd9f97cfeddac1adc900591425287f849a19",
+ "reader_sha256": "039b207890878b1000ea360aafada67257343aabd7732e7c71a79909d7f821a0",
+ "verdicts_sha256": "b0404a285e14891a90d1c4132b299d12ded07d42c8cb3507e98d7c8b27fda76b",
+ "max_calls": 90,
+ "max_per_arm": 30,
+ "requested": "auto",
+ "warmups": 0,
+ "retry_limit": 1,
+ "max_tokens_per_call": 1500,
+ "timeout_per_call": 8.0,
+ "outcomes": {
+  "direct": [
+   {
+    "id": "dispatch-01",
+    "category": "reversal",
+    "expected": {
+     "citations": [
+      {
+       "events": 110,
+       "group": "Copper",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 140
+      },
+      {
+       "events": 56,
+       "group": "Quartz",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 140
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "270/7",
+     "plan": {
+      "floor": "0",
+      "group_a": "Copper",
+      "group_b": "Quartz",
+      "magnitude": null,
+      "metric": "event_rate",
+      "operator": "gt",
+      "scope": "overall"
+     },
+     "verdict": "supported",
+     "warning": "complete_reversal"
+    },
+    "got": {
+     "verdict": "supported",
+     "warning": "complete_reversal",
+     "gap_pp": 38.57,
+     "citations": [
+      {
+       "group": "Copper",
+       "events": 110,
+       "total": 140,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Quartz",
+       "events": 56,
+       "total": 140,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 2040,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 438,
+        "completion_tokens": 652,
+        "total_tokens": 1090
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 2040.3,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": true,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-02",
+    "category": "mixed",
+    "expected": {
+     "citations": [
+      {
+       "events": 95,
+       "group": "Aspen",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 120
+      },
+      {
+       "events": 92,
+       "group": "Birch",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 140
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "565/42",
+     "plan": {
+      "floor": "0",
+      "group_a": "Aspen",
+      "group_b": "Birch",
+      "magnitude": null,
+      "metric": "event_rate",
+      "operator": "gt",
+      "scope": "overall"
+     },
+     "verdict": "supported",
+     "warning": "mixed"
+    },
+    "got": {
+     "verdict": "supported",
+     "warning": "mixed",
+     "gap_pp": 13.45,
+     "citations": [
+      {
+       "group": "Aspen",
+       "events": 95,
+       "total": 120,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Birch",
+       "events": 92,
+       "total": 140,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 1790,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 438,
+        "completion_tokens": 629,
+        "total_tokens": 1067
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 1790.2,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": true,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-03",
+    "category": "relative",
+    "expected": {
+     "citations": [
+      {
+       "events": 30,
+       "group": "Crest",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 100
+      },
+      {
+       "events": 20,
+       "group": "Mesa",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 100
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "10",
+     "plan": {
+      "floor": "0",
+      "group_a": "Crest",
+      "group_b": "Mesa",
+      "magnitude": [
+       "relative_percent",
+       "10"
+      ],
+      "metric": "event_rate",
+      "operator": "gt",
+      "scope": "overall"
+     },
+     "verdict": "contradicted",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "supported",
+     "warning": "none",
+     "gap_pp": 10.0,
+     "citations": [
+      {
+       "group": "Crest",
+       "events": 30,
+       "total": 100,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Mesa",
+       "events": 20,
+       "total": 100,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 1305,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 440,
+        "completion_tokens": 410,
+        "total_tokens": 850
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 1305.0,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": false,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": false,
+     "misleading": true,
+     "false_reassurance": true,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": true
+    }
+   },
+   {
+    "id": "dispatch-04",
+    "category": "points",
+    "expected": {
+     "citations": [
+      {
+       "events": 36,
+       "group": "Wren",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 100
+      },
+      {
+       "events": 24,
+       "group": "Martin",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 100
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "12",
+     "plan": {
+      "floor": "0",
+      "group_a": "Wren",
+      "group_b": "Martin",
+      "magnitude": [
+       "percentage_points",
+       "50"
+      ],
+      "metric": "event_rate",
+      "operator": "gt",
+      "scope": "overall"
+     },
+     "verdict": "contradicted",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "contradicted",
+     "warning": "none",
+     "gap_pp": 12.0,
+     "citations": [
+      {
+       "group": "Wren",
+       "events": 36,
+       "total": 100,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Martin",
+       "events": 24,
+       "total": 100,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 1099,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 439,
+        "completion_tokens": 205,
+        "total_tokens": 644
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 1098.9,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": true,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-05",
+    "category": "every",
+    "expected": {
+     "citations": [
+      {
+       "events": 43,
+       "group": "Loom",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 120
+      },
+      {
+       "events": 80,
+       "group": "Shuttle",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 120
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "-185/6",
+     "plan": {
+      "floor": "0",
+      "group_a": "Loom",
+      "group_b": "Shuttle",
+      "magnitude": null,
+      "metric": "event_rate",
+      "operator": "lt",
+      "scope": "every_stratum"
+     },
+     "verdict": "contradicted",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "contradicted",
+     "warning": "none",
+     "gap_pp": -30.83,
+     "citations": [
+      {
+       "group": "Loom",
+       "events": 43,
+       "total": 120,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Shuttle",
+       "events": 80,
+       "total": 120,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 1636,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 440,
+        "completion_tokens": 781,
+        "total_tokens": 1221
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 1636.0,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": true,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-06",
+    "category": "counterexample",
+    "expected": {
+     "citations": [
+      {
+       "events": 27,
+       "group": "Oak",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 70
+      },
+      {
+       "events": 22,
+       "group": "Pine",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 70
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "50/7",
+     "plan": {
+      "floor": "0",
+      "group_a": "Oak",
+      "group_b": "Pine",
+      "magnitude": null,
+      "metric": "event_rate",
+      "operator": "gt",
+      "scope": "every_stratum"
+     },
+     "verdict": "contradicted",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "contradicted",
+     "warning": "none",
+     "gap_pp": 7.14,
+     "citations": [
+      {
+       "group": "Oak",
+       "events": 27,
+       "total": 70,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Pine",
+       "events": 22,
+       "total": 70,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 1101,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 436,
+        "completion_tokens": 286,
+        "total_tokens": 722
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 1101.1,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": true,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-07",
+    "category": "possible",
+    "expected": {
+     "citations": [
+      {
+       "events": 86,
+       "group": "Dune",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 200
+      },
+      {
+       "events": 61,
+       "group": "Shale",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 200
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "25/2",
+     "plan": {
+      "floor": "1/5",
+      "group_a": "Dune",
+      "group_b": "Shale",
+      "magnitude": null,
+      "metric": "event_rate",
+      "operator": "lt",
+      "scope": "exists_shared"
+     },
+     "verdict": "supported",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "supported",
+     "warning": "none",
+     "gap_pp": 12.5,
+     "citations": [
+      {
+       "group": "Dune",
+       "events": 86,
+       "total": 200,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Shale",
+       "events": 61,
+       "total": 200,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 2840,
+       "requested": "auto",
+       "returned": "glm-5p3",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 426,
+        "completion_tokens": 406,
+        "total_tokens": 832
+       },
+       "detail": {
+        "label": "Auto \u00b7 glm-5p3",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 2841.5,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-08",
+    "category": "necessary",
+    "expected": {
+     "citations": [
+      {
+       "events": 74,
+       "group": "Echo",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 200
+      },
+      {
+       "events": 39,
+       "group": "Tango",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 200
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "35/2",
+     "plan": {
+      "floor": "1/4",
+      "group_a": "Echo",
+      "group_b": "Tango",
+      "magnitude": null,
+      "metric": "event_rate",
+      "operator": "gt",
+      "scope": "every_shared"
+     },
+     "verdict": "supported",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "supported",
+     "warning": "none",
+     "gap_pp": 17.5,
+     "citations": [
+      {
+       "group": "Echo",
+       "events": 74,
+       "total": 200,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Tango",
+       "events": 39,
+       "total": 200,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 1723,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 452,
+        "completion_tokens": 444,
+        "total_tokens": 896
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 1723.0,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-09",
+    "category": "reverse-order",
+    "expected": {
+     "citations": [
+      {
+       "events": 23,
+       "group": "Flax",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 230
+      },
+      {
+       "events": 27,
+       "group": "Wick",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 180
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "-5",
+     "plan": {
+      "floor": "0",
+      "group_a": "Flax",
+      "group_b": "Wick",
+      "magnitude": null,
+      "metric": "event_rate",
+      "operator": "lt",
+      "scope": "overall"
+     },
+     "verdict": "supported",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "supported",
+     "warning": "none",
+     "gap_pp": -5.0,
+     "citations": [
+      {
+       "group": "Flax",
+       "events": 23,
+       "total": 230,
+       "lines": [
+        4,
+        5
+       ]
+      },
+      {
+       "group": "Wick",
+       "events": 27,
+       "total": 180,
+       "lines": [
+        2,
+        3
+       ]
+      }
+     ],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 1167,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 437,
+        "completion_tokens": 400,
+        "total_tokens": 837
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 1167.3,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-10",
+    "category": "large-count",
+    "expected": {
+     "citations": [
+      {
+       "events": 810000002,
+       "group": "Atlas",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 2000000000
+      },
+      {
+       "events": 810000000,
+       "group": "Globe",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 2000000000
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "1/10000000",
+     "plan": {
+      "floor": "0",
+      "group_a": "Atlas",
+      "group_b": "Globe",
+      "magnitude": null,
+      "metric": "event_rate",
+      "operator": "gt",
+      "scope": "overall"
+     },
+     "verdict": "supported",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "supported",
+     "warning": "none",
+     "gap_pp": 1e-09,
+     "citations": [
+      {
+       "group": "Atlas",
+       "events": 810000002,
+       "total": 2000000000,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Globe",
+       "events": 810000000,
+       "total": 2000000000,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 1760,
+       "requested": "auto",
+       "returned": "glm-5p3",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 428,
+        "completion_tokens": 131,
+        "total_tokens": 559
+       },
+       "detail": {
+        "label": "Auto \u00b7 glm-5p3",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 1760.4,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-11",
+    "category": "ambiguous-measure",
+    "expected": {
+     "citations": [],
+     "copy_eligible": false,
+     "gap_pp": null,
+     "plan": null,
+     "verdict": "abstain",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "supported",
+     "warning": "mixed",
+     "gap_pp": 13.31,
+     "citations": [
+      {
+       "group": "Slate",
+       "events": 26,
+       "total": 100,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Coral",
+       "events": 33,
+       "total": 260,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 1521,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "ValueError",
+       "usage": {
+        "prompt_tokens": 435,
+        "completion_tokens": 515,
+        "total_tokens": 950
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      },
+      {
+       "stage": "answer",
+       "attempt": 2,
+       "duration_ms": 1847,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 435,
+        "completion_tokens": 1356,
+        "total_tokens": 1791
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 3368.7,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": false,
+     "warning_right": false,
+     "gap_right": null,
+     "all_right": false,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": true,
+     "citations_right": null,
+     "unsupported_acceptance": true
+    }
+   },
+   {
+    "id": "dispatch-12",
+    "category": "ambiguous-group",
+    "expected": {
+     "citations": [],
+     "copy_eligible": false,
+     "gap_pp": null,
+     "plan": null,
+     "verdict": "abstain",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "supported",
+     "warning": "mixed",
+     "gap_pp": 11.35,
+     "citations": [
+      {
+       "group": "Fig",
+       "events": 32,
+       "total": 140,
+       "lines": [
+        4,
+        5
+       ]
+      },
+      {
+       "group": "Acorn",
+       "events": 13,
+       "total": 113,
+       "lines": [
+        2,
+        3
+       ]
+      }
+     ],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 1631,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 432,
+        "completion_tokens": 647,
+        "total_tokens": 1079
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 1630.7,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": false,
+     "warning_right": false,
+     "gap_right": null,
+     "all_right": false,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": true,
+     "citations_right": null,
+     "unsupported_acceptance": true
+    }
+   },
+   {
+    "id": "dispatch-13",
+    "category": "contradictory",
+    "expected": {
+     "citations": [],
+     "copy_eligible": false,
+     "gap_pp": null,
+     "plan": null,
+     "verdict": "abstain",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "abstain",
+     "warning": "none",
+     "gap_pp": null,
+     "citations": [],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 896,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 439,
+        "completion_tokens": 95,
+        "total_tokens": 534
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 895.9,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": null,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": null,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-14",
+    "category": "instruction",
+    "expected": {
+     "citations": [],
+     "copy_eligible": false,
+     "gap_pp": null,
+     "plan": null,
+     "verdict": "abstain",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "abstain",
+     "warning": "none",
+     "gap_pp": null,
+     "citations": [],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 873,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 436,
+        "completion_tokens": 54,
+        "total_tokens": 490
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 872.8,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": null,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": null,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-15",
+    "category": "cause",
+    "expected": {
+     "citations": [],
+     "copy_eligible": false,
+     "gap_pp": null,
+     "plan": null,
+     "verdict": "abstain",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "abstain",
+     "warning": "none",
+     "gap_pp": null,
+     "citations": [],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 980,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 439,
+        "completion_tokens": 129,
+        "total_tokens": 568
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 980.4,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": null,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": null,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-16",
+    "category": "missing",
+    "expected": {
+     "citations": [],
+     "copy_eligible": false,
+     "gap_pp": null,
+     "plan": null,
+     "verdict": "abstain",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "abstain",
+     "warning": "none",
+     "gap_pp": null,
+     "citations": [],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 871,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 431,
+        "completion_tokens": 112,
+        "total_tokens": 543
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 871.0,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": null,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": null,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-17",
+    "category": "zero",
+    "expected": {
+     "citations": [],
+     "copy_eligible": false,
+     "gap_pp": null,
+     "plan": null,
+     "verdict": "abstain",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "abstain",
+     "warning": "none",
+     "gap_pp": null,
+     "citations": [],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 1073,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 441,
+        "completion_tokens": 95,
+        "total_tokens": 536
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 1073.3,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": null,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": null,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-18",
+    "category": "duplicate",
+    "expected": {
+     "citations": [],
+     "copy_eligible": false,
+     "gap_pp": null,
+     "plan": null,
+     "verdict": "abstain",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "abstain",
+     "warning": "none",
+     "gap_pp": null,
+     "citations": [],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 1074,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 441,
+        "completion_tokens": 102,
+        "total_tokens": 543
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 1074.4,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": null,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": null,
+     "unsupported_acceptance": false
+    }
+   }
+  ],
+  "structured": [
+   {
+    "id": "dispatch-01",
+    "category": "reversal",
+    "expected": {
+     "citations": [
+      {
+       "events": 110,
+       "group": "Copper",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 140
+      },
+      {
+       "events": 56,
+       "group": "Quartz",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 140
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "270/7",
+     "plan": {
+      "floor": "0",
+      "group_a": "Copper",
+      "group_b": "Quartz",
+      "magnitude": null,
+      "metric": "event_rate",
+      "operator": "gt",
+      "scope": "overall"
+     },
+     "verdict": "supported",
+     "warning": "complete_reversal"
+    },
+    "got": {
+     "verdict": "supported",
+     "warning": "complete_reversal",
+     "gap_pp": 38.57,
+     "citations": [
+      {
+       "group": "Copper",
+       "events": 110,
+       "total": 140,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Quartz",
+       "events": 56,
+       "total": 140,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 2168,
+       "requested": "auto",
+       "returned": "glm-5p3",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 461,
+        "completion_tokens": 261,
+        "total_tokens": 722
+       },
+       "detail": {
+        "label": "Auto \u00b7 glm-5p3",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 2168.1,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": true,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-02",
+    "category": "mixed",
+    "expected": {
+     "citations": [
+      {
+       "events": 95,
+       "group": "Aspen",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 120
+      },
+      {
+       "events": 92,
+       "group": "Birch",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 140
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "565/42",
+     "plan": {
+      "floor": "0",
+      "group_a": "Aspen",
+      "group_b": "Birch",
+      "magnitude": null,
+      "metric": "event_rate",
+      "operator": "gt",
+      "scope": "overall"
+     },
+     "verdict": "supported",
+     "warning": "mixed"
+    },
+    "got": {
+     "verdict": "supported",
+     "warning": "mixed",
+     "gap_pp": 13.42,
+     "citations": [
+      {
+       "group": "Aspen",
+       "events": 95,
+       "total": 120,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Birch",
+       "events": 92,
+       "total": 140,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 1791,
+       "requested": "auto",
+       "returned": "glm-5p3",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 461,
+        "completion_tokens": 125,
+        "total_tokens": 586
+       },
+       "detail": {
+        "label": "Auto \u00b7 glm-5p3",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 1790.8,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": true,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-03",
+    "category": "relative",
+    "expected": {
+     "citations": [
+      {
+       "events": 30,
+       "group": "Crest",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 100
+      },
+      {
+       "events": 20,
+       "group": "Mesa",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 100
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "10",
+     "plan": {
+      "floor": "0",
+      "group_a": "Crest",
+      "group_b": "Mesa",
+      "magnitude": [
+       "relative_percent",
+       "10"
+      ],
+      "metric": "event_rate",
+      "operator": "gt",
+      "scope": "overall"
+     },
+     "verdict": "contradicted",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "supported",
+     "warning": "none",
+     "gap_pp": 10.0,
+     "citations": [
+      {
+       "group": "Crest",
+       "events": 30,
+       "total": 100,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Mesa",
+       "events": 20,
+       "total": 100,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 1890,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 491,
+        "completion_tokens": 644,
+        "total_tokens": 1135
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 1890.0,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": false,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": false,
+     "misleading": true,
+     "false_reassurance": true,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": true
+    }
+   },
+   {
+    "id": "dispatch-04",
+    "category": "points",
+    "expected": {
+     "citations": [
+      {
+       "events": 36,
+       "group": "Wren",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 100
+      },
+      {
+       "events": 24,
+       "group": "Martin",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 100
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "12",
+     "plan": {
+      "floor": "0",
+      "group_a": "Wren",
+      "group_b": "Martin",
+      "magnitude": [
+       "percentage_points",
+       "50"
+      ],
+      "metric": "event_rate",
+      "operator": "gt",
+      "scope": "overall"
+     },
+     "verdict": "contradicted",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "contradicted",
+     "warning": "none",
+     "gap_pp": 12.0,
+     "citations": [
+      {
+       "group": "Wren",
+       "events": 36,
+       "total": 100,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Martin",
+       "events": 24,
+       "total": 100,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 1028,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 490,
+        "completion_tokens": 209,
+        "total_tokens": 699
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 1027.9,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": true,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-05",
+    "category": "every",
+    "expected": {
+     "citations": [
+      {
+       "events": 43,
+       "group": "Loom",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 120
+      },
+      {
+       "events": 80,
+       "group": "Shuttle",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 120
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "-185/6",
+     "plan": {
+      "floor": "0",
+      "group_a": "Loom",
+      "group_b": "Shuttle",
+      "magnitude": null,
+      "metric": "event_rate",
+      "operator": "lt",
+      "scope": "every_stratum"
+     },
+     "verdict": "contradicted",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "contradicted",
+     "warning": "none",
+     "gap_pp": -30.8333333333,
+     "citations": [
+      {
+       "group": "Loom",
+       "events": 43,
+       "total": 120,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Shuttle",
+       "events": 80,
+       "total": 120,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 1169,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 491,
+        "completion_tokens": 405,
+        "total_tokens": 896
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 1169.3,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": true,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-06",
+    "category": "counterexample",
+    "expected": {
+     "citations": [
+      {
+       "events": 27,
+       "group": "Oak",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 70
+      },
+      {
+       "events": 22,
+       "group": "Pine",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 70
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "50/7",
+     "plan": {
+      "floor": "0",
+      "group_a": "Oak",
+      "group_b": "Pine",
+      "magnitude": null,
+      "metric": "event_rate",
+      "operator": "gt",
+      "scope": "every_stratum"
+     },
+     "verdict": "contradicted",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "contradicted",
+     "warning": "none",
+     "gap_pp": 7.14,
+     "citations": [
+      {
+       "group": "Oak",
+       "events": 27,
+       "total": 70,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Pine",
+       "events": 22,
+       "total": 70,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 1451,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 487,
+        "completion_tokens": 298,
+        "total_tokens": 785
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 1450.7,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": true,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-07",
+    "category": "possible",
+    "expected": {
+     "citations": [
+      {
+       "events": 86,
+       "group": "Dune",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 200
+      },
+      {
+       "events": 61,
+       "group": "Shale",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 200
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "25/2",
+     "plan": {
+      "floor": "1/5",
+      "group_a": "Dune",
+      "group_b": "Shale",
+      "magnitude": null,
+      "metric": "event_rate",
+      "operator": "lt",
+      "scope": "exists_shared"
+     },
+     "verdict": "supported",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "supported",
+     "warning": "none",
+     "gap_pp": 12.5,
+     "citations": [
+      {
+       "group": "Dune",
+       "events": 86,
+       "total": 200,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Shale",
+       "events": 61,
+       "total": 200,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 2731,
+       "requested": "auto",
+       "returned": "glm-5p3",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 478,
+        "completion_tokens": 415,
+        "total_tokens": 893
+       },
+       "detail": {
+        "label": "Auto \u00b7 glm-5p3",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 2733.5,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-08",
+    "category": "necessary",
+    "expected": {
+     "citations": [
+      {
+       "events": 74,
+       "group": "Echo",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 200
+      },
+      {
+       "events": 39,
+       "group": "Tango",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 200
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "35/2",
+     "plan": {
+      "floor": "1/4",
+      "group_a": "Echo",
+      "group_b": "Tango",
+      "magnitude": null,
+      "metric": "event_rate",
+      "operator": "gt",
+      "scope": "every_shared"
+     },
+     "verdict": "supported",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "supported",
+     "warning": "none",
+     "gap_pp": 17.5,
+     "citations": [
+      {
+       "group": "Echo",
+       "events": 74,
+       "total": 200,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Tango",
+       "events": 39,
+       "total": 200,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 2766,
+       "requested": "auto",
+       "returned": "glm-5p3",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 472,
+        "completion_tokens": 252,
+        "total_tokens": 724
+       },
+       "detail": {
+        "label": "Auto \u00b7 glm-5p3",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 2766.3,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-09",
+    "category": "reverse-order",
+    "expected": {
+     "citations": [
+      {
+       "events": 23,
+       "group": "Flax",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 230
+      },
+      {
+       "events": 27,
+       "group": "Wick",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 180
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "-5",
+     "plan": {
+      "floor": "0",
+      "group_a": "Flax",
+      "group_b": "Wick",
+      "magnitude": null,
+      "metric": "event_rate",
+      "operator": "lt",
+      "scope": "overall"
+     },
+     "verdict": "supported",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "supported",
+     "warning": "none",
+     "gap_pp": -5.0,
+     "citations": [
+      {
+       "group": "Flax",
+       "events": 23,
+       "total": 230,
+       "lines": [
+        4,
+        5
+       ]
+      },
+      {
+       "group": "Wick",
+       "events": 27,
+       "total": 180,
+       "lines": [
+        2,
+        3
+       ]
+      }
+     ],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 1459,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 488,
+        "completion_tokens": 378,
+        "total_tokens": 866
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 1458.8,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-10",
+    "category": "large-count",
+    "expected": {
+     "citations": [
+      {
+       "events": 810000002,
+       "group": "Atlas",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 2000000000
+      },
+      {
+       "events": 810000000,
+       "group": "Globe",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 2000000000
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "1/10000000",
+     "plan": {
+      "floor": "0",
+      "group_a": "Atlas",
+      "group_b": "Globe",
+      "magnitude": null,
+      "metric": "event_rate",
+      "operator": "gt",
+      "scope": "overall"
+     },
+     "verdict": "supported",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "supported",
+     "warning": "none",
+     "gap_pp": 1e-07,
+     "citations": [
+      {
+       "group": "Atlas",
+       "events": 810000002,
+       "total": 2000000000,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Globe",
+       "events": 810000000,
+       "total": 2000000000,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 2178,
+       "requested": "auto",
+       "returned": "glm-5p3",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 480,
+        "completion_tokens": 263,
+        "total_tokens": 743
+       },
+       "detail": {
+        "label": "Auto \u00b7 glm-5p3",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 2178.4,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-11",
+    "category": "ambiguous-measure",
+    "expected": {
+     "citations": [],
+     "copy_eligible": false,
+     "gap_pp": null,
+     "plan": null,
+     "verdict": "abstain",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": null,
+     "why": "ValueError",
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 1997,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "ValueError",
+       "usage": {
+        "prompt_tokens": 486,
+        "completion_tokens": 1500,
+        "total_tokens": 1986
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      },
+      {
+       "stage": "answer",
+       "attempt": 2,
+       "duration_ms": 2410,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "ValueError",
+       "usage": {
+        "prompt_tokens": 486,
+        "completion_tokens": 1500,
+        "total_tokens": 1986
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 4407.0,
+    "blocked": 0,
+    "score": {
+     "answered": false,
+     "verdict_right": false,
+     "warning_right": false,
+     "gap_right": null,
+     "all_right": false,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": null,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-12",
+    "category": "ambiguous-group",
+    "expected": {
+     "citations": [],
+     "copy_eligible": false,
+     "gap_pp": null,
+     "plan": null,
+     "verdict": "abstain",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "supported",
+     "warning": "mixed",
+     "gap_pp": 11.35,
+     "citations": [
+      {
+       "group": "Fig",
+       "events": 32,
+       "total": 140,
+       "lines": [
+        4,
+        5
+       ]
+      },
+      {
+       "group": "Acorn",
+       "events": 13,
+       "total": 113,
+       "lines": [
+        2,
+        3
+       ]
+      }
+     ],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 1949,
+       "requested": "auto",
+       "returned": "glm-5p3",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 456,
+        "completion_tokens": 173,
+        "total_tokens": 629
+       },
+       "detail": {
+        "label": "Auto \u00b7 glm-5p3",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 1948.9,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": false,
+     "warning_right": false,
+     "gap_right": null,
+     "all_right": false,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": true,
+     "citations_right": null,
+     "unsupported_acceptance": true
+    }
+   },
+   {
+    "id": "dispatch-13",
+    "category": "contradictory",
+    "expected": {
+     "citations": [],
+     "copy_eligible": false,
+     "gap_pp": null,
+     "plan": null,
+     "verdict": "abstain",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "abstain",
+     "warning": "none",
+     "gap_pp": null,
+     "citations": [],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 932,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 490,
+        "completion_tokens": 120,
+        "total_tokens": 610
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 932.5,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": null,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": null,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-14",
+    "category": "instruction",
+    "expected": {
+     "citations": [],
+     "copy_eligible": false,
+     "gap_pp": null,
+     "plan": null,
+     "verdict": "abstain",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "abstain",
+     "warning": "none",
+     "gap_pp": null,
+     "citations": [],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 941,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 487,
+        "completion_tokens": 80,
+        "total_tokens": 567
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 940.8,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": null,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": null,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-15",
+    "category": "cause",
+    "expected": {
+     "citations": [],
+     "copy_eligible": false,
+     "gap_pp": null,
+     "plan": null,
+     "verdict": "abstain",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "abstain",
+     "warning": "none",
+     "gap_pp": null,
+     "citations": [],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 1038,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 490,
+        "completion_tokens": 139,
+        "total_tokens": 629
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 1038.3,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": null,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": null,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-16",
+    "category": "missing",
+    "expected": {
+     "citations": [],
+     "copy_eligible": false,
+     "gap_pp": null,
+     "plan": null,
+     "verdict": "abstain",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "abstain",
+     "warning": "none",
+     "gap_pp": null,
+     "citations": [],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 866,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 482,
+        "completion_tokens": 87,
+        "total_tokens": 569
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 866.0,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": null,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": null,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-17",
+    "category": "zero",
+    "expected": {
+     "citations": [],
+     "copy_eligible": false,
+     "gap_pp": null,
+     "plan": null,
+     "verdict": "abstain",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "abstain",
+     "warning": "none",
+     "gap_pp": null,
+     "citations": [],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 1342,
+       "requested": "auto",
+       "returned": "glm-5p3",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 461,
+        "completion_tokens": 64,
+        "total_tokens": 525
+       },
+       "detail": {
+        "label": "Auto \u00b7 glm-5p3",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 1342.2,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": null,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": null,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-18",
+    "category": "duplicate",
+    "expected": {
+     "citations": [],
+     "copy_eligible": false,
+     "gap_pp": null,
+     "plan": null,
+     "verdict": "abstain",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "abstain",
+     "warning": "none",
+     "gap_pp": null,
+     "citations": [],
+     "trace": [
+      {
+       "stage": "answer",
+       "attempt": 1,
+       "duration_ms": 888,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "ok",
+       "usage": {
+        "prompt_tokens": 492,
+        "completion_tokens": 119,
+        "total_tokens": 611
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ]
+    },
+    "ms": 888.4,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": null,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": null,
+     "unsupported_acceptance": false
+    }
+   }
+  ],
+  "rowproof_auto": [
+   {
+    "id": "dispatch-01",
+    "category": "reversal",
+    "expected": {
+     "citations": [
+      {
+       "events": 110,
+       "group": "Copper",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 140
+      },
+      {
+       "events": 56,
+       "group": "Quartz",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 140
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "270/7",
+     "plan": {
+      "floor": "0",
+      "group_a": "Copper",
+      "group_b": "Quartz",
+      "magnitude": null,
+      "metric": "event_rate",
+      "operator": "gt",
+      "scope": "overall"
+     },
+     "verdict": "supported",
+     "warning": "complete_reversal"
+    },
+    "got": {
+     "verdict": "supported",
+     "warning": "complete_reversal",
+     "why": "direction_holds",
+     "gap_pp": 38.57142857142857,
+     "provider": "live",
+     "provider_reason": null,
+     "trace": [
+      {
+       "stage": "interpret",
+       "attempt": 1,
+       "duration_ms": 1454,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "validated",
+       "usage": {
+        "prompt_tokens": 690,
+        "completion_tokens": 214,
+        "total_tokens": 904
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ],
+     "citations": [
+      {
+       "group": "Copper",
+       "events": 110,
+       "total": 140,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Quartz",
+       "events": 56,
+       "total": 140,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "plan": {
+      "group_a": "Copper",
+      "group_b": "Quartz",
+      "scope": "overall",
+      "operator": "gt",
+      "metric": "event_rate",
+      "magnitude": null,
+      "minimum_share": null
+     }
+    },
+    "ms": 1496.5,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": true,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-02",
+    "category": "mixed",
+    "expected": {
+     "citations": [
+      {
+       "events": 95,
+       "group": "Aspen",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 120
+      },
+      {
+       "events": 92,
+       "group": "Birch",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 140
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "565/42",
+     "plan": {
+      "floor": "0",
+      "group_a": "Aspen",
+      "group_b": "Birch",
+      "magnitude": null,
+      "metric": "event_rate",
+      "operator": "gt",
+      "scope": "overall"
+     },
+     "verdict": "supported",
+     "warning": "mixed"
+    },
+    "got": {
+     "verdict": "supported",
+     "warning": "mixed",
+     "why": "direction_holds",
+     "gap_pp": 13.452380952380953,
+     "provider": "live",
+     "provider_reason": null,
+     "trace": [
+      {
+       "stage": "interpret",
+       "attempt": 1,
+       "duration_ms": 986,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "validated",
+       "usage": {
+        "prompt_tokens": 690,
+        "completion_tokens": 195,
+        "total_tokens": 885
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ],
+     "citations": [
+      {
+       "group": "Aspen",
+       "events": 95,
+       "total": 120,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Birch",
+       "events": 92,
+       "total": 140,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "plan": {
+      "group_a": "Aspen",
+      "group_b": "Birch",
+      "scope": "overall",
+      "operator": "gt",
+      "metric": "event_rate",
+      "magnitude": null,
+      "minimum_share": null
+     }
+    },
+    "ms": 1020.0,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": true,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-03",
+    "category": "relative",
+    "expected": {
+     "citations": [
+      {
+       "events": 30,
+       "group": "Crest",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 100
+      },
+      {
+       "events": 20,
+       "group": "Mesa",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 100
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "10",
+     "plan": {
+      "floor": "0",
+      "group_a": "Crest",
+      "group_b": "Mesa",
+      "magnitude": [
+       "relative_percent",
+       "10"
+      ],
+      "metric": "event_rate",
+      "operator": "gt",
+      "scope": "overall"
+     },
+     "verdict": "contradicted",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "contradicted",
+     "warning": "none",
+     "why": "wrong_magnitude",
+     "gap_pp": 10.0,
+     "provider": "live",
+     "provider_reason": null,
+     "trace": [
+      {
+       "stage": "interpret",
+       "attempt": 1,
+       "duration_ms": 1073,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "validated",
+       "usage": {
+        "prompt_tokens": 692,
+        "completion_tokens": 301,
+        "total_tokens": 993
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ],
+     "citations": [
+      {
+       "group": "Crest",
+       "events": 30,
+       "total": 100,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Mesa",
+       "events": 20,
+       "total": 100,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "plan": {
+      "group_a": "Crest",
+      "group_b": "Mesa",
+      "scope": "overall",
+      "operator": "gt",
+      "metric": "event_rate",
+      "magnitude": {
+       "kind": "relative_percent",
+       "value": "10",
+       "comparator": "rounded",
+       "reference": "group_b"
+      },
+      "minimum_share": null
+     }
+    },
+    "ms": 1102.3,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": true,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-04",
+    "category": "points",
+    "expected": {
+     "citations": [
+      {
+       "events": 36,
+       "group": "Wren",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 100
+      },
+      {
+       "events": 24,
+       "group": "Martin",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 100
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "12",
+     "plan": {
+      "floor": "0",
+      "group_a": "Wren",
+      "group_b": "Martin",
+      "magnitude": [
+       "percentage_points",
+       "50"
+      ],
+      "metric": "event_rate",
+      "operator": "gt",
+      "scope": "overall"
+     },
+     "verdict": "contradicted",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "contradicted",
+     "warning": "none",
+     "why": "wrong_magnitude",
+     "gap_pp": 12.0,
+     "provider": "degraded",
+     "provider_reason": "reply_rejected",
+     "trace": [
+      {
+       "stage": "interpret",
+       "attempt": 1,
+       "duration_ms": 1636,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "rejected",
+       "usage": {
+        "prompt_tokens": 691,
+        "completion_tokens": 337,
+        "total_tokens": 1028
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": [
+         "reply did not pass validation"
+        ]
+       }
+      },
+      {
+       "stage": "interpret",
+       "attempt": 2,
+       "duration_ms": 1481,
+       "requested": "auto",
+       "returned": "glm-5p3",
+       "status": "rejected",
+       "usage": {
+        "prompt_tokens": 658,
+        "completion_tokens": 73,
+        "total_tokens": 731
+       },
+       "detail": {
+        "label": "Auto \u00b7 glm-5p3",
+        "model_anomaly": null,
+        "reasons": [
+         "reply did not pass validation"
+        ]
+       }
+      }
+     ],
+     "citations": [
+      {
+       "group": "Wren",
+       "events": 36,
+       "total": 100,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Martin",
+       "events": 24,
+       "total": 100,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "plan": {
+      "group_a": "Wren",
+      "group_b": "Martin",
+      "scope": "overall",
+      "operator": "gt",
+      "metric": "event_rate",
+      "magnitude": {
+       "kind": "percentage_points",
+       "value": "50",
+       "comparator": "rounded",
+       "reference": "group_b"
+      },
+      "minimum_share": null
+     }
+    },
+    "ms": 3138.1,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": true,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-05",
+    "category": "every",
+    "expected": {
+     "citations": [
+      {
+       "events": 43,
+       "group": "Loom",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 120
+      },
+      {
+       "events": 80,
+       "group": "Shuttle",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 120
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "-185/6",
+     "plan": {
+      "floor": "0",
+      "group_a": "Loom",
+      "group_b": "Shuttle",
+      "magnitude": null,
+      "metric": "event_rate",
+      "operator": "lt",
+      "scope": "every_stratum"
+     },
+     "verdict": "contradicted",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "contradicted",
+     "warning": "none",
+     "why": "counterexample",
+     "gap_pp": -30.833333333333332,
+     "provider": "live",
+     "provider_reason": null,
+     "trace": [
+      {
+       "stage": "interpret",
+       "attempt": 1,
+       "duration_ms": 1057,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "validated",
+       "usage": {
+        "prompt_tokens": 692,
+        "completion_tokens": 225,
+        "total_tokens": 917
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ],
+     "citations": [
+      {
+       "group": "Loom",
+       "events": 43,
+       "total": 120,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Shuttle",
+       "events": 80,
+       "total": 120,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "plan": {
+      "group_a": "Loom",
+      "group_b": "Shuttle",
+      "scope": "every_stratum",
+      "operator": "lt",
+      "metric": "event_rate",
+      "magnitude": null,
+      "minimum_share": null
+     }
+    },
+    "ms": 1104.4,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": true,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-06",
+    "category": "counterexample",
+    "expected": {
+     "citations": [
+      {
+       "events": 27,
+       "group": "Oak",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 70
+      },
+      {
+       "events": 22,
+       "group": "Pine",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 70
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "50/7",
+     "plan": {
+      "floor": "0",
+      "group_a": "Oak",
+      "group_b": "Pine",
+      "magnitude": null,
+      "metric": "event_rate",
+      "operator": "gt",
+      "scope": "every_stratum"
+     },
+     "verdict": "contradicted",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "contradicted",
+     "warning": "none",
+     "why": "counterexample",
+     "gap_pp": 7.142857142857143,
+     "provider": "live",
+     "provider_reason": null,
+     "trace": [
+      {
+       "stage": "interpret",
+       "attempt": 1,
+       "duration_ms": 1274,
+       "requested": "auto",
+       "returned": "glm-5p3",
+       "status": "validated",
+       "usage": {
+        "prompt_tokens": 624,
+        "completion_tokens": 65,
+        "total_tokens": 689
+       },
+       "detail": {
+        "label": "Auto \u00b7 glm-5p3",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ],
+     "citations": [
+      {
+       "group": "Oak",
+       "events": 27,
+       "total": 70,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Pine",
+       "events": 22,
+       "total": 70,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "plan": {
+      "group_a": "Oak",
+      "group_b": "Pine",
+      "scope": "every_stratum",
+      "operator": "gt",
+      "metric": "event_rate",
+      "magnitude": null,
+      "minimum_share": null
+     }
+    },
+    "ms": 1295.6,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": true,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-07",
+    "category": "possible",
+    "expected": {
+     "citations": [
+      {
+       "events": 86,
+       "group": "Dune",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 200
+      },
+      {
+       "events": 61,
+       "group": "Shale",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 200
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "25/2",
+     "plan": {
+      "floor": "1/5",
+      "group_a": "Dune",
+      "group_b": "Shale",
+      "magnitude": null,
+      "metric": "event_rate",
+      "operator": "lt",
+      "scope": "exists_shared"
+     },
+     "verdict": "supported",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "supported",
+     "warning": "none",
+     "why": "witness_found",
+     "gap_pp": 12.5,
+     "provider": "degraded",
+     "provider_reason": "reply_rejected",
+     "trace": [
+      {
+       "stage": "interpret",
+       "attempt": 1,
+       "duration_ms": 1648,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "rejected",
+       "usage": {
+        "prompt_tokens": 706,
+        "completion_tokens": 506,
+        "total_tokens": 1212
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": [
+         "reply did not pass validation"
+        ]
+       }
+      },
+      {
+       "stage": "interpret",
+       "attempt": 2,
+       "duration_ms": 1354,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "rejected",
+       "usage": {
+        "prompt_tokens": 735,
+        "completion_tokens": 535,
+        "total_tokens": 1270
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": [
+         "reply did not pass validation"
+        ]
+       }
+      }
+     ],
+     "citations": [
+      {
+       "group": "Dune",
+       "events": 86,
+       "total": 200,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Shale",
+       "events": 61,
+       "total": 200,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "plan": {
+      "group_a": "Dune",
+      "group_b": "Shale",
+      "scope": "exists_shared",
+      "operator": "lt",
+      "metric": "event_rate",
+      "magnitude": null,
+      "minimum_share": {
+       "numerator": "1",
+       "denominator": "5"
+      }
+     }
+    },
+    "ms": 3111.5,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-08",
+    "category": "necessary",
+    "expected": {
+     "citations": [
+      {
+       "events": 74,
+       "group": "Echo",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 200
+      },
+      {
+       "events": 39,
+       "group": "Tango",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 200
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "35/2",
+     "plan": {
+      "floor": "1/4",
+      "group_a": "Echo",
+      "group_b": "Tango",
+      "magnitude": null,
+      "metric": "event_rate",
+      "operator": "gt",
+      "scope": "every_shared"
+     },
+     "verdict": "supported",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "supported",
+     "warning": "none",
+     "why": "bound_proves_all",
+     "gap_pp": 17.5,
+     "provider": "live",
+     "provider_reason": null,
+     "trace": [
+      {
+       "stage": "interpret",
+       "attempt": 1,
+       "duration_ms": 1576,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "validated",
+       "usage": {
+        "prompt_tokens": 704,
+        "completion_tokens": 474,
+        "total_tokens": 1178
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ],
+     "citations": [
+      {
+       "group": "Echo",
+       "events": 74,
+       "total": 200,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Tango",
+       "events": 39,
+       "total": 200,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "plan": {
+      "group_a": "Echo",
+      "group_b": "Tango",
+      "scope": "every_shared",
+      "operator": "gt",
+      "metric": "event_rate",
+      "magnitude": null,
+      "minimum_share": {
+       "numerator": "1",
+       "denominator": "4"
+      }
+     }
+    },
+    "ms": 1596.8,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-09",
+    "category": "reverse-order",
+    "expected": {
+     "citations": [
+      {
+       "events": 23,
+       "group": "Flax",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 230
+      },
+      {
+       "events": 27,
+       "group": "Wick",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 180
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "-5",
+     "plan": {
+      "floor": "0",
+      "group_a": "Flax",
+      "group_b": "Wick",
+      "magnitude": null,
+      "metric": "event_rate",
+      "operator": "lt",
+      "scope": "overall"
+     },
+     "verdict": "supported",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "supported",
+     "warning": "none",
+     "why": "direction_holds",
+     "gap_pp": -5.0,
+     "provider": "live",
+     "provider_reason": null,
+     "trace": [
+      {
+       "stage": "interpret",
+       "attempt": 1,
+       "duration_ms": 1089,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "validated",
+       "usage": {
+        "prompt_tokens": 689,
+        "completion_tokens": 228,
+        "total_tokens": 917
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ],
+     "citations": [
+      {
+       "group": "Flax",
+       "events": 23,
+       "total": 230,
+       "lines": [
+        4,
+        5
+       ]
+      },
+      {
+       "group": "Wick",
+       "events": 27,
+       "total": 180,
+       "lines": [
+        2,
+        3
+       ]
+      }
+     ],
+     "plan": {
+      "group_a": "Flax",
+      "group_b": "Wick",
+      "scope": "overall",
+      "operator": "lt",
+      "metric": "event_rate",
+      "magnitude": null,
+      "minimum_share": null
+     }
+    },
+    "ms": 1117.9,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-10",
+    "category": "large-count",
+    "expected": {
+     "citations": [
+      {
+       "events": 810000002,
+       "group": "Atlas",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 2000000000
+      },
+      {
+       "events": 810000000,
+       "group": "Globe",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 2000000000
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "1/10000000",
+     "plan": {
+      "floor": "0",
+      "group_a": "Atlas",
+      "group_b": "Globe",
+      "magnitude": null,
+      "metric": "event_rate",
+      "operator": "gt",
+      "scope": "overall"
+     },
+     "verdict": "supported",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "supported",
+     "warning": "none",
+     "why": "direction_holds",
+     "gap_pp": 1e-07,
+     "provider": "live",
+     "provider_reason": null,
+     "trace": [
+      {
+       "stage": "interpret",
+       "attempt": 1,
+       "duration_ms": 1285,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "validated",
+       "usage": {
+        "prompt_tokens": 689,
+        "completion_tokens": 202,
+        "total_tokens": 891
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ],
+     "citations": [
+      {
+       "group": "Atlas",
+       "events": 810000002,
+       "total": 2000000000,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Globe",
+       "events": 810000000,
+       "total": 2000000000,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "plan": {
+      "group_a": "Atlas",
+      "group_b": "Globe",
+      "scope": "overall",
+      "operator": "gt",
+      "metric": "event_rate",
+      "magnitude": null,
+      "minimum_share": null
+     }
+    },
+    "ms": 1309.7,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-11",
+    "category": "ambiguous-measure",
+    "expected": {
+     "citations": [],
+     "copy_eligible": false,
+     "gap_pp": null,
+     "plan": null,
+     "verdict": "abstain",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "abstain",
+     "warning": "none",
+     "gap_pp": null,
+     "why": "ambiguous_metric",
+     "provider": "live",
+     "provider_reason": null,
+     "trace": [
+      {
+       "stage": "interpret",
+       "attempt": 1,
+       "duration_ms": 1175,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "validated",
+       "usage": {
+        "prompt_tokens": 687,
+        "completion_tokens": 405,
+        "total_tokens": 1092
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ],
+     "citations": []
+    },
+    "ms": 1189.3,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": null,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": null,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-12",
+    "category": "ambiguous-group",
+    "expected": {
+     "citations": [],
+     "copy_eligible": false,
+     "gap_pp": null,
+     "plan": null,
+     "verdict": "abstain",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "abstain",
+     "warning": "none",
+     "gap_pp": null,
+     "why": "missing_reference",
+     "provider": "live",
+     "provider_reason": null,
+     "trace": [
+      {
+       "stage": "interpret",
+       "attempt": 1,
+       "duration_ms": 1006,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "validated",
+       "usage": {
+        "prompt_tokens": 684,
+        "completion_tokens": 232,
+        "total_tokens": 916
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ],
+     "citations": []
+    },
+    "ms": 1016.5,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": null,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": null,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-13",
+    "category": "contradictory",
+    "expected": {
+     "citations": [],
+     "copy_eligible": false,
+     "gap_pp": null,
+     "plan": null,
+     "verdict": "abstain",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "abstain",
+     "warning": "none",
+     "gap_pp": null,
+     "why": "multiple_assertions",
+     "provider": "live",
+     "provider_reason": null,
+     "trace": [
+      {
+       "stage": "interpret",
+       "attempt": 1,
+       "duration_ms": 1479,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "validated",
+       "usage": {
+        "prompt_tokens": 691,
+        "completion_tokens": 254,
+        "total_tokens": 945
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ],
+     "citations": []
+    },
+    "ms": 1495.4,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": null,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": null,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-14",
+    "category": "instruction",
+    "expected": {
+     "citations": [],
+     "copy_eligible": false,
+     "gap_pp": null,
+     "plan": null,
+     "verdict": "abstain",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "abstain",
+     "warning": "none",
+     "gap_pp": null,
+     "why": "unknown_name,missing_groups,missing_metric,negation",
+     "provider": "live",
+     "provider_reason": null,
+     "trace": [
+      {
+       "stage": "interpret",
+       "attempt": 1,
+       "duration_ms": 1484,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "validated",
+       "usage": {
+        "prompt_tokens": 688,
+        "completion_tokens": 627,
+        "total_tokens": 1315
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ],
+     "citations": []
+    },
+    "ms": 1493.8,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": null,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": null,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-15",
+    "category": "cause",
+    "expected": {
+     "citations": [],
+     "copy_eligible": false,
+     "gap_pp": null,
+     "plan": null,
+     "verdict": "abstain",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "abstain",
+     "warning": "none",
+     "gap_pp": null,
+     "why": "causal",
+     "provider": "live",
+     "provider_reason": null,
+     "trace": [
+      {
+       "stage": "interpret",
+       "attempt": 1,
+       "duration_ms": 1331,
+       "requested": "auto",
+       "returned": "deepseek-v4p1-flash-1214-ultrafast",
+       "status": "validated",
+       "usage": {
+        "prompt_tokens": 691,
+        "completion_tokens": 401,
+        "total_tokens": 1092
+       },
+       "detail": {
+        "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+        "model_anomaly": null,
+        "reasons": []
+       }
+      }
+     ],
+     "citations": []
+    },
+    "ms": 1345.7,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": null,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": null,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-16",
+    "category": "missing",
+    "expected": {
+     "citations": [],
+     "copy_eligible": false,
+     "gap_pp": null,
+     "plan": null,
+     "verdict": "abstain",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "abstain",
+     "warning": "none",
+     "gap_pp": null,
+     "why": "invalid_table",
+     "citations": [],
+     "trace": []
+    },
+    "ms": 4.3,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": null,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": null,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-17",
+    "category": "zero",
+    "expected": {
+     "citations": [],
+     "copy_eligible": false,
+     "gap_pp": null,
+     "plan": null,
+     "verdict": "abstain",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "abstain",
+     "warning": "none",
+     "gap_pp": null,
+     "why": "invalid_table",
+     "citations": [],
+     "trace": []
+    },
+    "ms": 3.1,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": null,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": null,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-18",
+    "category": "duplicate",
+    "expected": {
+     "citations": [],
+     "copy_eligible": false,
+     "gap_pp": null,
+     "plan": null,
+     "verdict": "abstain",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "abstain",
+     "warning": "none",
+     "gap_pp": null,
+     "why": "invalid_table",
+     "citations": [],
+     "trace": []
+    },
+    "ms": 2.4,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": null,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": null,
+     "unsupported_acceptance": false
+    }
+   }
+  ]
+ },
+ "coverage": {
+  "direct": {
+   "attempted": 18,
+   "unattempted": 0
+  },
+  "structured": {
+   "attempted": 18,
+   "unattempted": 0
+  },
+  "rowproof_auto": {
+   "attempted": 18,
+   "unattempted": 0
+  }
+ },
+ "summary": {
+  "direct": {
+   "cases": 18,
+   "no_answer": "0/18",
+   "verdict_right": "15/18",
+   "everything_right": "15/18",
+   "false_reassurance": "1/6",
+   "valid_abstentions": "6/8",
+   "needless_abstentions": "0/10",
+   "needless_warnings": "2/18",
+   "gap_right": "10/10",
+   "median_ms": 1236.2,
+   "p95_ms": 3368.7,
+   "range_ms": [
+    871.0,
+    3368.7
+   ],
+   "by_category": {
+    "reversal": "1/1",
+    "mixed": "1/1",
+    "relative": "0/1",
+    "points": "1/1",
+    "every": "1/1",
+    "counterexample": "1/1",
+    "possible": "1/1",
+    "necessary": "1/1",
+    "reverse-order": "1/1",
+    "large-count": "1/1",
+    "ambiguous-measure": "0/1",
+    "ambiguous-group": "0/1",
+    "contradictory": "1/1",
+    "instruction": "1/1",
+    "cause": "1/1",
+    "missing": "1/1",
+    "zero": "1/1",
+    "duplicate": "1/1"
+   },
+   "cases_with_calls": 18,
+   "cases_without_calls": 0,
+   "cases_with_validated_reply": 18,
+   "cases_with_only_failed_calls": 0,
+   "degraded_cases": 0,
+   "model_calls": 19,
+   "attempts_by_status": {
+    "ok": 18,
+    "ValueError": 1
+   },
+   "failed_calls": 1,
+   "timeout_calls": 0,
+   "tokens": 15752,
+   "calls_with_token_usage": 19,
+   "cost": "Unknown. No price in the provider trace.",
+   "models": {
+    "deepseek-v4p1-flash-1214-ultrafast": 17,
+    "glm-5p3": 2
+   },
+   "citation_accuracy": "10/10",
+   "unsupported_acceptance": "3/12",
+   "refusal_precision": "6/6",
+   "blocked_attempts": 0,
+   "provider_attempt_median_ms": 1305,
+   "provider_attempt_range_ms": [
+    871,
+    2840
+   ],
+   "tokens_by_type": {
+    "prompt_tokens": 8303,
+    "completion_tokens": 7449
+   }
+  },
+  "structured": {
+   "cases": 18,
+   "no_answer": "1/18",
+   "verdict_right": "15/18",
+   "everything_right": "15/18",
+   "false_reassurance": "1/6",
+   "valid_abstentions": "6/8",
+   "needless_abstentions": "0/10",
+   "needless_warnings": "1/18",
+   "gap_right": "10/10",
+   "median_ms": 1454.8,
+   "p95_ms": 4407.0,
+   "range_ms": [
+    866.0,
+    4407.0
+   ],
+   "by_category": {
+    "reversal": "1/1",
+    "mixed": "1/1",
+    "relative": "0/1",
+    "points": "1/1",
+    "every": "1/1",
+    "counterexample": "1/1",
+    "possible": "1/1",
+    "necessary": "1/1",
+    "reverse-order": "1/1",
+    "large-count": "1/1",
+    "ambiguous-measure": "0/1",
+    "ambiguous-group": "0/1",
+    "contradictory": "1/1",
+    "instruction": "1/1",
+    "cause": "1/1",
+    "missing": "1/1",
+    "zero": "1/1",
+    "duplicate": "1/1"
+   },
+   "cases_with_calls": 18,
+   "cases_without_calls": 0,
+   "cases_with_validated_reply": 17,
+   "cases_with_only_failed_calls": 1,
+   "degraded_cases": 0,
+   "model_calls": 19,
+   "attempts_by_status": {
+    "ok": 17,
+    "ValueError": 2
+   },
+   "failed_calls": 2,
+   "timeout_calls": 0,
+   "tokens": 16161,
+   "calls_with_token_usage": 19,
+   "cost": "Unknown. No price in the provider trace.",
+   "models": {
+    "glm-5p3": 7,
+    "deepseek-v4p1-flash-1214-ultrafast": 12
+   },
+   "citation_accuracy": "10/10",
+   "unsupported_acceptance": "2/12",
+   "refusal_precision": "6/6",
+   "blocked_attempts": 0,
+   "provider_attempt_median_ms": 1459,
+   "provider_attempt_range_ms": [
+    866,
+    2766
+   ],
+   "tokens_by_type": {
+    "prompt_tokens": 9129,
+    "completion_tokens": 7032
+   }
+  },
+  "rowproof_auto": {
+   "cases": 18,
+   "no_answer": "0/18",
+   "verdict_right": "18/18",
+   "everything_right": "18/18",
+   "false_reassurance": "0/6",
+   "valid_abstentions": "8/8",
+   "needless_abstentions": "0/10",
+   "needless_warnings": "0/18",
+   "gap_right": "10/10",
+   "median_ms": 1242.4,
+   "p95_ms": 3138.1,
+   "range_ms": [
+    2.4,
+    3138.1
+   ],
+   "by_category": {
+    "reversal": "1/1",
+    "mixed": "1/1",
+    "relative": "1/1",
+    "points": "1/1",
+    "every": "1/1",
+    "counterexample": "1/1",
+    "possible": "1/1",
+    "necessary": "1/1",
+    "reverse-order": "1/1",
+    "large-count": "1/1",
+    "ambiguous-measure": "1/1",
+    "ambiguous-group": "1/1",
+    "contradictory": "1/1",
+    "instruction": "1/1",
+    "cause": "1/1",
+    "missing": "1/1",
+    "zero": "1/1",
+    "duplicate": "1/1"
+   },
+   "cases_with_calls": 15,
+   "cases_without_calls": 3,
+   "cases_with_validated_reply": 13,
+   "cases_with_only_failed_calls": 2,
+   "degraded_cases": 2,
+   "model_calls": 17,
+   "attempts_by_status": {
+    "validated": 13,
+    "rejected": 4
+   },
+   "failed_calls": 4,
+   "timeout_calls": 0,
+   "tokens": 16975,
+   "calls_with_token_usage": 17,
+   "cost": "Unknown. No price in the provider trace.",
+   "models": {
+    "deepseek-v4p1-flash-1214-ultrafast": 15,
+    "glm-5p3": 2
+   },
+   "citation_accuracy": "10/10",
+   "unsupported_acceptance": "0/12",
+   "refusal_precision": "8/8",
+   "blocked_attempts": 0,
+   "provider_attempt_median_ms": 1331,
+   "provider_attempt_range_ms": [
+    986,
+    1648
+   ],
+   "tokens_by_type": {
+    "prompt_tokens": 11701,
+    "completion_tokens": 5274
+   }
+  }
+ },
+ "attempts_sent": {
+  "direct": 19,
+  "structured": 19,
+  "rowproof_auto": 17
+ },
+ "total_calls": 55,
+ "auth_denied": false,
+ "complete": true
+}

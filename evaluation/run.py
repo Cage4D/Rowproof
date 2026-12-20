@@ -73,6 +73,10 @@ def submit(case: dict, client: TestClient, live: bool) -> tuple[str | None, dict
 
 def rowproof(case: dict, client: TestClient, live: bool) -> dict:
     _, state = submit(case, client, live)
+    return product_answer(state, live)
+
+
+def product_answer(state: dict, live: bool) -> dict:
     if state["state"] == "invalid_table":
         return {"verdict": "abstain", "warning": "none", "gap_pp": None, "why": "invalid_table"}
     if state["state"] == "timeout":
@@ -92,7 +96,7 @@ def rowproof(case: dict, client: TestClient, live: bool) -> dict:
             "gap_pp": float(points) if points is not None else None, **extra}
 
 
-async def ask(client: httpx.AsyncClient, settings: Settings, system: str, case: dict) -> dict:
+async def ask(client: httpx.AsyncClient, settings: Settings, system: str, case: dict, *, citations: bool = False) -> dict:
     """One direct question, with the same single retry the product gets. Tokens of failed attempts count."""
     inputs = {k: case[k] for k in ("claim", "table", "metadata")}
     request = {"model": MODEL, "max_tokens": MAX_TOKENS, "temperature": 0, "messages": [
@@ -112,7 +116,8 @@ async def ask(client: httpx.AsyncClient, settings: Settings, system: str, case: 
             if not isinstance(text, str):
                 raise ValueError("no answer")
             answer = json.loads(text[text.index("{"): text.rindex("}") + 1])
-            answer = {k: answer[k] for k in ("verdict", "warning", "gap_pp")}
+            keys = ("verdict", "warning", "gap_pp", "citations") if citations else ("verdict", "warning", "gap_pp")
+            answer = {k: answer[k] for k in keys}
             if answer["verdict"] not in ("supported", "contradicted", "abstain"):
                 raise ValueError("no verdict")
             if answer["warning"] not in ("none", "complete_reversal", "mixed", "mix_sensitive"):
@@ -120,6 +125,20 @@ async def ask(client: httpx.AsyncClient, settings: Settings, system: str, case: 
             gap = answer["gap_pp"]
             if gap is not None and (type(gap) not in (int, float) or not math.isfinite(gap)):
                 raise ValueError("invalid gap")
+            if citations:
+                # Preserve wrong numbers and lines for scoring. Never save free-form provider text.
+                allowed = {line.split(",")[0] for line in case["table"].splitlines()[1:]}
+                if not isinstance(answer["citations"], list):
+                    raise ValueError("missing citation array")
+                clean = []
+                for c in answer["citations"]:
+                    if (not isinstance(c, dict) or type(c.get("group")) is not str or type(c.get("events")) is not int
+                            or type(c.get("total")) is not int or not isinstance(c.get("lines"), list)
+                            or any(type(line) is not int for line in c["lines"])):
+                        raise ValueError("malformed citation")
+                    clean.append({"group": c["group"] if c["group"] in allowed else "[unknown group]",
+                                  "events": c["events"], "total": c["total"], "lines": c["lines"]})
+                answer["citations"] = clean
             return {**answer, "trace": [*trace, _call(body, started, attempt, "ok")]}
         except (TimeoutError, httpx.TimeoutException):
             why = "timeout"

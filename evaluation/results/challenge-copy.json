@@ -1,0 +1,183 @@
+{
+ "cases_sha256": "5543d47d9121b7259b1e5c820b43cbf144f6f71ee047a9d6d42ec1bb90af84f2",
+ "date": "2026-12-20T11:26:16Z",
+ "cases": 18,
+ "live": false,
+ "engine_version": "1.2.1",
+ "script_sha256": "31531596649d12c322910d6210bc8b513c4ec2c53a4e879d8540ff8edb7465f0",
+ "summary": {
+  "checked": {
+   "passed": 10,
+   "tested": 10
+  },
+  "copy_withheld": {
+   "passed": 8,
+   "tested": 8
+  },
+  "exact_bounds": {
+   "passed": 10,
+   "tested": 10
+  },
+  "exact_gap": {
+   "passed": 10,
+   "tested": 10
+  },
+  "original_rows": {
+   "passed": 10,
+   "tested": 10
+  },
+  "plan": {
+   "passed": 10,
+   "tested": 10
+  },
+  "qualification": {
+   "passed": 2,
+   "tested": 2
+  },
+  "replay": {
+   "passed": 10,
+   "tested": 10
+  },
+  "source_note": {
+   "passed": 10,
+   "tested": 10
+  }
+ },
+ "failed_cases": [],
+ "outcomes": {
+  "dispatch-01": {
+   "state": "complete",
+   "plan": true,
+   "exact_gap": true,
+   "exact_bounds": true,
+   "original_rows": true,
+   "checked": true,
+   "source_note": true,
+   "qualification": true,
+   "replay": true
+  },
+  "dispatch-02": {
+   "state": "complete",
+   "plan": true,
+   "exact_gap": true,
+   "exact_bounds": true,
+   "original_rows": true,
+   "checked": true,
+   "source_note": true,
+   "qualification": true,
+   "replay": true
+  },
+  "dispatch-03": {
+   "state": "complete",
+   "plan": true,
+   "exact_gap": true,
+   "exact_bounds": true,
+   "original_rows": true,
+   "checked": true,
+   "source_note": true,
+   "replay": true
+  },
+  "dispatch-04": {
+   "state": "complete",
+   "plan": true,
+   "exact_gap": true,
+   "exact_bounds": true,
+   "original_rows": true,
+   "checked": true,
+   "source_note": true,
+   "replay": true
+  },
+  "dispatch-05": {
+   "state": "complete",
+   "plan": true,
+   "exact_gap": true,
+   "exact_bounds": true,
+   "original_rows": true,
+   "checked": true,
+   "source_note": true,
+   "replay": true
+  },
+  "dispatch-06": {
+   "state": "complete",
+   "plan": true,
+   "exact_gap": true,
+   "exact_bounds": true,
+   "original_rows": true,
+   "checked": true,
+   "source_note": true,
+   "replay": true
+  },
+  "dispatch-07": {
+   "state": "complete",
+   "plan": true,
+   "exact_gap": true,
+   "exact_bounds": true,
+   "original_rows": true,
+   "checked": true,
+   "source_note": true,
+   "replay": true
+  },
+  "dispatch-08": {
+   "state": "complete",
+   "plan": true,
+   "exact_gap": true,
+   "exact_bounds": true,
+   "original_rows": true,
+   "checked": true,
+   "source_note": true,
+   "replay": true
+  },
+  "dispatch-09": {
+   "state": "complete",
+   "plan": true,
+   "exact_gap": true,
+   "exact_bounds": true,
+   "original_rows": true,
+   "checked": true,
+   "source_note": true,
+   "replay": true
+  },
+  "dispatch-10": {
+   "state": "complete",
+   "plan": true,
+   "exact_gap": true,
+   "exact_bounds": true,
+   "original_rows": true,
+   "checked": true,
+   "source_note": true,
+   "replay": true
+  },
+  "dispatch-11": {
+   "state": "awaiting_choice",
+   "copy_withheld": true
+  },
+  "dispatch-12": {
+   "state": "awaiting_choice",
+   "copy_withheld": true
+  },
+  "dispatch-13": {
+   "state": "awaiting_choice",
+   "copy_withheld": true
+  },
+  "dispatch-14": {
+   "state": "awaiting_choice",
+   "copy_withheld": true
+  },
+  "dispatch-15": {
+   "state": "awaiting_choice",
+   "copy_withheld": true
+  },
+  "dispatch-16": {
+   "state": "invalid_table",
+   "copy_withheld": true
+  },
+  "dispatch-17": {
+   "state": "invalid_table",
+   "copy_withheld": true
+  },
+  "dispatch-18": {
+   "state": "invalid_table",
+   "copy_withheld": true
+  }
+ }
+}

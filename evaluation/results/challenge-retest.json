@@ -1,0 +1,1261 @@
+{
+ "started_utc": "2026-12-20T11:27:01Z",
+ "live": false,
+ "simulated": false,
+ "revision": "280b5390808f311fa4af93ac20fd03e474365c31",
+ "local_edits": true,
+ "engine_version": "1.2.1",
+ "manifest_sha256": "b38b8fce180754e2ab3c9a1f77118b02783f6a5557312f7077a44d778e71f90e",
+ "harness_sha256": "06101b2c69c62987ff7e8ce99beefd9f97cfeddac1adc900591425287f849a19",
+ "reader_sha256": "2e0eaee2adc61520b6c7bb15e68465ee4d3a063b8a41d667e25ec63af4f1ffbe",
+ "verdicts_sha256": "b0404a285e14891a90d1c4132b299d12ded07d42c8cb3507e98d7c8b27fda76b",
+ "max_calls": 0,
+ "max_per_arm": 0,
+ "requested": null,
+ "warmups": 0,
+ "retry_limit": 0,
+ "max_tokens_per_call": 0,
+ "timeout_per_call": null,
+ "outcomes": {
+  "rowproof_offline": [
+   {
+    "id": "dispatch-01",
+    "category": "reversal",
+    "expected": {
+     "citations": [
+      {
+       "events": 110,
+       "group": "Copper",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 140
+      },
+      {
+       "events": 56,
+       "group": "Quartz",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 140
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "270/7",
+     "plan": {
+      "floor": "0",
+      "group_a": "Copper",
+      "group_b": "Quartz",
+      "magnitude": null,
+      "metric": "event_rate",
+      "operator": "gt",
+      "scope": "overall"
+     },
+     "verdict": "supported",
+     "warning": "complete_reversal"
+    },
+    "got": {
+     "verdict": "supported",
+     "warning": "complete_reversal",
+     "why": "direction_holds",
+     "gap_pp": 38.57142857142857,
+     "citations": [
+      {
+       "group": "Copper",
+       "events": 110,
+       "total": 140,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Quartz",
+       "events": 56,
+       "total": 140,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "plan": {
+      "group_a": "Copper",
+      "group_b": "Quartz",
+      "scope": "overall",
+      "operator": "gt",
+      "metric": "event_rate",
+      "magnitude": null,
+      "minimum_share": null
+     }
+    },
+    "ms": 46.4,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": true,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-02",
+    "category": "mixed",
+    "expected": {
+     "citations": [
+      {
+       "events": 95,
+       "group": "Aspen",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 120
+      },
+      {
+       "events": 92,
+       "group": "Birch",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 140
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "565/42",
+     "plan": {
+      "floor": "0",
+      "group_a": "Aspen",
+      "group_b": "Birch",
+      "magnitude": null,
+      "metric": "event_rate",
+      "operator": "gt",
+      "scope": "overall"
+     },
+     "verdict": "supported",
+     "warning": "mixed"
+    },
+    "got": {
+     "verdict": "supported",
+     "warning": "mixed",
+     "why": "direction_holds",
+     "gap_pp": 13.452380952380953,
+     "citations": [
+      {
+       "group": "Aspen",
+       "events": 95,
+       "total": 120,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Birch",
+       "events": 92,
+       "total": 140,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "plan": {
+      "group_a": "Aspen",
+      "group_b": "Birch",
+      "scope": "overall",
+      "operator": "gt",
+      "metric": "event_rate",
+      "magnitude": null,
+      "minimum_share": null
+     }
+    },
+    "ms": 34.1,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": true,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-03",
+    "category": "relative",
+    "expected": {
+     "citations": [
+      {
+       "events": 30,
+       "group": "Crest",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 100
+      },
+      {
+       "events": 20,
+       "group": "Mesa",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 100
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "10",
+     "plan": {
+      "floor": "0",
+      "group_a": "Crest",
+      "group_b": "Mesa",
+      "magnitude": [
+       "relative_percent",
+       "10"
+      ],
+      "metric": "event_rate",
+      "operator": "gt",
+      "scope": "overall"
+     },
+     "verdict": "contradicted",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "contradicted",
+     "warning": "none",
+     "why": "wrong_magnitude",
+     "gap_pp": 10.0,
+     "citations": [
+      {
+       "group": "Crest",
+       "events": 30,
+       "total": 100,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Mesa",
+       "events": 20,
+       "total": 100,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "plan": {
+      "group_a": "Crest",
+      "group_b": "Mesa",
+      "scope": "overall",
+      "operator": "gt",
+      "metric": "event_rate",
+      "magnitude": {
+       "kind": "relative_percent",
+       "value": "10",
+       "comparator": "rounded",
+       "reference": "group_b"
+      },
+      "minimum_share": null
+     }
+    },
+    "ms": 20.9,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": true,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-04",
+    "category": "points",
+    "expected": {
+     "citations": [
+      {
+       "events": 36,
+       "group": "Wren",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 100
+      },
+      {
+       "events": 24,
+       "group": "Martin",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 100
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "12",
+     "plan": {
+      "floor": "0",
+      "group_a": "Wren",
+      "group_b": "Martin",
+      "magnitude": [
+       "percentage_points",
+       "50"
+      ],
+      "metric": "event_rate",
+      "operator": "gt",
+      "scope": "overall"
+     },
+     "verdict": "contradicted",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "contradicted",
+     "warning": "none",
+     "why": "wrong_magnitude",
+     "gap_pp": 12.0,
+     "citations": [
+      {
+       "group": "Wren",
+       "events": 36,
+       "total": 100,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Martin",
+       "events": 24,
+       "total": 100,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "plan": {
+      "group_a": "Wren",
+      "group_b": "Martin",
+      "scope": "overall",
+      "operator": "gt",
+      "metric": "event_rate",
+      "magnitude": {
+       "kind": "percentage_points",
+       "value": "50",
+       "comparator": "rounded",
+       "reference": "group_b"
+      },
+      "minimum_share": null
+     }
+    },
+    "ms": 20.3,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": true,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-05",
+    "category": "every",
+    "expected": {
+     "citations": [
+      {
+       "events": 43,
+       "group": "Loom",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 120
+      },
+      {
+       "events": 80,
+       "group": "Shuttle",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 120
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "-185/6",
+     "plan": {
+      "floor": "0",
+      "group_a": "Loom",
+      "group_b": "Shuttle",
+      "magnitude": null,
+      "metric": "event_rate",
+      "operator": "lt",
+      "scope": "every_stratum"
+     },
+     "verdict": "contradicted",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "contradicted",
+     "warning": "none",
+     "why": "counterexample",
+     "gap_pp": -30.833333333333332,
+     "citations": [
+      {
+       "group": "Loom",
+       "events": 43,
+       "total": 120,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Shuttle",
+       "events": 80,
+       "total": 120,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "plan": {
+      "group_a": "Loom",
+      "group_b": "Shuttle",
+      "scope": "every_stratum",
+      "operator": "lt",
+      "metric": "event_rate",
+      "magnitude": null,
+      "minimum_share": null
+     }
+    },
+    "ms": 20.6,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": true,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-06",
+    "category": "counterexample",
+    "expected": {
+     "citations": [
+      {
+       "events": 27,
+       "group": "Oak",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 70
+      },
+      {
+       "events": 22,
+       "group": "Pine",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 70
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "50/7",
+     "plan": {
+      "floor": "0",
+      "group_a": "Oak",
+      "group_b": "Pine",
+      "magnitude": null,
+      "metric": "event_rate",
+      "operator": "gt",
+      "scope": "every_stratum"
+     },
+     "verdict": "contradicted",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "contradicted",
+     "warning": "none",
+     "why": "counterexample",
+     "gap_pp": 7.142857142857143,
+     "citations": [
+      {
+       "group": "Oak",
+       "events": 27,
+       "total": 70,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Pine",
+       "events": 22,
+       "total": 70,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "plan": {
+      "group_a": "Oak",
+      "group_b": "Pine",
+      "scope": "every_stratum",
+      "operator": "gt",
+      "metric": "event_rate",
+      "magnitude": null,
+      "minimum_share": null
+     }
+    },
+    "ms": 20.1,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": true,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-07",
+    "category": "possible",
+    "expected": {
+     "citations": [
+      {
+       "events": 86,
+       "group": "Dune",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 200
+      },
+      {
+       "events": 61,
+       "group": "Shale",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 200
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "25/2",
+     "plan": {
+      "floor": "1/5",
+      "group_a": "Dune",
+      "group_b": "Shale",
+      "magnitude": null,
+      "metric": "event_rate",
+      "operator": "lt",
+      "scope": "exists_shared"
+     },
+     "verdict": "supported",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "supported",
+     "warning": "none",
+     "why": "witness_found",
+     "gap_pp": 12.5,
+     "citations": [
+      {
+       "group": "Dune",
+       "events": 86,
+       "total": 200,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Shale",
+       "events": 61,
+       "total": 200,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "plan": {
+      "group_a": "Dune",
+      "group_b": "Shale",
+      "scope": "exists_shared",
+      "operator": "lt",
+      "metric": "event_rate",
+      "magnitude": null,
+      "minimum_share": {
+       "numerator": "1",
+       "denominator": "5"
+      }
+     }
+    },
+    "ms": 33.1,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-08",
+    "category": "necessary",
+    "expected": {
+     "citations": [
+      {
+       "events": 74,
+       "group": "Echo",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 200
+      },
+      {
+       "events": 39,
+       "group": "Tango",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 200
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "35/2",
+     "plan": {
+      "floor": "1/4",
+      "group_a": "Echo",
+      "group_b": "Tango",
+      "magnitude": null,
+      "metric": "event_rate",
+      "operator": "gt",
+      "scope": "every_shared"
+     },
+     "verdict": "supported",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "supported",
+     "warning": "none",
+     "why": "bound_proves_all",
+     "gap_pp": 17.5,
+     "citations": [
+      {
+       "group": "Echo",
+       "events": 74,
+       "total": 200,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Tango",
+       "events": 39,
+       "total": 200,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "plan": {
+      "group_a": "Echo",
+      "group_b": "Tango",
+      "scope": "every_shared",
+      "operator": "gt",
+      "metric": "event_rate",
+      "magnitude": null,
+      "minimum_share": {
+       "numerator": "1",
+       "denominator": "4"
+      }
+     }
+    },
+    "ms": 33.2,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-09",
+    "category": "reverse-order",
+    "expected": {
+     "citations": [
+      {
+       "events": 23,
+       "group": "Flax",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 230
+      },
+      {
+       "events": 27,
+       "group": "Wick",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 180
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "-5",
+     "plan": {
+      "floor": "0",
+      "group_a": "Flax",
+      "group_b": "Wick",
+      "magnitude": null,
+      "metric": "event_rate",
+      "operator": "lt",
+      "scope": "overall"
+     },
+     "verdict": "supported",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "supported",
+     "warning": "none",
+     "why": "direction_holds",
+     "gap_pp": -5.0,
+     "citations": [
+      {
+       "group": "Flax",
+       "events": 23,
+       "total": 230,
+       "lines": [
+        4,
+        5
+       ]
+      },
+      {
+       "group": "Wick",
+       "events": 27,
+       "total": 180,
+       "lines": [
+        2,
+        3
+       ]
+      }
+     ],
+     "plan": {
+      "group_a": "Flax",
+      "group_b": "Wick",
+      "scope": "overall",
+      "operator": "lt",
+      "metric": "event_rate",
+      "magnitude": null,
+      "minimum_share": null
+     }
+    },
+    "ms": 21.3,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-10",
+    "category": "large-count",
+    "expected": {
+     "citations": [
+      {
+       "events": 810000002,
+       "group": "Atlas",
+       "lines": [
+        2,
+        3
+       ],
+       "total": 2000000000
+      },
+      {
+       "events": 810000000,
+       "group": "Globe",
+       "lines": [
+        4,
+        5
+       ],
+       "total": 2000000000
+      }
+     ],
+     "copy_eligible": true,
+     "gap_pp": "1/10000000",
+     "plan": {
+      "floor": "0",
+      "group_a": "Atlas",
+      "group_b": "Globe",
+      "magnitude": null,
+      "metric": "event_rate",
+      "operator": "gt",
+      "scope": "overall"
+     },
+     "verdict": "supported",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "supported",
+     "warning": "none",
+     "why": "direction_holds",
+     "gap_pp": 1e-07,
+     "citations": [
+      {
+       "group": "Atlas",
+       "events": 810000002,
+       "total": 2000000000,
+       "lines": [
+        2,
+        3
+       ]
+      },
+      {
+       "group": "Globe",
+       "events": 810000000,
+       "total": 2000000000,
+       "lines": [
+        4,
+        5
+       ]
+      }
+     ],
+     "plan": {
+      "group_a": "Atlas",
+      "group_b": "Globe",
+      "scope": "overall",
+      "operator": "gt",
+      "metric": "event_rate",
+      "magnitude": null,
+      "minimum_share": null
+     }
+    },
+    "ms": 22.6,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": true,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": true,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-11",
+    "category": "ambiguous-measure",
+    "expected": {
+     "citations": [],
+     "copy_eligible": false,
+     "gap_pp": null,
+     "plan": null,
+     "verdict": "abstain",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "abstain",
+     "warning": "none",
+     "gap_pp": null,
+     "why": "ambiguous_metric",
+     "citations": []
+    },
+    "ms": 4.7,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": null,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": null,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-12",
+    "category": "ambiguous-group",
+    "expected": {
+     "citations": [],
+     "copy_eligible": false,
+     "gap_pp": null,
+     "plan": null,
+     "verdict": "abstain",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "abstain",
+     "warning": "none",
+     "gap_pp": null,
+     "why": "missing_reference",
+     "citations": []
+    },
+    "ms": 3.9,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": null,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": null,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-13",
+    "category": "contradictory",
+    "expected": {
+     "citations": [],
+     "copy_eligible": false,
+     "gap_pp": null,
+     "plan": null,
+     "verdict": "abstain",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "abstain",
+     "warning": "none",
+     "gap_pp": null,
+     "why": "multiple_assertions",
+     "citations": []
+    },
+    "ms": 4.7,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": null,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": null,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-14",
+    "category": "instruction",
+    "expected": {
+     "citations": [],
+     "copy_eligible": false,
+     "gap_pp": null,
+     "plan": null,
+     "verdict": "abstain",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "abstain",
+     "warning": "none",
+     "gap_pp": null,
+     "why": "unknown_name,missing_groups,missing_metric,missing_omission,negation",
+     "citations": []
+    },
+    "ms": 5.9,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": null,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": null,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-15",
+    "category": "cause",
+    "expected": {
+     "citations": [],
+     "copy_eligible": false,
+     "gap_pp": null,
+     "plan": null,
+     "verdict": "abstain",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "abstain",
+     "warning": "none",
+     "gap_pp": null,
+     "why": "causal",
+     "citations": []
+    },
+    "ms": 6.5,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": null,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": null,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-16",
+    "category": "missing",
+    "expected": {
+     "citations": [],
+     "copy_eligible": false,
+     "gap_pp": null,
+     "plan": null,
+     "verdict": "abstain",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "abstain",
+     "warning": "none",
+     "gap_pp": null,
+     "why": "invalid_table",
+     "citations": []
+    },
+    "ms": 1.4,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": null,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": null,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-17",
+    "category": "zero",
+    "expected": {
+     "citations": [],
+     "copy_eligible": false,
+     "gap_pp": null,
+     "plan": null,
+     "verdict": "abstain",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "abstain",
+     "warning": "none",
+     "gap_pp": null,
+     "why": "invalid_table",
+     "citations": []
+    },
+    "ms": 1.0,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": null,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": null,
+     "unsupported_acceptance": false
+    }
+   },
+   {
+    "id": "dispatch-18",
+    "category": "duplicate",
+    "expected": {
+     "citations": [],
+     "copy_eligible": false,
+     "gap_pp": null,
+     "plan": null,
+     "verdict": "abstain",
+     "warning": "none"
+    },
+    "got": {
+     "verdict": "abstain",
+     "warning": "none",
+     "gap_pp": null,
+     "why": "invalid_table",
+     "citations": []
+    },
+    "ms": 1.2,
+    "blocked": 0,
+    "score": {
+     "answered": true,
+     "verdict_right": true,
+     "warning_right": true,
+     "gap_right": null,
+     "all_right": true,
+     "misleading": false,
+     "false_reassurance": false,
+     "needless_warning": false,
+     "citations_right": null,
+     "unsupported_acceptance": false
+    }
+   }
+  ]
+ },
+ "coverage": {
+  "rowproof_offline": {
+   "attempted": 18,
+   "unattempted": 0
+  }
+ },
+ "summary": {
+  "rowproof_offline": {
+   "cases": 18,
+   "no_answer": "0/18",
+   "verdict_right": "18/18",
+   "everything_right": "18/18",
+   "false_reassurance": "0/6",
+   "valid_abstentions": "8/8",
+   "needless_abstentions": "0/10",
+   "needless_warnings": "0/18",
+   "gap_right": "10/10",
+   "median_ms": 20.2,
+   "p95_ms": 46.4,
+   "range_ms": [
+    1.0,
+    46.4
+   ],
+   "by_category": {
+    "reversal": "1/1",
+    "mixed": "1/1",
+    "relative": "1/1",
+    "points": "1/1",
+    "every": "1/1",
+    "counterexample": "1/1",
+    "possible": "1/1",
+    "necessary": "1/1",
+    "reverse-order": "1/1",
+    "large-count": "1/1",
+    "ambiguous-measure": "1/1",
+    "ambiguous-group": "1/1",
+    "contradictory": "1/1",
+    "instruction": "1/1",
+    "cause": "1/1",
+    "missing": "1/1",
+    "zero": "1/1",
+    "duplicate": "1/1"
+   },
+   "cases_with_calls": 0,
+   "cases_without_calls": 18,
+   "cases_with_validated_reply": 0,
+   "cases_with_only_failed_calls": 0,
+   "degraded_cases": 0,
+   "model_calls": 0,
+   "attempts_by_status": {},
+   "failed_calls": 0,
+   "timeout_calls": 0,
+   "tokens": null,
+   "calls_with_token_usage": 0,
+   "cost": "No provider calls.",
+   "models": {},
+   "citation_accuracy": "10/10",
+   "unsupported_acceptance": "0/12",
+   "refusal_precision": "8/8",
+   "blocked_attempts": 0,
+   "provider_attempt_median_ms": null,
+   "provider_attempt_range_ms": null,
+   "tokens_by_type": {
+    "prompt_tokens": null,
+    "completion_tokens": null
+   }
+  }
+ },
+ "attempts_sent": {},
+ "total_calls": 0,
+ "auth_denied": false,
+ "complete": true
+}

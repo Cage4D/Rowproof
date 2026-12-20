@@ -1,0 +1,41 @@
+--- a/apps/api/rowproof/language.py
++++ b/apps/api/rowproof/language.py
+@@ -335,10 +335,7 @@
+             r.ask("multiple_numbers", "Give one minimum share.")
+         if re.search(rf"(?:exactly|at\s+most|below|{_APPROX})\s+$", t.low[: found[0].start()]):
+             r.ask("floor_qualifier", "Only a minimum share can be set, as in \u201cat least 5% each\u201d.")
+-        try:
+-            r.floor = Rational.of(_number(found[0]["n"]) / 100).fraction()
+-        except ValueError:
+-            r.ask("unsupported_precision", "The minimum share has too many digits. Use a shorter percentage.")
++        r.floor = _number(found[0]["n"]) / 100
+         for x in found:
+             _bind(r, t, "minimum_share", x.start(), x.end())
+             t.mask(x.start(), x.end())
+@@ -474,7 +471,7 @@
+     # "win rate" names a measure. It is only known when the table says what it is.
+     win = t.take(r"\b(?!(?:wins?|lead)\s+(?:rates?|percentages?|proportions?)\b)(?:wins?|won|leads?|led|beats?|ahead|better|best|outperform(?:s|ed)?)\b")
+     lose = t.take(r"\b(?:loses?|lost|trails?|trailed|worse|worst)\b")
+-    if (win and lose) or (r.operator and (win or lose) and t.find(r"\b(?:and|or|but|while)\b|[.;:] +\S")):
++    if (win and lose) or (r.operator and (win or lose) and t.find(r"\b(?:and|or|but|while)\b|[.;] +\S")):
+         r.ask("multiple_assertions", "Check the numerical comparison and the claim about who won separately.")
+     if (win or lose) and r.operator is None:
+         r.win = True
+@@ -488,8 +485,6 @@
+     dimension = dataset.manifest.stratum
+     leaving = r"\b(?:apart\s+from|other\s+than|exclud(?:ing|ed?|es)|without|except(?:\s+for)?|remov(?:ed?|ing)|drop(?:ped|ping)?|leav(?:e|ing)(?:\s+out)?|left\s+out|omit(?:ted|ting)?|ignor(?:ed?|ing)|minus|take\s+out)\b"
+     if not strata:
+-        if t.find(leaving):
+-            r.ask("missing_omission", f"Name the {dimension.noun} to leave out.")
+         return
+     values = list(dict.fromkeys(s[0] for s in strata))
+     for _, start, end in strata:
+@@ -509,7 +504,7 @@
+
+ def _blockers(r: Reading, t: _Text, dataset: Dataset, *, challenge: bool) -> None:
+     rules = [
+-        (r"[<>≤≥≠≈≲≳=~±]", "unsupported_comparator",
++        (r"[<>≤≥≠≈≲≳=]", "unsupported_comparator",
+          "Write the comparison in words. Use exactly, at least or at most for a size."),
+         (r"\b(?:before|after|until|since|outside)\s+\d{4}\b", "unknown_period",
+          f"This dataset covers: {dataset.manifest.source_period}."),

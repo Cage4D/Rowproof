@@ -1,0 +1,2662 @@
+{
+  "timings": "SIMULATED model delays of 0.6 to 2.4 seconds. Says nothing about Nexus speed",
+  "date": "2026-12-20T11:28:14Z",
+  "python": "3.14.4",
+  "pairs": 6,
+  "machine": "arm64",
+  "live": false,
+  "warmup_batches_excluded": 1,
+  "requested": "auto",
+  "max_retries_per_claim": 1,
+  "completion_limit": 1500,
+  "p95_method": "Nearest rank across individual claims. Use 30 or more observations to assess a target.",
+  "claims_per_batch": 8,
+  "workers": 4,
+  "order": "alternates between pairs",
+  "cache": "calculation cache on in both arms. Replies are never cached",
+  "arms": {
+    "sequential": {
+      "batch_seconds_median": 12.57,
+      "batch_seconds_all": [
+        12.303,
+        10.633,
+        13.325,
+        11.293,
+        13.101,
+        12.839
+      ],
+      "one_claim_n": 48,
+      "one_claim_range": [
+        0.728,
+        2.563
+      ],
+      "one_claim_median": 1.48,
+      "one_claim_p95": 2.32,
+      "right": "48/48",
+      "not_live": 48,
+      "results": {
+        "supported": 24,
+        "contradicted": 24
+      },
+      "provider_status": {
+        "simulated": 48
+      },
+      "calls": 48,
+      "failed_calls": 0,
+      "tokens": null,
+      "calls_with_token_usage": 0,
+      "live_calls": 0,
+      "cost": "No provider calls. Simulated delays.",
+      "models": {
+        "simulated": 48
+      }
+    },
+    "concurrent": {
+      "batch_seconds_median": 3.83,
+      "batch_seconds_all": [
+        3.336,
+        3.506,
+        4.442,
+        3.707,
+        3.946,
+        4.381
+      ],
+      "one_claim_n": 48,
+      "one_claim_range": [
+        0.719,
+        2.413
+      ],
+      "one_claim_median": 1.51,
+      "one_claim_p95": 2.33,
+      "right": "48/48",
+      "not_live": 48,
+      "results": {
+        "supported": 24,
+        "contradicted": 24
+      },
+      "provider_status": {
+        "simulated": 48
+      },
+      "calls": 48,
+      "failed_calls": 0,
+      "tokens": null,
+      "calls_with_token_usage": 0,
+      "live_calls": 0,
+      "cost": "No provider calls. Simulated delays.",
+      "models": {
+        "simulated": 48
+      }
+    }
+  },
+  "speedup_by_pair": [
+    3.69,
+    3.03,
+    3.0,
+    3.05,
+    3.32,
+    2.93
+  ],
+  "speedup_median": 3.04,
+  "observations": {
+    "sequential": [
+      {
+        "wall_seconds": 12.303,
+        "runs": [
+          {
+            "dataset": "airlines",
+            "claim": "America West had a lower delay rate than Alaska overall.",
+            "seconds": 1.86,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1791,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "admissions",
+            "claim": "The admission rate was higher for men than for women overall.",
+            "seconds": 1.283,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1244,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "carriers",
+            "claim": "Delta had a lower late-arrival rate than Southwest at every airport.",
+            "seconds": 0.775,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 731,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "campaign",
+            "claim": "Campaign A had a higher conversion rate than Campaign B overall.",
+            "seconds": 1.278,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1251,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "airlines",
+            "claim": "America West had a lower delay rate than Alaska at every airport.",
+            "seconds": 2.316,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 2276,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "admissions",
+            "claim": "The admission rate was higher for men than for women in every department.",
+            "seconds": 1.458,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1421,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "carriers",
+            "claim": "Southwest had a higher on-time rate than Delta overall.",
+            "seconds": 2.039,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1984,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "campaign",
+            "claim": "Campaign A had a higher conversion rate than Campaign B in every audience.",
+            "seconds": 1.294,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1238,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "wall_seconds": 10.633,
+        "runs": [
+          {
+            "dataset": "airlines",
+            "claim": "America West had a lower delay rate than Alaska overall.",
+            "seconds": 1.651,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1601,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "admissions",
+            "claim": "The admission rate was higher for men than for women overall.",
+            "seconds": 0.991,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 954,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "carriers",
+            "claim": "Delta had a lower late-arrival rate than Southwest at every airport.",
+            "seconds": 1.056,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1011,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "campaign",
+            "claim": "Campaign A had a higher conversion rate than Campaign B overall.",
+            "seconds": 1.553,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1531,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "airlines",
+            "claim": "America West had a lower delay rate than Alaska at every airport.",
+            "seconds": 1.037,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 996,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "admissions",
+            "claim": "The admission rate was higher for men than for women in every department.",
+            "seconds": 1.336,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1310,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "carriers",
+            "claim": "Southwest had a higher on-time rate than Delta overall.",
+            "seconds": 1.948,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1915,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "campaign",
+            "claim": "Campaign A had a higher conversion rate than Campaign B in every audience.",
+            "seconds": 1.06,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1025,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "wall_seconds": 13.325,
+        "runs": [
+          {
+            "dataset": "airlines",
+            "claim": "America West had a lower delay rate than Alaska overall.",
+            "seconds": 2.563,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 2365,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "admissions",
+            "claim": "The admission rate was higher for men than for women overall.",
+            "seconds": 0.85,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 689,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "carriers",
+            "claim": "Delta had a lower late-arrival rate than Southwest at every airport.",
+            "seconds": 2.146,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 2044,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "campaign",
+            "claim": "Campaign A had a higher conversion rate than Campaign B overall.",
+            "seconds": 1.683,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1634,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "airlines",
+            "claim": "America West had a lower delay rate than Alaska at every airport.",
+            "seconds": 0.945,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 917,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "admissions",
+            "claim": "The admission rate was higher for men than for women in every department.",
+            "seconds": 1.253,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1193,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "carriers",
+            "claim": "Southwest had a higher on-time rate than Delta overall.",
+            "seconds": 1.56,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1525,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "campaign",
+            "claim": "Campaign A had a higher conversion rate than Campaign B in every audience.",
+            "seconds": 2.324,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 2235,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "wall_seconds": 11.293,
+        "runs": [
+          {
+            "dataset": "airlines",
+            "claim": "America West had a lower delay rate than Alaska overall.",
+            "seconds": 1.244,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1205,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "admissions",
+            "claim": "The admission rate was higher for men than for women overall.",
+            "seconds": 2.261,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 2191,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "carriers",
+            "claim": "Delta had a lower late-arrival rate than Southwest at every airport.",
+            "seconds": 1.314,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1280,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "campaign",
+            "claim": "Campaign A had a higher conversion rate than Campaign B overall.",
+            "seconds": 1.18,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1114,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "airlines",
+            "claim": "America West had a lower delay rate than Alaska at every airport.",
+            "seconds": 1.095,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1054,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "admissions",
+            "claim": "The admission rate was higher for men than for women in every department.",
+            "seconds": 1.899,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1819,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "carriers",
+            "claim": "Southwest had a higher on-time rate than Delta overall.",
+            "seconds": 0.787,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 724,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "campaign",
+            "claim": "Campaign A had a higher conversion rate than Campaign B in every audience.",
+            "seconds": 1.511,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1492,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "wall_seconds": 13.101,
+        "runs": [
+          {
+            "dataset": "airlines",
+            "claim": "America West had a lower delay rate than Alaska overall.",
+            "seconds": 2.31,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 2273,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "admissions",
+            "claim": "The admission rate was higher for men than for women overall.",
+            "seconds": 1.513,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1468,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "carriers",
+            "claim": "Delta had a lower late-arrival rate than Southwest at every airport.",
+            "seconds": 1.058,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 994,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "campaign",
+            "claim": "Campaign A had a higher conversion rate than Campaign B overall.",
+            "seconds": 0.772,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 744,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "airlines",
+            "claim": "America West had a lower delay rate than Alaska at every airport.",
+            "seconds": 2.314,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 2283,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "admissions",
+            "claim": "The admission rate was higher for men than for women in every department.",
+            "seconds": 1.338,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1284,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "carriers",
+            "claim": "Southwest had a higher on-time rate than Delta overall.",
+            "seconds": 2.155,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 2107,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "campaign",
+            "claim": "Campaign A had a higher conversion rate than Campaign B in every audience.",
+            "seconds": 1.641,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1603,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "wall_seconds": 12.839,
+        "runs": [
+          {
+            "dataset": "airlines",
+            "claim": "America West had a lower delay rate than Alaska overall.",
+            "seconds": 1.616,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1587,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "admissions",
+            "claim": "The admission rate was higher for men than for women overall.",
+            "seconds": 2.214,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 2164,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "carriers",
+            "claim": "Delta had a lower late-arrival rate than Southwest at every airport.",
+            "seconds": 2.196,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 2145,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "campaign",
+            "claim": "Campaign A had a higher conversion rate than Campaign B overall.",
+            "seconds": 0.738,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 682,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "airlines",
+            "claim": "America West had a lower delay rate than Alaska at every airport.",
+            "seconds": 0.728,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 686,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "admissions",
+            "claim": "The admission rate was higher for men than for women in every department.",
+            "seconds": 0.9,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 804,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "carriers",
+            "claim": "Southwest had a higher on-time rate than Delta overall.",
+            "seconds": 2.251,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 2182,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "campaign",
+            "claim": "Campaign A had a higher conversion rate than Campaign B in every audience.",
+            "seconds": 2.194,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 2164,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "concurrent": [
+      {
+        "wall_seconds": 3.336,
+        "runs": [
+          {
+            "dataset": "airlines",
+            "claim": "America West had a lower delay rate than Alaska overall.",
+            "seconds": 1.854,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1791,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "admissions",
+            "claim": "The admission rate was higher for men than for women overall.",
+            "seconds": 1.309,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1244,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "carriers",
+            "claim": "Delta had a lower late-arrival rate than Southwest at every airport.",
+            "seconds": 0.817,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 733,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "campaign",
+            "claim": "Campaign A had a higher conversion rate than Campaign B overall.",
+            "seconds": 1.305,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1250,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "airlines",
+            "claim": "America West had a lower delay rate than Alaska at every airport.",
+            "seconds": 2.339,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 2275,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "admissions",
+            "claim": "The admission rate was higher for men than for women in every department.",
+            "seconds": 1.477,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1420,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "carriers",
+            "claim": "Southwest had a higher on-time rate than Delta overall.",
+            "seconds": 2.025,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1984,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "campaign",
+            "claim": "Campaign A had a higher conversion rate than Campaign B in every audience.",
+            "seconds": 1.277,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1239,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "wall_seconds": 3.506,
+        "runs": [
+          {
+            "dataset": "airlines",
+            "claim": "America West had a lower delay rate than Alaska overall.",
+            "seconds": 1.656,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1601,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "admissions",
+            "claim": "The admission rate was higher for men than for women overall.",
+            "seconds": 1.011,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 953,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "carriers",
+            "claim": "Delta had a lower late-arrival rate than Southwest at every airport.",
+            "seconds": 1.057,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1011,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "campaign",
+            "claim": "Campaign A had a higher conversion rate than Campaign B overall.",
+            "seconds": 1.556,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1531,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "airlines",
+            "claim": "America West had a lower delay rate than Alaska at every airport.",
+            "seconds": 1.053,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 996,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "admissions",
+            "claim": "The admission rate was higher for men than for women in every department.",
+            "seconds": 1.358,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1311,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "carriers",
+            "claim": "Southwest had a higher on-time rate than Delta overall.",
+            "seconds": 1.949,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1915,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "campaign",
+            "claim": "Campaign A had a higher conversion rate than Campaign B in every audience.",
+            "seconds": 1.051,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1025,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "wall_seconds": 4.442,
+        "runs": [
+          {
+            "dataset": "airlines",
+            "claim": "America West had a lower delay rate than Alaska overall.",
+            "seconds": 2.413,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 2362,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "admissions",
+            "claim": "The admission rate was higher for men than for women overall.",
+            "seconds": 0.755,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 683,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "carriers",
+            "claim": "Delta had a lower late-arrival rate than Southwest at every airport.",
+            "seconds": 2.18,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 2047,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "campaign",
+            "claim": "Campaign A had a higher conversion rate than Campaign B overall.",
+            "seconds": 1.716,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1634,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "airlines",
+            "claim": "America West had a lower delay rate than Alaska at every airport.",
+            "seconds": 1.012,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 920,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "admissions",
+            "claim": "The admission rate was higher for men than for women in every department.",
+            "seconds": 1.225,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1193,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "carriers",
+            "claim": "Southwest had a higher on-time rate than Delta overall.",
+            "seconds": 1.581,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1525,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "campaign",
+            "claim": "Campaign A had a higher conversion rate than Campaign B in every audience.",
+            "seconds": 2.261,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 2234,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "wall_seconds": 3.707,
+        "runs": [
+          {
+            "dataset": "airlines",
+            "claim": "America West had a lower delay rate than Alaska overall.",
+            "seconds": 1.236,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1205,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "admissions",
+            "claim": "The admission rate was higher for men than for women overall.",
+            "seconds": 2.256,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 2181,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "carriers",
+            "claim": "Delta had a lower late-arrival rate than Southwest at every airport.",
+            "seconds": 1.331,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1280,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "campaign",
+            "claim": "Campaign A had a higher conversion rate than Campaign B overall.",
+            "seconds": 1.14,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1114,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "airlines",
+            "claim": "America West had a lower delay rate than Alaska at every airport.",
+            "seconds": 1.121,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1055,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "admissions",
+            "claim": "The admission rate was higher for men than for women in every department.",
+            "seconds": 1.854,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1820,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "carriers",
+            "claim": "Southwest had a higher on-time rate than Delta overall.",
+            "seconds": 0.839,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 726,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "campaign",
+            "claim": "Campaign A had a higher conversion rate than Campaign B in every audience.",
+            "seconds": 1.536,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1493,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "wall_seconds": 3.946,
+        "runs": [
+          {
+            "dataset": "airlines",
+            "claim": "America West had a lower delay rate than Alaska overall.",
+            "seconds": 2.303,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 2272,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "admissions",
+            "claim": "The admission rate was higher for men than for women overall.",
+            "seconds": 1.548,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1469,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "carriers",
+            "claim": "Delta had a lower late-arrival rate than Southwest at every airport.",
+            "seconds": 1.039,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 993,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "campaign",
+            "claim": "Campaign A had a higher conversion rate than Campaign B overall.",
+            "seconds": 0.794,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 743,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "airlines",
+            "claim": "America West had a lower delay rate than Alaska at every airport.",
+            "seconds": 2.325,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 2284,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "admissions",
+            "claim": "The admission rate was higher for men than for women in every department.",
+            "seconds": 1.314,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1284,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "carriers",
+            "claim": "Southwest had a higher on-time rate than Delta overall.",
+            "seconds": 2.145,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 2107,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "campaign",
+            "claim": "Campaign A had a higher conversion rate than Campaign B in every audience.",
+            "seconds": 1.642,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1602,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "wall_seconds": 4.381,
+        "runs": [
+          {
+            "dataset": "airlines",
+            "claim": "America West had a lower delay rate than Alaska overall.",
+            "seconds": 1.623,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 1588,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "admissions",
+            "claim": "The admission rate was higher for men than for women overall.",
+            "seconds": 2.211,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 2164,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "carriers",
+            "claim": "Delta had a lower late-arrival rate than Southwest at every airport.",
+            "seconds": 2.187,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 2146,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "campaign",
+            "claim": "Campaign A had a higher conversion rate than Campaign B overall.",
+            "seconds": 0.721,
+            "right": true,
+            "expected": "supported",
+            "got": "supported",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 681,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "airlines",
+            "claim": "America West had a lower delay rate than Alaska at every airport.",
+            "seconds": 0.719,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 687,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "admissions",
+            "claim": "The admission rate was higher for men than for women in every department.",
+            "seconds": 0.843,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 804,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "carriers",
+            "claim": "Southwest had a higher on-time rate than Delta overall.",
+            "seconds": 2.209,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 2182,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          },
+          {
+            "dataset": "campaign",
+            "claim": "Campaign A had a higher conversion rate than Campaign B in every audience.",
+            "seconds": 2.192,
+            "right": true,
+            "expected": "contradicted",
+            "got": "contradicted",
+            "state": "complete",
+            "provider": "simulated",
+            "calls": [
+              {
+                "stage": "interpret",
+                "attempt": 1,
+                "duration_ms": 2165,
+                "requested": "auto",
+                "returned": "simulated",
+                "status": "validated",
+                "usage": null,
+                "detail": {
+                  "label": "Auto \u00b7 simulated",
+                  "model_anomaly": null,
+                  "reasons": []
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

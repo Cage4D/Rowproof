@@ -4,7 +4,29 @@ Run `make eval` from the repository root after `make setup`. It regenerates the 
 
 The team wrote both the reader and the cases. These are regression measurements. They cannot establish how an unfamiliar editor performs. The [user study](../docs/study/README.md) measures that separately.
 
+## Dispatch comparison
+
+See the [18-case comparison and scoring notes](../docs/evaluation.md) for the latest three-arm test. The [new cases and answer key](challenge/cases.jsonl) are separate from the 100 regression cases below. The [manifest](challenge/manifest.json) seals the dispatch inputs and both prompt files. The [live observations](results/challenge-live.json) include all 54 outcomes and 55 provider attempts. No dollar cost is inferred from tokens.
+
+For a no-cost reproduction, run the following from the repository root.
+
+```bash
+python3 evaluation/challenge/check.py
+uv run python evaluation/challenge.py
+uv run python evaluation/challenge.py --rescore evaluation/results/challenge-live.json
+uv run python evaluation/challenge.py --live --max-calls 90 --estimate
+uv run pytest -q evaluation
+```
+
+At most 90 calls means 30 per arm and at most 135,000 completion tokens plus inputs. The estimate assumes 51 calls before retries if all three invalid tables stop locally. The [network guard](challenge.py) counts each send before dispatch, reserves a first attempt for remaining cases and stops after an access denial. A denied or missing reply cannot earn an abstention point. The file is checkpointed after every observation. The script refuses to overwrite an existing report. Confirm a fresh authorized budget and account rates before using the paid command with a new output path.
+
+```bash
+uv run --env-file .env python evaluation/challenge.py --live --max-calls 90 --confirm-spend --out /tmp/rowproof-dispatch-live.json
+```
+
 ## Results
+
+The [latest structured run](results/offline-280b539.json) at `280b539` with local edits scored **100/100** on the original frozen regression cases. All 75 required gaps and 25 abstentions matched, with 0/45 false reassurances. The median and p95 were 19.2 and 36.3 ms. The [copy audit](results/copy-280b539.json) checked all 75 corrections and independent replays. The two warning-order fixes below were informed by known misses. No claim of blind generalization follows.
 
 A [clean clone of `71af1c6`](results/offline-71af1c6.json) reproduced all 100 verdicts and 98 fully correct answers. Its median was 34.9 ms and p95 was 63.7 ms. The browser build was running concurrently.
 
@@ -25,8 +47,8 @@ The two 20 December runs in the table used `3e77df5` with local edits, Python 3.
 - In `complete_reversal-01`, Eastside had 91/195 missed appointments and Westgate 327/975. Eastside was 512/39 percentage points higher overall and lower for both routine and urgent appointments. The answer included both findings.
 - The first run exposed missing measure names such as “renewal rate”. A later manual review also caught a [complement error](../tests/unit/test_rate_names.py) on “on-time” versus “late” that these cases missed.
 - In `ambiguous-01`, the reader interpreted “fewer returned orders” as a count. In `ambiguous-03`, it inferred an unnamed comparison group. The current structured reader asks for clarification in both. The implementation team knew the cases before these fixes.
-- The two remaining misses are `partial_contradiction-02` and `-04`. Both answers lead with a shared-mix reversal. The frozen key requires mixed subgroup directions first. Both corrected sentences include the subgroup breakdown. Each still loses the warning point and the fully right result.
-- The latest offline run made zero provider calls. All three current live arms remain unmeasured on this build. The historical measurements below cover 20/100 cases each.
+- The two misses on the earlier build were `partial_contradiction-02` and `-04`. Both earlier answers led with a shared-mix reversal. The frozen key requires mixed subgroup directions first. Both corrected sentences included the subgroup breakdown. The current version leads with observed subgroup disagreement on pooled claims. A question about shared weights still leads with the weighting result.
+- The historical live measurements below cover 20/100 cases each. The new live experiment used a separate set of 18 dispatch cases. These results cannot be pooled across protocols.
 
 ### Checking the suggested sentence
 

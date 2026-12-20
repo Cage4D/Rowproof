@@ -1,8 +1,46 @@
-# Local timings
+# Timings and model usage
+
+## Dispatch comparison
+
+The [20 December live comparison](../evaluation/results/challenge-live.json) ran all 18 synthetic cases per arm in rotated order. It used local application code and live Nexus Auto calls without a warm-up. The [method and answer key](evaluation.md) explain the cases, scoring, coverage, fallback and retry policy. The [reader retest](../evaluation/results/challenge-retest.json) used no provider calls.
+
+| Measurement | Direct Auto | Structured prompt | Rowproof with Auto |
+|---|---:|---:|---:|
+| End-to-end median, all 18 | 1,236.2 ms | 1,454.8 ms | 1,242.4 ms |
+| End-to-end median, same 15 valid tables | 1,630.7 ms | 1,790.8 ms | 1,309.7 ms |
+| End-to-end median, 10 quantitative questions | 1,679.5 ms | 1,840.4 ms | 1,302.7 ms |
+| Provider attempts | 19 | 19 | 17 |
+| Median per attempt, including retries | 1,305 ms | 1,459 ms | 1,331 ms |
+| Attempt range | 871–2,840 ms | 866–2,766 ms | 986–1,648 ms |
+| Prompt tokens | 8,303 | 9,129 | 11,701 |
+| Completion tokens | 7,449 | 7,032 | 5,274 |
+| Total tokens | 15,752 | 16,161 | 16,975 |
+| Served by `deepseek-v4p1-flash-1214-ultrafast` | 17 | 12 | 15 |
+| Served by `glm-5p3` | 2 | 7 | 2 |
+
+End-to-end timing starts immediately before invoking each arm. It includes retries, refusal handling and, for Rowproof, validation, session work, polling and evidence lookup. Provider duration is measured per attempt and includes network time. Different denominators can make a per-attempt median larger than a per-case median. Original case order is fixed across arms. The first 15 cases have valid tables, the first ten have quantitative answers. Filtering to valid tables removes the product's three local rejections. All 18 remain in the headline score.
+
+Every request reported token usage. The total was 48,888 tokens over 55 sends, including rejected attempts. The response metadata did not include verified prices. Per-arm routing differed and no workflow had 30 observations, so these samples cannot establish a latency advantage or a p95 target. The [historical batch throughput run](#historical-live-run-on-19-december) answers a different question.
+
 
 ## HTTP investigation
 
 Run `make bench` from the repository root after `make setup`. The script starts Uvicorn on an ephemeral loopback port with temporary storage, one HTTP client, no provider and the airline example in structured mode. Five warm-ups are excluded. All 100 timed investigations returned a supported verdict and matched both replay checks. Quantiles use nearest rank.
+
+The [latest pass](../evaluation/results/http-280b539.json) used engine 1.2.1 on `280b539` with local edits, arm64, Python 3.14.4 and other local checks running. Timings are separate from browser paint, network-deployed and human measurements.
+
+| Step, 100 observations | Median | p95 | Range |
+|---|---:|---:|---:|
+| Server baseline calculation | 9.5 ms | 18.2 ms | 7.9–84.9 ms |
+| Submit to first numbers | 11.5 ms | 22.0 ms | 9.4–103.1 ms |
+| Submit to final check | 17.6 ms | 28.8 ms | 13.7–321.8 ms |
+| Submit to narrative | 19.7 ms | 31.1 ms | 15.4–326.5 ms |
+| Equal mix | 3.8 ms | 6.6 ms | 3.0–11.9 ms |
+| Open observed gap evidence | 1.1 ms | 2.3 ms | 0.9–5.8 ms |
+| Download bundle | 4.2 ms | 6.8 ms | 3.5–16.6 ms |
+| Replay with both engines | 20.4 ms | 30.8 ms | 16.9–51.2 ms |
+
+### Earlier local runs
 
 [20 December 2026 measurements](../evaluation/results/http-2026-12-20.json) used `3e77df5` with local edits, arm64 and Python 3.14.4, while other release checks were running. Each step has 100 observations. The server span runs from the valid plan through baseline calculation. Submission times end when the client reads the named event. The other steps time separate HTTP requests with warm calculations.
 
@@ -33,6 +71,10 @@ uv run python scripts/benchmark_concurrency.py --live --pairs 3 --estimate
 ```
 
 ### Simulated delays on 20 December
+
+The [latest six-pair retest](../evaluation/results/concurrency-simulated-280b539.json) used `280b539` with local edits and the same mock, one excluded warm-up batch, Python 3.14.4 and arm64. Sequential versus concurrent batch medians were 12.57 s and 3.83 s, with ranges of 10.63–13.33 s and 3.34–4.44 s. The median paired ratio was 3.04×, range 2.93–3.69×. Both arms returned 48/48 correct verdicts and no failed attempts. Individual median times rose from 1.48 s to 1.51 s and p95 from 2.32 s to 2.33 s. No provider traffic, token usage or cost was measured. This tests scheduling, with no new claim about live batch speed.
+
+#### Earlier simulation
 
 [Six pairs including per-claim traces](../evaluation/results/concurrency-simulated-2026-12-20.json) used `3e77df5` with local edits, arm64, Python 3.14.4 and one excluded warm-up batch. A mock supplied plans with the same seeded 0.6–2.4 second delays in each pair. Other local checks were running. There were zero live calls, no billable provider use and no token measurements. The run tests scheduling and verdict preservation.
 
