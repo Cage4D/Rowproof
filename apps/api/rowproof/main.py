@@ -138,6 +138,10 @@ class RecheckRequest(Strict):
     candidate_id: Annotated[str, Field(max_length=40)]
 
 
+class EditorialReportRequest(RecheckRequest):
+    scenario_id: Annotated[str | None, Field(max_length=40)] = None
+
+
 class ScenarioRequest(Strict):
     expected_revision: Annotated[int, Field(ge=1)]
     scenario: ScenarioSpec
@@ -171,6 +175,10 @@ class Guard:
         async def with_headers(message: Message) -> None:
             if message["type"] == "http.response.start":
                 extra = list(self.HEADERS)
+                # Only the isolated verification worker compiles the local Python WebAssembly runtime.
+                if scope["path"] == "/verification/worker.js":
+                    extra = [(k, v + b"; script-src 'self' 'wasm-unsafe-eval'" if k == b"content-security-policy" else v)
+                             for k, v in extra]
                 if is_api and not any(k.lower() == b"cache-control" for k, _ in message["headers"]):
                     extra.append((b"cache-control", b"no-store"))
                 message = {**message, "headers": [*message["headers"], *extra]}
@@ -385,6 +393,12 @@ def _cell(value: object) -> object:
 @api.post("/runs/{run_id}/replay", response_model=out.ReplayOut)
 async def replay(run_id: str, session: Writer, runs: Runs, body: ReplayRequest | None = None) -> dict:
     return await runs.replay(session, run_id, body.scenario_id if body else None)
+
+
+@api.post("/runs/{run_id}/report", response_class=Response, responses={200: {"content": {"application/pdf": {}}}})
+async def editorial_report(run_id: str, body: EditorialReportRequest, session: Writer, runs: Runs) -> Response:
+    content = await runs.editorial_pdf(session, run_id, body.expected_revision, body.candidate_id, body.scenario_id)
+    return Response(content, media_type="application/pdf", headers={"content-disposition": 'attachment; filename="rowproof-report.pdf"'})
 
 
 @api.get("/runs/{run_id}/bundle", response_class=Response, responses={200: {"content": {"application/zip": {}}}})

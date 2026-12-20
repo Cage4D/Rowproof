@@ -30,7 +30,7 @@ const pages: Record<string, [string, string][]> = {
       "Open an investigation and select Download evidence. The ZIP includes the source counts, selected comparison, report and independent verifier. Keep it somewhere private.",
     ],
     [
-      "Run the offline check",
+      "Use Python instead",
       "Check replay.py against the published verifier before running it. Unzip the bundle and run this command in its folder with Python 3.11 or later. No network connection or Rowproof installation is required.",
     ],
     [
@@ -64,6 +64,10 @@ export function Guide({ page }: { page: string }) {
     <section>
       <h2>{title}</h2>
       <p>{intro}</p>
+      {page === "/evidence" && <>
+        <Link className="primary" to="/verify">Verify a ZIP in this browser <Arrow /></Link>
+        <p>Open the verifier while connected. Once ready, you can disconnect and choose a file. The ZIP stays on your device.</p>
+      </>}
       {steps.map(([heading, body], i) => (
         <article key={heading}>
           <h3>{heading}</h3>
@@ -87,6 +91,11 @@ export function Guide({ page }: { page: string }) {
             On 18 new synthetic cases, direct and structured Nexus prompts each passed 15. Rowproof passed 18
             with Nexus enabled, including two fallbacks and three invalid tables blocked before inference.
             Fixed rules alone matched that result. The small sample cannot establish a general advantage.
+          </p>
+          <p>
+            In a separate <a href="https://github.com/Cage4D/Rowproof/blob/main/docs/reader-comparison.md">wording test</a>,
+            Nexus offered a usable option on three more follow-up questions. An answer key selected the option.
+            Both readers answered one of eight clear questions immediately. The reader has since changed.
           </p>
           <p>
             <a href="https://github.com/Cage4D/Rowproof/blob/main/docs/evaluation.md">Inspect the cases and scoring</a>

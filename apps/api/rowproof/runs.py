@@ -23,7 +23,7 @@ from .engine import ENGINE_VERSION, corrections
 from .engine.checks import Analysis, analyze, computation_digest, resolve_scenario
 from .errors import RowproofError, unsupported
 from .events import EventBroker
-from .export import replay
+from .export import brief, replay
 from .export.bundle import Bundle, build_bundle
 from .language import ChallengeReading, Issue, interpret, option_label, read, read_challenge
 from .limits import SlidingWindow
@@ -814,6 +814,30 @@ class Coordinator:
         return bundle
 
     async def replay(self, session: Session, run_id: str, scenario_id: str | None) -> dict:
+        result, _, _ = await self._verified_bundle(session, run_id, scenario_id)
+        return result
+
+    async def editorial_pdf(self, session: Session, run_id: str, expected_revision: int,
+                            candidate_id: str, scenario_id: str | None) -> bytes:
+        def current_copy() -> None:
+            run = self.owned_run(session, run_id)
+            self._revision(run, expected_revision)
+            self._current(run)
+            self._editable(run)
+            row = self.store.checked_repair(run_id, expected_revision)
+            if row is None or row["id"] != candidate_id:
+                raise RowproofError(409, "stale_candidate", "Check the current wording before exporting a PDF.")
+
+        current_copy()
+        result, bundle, analysis = await self._verified_bundle(session, run_id, scenario_id)
+        if not result["matched"]:
+            raise RowproofError(409, "evidence_mismatch", "The evidence changed. Review the figures before exporting.")
+        current_copy()
+        content = await self._work(brief.render, bundle, analysis)
+        current_copy()
+        return content
+
+    async def _verified_bundle(self, session: Session, run_id: str, scenario_id: str | None) -> tuple[dict, Bundle, Analysis]:
         """Recompute without the cache, then check the result with the separate offline verifier."""
         run = self.owned_run(session, run_id)
         self.throttle(session)
@@ -835,7 +859,7 @@ class Coordinator:
         if live:
             live.replayed[scenario_id or _scenario_id(OBSERVED)] = "Verified" if matched else "Does not match"
         return {"matched": matched, "original_digest": stored, "replay_digest": now, "diff": diff,
-                "independent": {"matched": not problems, "problems": problems}, "facts_checked": len(new)}
+                "independent": {"matched": not problems, "problems": problems}, "facts_checked": len(new)}, bundle, an
 
     async def expire_forever(self, every: float = 300.0) -> None:
         while True:

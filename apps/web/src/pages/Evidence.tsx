@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
+import { Revision } from "./Revision";
 import { base, providerMessage, request, useTask, type Run, type Schema } from "../client";
 
 export function Evidence({
@@ -55,7 +56,19 @@ export function Evidence({
   );
 }
 
-export function Wording({ run, mismatch, invalidate }: { run: Run; mismatch: boolean; invalidate: () => void }) {
+export function Wording({
+  run,
+  mismatch,
+  invalidate,
+  scenario,
+  changing,
+}: {
+  run: Run;
+  mismatch: boolean;
+  invalidate: () => void;
+  scenario?: string;
+  changing: boolean;
+}) {
   const [options, setOptions] = useState<Schema["RepairsOut"]>();
   const [checked, setChecked] = useState<Schema["RecheckOut"]>();
   const [copied, setCopied] = useState(false);
@@ -103,14 +116,16 @@ export function Wording({ run, mismatch, invalidate }: { run: Run; mismatch: boo
       )}
       {options?.candidates.map((option) => (
         <div className="review" key={option.id}>
-          {checked?.candidate_id === option.id && checked.checked
-            ? <strong>Checked against the source rows</strong>
-            : <>{option.id === options.suggested_id && <strong>Suggested wording</strong>}<p>{option.text}</p></>}
-          {option.changed_fields.map((c) => (
-            <p className="muted" key={c.field}>
-              {c.field.replaceAll("_", " ")} · {JSON.stringify(c.from) ?? "none"} → {JSON.stringify(c.to)}
-            </p>
-          ))}
+          {checked?.candidate_id === option.id && checked.checked ? (
+            <strong>Checked against the source rows</strong>
+          ) : (
+            option.id === options.suggested_id && <strong>Suggested wording</strong>
+          )}
+          <Revision
+            original={options.original}
+            option={option}
+            checked={checked?.candidate_id === option.id && checked.checked ? checked.text : undefined}
+          />
           {option.scope_change && checked?.candidate_id !== option.id && (
             <label className="opt-in">
               <input
@@ -122,7 +137,6 @@ export function Wording({ run, mismatch, invalidate }: { run: Run; mismatch: boo
             </label>
           )}
           {option.scope_change && <p className="warn">This revision changes the scope of your claim.</p>}
-          {option.adds_qualification && <p className="muted">Adds a qualification to the original comparison.</p>}
           {checked?.candidate_id === option.id && checked.checked && checked.sourced_text ? (
             <>
               <p className="checked-copy">{checked.sourced_text}</p>
@@ -150,38 +164,93 @@ export function Wording({ run, mismatch, invalidate }: { run: Run; mismatch: boo
                   />
                 </label>
               )}
-              <button
-                disabled={busy || mismatch}
-                onClick={() =>
-                  execute(async () => {
-                    const latest = await request<Run>(path);
-                    if (
-                      latest.superseded_by ||
-                      !latest.table_current ||
-                      latest.revision !== run.revision ||
-                      latest.checked_candidate_id !== checked.candidate_id
-                    )
-                      throw new Error("This check is out of date. Reopen the latest investigation.");
-                    if (latest.result?.stress_test.some((r) => r.status === "Does not match"))
-                      throw new Error("Verify the evidence before copying.");
-                    try {
-                      await navigator.clipboard.writeText(checked.sourced_text!);
-                      setCopied(true);
-                    } catch {
-                      setManual(true);
+              <div className="actions">
+                <button
+                  disabled={busy || mismatch}
+                  onClick={() =>
+                    execute(async () => {
+                      const latest = await request<Run>(path);
+                      if (
+                        latest.superseded_by ||
+                        !latest.table_current ||
+                        latest.revision !== run.revision ||
+                        latest.checked_candidate_id !== checked.candidate_id
+                      )
+                        throw new Error("This check is out of date. Reopen the latest investigation.");
+                      if (latest.result?.stress_test.some((r) => r.status === "Does not match"))
+                        throw new Error("Verify the evidence before copying.");
+                      try {
+                        await navigator.clipboard.writeText(checked.sourced_text!);
+                        setCopied(true);
+                      } catch {
+                        setManual(true);
+                      }
+                    })
+                  }
+                >
+                  {copied ? "Copied" : "Copy sourced sentence"}
+                </button>
+                <button
+                  className="secondary"
+                  disabled={busy || mismatch || changing}
+                  onClick={() =>
+                    execute(async (signal) => {
+                      const response = await fetch(base + path + "/report", {
+                        method: "POST",
+                        signal,
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                          ...revision,
+                          candidate_id: option.id,
+                          scenario_id: scenario,
+                        } satisfies Schema["EditorialReportRequest"]),
+                      });
+                      if (!response.ok || response.headers.get("content-type") !== "application/pdf") {
+                        const failure = await response.json().catch(() => ({}));
+                        throw new Error(failure.error?.message ?? "Couldn’t export the report. Try again.");
+                      }
+                      const blob = await response.blob();
+                      if (signal.aborted) return;
+                      const link = document.createElement("a");
+                      link.download = "rowproof-report.pdf";
+                      link.href = URL.createObjectURL(blob);
+                      link.click();
+                      window.setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+                    })
+                  }
+                >
+                  Download PDF
+                </button>
+                {!changing && !mismatch && (
+                  <a
+                    download
+                    href={
+                      base +
+                      path +
+                      "/bundle" +
+                      (scenario ? "?scenario_id=" + encodeURIComponent(scenario) : "")
                     }
-                  })
-                }
-              >
-                {copied ? "Copied" : "Copy sourced sentence"}
-              </button>
+                  >
+                    Save evidence ZIP
+                  </a>
+                )}
+              </div>
+              <p className="muted share-note">
+                Send both files privately. Your editor can{" "}
+                <a href="/verify" target="_blank" rel="noreferrer">
+                  verify the ZIP in a browser
+                </a>{" "}
+                and compare all three codes on the PDF. The ZIP includes the source rows.
+              </p>
             </>
           ) : (
             <button
               disabled={busy || mismatch || (option.scope_change && approved !== option.id)}
               onClick={() =>
                 execute(async (signal) => {
-                  setChecked(await request(path + "/recheck", { ...revision, candidate_id: option.id }, signal));
+                  setChecked(
+                    await request(path + "/recheck", { ...revision, candidate_id: option.id }, signal),
+                  );
                   invalidate();
                   setManual(false);
                   setCopied(false);

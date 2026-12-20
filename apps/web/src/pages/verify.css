@@ -1,0 +1,23 @@
+.verifier { width:min(760px,100% - 40px); margin:auto; color:var(--ink); line-height:1.52; overflow-wrap:anywhere; }
+.verifier header, .verifier .local-file, .verifier dl {display:flex; align-items:center; flex-wrap:wrap; gap:16px 24px;}
+.verifier header {justify-content:space-between; padding:24px 0; border-bottom:1px solid var(--line); font-size:14px;}
+.verifier main {margin:clamp(36px,7vh,80px) auto 60px;}
+.verifier h1,.verifier h2 {font-weight:560; letter-spacing:-.04em; line-height:1.15;}
+.verifier h1 {font-size:clamp(32px,5vw,48px);}
+.verifier h2 {font-size:23px;}
+.verifier p {margin:12px 0;}
+.verifier a:not(.brand) {color:var(--accent);text-decoration:underline;text-underline-offset:3px;}
+.verifier .local-file {margin:24px 0 14px; border:1px dashed #8291b3; border-radius:16px; padding:clamp(20px,4vw,36px); background:var(--paper); color:var(--muted); font-size:14px;}
+.verifier .over {background:var(--accent-soft);}
+.verifier button {padding:12px 22px; border-radius:32px; background:var(--accent); color:white; font-weight:550;}
+.verifier button:enabled:hover {background:var(--accent-hover);}
+.verifier .ready {font-size:14px; color:var(--success);}
+.verifier .verified,.verifier .problem {border-radius:14px; padding:clamp(16px,4vw,30px); margin:14px 0; color:var(--call); background:var(--call-soft);}
+.verifier .problem {color:var(--error); background:#fff1f4;}
+.verifier blockquote {font-size:clamp(18px,3vw,22px); margin:18px 0; color:var(--ink); letter-spacing:-.02em;}
+.verifier dl {margin-bottom:18px;}
+.verifier dt,.verifier .zip-name,.verifier .limits-note {font-size:14px;}
+.verifier dd {margin:0;}
+.verifier summary {cursor:pointer;}
+.verifier .limits-note {border-top:1px solid var(--line); margin-top:32px; padding-top:28px; color:var(--muted);}
+.verifier .limits-note h2 {font-size:19px;color:var(--ink);}

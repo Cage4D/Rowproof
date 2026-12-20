@@ -6,6 +6,7 @@ import "./styles.css";
 import { Opening } from "./components/Opening";
 import { Landing } from "./pages/Landing";
 
+const Verify = lazy(() => import("./pages/Verify"));
 const Study = lazy(() => import("./study/Study"));
 const Workspace = lazy(() => import("./Workspace"));
 
@@ -18,6 +19,7 @@ function Pages() {
     document.title =
       pathname === "/" || pathname === "/about"
         ? "Rowproof — Catch misleading headlines before publication"
+        : pathname === "/verify" ? "Verify evidence — Rowproof"
         : pathname.startsWith("/study") ? "Rowproof — Editorial study" : "Rowproof — Workspace";
   }, [pathname, hash]);
   return (
@@ -32,6 +34,7 @@ function Pages() {
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/about" element={<Landing />} />
+        <Route path="/verify" element={<Verify />} />
         <Route path="/study/*" element={<Study />} />
         <Route path="*" element={<Workspace />} />
       </Routes>

@@ -1,0 +1,15 @@
+.workspace .results .review {padding:0; background:white; border-top:1px solid var(--line); border-radius:0; margin-top:16px; padding-top:16px; overflow-wrap:anywhere;}
+.copy-compare {display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0;}
+.copy-compare > div {min-width:0; background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:16px;}
+.copy-compare > div + div {background:#f2faf8; border-color:#c3e6de;}
+.copy-compare b {font-size:13px; color:var(--muted);}
+.copy-compare > div + div b {color:var(--call);}
+.workspace .copy-compare p {margin:8px 0 0; font-size:17px; line-height:1.5; letter-spacing:-.022em;}
+.copy-compare del {color:#8d2440; text-decoration-thickness:1.4px;}
+.copy-compare ins {background:#c9ede2; color:#0c513d; text-decoration:none; box-decoration-break:clone;}
+.workspace .edit-note {font-size:14px; color:var(--muted);}
+.workspace .results .review .checked-copy {margin-block:14px; background:var(--paper); color:var(--ink); font-size:15px;}
+.workspace .review .actions {margin-bottom:8px;gap:10px;}
+.workspace .review .actions > * {margin:0;}
+.workspace .review .share-note {margin-top:0; font-size:13px;}
+@media(max-width:740px){ .copy-compare {grid-template-columns:1fr; gap:8px;} .copy-compare > div {padding:12px;} .workspace .copy-compare p {font-size:16px;} }

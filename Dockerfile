@@ -3,6 +3,7 @@ WORKDIR /src
 COPY apps/web/package*.json ./
 RUN npm ci
 COPY apps/web/ ./
+COPY apps/api/rowproof/export/replay.py /api/rowproof/export/replay.py
 RUN npm run build
 
 FROM python:3.14-slim
