@@ -1,5 +1,7 @@
 # Evaluation
 
+**[Four-way comparison](../docs/four-way.md)** · [Inspect 30 tasks](https://userowproof.xyz/evaluation). Run `make compare` to regrade all 120 observations without a key. The earlier 18 cases below tested a different question.
+
 Run `make eval` from the repository root after `make setup`. It regenerates the public inputs in memory, checks their digest and labels, then submits all 100 synthetic cases to the API without a provider. The report goes to `/tmp/rowproof-eval.json` by default. The command lists every miss. It runs to completion even if some answers miss the key.
 
 The team wrote both the reader and the cases. These are regression measurements. They cannot establish how an unfamiliar editor performs. The [user study](../docs/study/README.md) measures that separately.

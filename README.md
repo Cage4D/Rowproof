@@ -4,11 +4,11 @@
 
 [See the airline reversal](https://userowproof.xyz/) · [Check your own claim](https://userowproof.xyz/check) · [Upload a spreadsheet](https://userowproof.xyz/import) · [Verify an evidence ZIP](https://userowproof.xyz/verify) · [Four-minute demo guide](docs/demo.md)
 
-Rowproof catches hidden statistical reversals before you publish and gives you a corrected sentence anyone can verify.
+America West had **10.89%** of flights delayed, Alaska **13.27%**. Yet Alaska had the lower delay rate at **every one of five airports**. Would you run the headline? Give both airlines the same mix of airports and the gap changes from −2.38 to +6.58 percentage points.
 
-A desk editor has a spreadsheet, a draft and a deadline. A pivot table can reproduce the totals. The editor still has to decide which comparisons matter, rewrite the sentence and show a colleague why it changed. Rowproof checks both the totals and the categories, tests changes in the mix and puts the evidence in one downloadable file.
+Rowproof checks a draft against the rows, shows why the ranking changes and gives the editor a sourced sentence. A colleague can verify the evidence ZIP offline.
 
-**Would you publish “America West had a lower delay rate than Alaska overall”?** It did, with 787 delays in 7,225 flights (10.89%) against Alaska’s 501 in 3,775 (13.27%). But a reader choosing a flight from any of these airports would miss something important. Alaska had the lower rate at all five. Give both airlines the same share at every airport and the gap changes from −2.38 to +6.58 percentage points.
+**Where does Nexus help?** [Try the dispatch log](https://userowproof.xyz/import?example=dispatch). Preview the table, review the headings Nexus will receive and ask for suggestions. The model proposes column roles. You approve them. Rowproof computes the rates locally. In the first [four-way comparison](https://userowproof.xyz/evaluation), Nexus mapped 3/3 clear sheets versus 1/3 for rules. Direct prompting won more tasks overall. [Reproduce all 120 outcomes](docs/four-way.md) with `make compare`, no key required.
 
 ![A change in the airport mix shifts the gap across zero, with the observed and equal weights alongside the result.](docs/screenshots/1440-equal.png)
 
@@ -94,7 +94,7 @@ claim → typed plan → exact calculation → checks → verdict → checked wo
 
 Copy `.env.example` to `.env` and set `FIREWORKS_API_KEY` to a key from [Nexus API Keys](https://nexus.fireworks.ai/settings/api-keys). [Nexus and Fireworks Platform accounts are separate](https://docs.fireworks.ai/nexus/quickstart). A Platform key received HTTP 403 during our [access check](docs/release-evidence.md#nexus-access-retest). A Nexus key successfully interpreted the airline claim. Restart the server after changing the key. The server sends model ID `auto` to `https://api.fireworks.ai/inference/v1` and shows the model that answered when the provider names one.
 
-Nexus can interpret opted-in claims and objections, select among checked corrections, and suggest columns with separate consent. Relevant wording, category labels, schema or summaries can leave the server. Original tables stay on the server. Every proposed change is validated. Fixed rules remain available when a call fails. The server computes the numbers with DuckDB and exact fractions. SQLite keeps session-scoped state. No inference runs on page load.
+The [current reader](apps/api/rowproof/nexus/editor.py) interprets opted-in claims and objections, select among checked corrections, and suggest columns with separate consent. Relevant wording, category labels, schema or summaries can leave the server. Original tables stay on the server. Every proposed change is validated. Fixed rules remain available when a call fails. The server computes the numbers with DuckDB and exact fractions. SQLite keeps session-scoped state. No inference runs on page load.
 
 Keep the key server-side. Configure `DAILY_CALL_LIMIT` and set `LIVE_ENABLED=false` to disable inference. The smoke command uses an isolated state directory with a ceiling of three requests including retries. Repeating it creates a new allowance. A pass requires live interpretation, challenge and correction, followed by local clause checks and independent replay. The command stops after an access denial.
 
@@ -116,13 +116,15 @@ In [two automated public sessions](docs/release-evidence.md#automated-browser-ti
 
 | Test | Finding |
 |---|---|
+| [Four approaches](docs/four-way.md) · [Browse each task](https://userowproof.xyz/evaluation) | With at most one scripted selection, rules completed 9/20, Rowproof with Nexus 12/20, direct Nexus 15/20 and structured prompting 14/20. Both prompt baselines gave two unsupported answers. On ten different tasks the scores were 7, 8, 8 and 8. Without a local count veto on Q28, the assisted product scores 7. |
+| [Paired reader audit](docs/reader-audit.md) | On an earlier set Nexus improved five of 16 clear requests after one selection. Updating the rules erased that gap on the same questions. |
 | [Live comparison](docs/evaluation.md) · [Raw results](evaluation/results/challenge-live.json) | On 18 new team-authored synthetic cases, direct Nexus Auto and a structured prompt each passed 15. Rowproof with Auto passed 18, including two recoveries and three invalid tables stopped before inference. Fixed rules alone also passed 18. |
 | [Reused regression cases](evaluation/README.md) | 100/100 after fixing two warning-priority misses. All 75 checked corrections replayed. Zero false reassurances among 45 misleading claims. |
 | [Wording and objections](docs/reader-comparison.md) | On eight clear prompts both readers answered 1/8 correctly on the first turn. With one answer-key selection, fixed rules reached 3/8 and Nexus Auto reached 6/8. Both withheld answers on 4/4 other prompts. After fixes, the fixed reader reached 5/8 on those known examples. Only the earlier run was paired. |
 | [Timing and routing](docs/benchmarks.md) | In 100 warm local HTTP runs the median to the last check was 17.6 ms and p95 was 28.8 ms. The 18-case live workflow median was 1.24 seconds. Prices were unavailable. |
 | [Editor study](docs/study/README.md) | No verified human outcomes at release. [Preview the paired exercises](https://userowproof.xyz/study/preview) or [inspect the results](https://userowproof.xyz/study/results). Browser automation cannot measure human time saved. |
 
-In the live test both prompting approaches accepted a comparison missing a named group. Rowproof asked which group the writer meant. That safeguard also works offline. Nexus can map an editor’s phrasing to an explicit plan without making the editor fill out each field, then interpret a follow-up or select a validated correction. [An actual three-step trace](docs/checks/nexus-live-sequence.json) shows the returned models. A proposed plan never decides the arithmetic.
+In the 18-case test both prompting approaches accepted a comparison missing a named group. Rowproof asked which group the writer meant. That safeguard also works offline. Nexus can map an editor’s phrasing to an explicit plan without making the editor fill out each field, then interpret a follow-up or select a validated correction. [An actual three-step trace](docs/checks/nexus-live-sequence.json) shows the returned models. A proposed plan never decides the arithmetic.
 
 To rescore the saved comparison without spending credits, run `uv run python evaluation/challenge.py --rescore evaluation/results/challenge-live.json`. The [evaluation instructions](evaluation/README.md#dispatch-comparison) separate the offline checks from a new paid run.
 
@@ -130,6 +132,7 @@ To rescore the saved comparison without spending credits, run `uv run python eva
 
 | Command | Does |
 |---|---|
+| `make compare` and `make audit-readers` | Regrade the two four-way runs and earlier reader pairs offline |
 | `make test` | Python lint and backend tests, offline |
 | `npm --prefix apps/web run lint` and `npm --prefix apps/web run typecheck` | Client static checks |
 | `npm --prefix apps/web test` | Browser checks against a separate local API process with live calls disabled. Build the client first and run `cd apps/web && npx playwright install chromium` once, or set `PW_CHANNEL=chrome` for installed Chrome |

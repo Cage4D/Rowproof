@@ -1,5 +1,7 @@
 # How we tested Rowproof
 
+**[Four-way comparison](four-way.md)** · [Inspect 30 tasks](https://userowproof.xyz/evaluation). Run `make compare` to regrade all 120 observations without a key. The earlier 18 cases below tested a different question.
+
 **On 18 synthetic comparisons, Rowproof with Nexus Auto scored 18/18, direct Auto 15/18 and Auto with a structured prompt 15/18.** Rowproof’s fixed rules also scored 18/18. The results show where the workflow caught errors. They offer no evidence that adding a model improved accuracy over the fixed rules on this set.
 
 In [case 03](../evaluation/challenge/cases.jsonl), Crest had 30 damaged parcels out of 100 and Mesa had 20 out of 100. The claim said “10% higher.” Both prompts accepted it despite citing the right counts. The gap is **10 percentage points**, or **50% higher** relative to Mesa. Rowproof rejected the stated magnitude.
