@@ -103,3 +103,16 @@ def test_pasted_and_imported_tables_share_every_check(api):
     made = confirm(api, send(api).json()["import_id"]).json()
     assert pasted["imported"] is None and pasted["preview"] == made["preview"]
     assert META["event_label"] != ABOUT["event_label"]
+
+
+def test_semantic_suggestion_cannot_reverse_denominator_or_disclose_rows(tmp_path):
+    mapping = {"kind": "mapping", "group": "A", "stratum": "B", "events": "D", "total": "C"}
+    stub = Stub(mapping)
+    with serve(tmp_path, stub) as api:
+        import_id = send(api).json()["import_id"]
+        got = api.post(f"/imports/{import_id}/suggest", {"header_row": 1, "send_headings_to_nexus": True}).json()
+        assert got["reason"] == "inconsistent_counts"
+        assert got["columns"] == {"group": "A", "stratum": "B", "events": None, "total": None}
+        assert len(stub.requests) == 1
+        assert "Red" not in json.dumps(stub.requests)
+        assert confirm(api, import_id).json()["preview"]

@@ -61,6 +61,7 @@ class _Live:
     """Text that exists only in memory while a run is being read. Never stored or logged."""
 
     claim: str | None = None
+    reader_comparison: dict | None = None
     bindings: list[dict] = field(default_factory=list)
     issues: list[dict] = field(default_factory=list)  # messages may quote the claim
     replayed: dict[str, str] = field(default_factory=dict)  # scenario id to what the last replay found
@@ -311,6 +312,10 @@ class Coordinator:
                 self._limit_repairs(session)
             found = await self.nexus.ask("mapping", prompts.MAPPING, prompts.mapping_payload(sent),
                                          lambda raw: check_columns(raw, {h["column"] for h in sent}, imports.numeric(cols)), Allowance(), traces.append)
+            if imports.inconsistent_counts(book.sheet(sheet), header_row, found):
+                # Never silently reverse a proposed ratio or send private rows for a retry.
+                found.update(events=None, total=None)
+                reason = "inconsistent_counts"
         except Degraded as exc:
             status, reason = "degraded", exc.reason
         return {"status": status, "reason": reason, "columns": found, "sent": sent, "trace": traces[-1] if traces else None}
@@ -528,15 +533,41 @@ class Coordinator:
         run = self.store.run(run_id)
         return bool(run) and json.loads(run["provider_json"])["status"] == "live"  # type: ignore[index]
 
+    def _compare_readers(self, run_id: str, dataset: Dataset, fixed: list[Plan], assisted: list[Plan],
+                         *, immediate: bool, was_immediate: bool) -> None:
+        """Compare actual proposals, without a second paid call or recording the draft."""
+        live = self._live.get(run_id)
+        if not live:
+            return
+        if not assisted:
+            effect = "withheld"
+        elif assisted[0] not in fixed:
+            effect = "added_option"
+        elif fixed[0] != assisted[0]:
+            effect = "reordered"
+        elif was_immediate and not immediate:
+            effect = "confirmation"
+        else:
+            effect = "same"
+        live.reader_comparison = dict(
+            effect=effect, fixed_first=option_label(dataset, fixed[0]) if fixed else None,
+            assisted_first=option_label(dataset, assisted[0]) if assisted else None,
+            fixed_choices=0 if was_immediate else len(fixed), assisted_choices=0 if immediate else len(assisted),
+        )
+
     async def _interpret(self, run_id: str, dataset: Dataset, claim: str) -> None:
         reading = read(claim, dataset)
         answer: Resolution | None = None
         if self._uses_model(run_id):
             answer = await self._ask(run_id, "interpret", prompts.INTERPRET, prompts.interpret_payload(claim, dataset),
                                      lambda raw: check_interpretation(raw, claim, dataset, reading))
+        local = interpret(reading, dataset)
         if answer is None:
-            local = interpret(reading, dataset)
             answer = Resolution(local.plan, local.issues, local.options, [])
+        else:
+            self._compare_readers(run_id, dataset, [local.plan] if local.plan else local.options,
+                                  [answer.plan] if answer.plan else answer.options,
+                                  immediate=answer.plan is not None, was_immediate=local.plan is not None)
         if run_id in self._live:
             # Spans refer to the caller's own text. They stay in memory and out of every log and event.
             seen = {(b["start"], b["end"]) for b in reading.bindings}
@@ -553,6 +584,13 @@ class Coordinator:
         if self._uses_model(run_id):
             answer = await self._ask(run_id, "challenge", prompts.CHALLENGE, prompts.challenge_payload(objection, dataset, base, revision),
                                      lambda raw: check_challenge(raw, dataset, base, revision, reading, local))
+        if answer is not None:
+            def plans_for(result: ChallengeReading) -> list[Plan]:
+                changes = [result.change] if result.change else result.options
+                return [apply_change(dataset, base, change) for change in changes]
+
+            self._compare_readers(run_id, dataset, plans_for(local), plans_for(answer),
+                                  immediate=answer.change is not None, was_immediate=local.change is not None)
         answer = answer or local
         if run_id in self._live:
             self._live[run_id].bindings = reading.bindings
@@ -677,6 +715,7 @@ class Coordinator:
             "plan": plan.canonical() if plan else None,
             "normalized_claim": corrections.original_text(dataset, plan) if plan else None,
             "bindings": live.bindings if live else [],
+            "reader_comparison": live.reader_comparison if live else None,
             "issues": issues, "choices": pending["choices"] if run["state"] == "awaiting_choice" else [],
             "trace": self.store.traces(run_id), "result": None, "digests": None,
         }

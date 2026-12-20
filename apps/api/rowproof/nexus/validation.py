@@ -120,6 +120,24 @@ def _invents_direction(plan: Plan, issues: list[Issue]) -> bool:
     return plan.operator != "compare" and any(i.code in UNNAMED for i in issues)
 
 
+def _anchored_scope(raw: dict, claim: str, reading: Reading, plan: Plan, extra: list[Issue]) -> bool:
+    """Permit a new reading of an idiom as a choice, never as an automatic verdict.
+
+    The only permissible conflict is with the implicit pooled default. A literal
+    phrase must support the proposed scope. No numbers, filters or units can move.
+    """
+    if reading.scopes or not reading.subject or not reading.reference or reading.magnitude is not None:
+        return False
+    if {i.code for i in extra} != {"scope_mismatch"} or plan.scope == "overall":
+        return False
+    if not reading.issues or any(i.code not in {"unbound_phrase", "modal_wording", "missing_direction"}
+                                 for i in reading.issues):
+        return False
+    if re.search(r"\b(overall|pooled|combined|aggregate|altogether|in total)\b", claim, re.I):
+        return False
+    return any(b["field"] == "scope" and len(b["text"].strip()) >= 4 for b in _bindings(raw.get("bindings"), claim))
+
+
 def check_interpretation(raw: dict, claim: str, dataset: Dataset, reading: Reading) -> Resolution:
     local = interpret(reading, dataset)
     if raw.get("kind") == "plan":
@@ -132,9 +150,11 @@ def check_interpretation(raw: dict, claim: str, dataset: Dataset, reading: Readi
             return Resolution(plan, [], [], _bindings(raw.get("bindings"), claim))
         if local.issues:
             # The words themselves are unclear. The model's reading becomes an option, never the answer.
-            drifted = any(i not in reading.issues for i in found) or _invents_direction(plan, local.issues)
-            options = ([] if drifted else [plan]) + [p for p in local.options if p != plan or drifted]
-            return Resolution(None, local.issues, options[:6], [])
+            extra = [i for i in found if i not in reading.issues]
+            if _invents_direction(plan, local.issues) or (extra and not _anchored_scope(raw, claim, reading, plan, extra)):
+                return Resolution(None, local.issues, local.options, [])
+            options = [plan] + [p for p in local.options if p != plan]
+            return Resolution(None, local.issues, options[:6], _bindings(raw.get("bindings"), claim))
         raise Rejected([i.message for i in found])
     if raw.get("kind") == "clarify":
         options = []
@@ -189,9 +209,18 @@ def check_challenge(raw: dict, dataset: Dataset, base: Plan, revision: int, read
             return local
         if reading.floor is None and after.minimum_share is not None and after.minimum_share.fraction() and after.minimum_share != base.minimum_share:
             return local
-        if any(apply_change(dataset, base, o) == after for o in local.options):
+        # Keep a genuine either/or ambiguity open. A request referring to the
+        # other side may change direction only when the words allow it.
+        if reading.operator:
+            operator = reading.operator
+            if reading.subject == base.group_b:
+                operator = {"lt": "gt", "gt": "lt"}.get(operator, operator)
+            if after.operator != operator:
+                return local
+        if after == base or any(i.code in {"ambiguous_any", "unknown_name", "changed_direction"} for i in local.issues):
             return local
-        return ChallengeReading(None, local.issues, [change, *local.options][:6])
+        remaining = [o for o in local.options if apply_change(dataset, base, o) != after]
+        return ChallengeReading(None, local.issues, [change, *remaining][:6])
     problems = challenge_conflicts(local, reading, change, dataset, base)
     if problems:
         raise Rejected([i.message for i in problems])

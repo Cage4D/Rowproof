@@ -1480,6 +1480,25 @@ export interface components {
             /** Numerator */
             numerator: string;
         };
+        /**
+         * ReaderComparison
+         * @description Observable differences from running the local reader on the same words.
+         */
+        ReaderComparison: {
+            /** Assisted Choices */
+            assisted_choices: number;
+            /** Assisted First */
+            assisted_first: string | null;
+            /**
+             * Effect
+             * @enum {string}
+             */
+            effect: "same" | "added_option" | "reordered" | "confirmation" | "withheld";
+            /** Fixed Choices */
+            fixed_choices: number;
+            /** Fixed First */
+            fixed_first: string | null;
+        };
         /** RecheckOut */
         RecheckOut: {
             /** Candidate Id */
@@ -1663,6 +1682,7 @@ export interface components {
             parent_id: string | null;
             plan: components["schemas"]["Plan"] | null;
             provider: components["schemas"]["ProviderOut"];
+            reader_comparison?: components["schemas"]["ReaderComparison"] | null;
             /** Reason */
             reason: string | null;
             result: components["schemas"]["ResultOut"] | null;

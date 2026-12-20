@@ -296,3 +296,46 @@ def test_model_cannot_assert_a_direction_for_an_unknown_group(tmp_path):
     with serve(tmp_path, Stub(plan())) as api:
         run = api.run(claim="Delta had a lower delay rate than Alaska")
         assert run["choices"] and all(c["plan"]["operator"] == "compare" for c in run["choices"])
+
+
+def test_anchored_idiom_adds_an_option_never_a_verdict(tmp_path):
+    draft = "America West had a lower delay rate than Alaska, station by station."
+    suggestion = {**plan(scope="every_stratum"), "bindings": [{"field": "scope", "text": "station by station"}]}
+    stub = Stub(suggestion)
+    with serve(tmp_path, stub) as api:
+        result = api.run(claim=draft)
+        assert result["state"] == "awaiting_choice" and result["result"] is None
+        assert [c["plan"]["scope"] for c in result["choices"]] == ["every_stratum", "overall"]
+        delta = result["reader_comparison"]
+        assert delta["effect"] == "added_option" and delta["fixed_choices"] == 1
+        assert delta["assisted_choices"] == 2 and "overall" in delta["fixed_first"]
+        assert "every airport" in delta["assisted_first"]
+        assert len(stub.requests) == 1
+        fixed = api.run(claim=draft, mode="structured")
+        assert fixed["reader_comparison"] is None
+        assert [c["plan"]["scope"] for c in fixed["choices"]] == ["overall"]
+        assert len(stub.requests) == 1
+
+
+def test_spurious_binding_does_not_override_explicit_scope_or_invent_qualifiers(tmp_path):
+    draft = "America West had a lower delay rate than Alaska, station by station."
+    proposed = plan(scope="every_stratum")
+    tagged = {**proposed, "bindings": [{"field": "scope", "text": "station by station"}]}
+    incorrect = {**tagged, "plan": {**tagged["plan"], "exclude": "SEA"}}
+    with serve(tmp_path, Stub(proposed, tagged, incorrect)) as api:
+        for text in (draft, draft + " Overall.", draft):
+            result = api.run(claim=text)
+            assert result["state"] == "awaiting_choice" and not result["result"]
+            assert all(c["plan"]["scope"] == "overall" and not c["plan"]["filters"] for c in result["choices"])
+            assert result["reader_comparison"]["effect"] == "same"
+
+
+def test_explicit_followup_from_structured_parent_records_agreement(tmp_path):
+    stub = Stub(change(1, omit_stratum="SEA"))
+    with serve(tmp_path, stub) as api:
+        prior = api.run(claim=HEADLINE, mode="structured")
+        assert not prior["trace"] and not prior["reader_comparison"]
+        child = api.challenge(prior, objection="Exclude Seattle.", mode="live")
+        assert child["reader_comparison"]["effect"] == "same"
+        assert child["reader_comparison"]["assisted_first"] == child["reader_comparison"]["fixed_first"]
+        assert child["provider"]["status"] == "live" and len(stub.requests) == 1

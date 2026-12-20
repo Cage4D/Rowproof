@@ -2812,6 +2812,62 @@
     "title": "Rational",
     "type": "object"
    },
+   "ReaderComparison": {
+    "additionalProperties": false,
+    "description": "Observable differences from running the local reader on the same words.",
+    "properties": {
+     "assisted_choices": {
+      "title": "Assisted Choices",
+      "type": "integer"
+     },
+     "assisted_first": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Assisted First"
+     },
+     "effect": {
+      "enum": [
+       "same",
+       "added_option",
+       "reordered",
+       "confirmation",
+       "withheld"
+      ],
+      "title": "Effect",
+      "type": "string"
+     },
+     "fixed_choices": {
+      "title": "Fixed Choices",
+      "type": "integer"
+     },
+     "fixed_first": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fixed First"
+     }
+    },
+    "required": [
+     "effect",
+     "fixed_first",
+     "assisted_first",
+     "fixed_choices",
+     "assisted_choices"
+    ],
+    "title": "ReaderComparison",
+    "type": "object"
+   },
    "RecheckOut": {
     "additionalProperties": false,
     "properties": {
@@ -3447,6 +3503,16 @@
      },
      "provider": {
       "$ref": "#/components/schemas/ProviderOut"
+     },
+     "reader_comparison": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ReaderComparison"
+       },
+       {
+        "type": "null"
+       }
+      ]
      },
      "reason": {
       "anyOf": [

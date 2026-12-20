@@ -510,7 +510,18 @@ class InterpretationOut(Out):
     options: list[ChoiceOut]
 
 
+class ReaderComparison(Out):
+    """Observable differences from running the local reader on the same words."""
+
+    effect: Literal["same", "added_option", "reordered", "confirmation", "withheld"]
+    fixed_first: str | None
+    assisted_first: str | None
+    fixed_choices: int
+    assisted_choices: int
+
+
 class RunOut(Out):
+    reader_comparison: ReaderComparison | None = None
     checked_candidate_id: str | None
     parent_claim: str | None
     changes: list[FieldChange]

@@ -315,6 +315,21 @@ def numeric(cols: list[Column]) -> set[str]:
     return {c.letter for c in cols if "integer" in c.kinds and not set(c.kinds) & {"decimal", "percent"}}
 
 
+def inconsistent_counts(sheet: Sheet, header: int, found: dict[str, str | None]) -> bool:
+    """Check a proposed pair against the local rows without disclosing cells to a model."""
+    events, total = found["events"], found["total"]
+    if not events or not total:
+        return False
+    e, t = (column_index_from_string(letter) - 1 for letter in (events, total))
+    for line, row in sheet.rows.items():
+        if line <= header or len(row) <= max(e, t) or row[e].kind != "integer" or row[t].kind != "integer":
+            continue
+        numerator, denominator = (int(row[i].text.replace(",", "")) for i in (e, t))
+        if numerator < 0 or denominator <= 0 or numerator > denominator:
+            return True
+    return False
+
+
 def preview(sheet: Sheet, header: int | None) -> list[dict]:
     """The header and the first rows below it, each with its row number. Nothing above the header is hidden."""
     first = [n for n in sorted(sheet.rows) if header is None or n >= header][: PREVIEW + 1]
