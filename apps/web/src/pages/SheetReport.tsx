@@ -39,10 +39,9 @@ export default function SheetReport() {
     document.querySelector(".sheet-selector")?.scrollIntoView({block:"start"});
   }
   return <article className="sheet-report">
-    <h3>Can a different question change who leads?</h3>
-    <p>Six spreadsheets each have two questions. The higher rate changes hands every time.
-      A reader that always picks the same columns can get at most one question in each pair right.</p>
-    <Link to="/import?example=returns">Try the two return rates →</Link>
+    <h3>Same sheet, different leader</h3>
+    <p>Which courier has more returns per parcel sent? What if you count only parcels that reached a customer?
+      Changing the denominator can reverse the ranking. <Link to="/import?example=returns">Try both rates →</Link></p>
     {live && <>
       <p>In the live test, Rowproof with Nexus completed <b>{assisted.completed}/18 clear checks</b> versus
         {" "}{base.completed}/18 with fixed rules. Direct Nexus tied Rowproof. Both scored {assisted.correct}/24
@@ -53,12 +52,14 @@ export default function SheetReport() {
           <strong>{row.completed}/18</strong>clear checks completed
           <span>{row.pairs}/6 pairs · both right</span>
           <span>{row.required_stops}/6 required stops</span>
-          <span>{row.unsupported.length} wrong · {row.failures.length} failed</span>
-          <span>{row.correct}/24 total decisions</span>
+          <span>{row.unneeded_stops} clear tasks paused</span>
+          <span>{row.unsupported.length} unsupported {row.unsupported.length === 1 ? "answer" : "answers"}</span>
+          <span>{row.correct}/24 decisions correct</span>
         </section>)}
       </div>
-      <p>All four readers used the same arithmetic. The script accepted each complete mapping.
-        The product asks you to confirm the formula. Rowproof used {assisted.calls} calls for 24 questions.</p>
+      <p>Each pair asks two questions about one file. The higher rate changes hands in every pair.
+        All four readers used the same arithmetic. The script accepted each complete mapping.
+        You confirm the formula in the app. Rowproof used {assisted.calls} calls for 24 questions.</p>
       <div className="reader-repeat">
         <b>Inspect the miss.</b> On <button type="button" className="sheet-miss" onClick={() => choose("S13")}>S13</button>,
         did “conversion” mean orders per visitor or per checkout started? The updated app leaves the total open.
@@ -72,6 +73,9 @@ export default function SheetReport() {
         A completed check requires the intended four columns, exact counts, source lines and subgroup pattern.
         The stop score checks whether the reader asked for clarification. A generic reason can still point to the wrong role.
         Fixed rules raised the right issue on only one of six required stops. Failures earn no credit. Two internal automated reviewers supplied the keys.</p>
+      <p>A separate offline check reproduced 47 subgroup comparisons and 94 source-line citations
+        for the 18 clear requests. The fixed reader rejected unfamiliar wording on 15 of the 18. This limits
+        how far the live difference generalizes. <a href="https://github.com/Cage4D/Rowproof/blob/main/docs/sheet-evaluation.md">Read the audit</a>.</p>
       <p>Timing includes upload and the database checks for complete mappings, excluding browser and human time.
         These synthetic English tasks were designed to stress interpretation. They cannot estimate field accuracy.</p>
       {report.rows.map(r => <p key={r.label}>

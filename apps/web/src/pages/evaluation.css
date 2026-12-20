@@ -73,7 +73,8 @@
 .workspace .case-delta button:is(:hover, [aria-pressed=true]) { color: var(--surface); background: var(--accent); }
 .sheet-report { margin-top: 18px; }
 .sheet-report h3 { font-size: clamp(19px, 2vw, 24px); }
-.sheet-report p { margin-block: 12px; }
+.reader-report .sheet-report p { margin-block: 14px; }
+.sheet-scores span:last-child { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; font-weight: 580; }
 .sheet-key b + .sheet-tally { margin-top: 12px; }
 .sheet-key small { margin-block: 4px; }
 .sheet-selector { scroll-margin-top: calc(var(--bar) + 24px); }

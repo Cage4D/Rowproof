@@ -20,6 +20,12 @@ for (const width of [1440,390]) {
     await expect(page.locator(".trial-case")).toContainText("Subscriber tenure");
     const select = page.getByLabel("Inspect a spreadsheet question");
     await expect(select.locator("option")).toHaveCount(24);
+    await expect(panel.locator(".sheet-scores")).toContainText("16 clear tasks paused");
+    await expect(panel.locator(".sheet-scores")).toContainText("23/24 decisions correct");
+    await button("S13").click();
+    await expect(panel).toContainText("Stop and clarify");
+    await expect(panel.locator(".reader-miss")).toHaveCount(3);
+    await select.selectOption("S01");
     await expect(panel).toContainText("72/421");
     await expect(panel).toContainText("69/503");
     await expect(panel).toContainText("72/325");
