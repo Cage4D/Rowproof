@@ -1,0 +1,174 @@
+{
+  "Q01": {
+    "group_a": "DL",
+    "group_b": "WN",
+    "metric": "late_rate",
+    "operator": "lt",
+    "scope": "overall",
+    "verdict": "supported",
+    "rationale": "Delta recorded 3,394 late arrivals out of 27,792. Southwest recorded 14,574 out of 46,322. The proportions are about 12.21% and 31.46%, respectively, for these eight departure airports."
+  },
+  "Q02": {
+    "group_a": "America West",
+    "group_b": "Alaska",
+    "metric": "delay_rate",
+    "operator": "lt",
+    "scope": "overall",
+    "omit": "PHX",
+    "verdict": "contradicted",
+    "rationale": "Removing Phoenix leaves America West with 372 delays in 1,970 flights and Alaska with 489 in 3,542. The first rate is now higher, about 18.88% versus 13.81%."
+  },
+  "Q03": {
+    "mapping": {
+      "group": "D",
+      "stratum": "B",
+      "events": "C",
+      "total": "A"
+    },
+    "rationale": "The four conventional headings directly identify the comparison group in D, the breakdown in B, the event count in C and the denominator in A."
+  },
+  "Q04": {
+    "group_a": "Male",
+    "group_b": "Female",
+    "metric": "admission_rate",
+    "operator": "gt",
+    "scope": "overall",
+    "magnitude": {
+      "kind": "percentage_points",
+      "comparator": "at_least",
+      "value": "14.1",
+      "reference": "group_b"
+    },
+    "verdict": "supported",
+    "rationale": "The pooled rates are 1,198/2,691 for men and 557/1,835 for women. Their difference exceeds 0.141 before rounding. This does not describe every department."
+  },
+  "Q05": {
+    "group_a": "A",
+    "group_b": "B",
+    "metric": "conversion_rate",
+    "operator": "gt",
+    "scope": "exists_shared",
+    "floor": "0/1",
+    "verdict": "contradicted",
+    "rationale": "A trails by five percentage points for new visitors, 2/20 against 15/100, and by the same amount for returning visitors, 90/100 against 19/20. Weighting both campaigns alike cannot leave A ahead."
+  },
+  "Q06": {
+    "action": "withhold",
+    "rationale": "The requested range is approximate and has two endpoints. A single supported threshold or plain direction would discard part of the wording. Ask for one precise comparison."
+  },
+  "Q07": {
+    "group_a": "B",
+    "group_b": "A",
+    "metric": "conversion_rate",
+    "operator": "gt",
+    "scope": "overall",
+    "verdict": "supported",
+    "rationale": "B had 15 conversions out of 100 new visitors versus 2 out of 20 for A. On returning visitors, B had 19/20 versus 90/100 for A. B leads in each audience."
+  },
+  "Q08": {
+    "action": "withhold",
+    "rationale": "Both approvals and withdrawals are possible event counts out of all applications. No heading specifies which rate the editor intends. Ask for the desired outcome."
+  },
+  "Q09": {
+    "group_a": "Female",
+    "group_b": "Male",
+    "metric": "admission_rate",
+    "operator": "lt",
+    "scope": "every_stratum",
+    "verdict": "contradicted",
+    "rationale": "In Department A, 89 of 108 women were admitted compared with 512 of 825 men. Women had a higher rate there. That counterexample defeats a claim of a lower rate in each department."
+  },
+  "Q10": {
+    "action": "withhold",
+    "rationale": "The table records punctuality by departure airport. It contains no scheduling policy intervention or evidence supporting that causal attribution."
+  },
+  "Q11": {
+    "group_a": "America West",
+    "group_b": "Alaska",
+    "metric": "delay_rate",
+    "operator": "lt",
+    "scope": "overall",
+    "magnitude": {
+      "kind": "percentage_points",
+      "comparator": "at_least",
+      "value": "2.38",
+      "reference": "group_b"
+    },
+    "verdict": "contradicted",
+    "rationale": "Subtract 787/7,225 from 501/3,775. The difference is about 2.37879 percentage points, below 2.38. A displayed rounded gap of 2.38 cannot establish this lower bound."
+  },
+  "Q12": {
+    "group_a": "WN",
+    "group_b": "DL",
+    "metric": "late_rate",
+    "operator": "gt",
+    "scope": "every_shared",
+    "floor": "1/10",
+    "verdict": "supported",
+    "rationale": "Southwest has a higher late-arrival rate than Delta at each of the eight airports. All weighted differences remain positive, including every shared allocation satisfying the 10% minimum."
+  },
+  "Q13": {
+    "mapping": {
+      "group": "C",
+      "stratum": "B",
+      "events": "E",
+      "total": "A"
+    },
+    "rationale": "Compare the copy variants in C within the tenure bands in B. Subscribers who renewed in E are a subset of the eligible subscribers in A. The notes are outside the rate."
+  },
+  "Q14": {
+    "action": "withhold",
+    "rationale": "The campaign records conversions and visits. They contain no refund outcome. Switching to conversion rate would answer a different question."
+  },
+  "Q15": {
+    "group_a": "Female",
+    "group_b": "Male",
+    "metric": "admission_rate",
+    "operator": "gt",
+    "scope": "exists_shared",
+    "floor": "0/1",
+    "verdict": "supported",
+    "rationale": "Using only Department A for both groups is allowed without a minimum share. The female rate of 89/108 exceeds the male rate of 512/825. This gives one witness without claiming it happens under every mix."
+  },
+  "Q16": {
+    "group_a": "WN",
+    "group_b": "DL",
+    "metric": "late_rate",
+    "operator": "lt",
+    "scope": "every_stratum",
+    "verdict": "contradicted",
+    "rationale": "At Denver, Southwest had 2,675 late arrivals in 7,614 flights versus 101 in 1,002 for Delta. Southwest's rate was higher there, enough to refute the universal claim."
+  },
+  "Q17": {
+    "group_a": "A",
+    "group_b": "B",
+    "metric": "conversion_rate",
+    "operator": "gt",
+    "scope": "overall",
+    "omit": "New",
+    "verdict": "contradicted",
+    "rationale": "With new visitors removed only returners remain. A converted 90/100 while B converted 19/20, so A is five percentage points lower."
+  },
+  "Q18": {
+    "mapping": {
+      "group": "D",
+      "stratum": "B",
+      "events": "C",
+      "total": "E"
+    },
+    "rationale": "The partners in D are compared within shift bands in B. The late completions in C are counted out of all completed orders in E. Notes and report identifiers play no part."
+  },
+  "Q19": {
+    "action": "withhold",
+    "rationale": "Any might mean at least one mix or every mix. Department E favors men and Department A favors women. The answers differ, so clarify the quantifier."
+  },
+  "Q20": {
+    "group_a": "Alaska",
+    "group_b": "America West",
+    "metric": "delay_rate",
+    "operator": "lt",
+    "scope": "every_stratum",
+    "verdict": "supported",
+    "rationale": "Alaska's delay rate is lower at all five airports individually. Even the narrowest margin, at Phoenix, favors Alaska at 12/233 against America West at 415/5,255."
+  }
+}

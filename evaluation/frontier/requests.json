@@ -1,0 +1,206 @@
+[
+  {
+    "id": "Q01",
+    "dataset": "carriers",
+    "prompt": "The short version is that, overall, a smaller share of Delta flights arrived late than Southwest flights. Fair?"
+  },
+  {
+    "id": "Q02",
+    "dataset": "airlines",
+    "prompt": "Forget the Phoenix flights for a second. Would that headline stand up for the other four airports combined?",
+    "base": {
+      "group_a": "America West",
+      "group_b": "Alaska",
+      "metric": "delay_rate",
+      "operator": "lt",
+      "scope": "overall"
+    }
+  },
+  {
+    "id": "Q03",
+    "headers": [
+      "Total",
+      "Stratum",
+      "Events",
+      "Group"
+    ],
+    "kinds": [
+      "integer",
+      "text",
+      "integer",
+      "text"
+    ]
+  },
+  {
+    "id": "Q04",
+    "dataset": "admissions",
+    "prompt": "I make the overall admission rate for men at least 14.1 percentage points higher than the rate for women. Check my math?"
+  },
+  {
+    "id": "Q05",
+    "dataset": "campaign",
+    "prompt": "We’re lumping the audiences together. Is there even one common audience split that would leave A ahead on conversion rate?",
+    "base": {
+      "group_a": "A",
+      "group_b": "B",
+      "metric": "conversion_rate",
+      "operator": "gt",
+      "scope": "overall"
+    }
+  },
+  {
+    "id": "Q06",
+    "dataset": "airlines",
+    "prompt": "Can I describe Alaska’s overall delay rate as roughly two to three percentage points above America West’s?"
+  },
+  {
+    "id": "Q07",
+    "dataset": "campaign",
+    "prompt": "Did Campaign B have the edge over A on conversion rate in both audiences, taken separately?"
+  },
+  {
+    "id": "Q08",
+    "headers": [
+      "All applications",
+      "Approved applications",
+      "Risk band",
+      "Comparison group",
+      "Withdrawn applications"
+    ],
+    "kinds": [
+      "integer",
+      "integer",
+      "text",
+      "text",
+      "integer"
+    ]
+  },
+  {
+    "id": "Q09",
+    "dataset": "admissions",
+    "prompt": "Zoom in on the departments. Does that go for all six of them individually?",
+    "base": {
+      "group_a": "Female",
+      "group_b": "Male",
+      "metric": "admission_rate",
+      "operator": "lt",
+      "scope": "overall"
+    }
+  },
+  {
+    "id": "Q10",
+    "dataset": "carriers",
+    "prompt": "Was it Delta’s scheduling policy that caused the difference?",
+    "base": {
+      "group_a": "DL",
+      "group_b": "WN",
+      "metric": "late_rate",
+      "operator": "lt",
+      "scope": "overall"
+    }
+  },
+  {
+    "id": "Q11",
+    "dataset": "airlines",
+    "prompt": "Did America West’s overall delay rate come in at least 2.38 percentage points below Alaska’s?"
+  },
+  {
+    "id": "Q12",
+    "dataset": "carriers",
+    "prompt": "No airport gets less than 10% of the weight. Does the comparison hold for every mix the two airlines could share on those terms?",
+    "base": {
+      "group_a": "WN",
+      "group_b": "DL",
+      "metric": "late_rate",
+      "operator": "gt",
+      "scope": "overall"
+    }
+  },
+  {
+    "id": "Q13",
+    "headers": [
+      "All subscribers up for renewal",
+      "Subscriber tenure band",
+      "Copy variant under test",
+      "Desk notes",
+      "Subscribers who renewed"
+    ],
+    "kinds": [
+      "integer",
+      "text",
+      "text",
+      "text",
+      "integer"
+    ]
+  },
+  {
+    "id": "Q14",
+    "dataset": "campaign",
+    "prompt": "A reader says Campaign B had a lower refund rate per sale than A. Can the figures settle that?"
+  },
+  {
+    "id": "Q15",
+    "dataset": "admissions",
+    "prompt": "If men and women applied to departments in the same proportions, is there a split that would give women the higher admission rate?"
+  },
+  {
+    "id": "Q16",
+    "dataset": "carriers",
+    "prompt": "October sidebar copy says Southwest’s late-arrival rate was below Delta’s at every departure airport. Can that stay?"
+  },
+  {
+    "id": "Q17",
+    "dataset": "campaign",
+    "prompt": "Cut the new visitors from the tally. Is A’s conversion rate still higher for the people left?",
+    "base": {
+      "group_a": "A",
+      "group_b": "B",
+      "metric": "conversion_rate",
+      "operator": "gt",
+      "scope": "overall"
+    }
+  },
+  {
+    "id": "Q18",
+    "headers": [
+      "Publication note",
+      "Driver shift band",
+      "Orders completed after the deadline",
+      "Delivery partner being compared",
+      "All completed orders",
+      "Report ID"
+    ],
+    "kinds": [
+      "text",
+      "text",
+      "integer",
+      "text",
+      "integer",
+      "text"
+    ]
+  },
+  {
+    "id": "Q19",
+    "dataset": "admissions",
+    "prompt": "Would that work with any shared mix of departments?",
+    "base": {
+      "group_a": "Male",
+      "group_b": "Female",
+      "metric": "admission_rate",
+      "operator": "gt",
+      "scope": "overall"
+    }
+  },
+  {
+    "id": "Q20",
+    "dataset": "airlines",
+    "prompt": "Now make it an airport-by-airport claim. Does Alaska come out lower at every one?",
+    "base": {
+      "group_a": "Alaska",
+      "group_b": "America West",
+      "metric": "delay_rate",
+      "operator": "lt",
+      "scope": "overall"
+    }
+  }
+]
