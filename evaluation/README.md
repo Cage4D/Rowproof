@@ -6,7 +6,9 @@ The team wrote both the reader and the cases. These are regression measurements.
 
 ## Results
 
-The latest run used `3e77df5` with local edits, Python 3.14.4 on arm64. Other release checks were running at the same time. Each case had a new session against a single in-process server. Times include table validation, submission and polling, with no warm-up or browser.
+A [clean clone of `71af1c6`](results/offline-71af1c6.json) reproduced all 100 verdicts and 98 fully correct answers. Its median was 34.9 ms and p95 was 63.7 ms. The browser build was running concurrently.
+
+The two 20 December runs in the table used `3e77df5` with local edits, Python 3.14.4 on arm64. Other release checks were running at the same time. Each case had a new session against a single in-process server. Times include table validation, submission and polling, with no warm-up or browser.
 
 | Offline rules | [First run](results/offline-first-run.json) | [Earlier fixes](results/offline-after-fixes.json) | [20 Dec before clarification fixes](results/offline-2026-12-20-before.json) | [20 Dec after fixes](results/offline-2026-12-20.json) |
 |---|---:|---:|---:|---:|

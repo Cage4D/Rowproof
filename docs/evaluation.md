@@ -1,6 +1,6 @@
 # How we tested Rowproof
 
-On 20 December 2026, build `3e77df5` with local changes scored **98 fully correct out of 100** on the [frozen cases](../evaluation/cases.jsonl). All cases had the expected verdict. Two answers put a different warning first. The team saw these cases before the latest fixes, so this is a regression test.
+On 20 December 2026, a [clean clone of `71af1c6`](../evaluation/results/offline-71af1c6.json) scored **98 fully correct out of 100** on the [frozen cases](../evaluation/cases.jsonl). All cases had the expected verdict. Two answers put a different warning first. The team saw these cases before the latest fixes, so this is a regression test.
 
 From the repository root after setup, run `make eval`. It checks the [manifest](../evaluation/MANIFEST.json), regenerates the labels independently where possible, exercises the fixed rules and lists every miss. The input SHA-256 is `0c1354ece4b90ecf1e3de7f45e042ae92abc08c6d7e20e390b4836fd62890e22`. Recounting expanded records confirmed 85 labels. The 15 wording judgments still need human review.
 
@@ -17,7 +17,7 @@ In `complete_reversal-01`, Eastside missed 91 of 195 appointments and Westgate m
 
 In `partial_contradiction-02` and `-04`, a change to shared weights reversed the result and some categories disagreed. The key gives priority to category disagreement. Rowproof leads with the shared-weight reversal for these overall claims. The second warning appears in the breakdown. We retained both misses.
 
-The [raw offline results](../evaluation/results/offline-2026-12-20.json) include a timing sample of 18.9 ms median and 44.2 ms p95 per synthetic case. Run `uv run python evaluation/audit_copy.py` for the [separate audit](../evaluation/results/copy-2026-12-20.json). [Local HTTP and batch tests](benchmarks.md) measure different tasks.
+The [earlier working-tree results](../evaluation/results/offline-2026-12-20.json) include a timing sample of 18.9 ms median and 44.2 ms p95 per synthetic case. Run `uv run python evaluation/audit_copy.py` for the [separate audit](../evaluation/results/copy-2026-12-20.json). [Local HTTP and batch tests](benchmarks.md) measure different tasks.
 
 ## What remains unknown
 
