@@ -1,37 +1,47 @@
-# Four-minute human walkthrough
+# Which headline would you publish?
 
-Open [the live editor](https://userowproof.xyz/check) in a fresh browser session. For a local demo, follow the [quickstart](../README.md#run-it) and open [the local editor](http://127.0.0.1:8000/check). Keep a terminal at the repository root. Download the two local evidence ZIPs once before recording. Use the original files for replay. The [submission guide](https://ultra-fast-buildathon.fireworks.ai/what-to-submit) requires the builder's own voice and a maximum of five minutes.
+[Live site](https://userowproof.xyz/) · [Airline result](screenshots/1440-observed.png) · [Weights](screenshots/weights.png) · [Checked sentence](screenshots/checked.png) · [Spreadsheet](passengers.md) · [Evaluation](evaluation.md)
 
-| Elapsed | Screen and action | Narration cue |
+[Public browser timings](release-evidence.md#automated-browser-timings) · [Opening screen](screenshots/landing.png)
+
+## Set up the take
+
+- Record with a human speaker in the [event recorder](https://ultra-fast-buildathon.fireworks.ai/dashboard/submit). Aim for four minutes. The [submission guide](https://ultra-fast-buildathon.fireworks.ai/what-to-submit) sets a five-minute limit. No synthetic narration or generated footage.
+- Use a new browser session, 1440 × 900 or larger, notifications off, microphone tested. Show the browser content and a clean terminal. Keep credentials, private proof, bookmarks and personal files off screen.
+- Start on the [homepage](https://userowproof.xyz/). Open [the import page](https://userowproof.xyz/import), [the routing trace](checks/nexus-live-sequence.json) and [the comparison](evaluation.md) in separate tabs. Download [passengers.xlsx](../apps/web/public/examples/passengers.xlsx) first. Keep the unmodified workbook handy.
+- Use a fresh downloads folder. In a terminal at the matching repository version, run `make setup` beforehand. Prepare the verification command below. Avoid displaying your shell history.
+- Use the factual description of your own development work in the last minute. Verify the coding agent, model category and example against your account before recording. The runtime trace cannot establish who used which coding tool.
+
+## Four-minute run of show
+
+| Clock | Screen and action | Human narration |
 |---|---|---|
-| 0:00–0:20 | Show the editable airline sentence. | “You’re editing a headline. Would you publish that America West had the lower delay rate?” |
-| 0:20–0:45 | Open Source and limitations. Select Investigate. Open 10.89% and show the Phoenix counts, then Escape. | The airline totals are 787/7,225 and 501/3,775. America West was lower overall. Alaska was lower at each of the five airports. The records are aggregates. |
-| 0:45–1:20 | Choose Equal mix and point to the two markers and zero line. Explore why opens the counts and observed shares. | The gap changes from −2.38 to +6.58 percentage points. America West had a larger share of flights at Phoenix. Equal weights give each airport a fifth of each airline's comparison. |
-| 1:20–1:55 | Exclude Phoenix. Show +5.08 pp. Reset, expand All shared mixes and choose 10% minimum. | Reset explicitly restores all five airports. Even the smallest possible gap is +4.66 pp. Assign the remaining half to Phoenix. For a separate four-airport analysis, choose Continue without Phoenix before setting a minimum. |
-| 1:55–2:35 | Paste a table → Use synthetic example → Preview table → confirm the four roles → Investigate. Show the first tie, then Edit table and change A/New from 2 to 4 out of 20. Preview, confirm and investigate again. | A leads overall. B led by exactly five points under every shared mix before the edit. The tie at 29/32 concerns the path from two different observed mixes to the equal target. The changed count removes the constant gap. These data are invented. |
-| 2:35–3:10 | Reopen the airline result from Investigations. Review wording → Apply and recheck → Copy sourced sentence. Verify evidence and download. Run the offline command below. | The revised wording names both findings. The standalone check confirms the calculations. Changing a count breaks the proof. The source still needs editorial review. |
-| 3:10–3:45 | Show Calculation and model details and [evaluation](evaluation.md). | Explain the actual mode on screen. An archived live test scored 18/20 versus 15/20 and 13/20. Both baselines beat us on a mixed subgroup warning. Fixed rules now score 98/100 on reused cases. There are no participant outcomes. Describe a real personal Nexus development task and a favorite feature in your own words. |
-| 3:45–4:00 | Return to the opening decision. Read the checked text. | “America West had a lower delay rate overall in this sample. Alaska had the lower rate at each of the five airports.” |
+| 0:00–0:10 | On the homepage click **See the airline reversal**. | “A headline can be true and still be misleading. You’re editing a story on flight delays. You have the totals. Would you run this?” |
+| 0:10–0:26 | Point to both rates and the green qualification. Pause on the contradiction. | “America West had a lower delay rate overall, 10.89% against 13.27%. Alaska had a lower rate at every one of the five airports. Both statements are true. Which would you publish?” |
+| 0:26–0:43 | Select **10.89%**, show the five source rows and close the inspector. | “There were 787 delays in 7,225 flights. These are historical grouped counts. An editor could reproduce the total in a spreadsheet and still miss what it means for a reader flying from Phoenix.” |
+| 0:43–1:02 | Select **Equal mix**. Let the markers move. Point to Phoenix in the weight rows. | “America West had nearly 73% of its flights in Phoenix. Alaska had just over 6%. Give both 20% at each airport. Keep each local rate fixed. The gap crosses zero, from minus 2.38 points to plus 6.58. Alaska now has the lower rate.” |
+| 1:02–1:24 | Choose **Review correction**, **Review wording**, **Apply and recheck**, **Copy sourced sentence**. Expand **Clause 2**. | “Here’s the wording I’d send to the desk. America West had a lower delay rate overall in this sample. Alaska had the lower rate at each of the five airports. Both clauses have evidence. We haven’t claimed a cause.” |
+| 1:24–1:44 | Return to **All shared mixes**. Select **10% minimum** and point to the two limits. | “What if equal shares sound arbitrary? Require at least a tenth at every airport. Even the most favorable allowed mix for America West leaves it 4.66 points higher. The other extreme is 9.23.” |
+| 1:44–2:03 | Select **Verify evidence**, then **Download evidence**. Keep the ZIP for the terminal. Switch to the import tab. | “The download preserves the source counts, my selected scenario and the wording for the original question. A colleague can check all three outside this browser.” |
+| 2:03–2:35 | Open **passengers.xlsx**, preview it, show the four columns, set rate to **survival rate**, category to **ticket class**, and source note to **R datasets, Titanic, 1912**. Confirm and investigate. | “Now a different decision. This workbook came through the ordinary uploader. We’re checking adult and child survival by ticket class, excluding crew. The proposed adult advantage fails. Adults had 36.62% survival, children 52.29%. One class includes only six children. Check the source before drawing conclusions.” |
+| 2:35–2:58 | Switch to the terminal. Run the command on the airline ZIP. Show VERIFIED, then MISMATCH and the differing fact. | “I’ve blocked networking. The standalone verifier rebuilds the claims from the counts. Now this script changes a single count in a disposable copy. The recomputed evidence disagrees. That proves consistency can be checked. It can’t authenticate the original spreadsheet.” |
+| 2:58–3:26 | Open the archived trace. Point to model, elapsed time and accepted plan. Explain the architecture. | “This run used fixed rules. In this earlier live run, Fireworks Nexus Auto interpreted the claim, read an objection and selected a correction. The server checks each suggestion. DuckDB aggregates the counts and exact fractions decide the verdict. My favorite feature about Fireworks Nexus is…” **Finish in your own words and show one actual example.** |
+| 3:26–3:48 | Name the actual coding agent and Open + closed option. Show the 18-case table and point to the failure row. | “On 18 new synthetic cases the two prompting approaches each passed 15. Rowproof passed 18, including two local recoveries. Fixed rules tied it. Both prompts accepted an unnamed comparison group. We asked for clarification. These are software checks. We haven’t established time saved by editors.” |
+| 3:48–4:00 | Return to the airline tab, show the sourced text and stop. | “Publish the overall result and the airport exception together. Give the next editor the sentence, the rows and a way to check your work.” |
 
-## Offline proof and recovery
+## Verification and recovery
 
-On macOS or Linux with network namespaces, replace the last argument with the downloaded file path.
+Use the actual downloaded filename. The helper requires macOS sandbox-exec or Linux with unprivileged network namespaces. It checks the verifier against the checkout before execution.
 
 ```bash
-uv run python scripts/check_demo_bundle.py path/to/rowproof-airlines.zip
+uv run python scripts/check_demo_bundle.py path/to/airlines.zip
 ```
 
-The script checks this build's verifier, isolates networking, verifies the original and rejects a changed count in a temporary directory. See [airline output](checks/airlines-verification.txt) and [synthetic output](checks/custom-verification.txt). For a manual check, inspect the code, extract the ZIP and run `python3 -I replay.py --verify` from its folder.
-
-If the network fails, keep using fixed rules with the bundled data. The optional spreadsheet example is [synthetic-messy.xlsx](../examples/synthetic-messy.xlsx), sheet Results, header row 3. Exclude row 9 explicitly because it contains a formula. If the service is unavailable, show the [saved result](screenshots/1440-equal.png), name it as a saved run and replay the local ZIP. Never call a saved or structured result live.
+- If the network fails, use the [local setup](../README.md#run-it) prepared before recording. Identify local operation. If inference fails, keep the visible reason and continue with fixed rules. Never replay a saved response as live.
+- If network isolation is unavailable, show the [saved offline check](checks/airlines-verification.txt) as recorded evidence. If a fresh ZIP unexpectedly fails, stop and investigate. Do not replace it with a passing file.
+- If the file picker takes too long, use the same workbook already previewed in a second tab and say so. Cut the limits segment first if behind schedule. Keep the actual input, sourced sentence, attribution and failure.
+- Play back the full recording with sound. Confirm the text, desktop and terminal are readable, the development example is true, no private data appears and the selected take fits the limit.
 
 ## Automated rehearsals
 
-These timings include screenshots, clipboard checks, two downloads, offline verification, rejection of edited copies and a fresh count edit. The automation uses no narration or thinking pauses. It checks the airline proof before importing the synthetic table. Reproduce with `PW_CHANNEL=chrome EVIDENCE_DIR="$PWD/var/walkthrough" npm --prefix apps/web test -- walkthrough` after the client build.
-
-| Clean Chrome session on 20 December | Reversal visible | Both proofs and edit complete | Observed issues |
-|---|---:|---:|---|
-| [1440 × 900](checks/1440-timing.json) | 1.159 s | 3.332 s | No browser errors or scripted pauses |
-| [390 × 844](checks/390-timing.json) | 1.179 s | 3.492 s | No browser errors or scripted pauses |
-
-An earlier run exposed an out-of-date verification click, and the narrow screen initially hid the changed result. The final build waits for the selected view and shows both results together. Two timed presenter rehearsals, a ten-second comprehension check and a human recording remain outstanding. Log the real pauses, misunderstandings and final duration separately.
+Use `PW_CHANNEL=chrome EVIDENCE_DIR="$PWD/var/rehearsal" npm --prefix apps/web test -- walkthrough.spec.ts` after building. [Desktop](checks/1440-timing.json) and [phone](checks/390-timing.json) record cumulative browser automation times from the direct editor. The script also tests an invented campaign, a tie and an edited cell. [Publication checks](../apps/web/tests/publication.spec.ts) cover the homepage, weight animation and passenger upload. These tests establish that the interactions work. A human must still rehearse the spoken timing and record the take.

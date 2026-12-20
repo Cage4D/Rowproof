@@ -1,12 +1,25 @@
 # Rowproof
 
-[Open Rowproof](https://userowproof.xyz/) · [Check a claim](https://userowproof.xyz/check)
+**A headline can be true and still be misleading.**
 
-Editors can check a comparison before publishing. Rowproof finds hidden reversals, suggests sourced wording and exports evidence anyone can verify offline.
+[See the airline reversal](https://userowproof.xyz/) · [Check your own claim](https://userowproof.xyz/check) · [Upload a spreadsheet](https://userowproof.xyz/import) · [Four-minute demo guide](docs/demo.md)
 
-**Would you publish “America West had a lower delay rate than Alaska overall”?** The historical counts support it. America West recorded 787 delays in 7,225 flights (10.89%) and Alaska recorded 501 in 3,775 (13.27%). Alaska had the lower rate at each of the five airports. Assigning each airport a fifth of both airlines’ flights moves the difference from −2.38 to +6.58 percentage points.
+Rowproof catches hidden statistical reversals before you publish and gives you a corrected sentence anyone can verify.
 
-[Desktop result](docs/screenshots/1440-observed.png) · [Equal weights](docs/screenshots/1440-equal.png) · [Mobile result](docs/screenshots/390-observed.png) · [Mobile comparison](docs/screenshots/390-equal.png) · [Four-minute walkthrough](docs/demo.md)
+A desk editor has a spreadsheet, a draft and a deadline. A pivot table can reproduce the totals. The editor still has to decide which comparisons matter, rewrite the sentence and show a colleague why it changed. Rowproof checks both the totals and the categories, tests changes in the mix and puts the evidence in one downloadable file.
+
+**Would you publish “America West had a lower delay rate than Alaska overall”?** It did, with 787 delays in 7,225 flights (10.89%) against Alaska’s 501 in 3,775 (13.27%). But a reader choosing a flight from any of these airports would miss something important. Alaska had the lower rate at all five. Give both airlines the same share at every airport and the gap changes from −2.38 to +6.58 percentage points.
+
+![A change in the airport mix shifts the gap across zero, with the observed and equal weights alongside the result.](docs/screenshots/1440-equal.png)
+
+## Try the workflow
+
+1. Open the [homepage](https://userowproof.xyz/) and choose **See the airline reversal**. Select **10.89%** to inspect the counts.
+2. Choose **Equal mix**. Watch the two shares for Phoenix move to 20%. The rates within airports stay fixed. This describes a different mix of flights and cannot explain what caused a delay.
+3. Choose **Review correction**, **Review wording**, then **Apply and recheck**. Copy the sourced sentence and inspect the facts behind each clause.
+4. Select **Verify evidence** and **Download evidence**. [Check the file independently](#verify-a-bundle), even after the session expires.
+
+[Desktop result](docs/screenshots/1440-observed.png) · [Weights at every airport](docs/screenshots/weights.png) · [Mobile result](docs/screenshots/390-observed.png) · [Mobile comparison](docs/screenshots/390-equal.png) · [Checked wording](docs/screenshots/checked.png)
 
 ## Run it
 
@@ -26,7 +39,7 @@ npm --prefix apps/web run build
 make dev
 ```
 
-Open the [homepage](http://127.0.0.1:8000/) and select **Launch dashboard**, or go straight to the [claim editor](http://127.0.0.1:8000/check). Click **Investigate** to check the sample, then **Equal mix** to compare both airlines at the same airports with equal weights. The client uses fixed rules by default. When a server key is configured, you can opt into Nexus before submitting.
+Open the [homepage](http://127.0.0.1:8000/) and select **See the airline reversal**, or go straight to the [claim editor](http://127.0.0.1:8000/check). From the editor, click **Investigate** to check the sample. Select **Equal mix** to compare both airlines at the same airports with equal weights. The client uses fixed rules by default. When a server key is configured, you can opt into Nexus before submitting.
 
 For hot reload, keep `make dev` running on port 8000 and run `npm --prefix apps/web run dev` in another terminal. Vite proxies `/api` to the same local service.
 
@@ -38,7 +51,7 @@ To review an interpretation before computing, select **Preview interpretation**.
 
 ## Use your own table
 
-Two groups, one way of splitting them, and counts. Paste it or open a CSV, TSV or XLSX file. Rowproof suggests which column is which, and nothing is used until you confirm. It keeps the address of every cell it read, refuses formulas and percentages, and tells you which cell to fix.
+Start with the [passenger workbook](docs/passengers.md) or use your own counts for two groups split into the same categories. Paste it or open a CSV, TSV or XLSX file. Rowproof suggests which column is which, and nothing is used until you confirm. It keeps the address of every cell it read, refuses formulas and percentages, and tells you which cell to fix.
 
 Use public, non-sensitive counts only. Uploaded data reaches this server. An open preview expires after 15 minutes. Saved tables and runs expire within 24 hours. **Edit table** makes an editable copy with a new file fingerprint. **Delete table** removes that snapshot and its runs.
 
@@ -89,18 +102,25 @@ Keep the key server-side. Configure `DAILY_CALL_LIMIT` and set `LIVE_ENABLED=fal
 | Airline delays at five airports | Historical teaching table | [airlines](data/airlines/LICENSE.md) |
 | Southwest and Delta, October 2026 | US Bureau of Transportation Statistics, all 623,037 flights counted two ways | [carriers](data/carriers/LICENSE.md), [selection rule](data/carriers/SELECTION.md) |
 | Berkeley admissions, 1973 | R `datasets` | [admissions](data/admissions/LICENSE.md) |
+| Titanic passengers, 1912 | R datasets, crew excluded, uploaded as Excel | [Rebuild the six rows](docs/passengers.md) |
 | Campaign example | **Synthetic.** Invented for this project | [campaign](data/campaign/LICENSE.md) |
 
 The October 2026 airports were picked by a rule committed before the file was opened. Delta had the lower late-arrival rate at all eight, so Rowproof reports it as stable. "Delta had fewer late flights" (3,394 against 14,574) is also true, but Southwest flew far more from these airports, so the rate is the fairer figure: 12.21% against 31.46%.
 
-## Measured so far
+## What we measured
 
-- [Frozen regression suite](docs/evaluation.md) · 100/100 verdicts, 98/100 fully correct, 0/45 false reassurances. Both misses concern warning priority. The cases were reused after development fixes. All 75 answerable cases passed a separate citation and replay audit.
-- [Local HTTP benchmark](docs/benchmarks.md) · Median 18.4 ms, p95 29.1 ms to the final check in a 100-run pass. These times exclude browser rendering and provider calls.
-- [Archived live evaluation](evaluation/README.md#with-nexus-20-cases) · On 20 cases a prior build scored 18 fully correct, the structured prompt 15 and the direct question 13. The latest three-arm comparison remains unrun.
-- [Nexus Auto smoke test](docs/release-evidence.md#nexus-access-retest) · Three live calls validated interpretation, challenge and correction on the airline sample. Independent replay matched 148 facts and the corrected sentence contained two checked clauses.
-- [Batch benchmark](docs/benchmarks.md) · The historical 3-pair live test measured 9.47 seconds sequentially versus 2.99 with four workers for eight independent claims. Individual median latency increased from 1.15 to 1.18 seconds. No verified dollar cost is available.
-- [User study](docs/study/README.md) · Zero participants and attempts. Human time saved, comprehension and accuracy are unknown.
+In [two automated public sessions](docs/release-evidence.md#automated-browser-timings) the airport exception appeared in 2.60 seconds on desktop and 2.93 seconds at phone width. Those timings include loading the site and exclude reading or deliberation.
+
+| Test | Finding |
+|---|---|
+| [Live comparison](docs/evaluation.md) · [Raw results](evaluation/results/challenge-live.json) | On 18 new team-authored synthetic cases, direct Nexus Auto and a structured prompt each passed 15. Rowproof with Auto passed 18, including two recoveries and three invalid tables stopped before inference. Fixed rules alone also passed 18. |
+| [Reused regression cases](evaluation/README.md) | 100/100 after fixing two warning-priority misses. All 75 checked corrections replayed. Zero false reassurances among 45 misleading claims. |
+| [Timing and routing](docs/benchmarks.md) | In 100 warm local HTTP runs the median to the last check was 17.6 ms and p95 was 28.8 ms. The 18-case live workflow median was 1.24 seconds. Prices were unavailable. |
+| [Editor study](docs/study/README.md) | No verified human outcomes at release. [Preview the paired exercises](https://userowproof.xyz/study/preview) or [inspect the results](https://userowproof.xyz/study/results). Browser automation cannot measure human time saved. |
+
+In the live test both prompting approaches accepted a comparison missing a named group. Rowproof asked which group the writer meant. That safeguard also works offline. Nexus can map an editor’s phrasing to an explicit plan without making the editor fill out each field, then interpret a follow-up or select a validated correction. [An actual three-step trace](docs/checks/nexus-live-sequence.json) shows the returned models. A proposed plan never decides the arithmetic.
+
+To rescore the saved comparison without spending credits, run `uv run python evaluation/challenge.py --rescore evaluation/results/challenge-live.json`. The [evaluation instructions](evaluation/README.md#dispatch-comparison) separate the offline checks from a new paid run.
 
 ## Test it
 
@@ -125,8 +145,8 @@ Provider unit tests use labelled stubs. See [release evidence](docs/release-evid
 
 ## Deploy
 
-The non-root image serves the compiled client and API together. Run a single instance with one worker behind HTTPS, preserve Host, disable proxy buffering for event streams and keep secure cookies enabled in production. The platform can supply `PORT` and a server-side secret. The health check is `/api/v1/healthz`. Temporary storage can disappear on restart. Local Docker and HTTPS checks are documented in the [release record](docs/release-evidence.md). There is no public deployment from this work.
+The non-root image serves the compiled client and API together. Run a single instance with one worker behind HTTPS, preserve Host, disable proxy buffering for event streams and keep secure cookies enabled in production. The platform can supply `PORT` and a server-side secret. The health check is `/api/v1/healthz`. Temporary storage can disappear on restart. Local Docker and HTTPS checks are documented in the [release record](docs/release-evidence.md). The [public service](https://userowproof.xyz/) uses HTTPS, one worker and a persistent state directory. Set the public call budget explicitly. Use a persistent volume for the [study](docs/study/README.md) and avoid changing builds during collection.
 
 ## AI assistance
 
-The team’s original disclosure identifies Claude Code assistance with backend code, tests and documents. The web client, artwork programs, integration changes and verification work also used AI assistance. Runtime Nexus activity is measured separately. Each builder still needs to confirm their own development usage and private evidence.
+The team’s original disclosure identifies Claude Code assistance with backend code, tests and documents. The web client, artwork programs, integration changes and verification work also used AI assistance. Runtime Nexus activity is measured separately.

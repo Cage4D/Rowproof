@@ -3,14 +3,14 @@
   "height": 844,
   "automated": true,
   "elapsedMs": {
-    "editor": 861,
-    "observed": 1056,
-    "equal": 1179,
-    "exclusionResetAndFloor": 1416,
-    "airlineProof": 2124,
-    "importAndTie": 2502,
-    "customProof": 3224,
-    "edit": 3492
+    "editor": 824,
+    "observed": 981,
+    "equal": 1101,
+    "exclusionResetAndFloor": 1321,
+    "airlineProof": 1783,
+    "importAndTie": 2112,
+    "customProof": 2584,
+    "edit": 2779
   },
   "errors": []
 }
