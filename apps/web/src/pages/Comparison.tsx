@@ -9,21 +9,31 @@ export default function Comparison() {
   const [selected, pick] = useState("Q23");
   const data = trials[index];
   const item = data.cases.find((c) => c.id === selected) ?? data.cases[0];
+  const [rules, assisted] = data.rows;
+  const gains = data.cases.filter(c => c.parts[1].success && !c.parts[0].success);
+  const losses = data.cases.filter(c => c.parts[0].success && !c.parts[1].success);
+  const missed = data.cases.filter(c => !c.parts[1].success);
+  const difference = assisted.clear - rules.clear;
   return (
     <article className="comparison">
-      <p>
-        Nexus helped match unfamiliar spreadsheet headings. Given just headings and cell types, Rowproof
-        with Nexus found all three clear mappings in the first test. Fixed rules found one. On a new set of
-        headings, all three model approaches matched all four roles.
-      </p>
-      <Link to="/import?example=dispatch">Try a synthetic dispatch log</Link>
+      <p>In the first test, Nexus helped Rowproof read two unfamiliar spreadsheets and resolve one
+        follow-up. Direct Nexus completed the most tasks overall. On the ten new tasks, the assisted
+        product gained one spreadsheet over fixed rules.</p>
       <div className="trial-switch" role="group" aria-label="Choose a recorded comparison">
         {["First test · 20 tasks", "After changes · 10 new tasks"].map((s, i) => (
           <button key={s} type="button" aria-pressed={i === index} className={i === index ? "" : "secondary"}
             onClick={() => { select(i); pick(i ? "Q23" : "Q08"); }}>{s}</button>
         ))}
       </div>
-      <p><b>Tasks completed with up to one selection</b></p>
+      <div className="case-delta" aria-live="polite">
+        <b>{difference} extra clear {difference === 1 ? "task" : "tasks"} completed with Nexus</b>
+        <p>Fixed rules completed {rules.clear}/{data.clear}. Rowproof with Nexus completed {assisted.clear}/{data.clear}.
+          Both correctly paused on {rules.stops}/{data.stops} required stops. A script could accept one suggestion.</p>
+        <div>Gains {gains.map(c => <button key={c.id} type="button" onClick={() => pick(c.id)} aria-pressed={c.id === selected}>{c.id}</button>)}
+          · {losses.length} losses · {data.n - gains.length - losses.length} ties</div>
+        <div>Assisted misses {missed.map(c => <button key={c.id} type="button" onClick={() => pick(c.id)} aria-pressed={c.id === selected}>{c.id}</button>)}</div>
+      </div>
+      <p><b>All decisions including required stops</b> · up to one selection</p>
       <div className="trial-grid">
         {data.rows.map((row) => (
           <div key={row.label} className="trial-reader">
@@ -35,7 +45,7 @@ export default function Comparison() {
             <div>{row.first}/{data.n} before selection</div>
             <div>{row.clear}/{data.clear} clear tasks</div>
             <div>{row.stops}/{data.stops} required stops</div>
-            <div className={row.unsupported ? "unsupported" : ""}>{row.unsupported} unsupported</div>
+            <div className={row.unsupported ? "unsupported" : ""}>{row.unsupported} unsupported automatic answers</div>
             <div className="muted">{row.failed} unusable {row.failed === 1 ? "reply" : "replies"}</div>
           </div>
         ))}
@@ -68,6 +78,7 @@ export default function Comparison() {
         <p>Time ends at the initial response. Prices assume uncached usage for known model rates. The provider bill is unavailable.</p>
       </details>
       <h3>Check a task</h3>
+      <p>If the trial asks for spreadsheet columns, a match still needs human approval. <Link to="/import?example=dispatch">Try a synthetic dispatch log</Link>.</p>
       <select aria-label="Recorded task" value={item.id} onChange={(event) => pick(event.target.value)}>
         {data.cases.map((c) => <option key={c.id} value={c.id}>{c.id} · {c.task} · {c.prompt}</option>)}
       </select>
