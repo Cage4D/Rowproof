@@ -51,3 +51,4 @@ audit-readers:
 .PHONY: compare
 compare:
 	@python3 evaluation/frontier/report.py
+	@python3 evaluation/frontier/outcomes.py
