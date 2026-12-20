@@ -17,6 +17,7 @@ for (const width of [1440, 390]) {
     await expect(page.locator(".trial-grid")).toContainText("Rowproof + Nexus");
     await expect(page.locator(".trial-case")).toContainText("Q23");
     await task.selectOption("Q28");
+    await expect(page.locator(".comparison")).toContainText("Grading the headings alone");
     await expect(page.locator(".trial-case .reader-miss")).toHaveCount(2);
     await page.getByText("First responses, timing and estimated cost").click();
     await expect(page.locator(".trial-stats")).toContainText("$0.0100");

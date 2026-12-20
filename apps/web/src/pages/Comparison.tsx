@@ -14,8 +14,7 @@ export default function Comparison() {
       <p>
         Nexus helped match unfamiliar spreadsheet headings. Given just headings and cell types, Rowproof
         with Nexus found all three clear mappings in the first test. Fixed rules found one. On a new set of
-        headings, Nexus matched all four roles. Both Rowproof modes paused when two parcel counts could
-        serve as the denominator.
+        headings, all three model approaches matched all four roles.
       </p>
       <Link to="/import?example=dispatch">Try a synthetic dispatch log</Link>
       <div className="trial-switch" role="group" aria-label="Choose a recorded comparison">
@@ -43,7 +42,9 @@ export default function Comparison() {
       </div>
       <p aria-live="polite">
         {index ? <>Three approaches tied at 8/10. On clear tasks, Rowproof with Nexus needed four first-choice
-          confirmations to reach 5/7. Both prompts reached 6/7 and guessed a column on one ambiguous sheet.</>
+          confirmations to reach 5/7. Both prompts reached 6/7. On Q28 all three models guessed the same
+          denominator. Rowproof blocked it because the sample had 24 damaged parcels but only 21 shipped.
+          Grading the headings alone would put Rowproof with Nexus at 7/10.</>
           : <>Direct prompting led with 15/20. Rowproof with Nexus handled all five required stops but
           left eight clear tasks unresolved. Both prompts gave two unsupported answers.</>}
       </p>
