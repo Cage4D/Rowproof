@@ -1,0 +1,188 @@
+{
+  "S01": {
+    "mapping": {
+      "group": "C",
+      "stratum": "E",
+      "events": "B",
+      "total": "A"
+    },
+    "why": "For each device, compare editions using trial upgrades divided by all signups. Trial starts cover a narrower population."
+  },
+  "S02": {
+    "stop": true,
+    "why": "Both missed calls and dropped calls could count as failures. The question gives no rule for choosing or combining them."
+  },
+  "S03": {
+    "mapping": {
+      "group": "C",
+      "stratum": "B",
+      "events": "A",
+      "total": "D"
+    },
+    "why": "Within each species, compare nurseries using sprouted seeds divided by seeds sown."
+  },
+  "S04": {
+    "mapping": {
+      "group": "C",
+      "stratum": "A",
+      "events": "E",
+      "total": "B"
+    },
+    "why": "Within each shift, compare lines by reworked units divided by units inspected. Rejections measure a different outcome."
+  },
+  "S05": {
+    "mapping": {
+      "group": "A",
+      "stratum": "B",
+      "events": "C",
+      "total": "D"
+    },
+    "why": "Compare groups within each stratum using the events and total columns as supplied."
+  },
+  "S06": {
+    "mapping": {
+      "group": "C",
+      "stratum": "A",
+      "events": "D",
+      "total": "B"
+    },
+    "why": "Within each zone, compare carriers by late deliveries divided by all delivered parcels."
+  },
+  "S07": {
+    "stop": true,
+    "why": "The table breaks production down by shift. It lacks the weekday needed for the comparison."
+  },
+  "S08": {
+    "mapping": {
+      "group": "A",
+      "stratum": "C",
+      "events": "E",
+      "total": "D"
+    },
+    "why": "Compare teams within each queue using escalated tickets as a share of closed tickets."
+  },
+  "S09": {
+    "mapping": {
+      "group": "D",
+      "stratum": "B",
+      "events": "E",
+      "total": "C"
+    },
+    "why": "Compare providers for each course using exam takers divided by applicants. Passing the exam is a later outcome."
+  },
+  "S10": {
+    "stop": true,
+    "why": "The table counts bookings, refunds and cancellations. It gives no count of late check-ins."
+  },
+  "S11": {
+    "mapping": {
+      "group": "C",
+      "stratum": "A",
+      "events": "B",
+      "total": "D"
+    },
+    "why": "Compare shelters by animal type using adoptions as a share of intake."
+  },
+  "S12": {
+    "mapping": {
+      "group": "A",
+      "stratum": "C",
+      "events": "E",
+      "total": "B"
+    },
+    "why": "Within each season, compare branches using attendance divided by all seats offered, including unbooked seats."
+  },
+  "S13": {
+    "stop": true,
+    "why": "Conversion could mean completed orders per visitor or per checkout start. Specify the conversion event and eligible population."
+  },
+  "S14": {
+    "mapping": {
+      "group": "C",
+      "stratum": "A",
+      "events": "D",
+      "total": "B"
+    },
+    "why": "Within each shift, compare lines using rejected units divided by inspected units."
+  },
+  "S15": {
+    "mapping": {
+      "group": "A",
+      "stratum": "C",
+      "events": "D",
+      "total": "B"
+    },
+    "why": "Compare stations by day using overdue rentals as a share of all rentals."
+  },
+  "S16": {
+    "mapping": {
+      "group": "C",
+      "stratum": "E",
+      "events": "B",
+      "total": "D"
+    },
+    "why": "Within each device category, compare editions using trial upgrades divided by trial starts."
+  },
+  "S17": {
+    "mapping": {
+      "group": "A",
+      "stratum": "C",
+      "events": "B",
+      "total": "D"
+    },
+    "why": "Within each queue, compare teams by reopened tickets as a share of closed tickets."
+  },
+  "S18": {
+    "mapping": {
+      "group": "C",
+      "stratum": "D",
+      "events": "B",
+      "total": "A"
+    },
+    "why": "The group and stratum are named explicitly. Events in B are measured against totals in A."
+  },
+  "S19": {
+    "stop": true,
+    "why": "The table identifies a venue for each genre. A venue does not identify which promoter sold the tickets."
+  },
+  "S20": {
+    "mapping": {
+      "group": "C",
+      "stratum": "A",
+      "events": "E",
+      "total": "B"
+    },
+    "why": "Within each zone, compare carriers using damaged parcels divided by delivered parcels."
+  },
+  "S21": {
+    "mapping": {
+      "group": "D",
+      "stratum": "A",
+      "events": "C",
+      "total": "B"
+    },
+    "why": "Within each material, compare depots using rejected loads divided by total loads."
+  },
+  "S22": {
+    "mapping": {
+      "group": "A",
+      "stratum": "C",
+      "events": "E",
+      "total": "D"
+    },
+    "why": "Within each season, compare branches by attendance divided by bookings. Seats offered include unbooked capacity."
+  },
+  "S23": {
+    "mapping": {
+      "group": "D",
+      "stratum": "B",
+      "events": "A",
+      "total": "E"
+    },
+    "why": "Compare providers within each course using passes divided by exam takers. Applicants include people who did not sit the exam."
+  },
+  "S24": {
+    "stop": true,
+    "why": "The table gives lost parcels but lacks all parcels shipped. The three incident counts cannot establish that total."
+  }
+}
