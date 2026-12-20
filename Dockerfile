@@ -1,10 +1,9 @@
-# Built web assets, when the client is present. The API also runs without them.
 FROM node:22-slim AS web
 WORKDIR /src
-COPY . .
-RUN mkdir -p /out && if [ -f apps/web/package.json ]; then \
-      cd apps/web && npm ci && npm run build && cp -r dist/. /out/; \
-    fi
+COPY apps/web/package*.json ./
+RUN npm ci
+COPY apps/web/ ./
+RUN npm run build
 
 FROM python:3.14-slim
 COPY --from=ghcr.io/astral-sh/uv:0.13.10 /uv /bin/uv
@@ -16,7 +15,7 @@ RUN uv sync --frozen --no-dev --no-install-project
 COPY apps/api ./apps/api
 COPY data ./data
 RUN uv sync --frozen --no-dev
-COPY --from=web /out ./web
+COPY --from=web /src/dist ./web
 RUN useradd --create-home --uid 10001 rowproof
 USER rowproof
 EXPOSE 8000

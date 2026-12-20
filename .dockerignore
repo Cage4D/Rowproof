@@ -12,3 +12,8 @@ docs
 var
 *.zip
 Rowproof_PRD_TRD.md
+
+AGENTS*.md
+**/AGENTS*.md
+**/playwright-report
+**/test-results
