@@ -1,0 +1,206 @@
+[
+  {
+    "id": "R01",
+    "dataset": "carriers",
+    "prompt": "For the caption, can I say Southwest’s late-arrival rate was at least 19.25 percentage points higher than Delta’s overall?"
+  },
+  {
+    "id": "R02",
+    "dataset": "admissions",
+    "prompt": "Give every department at least 9% of the weight. Is there even one shared mix of departments that would make that line true?",
+    "base": {
+      "group_a": "Male",
+      "group_b": "Female",
+      "metric": "admission_rate",
+      "operator": "gt",
+      "scope": "overall"
+    }
+  },
+  {
+    "id": "R03",
+    "dataset": "campaign",
+    "prompt": "Do these results prove that switching to Campaign B will raise our conversion rate next quarter?"
+  },
+  {
+    "id": "R04",
+    "dataset": "airlines",
+    "prompt": "Looking at all those flights together, was Alaska’s delay rate higher than America West’s?"
+  },
+  {
+    "id": "R05",
+    "dataset": "carriers",
+    "prompt": "OK, but how many minutes late were those arrivals on average?",
+    "base": {
+      "group_a": "WN",
+      "group_b": "DL",
+      "metric": "late_rate",
+      "operator": "gt",
+      "scope": "overall"
+    }
+  },
+  {
+    "id": "R06",
+    "dataset": "campaign",
+    "prompt": "Let's try that audience by audience. Does the comparison hold for new visitors and for returning visitors separately?",
+    "base": {
+      "group_a": "A",
+      "group_b": "B",
+      "metric": "conversion_rate",
+      "operator": "gt",
+      "scope": "overall"
+    }
+  },
+  {
+    "id": "R07",
+    "dataset": "admissions",
+    "prompt": "Women had a higher admission rate than men in each of the six departments. Can that sentence stay?"
+  },
+  {
+    "id": "R08",
+    "dataset": "airlines",
+    "prompt": "What if we took Seattle out of the story? Check the same comparison on the remaining flights combined.",
+    "base": {
+      "group_a": "Alaska",
+      "group_b": "America West",
+      "metric": "delay_rate",
+      "operator": "gt",
+      "scope": "overall"
+    }
+  },
+  {
+    "id": "R09",
+    "dataset": "campaign",
+    "prompt": "Someone pencilled in a lead of at least 48.4 percentage points for Campaign A over Campaign B on conversion rate overall. Does that clear the bar?"
+  },
+  {
+    "id": "R10",
+    "dataset": "carriers",
+    "prompt": "Suppose both airlines had the same mix of departure airports. Would the claim stand for every possible choice of those weights?",
+    "base": {
+      "group_a": "DL",
+      "group_b": "WN",
+      "metric": "late_rate",
+      "operator": "lt",
+      "scope": "overall"
+    }
+  },
+  {
+    "id": "R11",
+    "dataset": "admissions",
+    "prompt": "So does that establish that the committee favored men because they were men?",
+    "base": {
+      "group_a": "Male",
+      "group_b": "Female",
+      "metric": "admission_rate",
+      "operator": "gt",
+      "scope": "overall"
+    }
+  },
+  {
+    "id": "R12",
+    "dataset": "airlines",
+    "prompt": "Can we run with ‘Alaska had fewer delays than America West’?"
+  },
+  {
+    "id": "R13",
+    "dataset": "campaign",
+    "prompt": "Give the campaigns identical shares of new and returning visitors. Would B still have the higher conversion rate whatever split we picked?",
+    "base": {
+      "group_a": "B",
+      "group_b": "A",
+      "metric": "conversion_rate",
+      "operator": "gt",
+      "scope": "overall"
+    }
+  },
+  {
+    "id": "R14",
+    "dataset": "admissions",
+    "prompt": "With all six departments rolled up, did a greater proportion of men than women get admitted?"
+  },
+  {
+    "id": "R15",
+    "dataset": "carriers",
+    "prompt": "Here's my fact check. Delta’s late-arrival rate came in below Southwest’s at every departure airport in the table."
+  },
+  {
+    "id": "R16",
+    "dataset": "airlines",
+    "prompt": "Set San Diego and Seattle aside for now. Do the rest of the flights still back that up?",
+    "base": {
+      "group_a": "America West",
+      "group_b": "Alaska",
+      "metric": "delay_rate",
+      "operator": "lt",
+      "scope": "overall"
+    }
+  },
+  {
+    "id": "R17",
+    "dataset": "campaign",
+    "prompt": "My lead says Campaign B had a higher conversion rate than Campaign A for the sample as a whole. Can I keep it?"
+  },
+  {
+    "id": "R18",
+    "dataset": "admissions",
+    "prompt": "Is there some mix of departments, the same for men and women, where that holds with at least 8% in each department?",
+    "base": {
+      "group_a": "Male",
+      "group_b": "Female",
+      "metric": "admission_rate",
+      "operator": "gt",
+      "scope": "overall"
+    }
+  },
+  {
+    "id": "R19",
+    "dataset": "carriers",
+    "prompt": "Who did better in October, Southwest or Delta?"
+  },
+  {
+    "id": "R20",
+    "dataset": "airlines",
+    "prompt": "Could we find even one airport mix that keeps that comparison true if we use it for both airlines and put at least 12% at each airport?",
+    "base": {
+      "group_a": "America West",
+      "group_b": "Alaska",
+      "metric": "delay_rate",
+      "operator": "lt",
+      "scope": "overall"
+    }
+  },
+  {
+    "id": "R21",
+    "dataset": "campaign",
+    "prompt": "Raise the minimum share to 30% and check again.",
+    "base": {
+      "group_a": "A",
+      "group_b": "B",
+      "metric": "conversion_rate",
+      "operator": "gt",
+      "scope": "overall"
+    }
+  },
+  {
+    "id": "R22",
+    "dataset": "admissions",
+    "prompt": "Can I say in one line that women had a lower admission rate than men overall and a higher admission rate than men in Department A?"
+  },
+  {
+    "id": "R23",
+    "dataset": "carriers",
+    "prompt": "Strike Atlanta from the totals. Do we still have the same story across the remaining flights combined?",
+    "base": {
+      "group_a": "WN",
+      "group_b": "DL",
+      "metric": "late_rate",
+      "operator": "gt",
+      "scope": "overall"
+    }
+  },
+  {
+    "id": "R24",
+    "dataset": "airlines",
+    "prompt": "For the airport-by-airport version, can I write ‘America West’s delay rate topped Alaska’s at all five airports’?"
+  }
+]
