@@ -46,3 +46,8 @@ build:
 .PHONY: audit-readers
 audit-readers:
 	@python3 evaluation/blind/audit.py
+
+# Standard library only. Validate the two live ledgers, both sets of labels and the web summary.
+.PHONY: compare
+compare:
+	@python3 evaluation/frontier/report.py

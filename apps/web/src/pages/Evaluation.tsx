@@ -1,5 +1,6 @@
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { request, type Schema, useTask } from "../client";
+import Comparison from "./Comparison";
 import report from "./reader-results.json";
 import "./evaluation.css";
 
@@ -132,10 +133,14 @@ function Explorer() {
 }
 
 export default function Evaluation() {
+  const [params] = useSearchParams();
   return (
     <section className="reader-report">
-      <div className="reader-kicker">Recorded comparison · 20 Dec 2026 · {totals.paired} pairs</div>
+      <div className="reader-kicker">Four approaches · 20 Dec 2026 · Recorded results</div>
       <h2>When did Nexus help?</h2>
+      <Comparison />
+      <details className="prior-comparison" open={!!params.get("case")}>
+        <summary>Earlier reader comparison · {totals.paired} pairs</summary>
       <p>
         On the original reader, Nexus helped with {delta.wins.length} follow-ups. Both readers missed the same
         five opening claims. Each answered only {auto.clear.first} of {auto.clear.n} clear requests correctly without a click.
@@ -188,6 +193,7 @@ export default function Evaluation() {
         the first response. This measures performance on questions we already knew.
       </p>
       <a href={audit}>Review both scores and reproduce the calculations</a>
+      </details>
     </section>
   );
 }
