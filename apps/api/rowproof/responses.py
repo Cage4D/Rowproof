@@ -169,6 +169,10 @@ class SnapshotOut(Out):
     disclosure: str
 
 
+class SnapshotDetails(SnapshotOut):
+    active: bool
+
+
 class SheetOut(Out):
     name: str
     hidden: bool
@@ -343,6 +347,7 @@ class RangeOut(Out):
 
 
 class ViewOut(Out):
+    direction: Direction
     kind: str
     a: Cell | None
     b: Cell | None
@@ -375,6 +380,7 @@ class CriticalFloor(Out):
 
 
 class BoundsOut(Out):
+    constant: bool
     floor: Cell
     floor_text: str
     maximum_floor: Rational
@@ -497,7 +503,18 @@ class RunAccepted(Out):
     events_url: str
 
 
+class InterpretationOut(Out):
+    plan: Plan | None
+    bindings: list[Binding]
+    issues: list[IssueOut]
+    options: list[ChoiceOut]
+
+
 class RunOut(Out):
+    checked_candidate_id: str | None
+    parent_claim: str | None
+    changes: list[FieldChange]
+    table_current: bool
     run_id: str
     parent_id: str | None
     revision: int
@@ -523,6 +540,7 @@ class RunOut(Out):
 
 
 class ScenarioOut(Out):
+    cached: bool
     run_id: str
     revision: int
     scenario_id: str

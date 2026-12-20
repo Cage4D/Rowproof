@@ -64,6 +64,12 @@ class _Live:
     bindings: list[dict] = field(default_factory=list)
     issues: list[dict] = field(default_factory=list)  # messages may quote the claim
     replayed: dict[str, str] = field(default_factory=dict)  # scenario id to what the last replay found
+    evidence_version: int = 0
+
+    def invalidate_replay(self) -> None:
+        self.evidence_version += 1
+        self.replayed.clear()
+
     partial: Analysis | None = None  # a result with a failed check belongs to this run alone
 
 
@@ -218,13 +224,25 @@ class Coordinator:
         except TableError as exc:
             count = len(exc.problems)
             raise RowproofError(422, "invalid_table", f"The table has {count} problem{'s' if count != 1 else ''} to fix.", details=exc.problems) from exc
-        out = {"snapshot_id": None, "expires_at": None, "dataset": present.dataset_summary(dataset), "line_map": dataset.line_map,
+        out = self._snapshot_preview(dataset)
+        if validate_only:
+            return out
+        return self._persist_snapshot(session, dataset, out)
+
+    def snapshot_details(self, session: Session, snapshot_id: str) -> dict:
+        row = self._owned_snapshot(session, snapshot_id)
+        return {**self._snapshot_preview(self._load_custom(snapshot_id)), "snapshot_id": snapshot_id,
+                "expires_at": row["expires_at"], "active": bool(row["active"])}
+
+    @staticmethod
+    def _snapshot_preview(dataset: Dataset) -> dict:
+        return {"snapshot_id": None, "expires_at": None, "dataset": present.dataset_summary(dataset), "line_map": dataset.line_map,
                "imported": dataset.manifest.imported,
                "preview": [{"row_id": r.row_id, "group": r.group, "stratum": r.stratum, **r.counts} for r in dataset.rows],
                "disclosure": "The server receives this table and deletes it within 24 hours, or when you delete it. "
                              "Use public, non-sensitive counts only. Nothing is sent to a model unless you opt in."}
-        if validate_only:
-            return out
+
+    def _persist_snapshot(self, session: Session, dataset: Dataset, out: dict) -> dict:
         now = time.time()
         row = {"id": new_id("snap"), "session_hash": session.hash, "csv_bytes": dataset.csv_bytes, "manifest_json": dataset.manifest.model_dump_json(),
                "line_map_json": dumps(dataset.line_map), "digest": dataset.csv_digest, "created_at": now,
@@ -372,6 +390,21 @@ class Coordinator:
         self._tasks[run_id] = task
         task.add_done_callback(lambda _: self._tasks.pop(run_id, None))
 
+    def preview(self, session: Session, claim: str, dataset_id: str | None, snapshot_id: str | None) -> dict:
+        """Read a draft locally, without creating a run, querying counts or calling a provider."""
+        self.throttle(session)
+        if snapshot_id:
+            self._owned_snapshot(session, snapshot_id)
+            dataset = self._load_custom(snapshot_id)
+        else:
+            dataset = self._bundled(dataset_id or "")
+        reading = read(claim, dataset)
+        found = interpret(reading, dataset)
+        return {"plan": found.plan, "bindings": reading.bindings,
+                "issues": [{"code": i.code, "message": i.message} for i in found.issues],
+                "options": [present.choice(dataset, plan, str(index), corrections.original_text(dataset, plan), [])
+                            for index, plan in enumerate(found.options)]}
+
     def create_run(self, session: Session, *, dataset_id: str | None, snapshot_id: str | None, claim: str | None, plan: Plan | None,
                    mode: str | None, request_id: str, parent_id: str | None, nexus_opt_in: bool) -> dict:
         existing = self.store.run_by_request(session.hash, request_id)
@@ -387,7 +420,7 @@ class Coordinator:
             dataset = self._bundled(dataset_id or "")
         mode = mode or ("structured" if snapshot_id or plan else "live")
         parent = self.owned_run(session, parent_id) if parent_id else None
-        if parent and parent["dataset_id"] != dataset.id:
+        if parent and (parent["dataset_id"] != dataset.id or parent["snapshot_id"] != snapshot_id):
             raise unsupported("An edited claim has to stay on the same dataset. Start a new investigation instead.", "parent_mismatch")
         if plan is not None:
             plan = validate_plan(plan, dataset)
@@ -397,6 +430,8 @@ class Coordinator:
                               state="computing" if plan else "interpreting", parent=parent)
         if parent:
             self.store.supersede(parent["id"], run_id)
+            if parent["id"] in self._live:
+                self._live[parent["id"]].invalidate_replay()
         if plan is not None:
             self._spawn(run_id, self._compute(run_id, dataset, plan))
         else:
@@ -616,6 +651,10 @@ class Coordinator:
         run = self.owned_run(session, run_id)
         dataset = self.dataset_for(run)
         plan = Plan.model_validate_json(run["plan_json"]) if run["plan_json"] else None
+        parent = self.store.run(run["parent_id"]) if run["parent_id"] else None
+        checked = self.store.checked_repair(run_id, run["revision"])
+        prior = Plan.model_validate_json(parent["plan_json"]) if parent and parent["plan_json"] else None
+        table = self.store.snapshot(run["snapshot_id"]) if run["snapshot_id"] else None
         last_seq = self.store.last_seq(run_id)
         pending = json.loads(run["choices_json"]) if run["choices_json"] else {"issues": [], "choices": []}
         live = self._live.get(run_id)
@@ -625,6 +664,10 @@ class Coordinator:
             "mode": run["mode"], "provider": json.loads(run["provider_json"]), "superseded_by": run["superseded_by"],
             "dataset_id": run["dataset_id"], "snapshot_id": run["snapshot_id"], "data_sha256": dataset.csv_digest,
             "created_at": run["created_at"], "expires_at": run["expires_at"], "last_seq": last_seq,
+            "checked_candidate_id": checked["id"] if checked else None,
+            "parent_claim": corrections.original_text(dataset, prior) if prior else None,
+            "changes": plan_diff(prior, plan) if prior and plan else [],
+            "table_current": bool(table["active"]) if table else not run["snapshot_id"],
             "plan": plan.canonical() if plan else None,
             "normalized_claim": corrections.original_text(dataset, plan) if plan else None,
             "bindings": live.bindings if live else [],
@@ -638,6 +681,16 @@ class Coordinator:
                               "engine_version": ENGINE_VERSION}
         return out
 
+    async def saved_scenario(self, session: Session, run_id: str, scenario_id: str) -> dict:
+        run = self.owned_run(session, run_id)
+        plan, dataset = self._finished(run), self.dataset_for(run)
+        spec, stored = self._scenario_spec(run, scenario_id)
+        cached = computation_digest(dataset, plan, spec) in self._cache
+        an = await self._analysis(run_id, dataset, plan, spec)
+        if an.analysis_digest() != stored:
+            raise RowproofError(409, "scenario_changed", "This saved comparison has changed. Verify the evidence before using it.")
+        return self._scenario_result(run, dataset, plan, spec, an, scenario_id, cached)
+
     async def scenario(self, session: Session, run_id: str, expected_revision: int, spec: ScenarioSpec) -> dict:
         run = self.owned_run(session, run_id)
         plan = self._finished(run)
@@ -645,14 +698,19 @@ class Coordinator:
         self._editable(run)
         self.throttle(session)
         dataset = self.dataset_for(run)
-        resolved = resolve_scenario(dataset, plan, spec)
+        resolve_scenario(dataset, plan, spec)
         if spec.kind in ("pooled", "equal", "endpoint", "floor", "weights", "path") and dataset.metric(plan).kind != "rate":
             raise unsupported("Shared mixes apply to rates. This comparison is a raw count.", "counts_not_weighted")
         if spec.kind in ("pooled", "equal", "weights", "path") and len(strata_in_scope(dataset, plan)) < 2:
             raise unsupported("A shared mix needs at least two levels in scope.", "single_stratum")
+        cached = computation_digest(dataset, plan, spec) in self._cache
         an = await self._analysis(run_id, dataset, plan, spec)
         scenario_id = self._save_scenario(run_id, dataset, plan, spec, an)
-        return {"run_id": run_id, "revision": run["revision"], "scenario_id": scenario_id, "scenario": spec.model_dump(mode="json"),
+        return self._scenario_result(run, dataset, plan, spec, an, scenario_id, cached)
+
+    def _scenario_result(self, run: dict, dataset: Dataset, plan: Plan, spec: ScenarioSpec, an: Analysis, scenario_id: str, cached: bool) -> dict:
+        run_id, resolved = run["id"], resolve_scenario(dataset, plan, spec)
+        return {"cached": cached, "run_id": run_id, "revision": run["revision"], "scenario_id": scenario_id, "scenario": spec.model_dump(mode="json"),
                 "effective_plan": resolved.plan.canonical(), "result": present.result(dataset, an, resolved, self._replayed(run_id, scenario_id)),
                 "digests": {"analysis": an.analysis_digest(), "computation": computation_digest(dataset, plan, spec), "engine_version": ENGINE_VERSION}}
 
@@ -726,6 +784,8 @@ class Coordinator:
         latest = self.owned_run(session, run_id)
         self._current(latest)
         self._editable(latest)
+        if run_id in self._live:
+            self._live[run_id].invalidate_replay()
         self.store.set_repair(run_id, run["revision"], candidate_id, "failed" if reason else "checked")
         return {"run_id": run_id, "revision": run["revision"], "candidate_id": candidate_id, "checked": reason is None, "reason": reason,
                 "text": " ".join(c.text for c in clauses) if not reason else None,
@@ -751,6 +811,8 @@ class Coordinator:
         """Recompute without the cache, then check the result with the separate offline verifier."""
         run = self.owned_run(session, run_id)
         self.throttle(session)
+        live = self._live.get(run_id)
+        version = live.evidence_version if live else None
         bundle, an, stored = await self._bundle(run, scenario_id, fresh=True)
         now = an.analysis_digest()
         before = json.loads(self.store.scenario(run_id, scenario_id or _scenario_id(OBSERVED))["facts_json"])  # type: ignore[index]
@@ -761,8 +823,11 @@ class Coordinator:
         except (replay.Malformed, replay.Mismatch) as exc:
             problems = [str(exc)]
         matched = now == stored and not diff and not problems
-        if run_id in self._live:
-            self._live[run_id].replayed[scenario_id or _scenario_id(OBSERVED)] = "Verified" if matched else "Does not match"
+        self.owned_run(session, run_id)
+        if live and live.evidence_version != version:
+            raise RowproofError(409, "evidence_changed", "The checked wording changed. Verify the new evidence again.")
+        if live:
+            live.replayed[scenario_id or _scenario_id(OBSERVED)] = "Verified" if matched else "Does not match"
         return {"matched": matched, "original_digest": stored, "replay_digest": now, "diff": diff,
                 "independent": {"matched": not problems, "problems": problems}, "facts_checked": len(new)}
 

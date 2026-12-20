@@ -52,7 +52,8 @@ def _view(an: Analysis, resolved: Resolved) -> dict:
         weights = [f"path.at.{s}.weight.{c.key}" for s in SIDES] if prefix == "path.at" else [f"{prefix}.weight.{c.key}"] * 2 if shared else [f"{an.by}.{c.key}.{s}.share" for s in SIDES]
         strata.append({"key": c.key, "label": c.label, "a_weight": cell(an, weights[0]), "b_weight": cell(an, weights[1])})
     leaf = "rate" if is_rate else "events"
-    out = {"kind": prefix, "a": cell(an, f"{prefix}.a.{leaf}"), "b": cell(an, f"{prefix}.b.{leaf}"), "gap": cell(an, f"{prefix}.gap"),
+    gap_id = f"{prefix}.gap"
+    out = {"kind": prefix, "direction": verdicts.direction(an.facts[gap_id].value if gap_id in an.facts else None), "a": cell(an, f"{prefix}.a.{leaf}"), "b": cell(an, f"{prefix}.b.{leaf}"), "gap": cell(an, f"{prefix}.gap"),
            "weights": strata if is_rate and prefix != "bounds" else []}
     if prefix == "bounds":
         out["range"] = {"lower": cell(an, "bounds.lower.gap"), "upper": cell(an, "bounds.upper.gap")}
@@ -77,7 +78,7 @@ def _bounds(an: Analysis) -> dict | None:
         "maximum_floor": {"numerator": "1", "denominator": str(k)}, "levels": k, "lower": end("lower"), "upper": end("upper"),
         "tie": [{"key": x, "label": labels[x], "weight": cell(an, f"bounds.tie.weight.{x}")} for x in b.keys] if b.tie else None,
         "critical_floor": {n: cell(an, f"bounds.critical_floor.{n}") for n in ("lower", "upper")},
-        "capabilities": b.capabilities,
+        "constant": b.lower.gap == b.upper.gap, "capabilities": b.capabilities,
         "explanation": "Give every level its minimum share. The remaining weight does most on the single most extreme level, "
                        "so putting all of it there gives the limit. Every result in between comes from blending the two extremes.",
     }

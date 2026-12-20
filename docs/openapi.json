@@ -40,6 +40,10 @@
       "title": "Capabilities",
       "type": "object"
      },
+     "constant": {
+      "title": "Constant",
+      "type": "boolean"
+     },
      "critical_floor": {
       "$ref": "#/components/schemas/CriticalFloor"
      },
@@ -83,6 +87,7 @@
      }
     },
     "required": [
+     "constant",
      "floor",
      "floor_text",
      "maximum_floor",
@@ -1990,6 +1995,50 @@
     "title": "IndependentOut",
     "type": "object"
    },
+   "InterpretationOut": {
+    "additionalProperties": false,
+    "properties": {
+     "bindings": {
+      "items": {
+       "$ref": "#/components/schemas/Binding"
+      },
+      "title": "Bindings",
+      "type": "array"
+     },
+     "issues": {
+      "items": {
+       "$ref": "#/components/schemas/IssueOut"
+      },
+      "title": "Issues",
+      "type": "array"
+     },
+     "options": {
+      "items": {
+       "$ref": "#/components/schemas/ChoiceOut"
+      },
+      "title": "Options",
+      "type": "array"
+     },
+     "plan": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Plan"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "plan",
+     "bindings",
+     "issues",
+     "options"
+    ],
+    "title": "InterpretationOut",
+    "type": "object"
+   },
    "IssueOut": {
     "additionalProperties": false,
     "properties": {
@@ -2347,6 +2396,46 @@
      "stratify_by"
     ],
     "title": "Plan",
+    "type": "object"
+   },
+   "PreviewRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "claim": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Claim",
+      "type": "string"
+     },
+     "dataset_id": {
+      "anyOf": [
+       {
+        "maxLength": 40,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Dataset Id"
+     },
+     "snapshot_id": {
+      "anyOf": [
+       {
+        "maxLength": 60,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Snapshot Id"
+     }
+    },
+    "required": [
+     "claim"
+    ],
+    "title": "PreviewRequest",
     "type": "object"
    },
    "PreviewRow": {
@@ -2974,6 +3063,24 @@
       "title": "Bindings",
       "type": "array"
      },
+     "changes": {
+      "items": {
+       "$ref": "#/components/schemas/FieldChange"
+      },
+      "title": "Changes",
+      "type": "array"
+     },
+     "checked_candidate_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Checked Candidate Id"
+     },
      "choices": {
       "items": {
        "$ref": "#/components/schemas/ChoiceOut"
@@ -3036,6 +3143,17 @@
        }
       ],
       "title": "Normalized Claim"
+     },
+     "parent_claim": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Parent Claim"
      },
      "parent_id": {
       "anyOf": [
@@ -3126,6 +3244,10 @@
       ],
       "title": "Superseded By"
      },
+     "table_current": {
+      "title": "Table Current",
+      "type": "boolean"
+     },
      "trace": {
       "items": {
        "$ref": "#/components/schemas/TraceOut"
@@ -3135,6 +3257,10 @@
      }
     },
     "required": [
+     "checked_candidate_id",
+     "parent_claim",
+     "changes",
+     "table_current",
      "run_id",
      "parent_id",
      "revision",
@@ -3259,6 +3385,10 @@
    "ScenarioOut": {
     "additionalProperties": false,
     "properties": {
+     "cached": {
+      "title": "Cached",
+      "type": "boolean"
+     },
      "digests": {
       "$ref": "#/components/schemas/Digests"
      },
@@ -3285,6 +3415,7 @@
      }
     },
     "required": [
+     "cached",
      "run_id",
      "revision",
      "scenario_id",
@@ -3555,6 +3686,82 @@
      "share"
     ],
     "title": "SideOut",
+    "type": "object"
+   },
+   "SnapshotDetails": {
+    "additionalProperties": false,
+    "properties": {
+     "active": {
+      "title": "Active",
+      "type": "boolean"
+     },
+     "dataset": {
+      "$ref": "#/components/schemas/DatasetOut"
+     },
+     "disclosure": {
+      "title": "Disclosure",
+      "type": "string"
+     },
+     "expires_at": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Expires At"
+     },
+     "imported": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ImportedOut"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Where each record sits in the imported file"
+     },
+     "line_map": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "description": "Canonical row id to the line number in the pasted text",
+      "title": "Line Map",
+      "type": "object"
+     },
+     "preview": {
+      "items": {
+       "$ref": "#/components/schemas/PreviewRow"
+      },
+      "title": "Preview",
+      "type": "array"
+     },
+     "snapshot_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Snapshot Id"
+     }
+    },
+    "required": [
+     "snapshot_id",
+     "expires_at",
+     "dataset",
+     "line_map",
+     "imported",
+     "preview",
+     "disclosure",
+     "active"
+    ],
+    "title": "SnapshotDetails",
     "type": "object"
    },
    "SnapshotMetadata": {
@@ -4400,6 +4607,16 @@
        }
       ]
      },
+     "direction": {
+      "enum": [
+       "lower",
+       "higher",
+       "tied",
+       "undefined"
+      ],
+      "title": "Direction",
+      "type": "string"
+     },
      "gap": {
       "anyOf": [
        {
@@ -4433,6 +4650,7 @@
      }
     },
     "required": [
+     "direction",
      "kind",
      "a",
      "b",
@@ -5354,6 +5572,124 @@
      }
     },
     "summary": "View Import"
+   }
+  },
+  "/api/v1/preview": {
+   "post": {
+    "operationId": "preview_api_v1_preview_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PreviewRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/InterpretationOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Forbidden"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Not Found"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Conflict"
+     },
+     "410": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Gone"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Content Too Large"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Unprocessable Content"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Too Many Requests"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Service Unavailable"
+     }
+    },
+    "summary": "Preview"
    }
   },
   "/api/v1/runs": {
@@ -6927,6 +7263,134 @@
     "summary": "Scenarios"
    }
   },
+  "/api/v1/runs/{run_id}/scenarios/{scenario_id}": {
+   "get": {
+    "operationId": "saved_scenario_api_v1_runs__run_id__scenarios__scenario_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "run_id",
+      "required": true,
+      "schema": {
+       "title": "Run Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "scenario_id",
+      "required": true,
+      "schema": {
+       "title": "Scenario Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ScenarioOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Forbidden"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Not Found"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Conflict"
+     },
+     "410": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Gone"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Content Too Large"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Unprocessable Content"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Too Many Requests"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Service Unavailable"
+     }
+    },
+    "summary": "Saved Scenario"
+   }
+  },
   "/api/v1/snapshots": {
    "post": {
     "operationId": "create_snapshot_api_v1_snapshots_post",
@@ -7155,6 +7619,123 @@
      }
     },
     "summary": "Delete Snapshot"
+   },
+   "get": {
+    "operationId": "get_snapshot_api_v1_snapshots__snapshot_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "snapshot_id",
+      "required": true,
+      "schema": {
+       "title": "Snapshot Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SnapshotDetails"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Forbidden"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Not Found"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Conflict"
+     },
+     "410": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Gone"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Content Too Large"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Unprocessable Content"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Too Many Requests"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Service Unavailable"
+     }
+    },
+    "summary": "Get Snapshot"
    }
   }
  }

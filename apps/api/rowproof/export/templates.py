@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-from ..engine.checks import Analysis, Resolved
+from ..engine.checks import Analysis, Resolved, evaluate_assertion
 from ..engine.provenance import display
 from ..engine.wording import percent_text
 from ..registry import Dataset
@@ -73,6 +73,12 @@ def report(dataset: Dataset, plan: Plan, spec: ScenarioSpec, resolved: Resolved,
     out += ["## 1. The comparison", "", f"> {md(verdict['normalized_claim'])}", "",
             f"Dataset: {md(m.title)}. Period: {md(m.source_period)}.", ""]
 
+    if spec.kind == "omission":
+        baseline = evaluate_assertion(dataset, plan)
+        out += [f"Original comparison: {md(baseline.verdict()['normalized_claim'])}", ""]
+        leaf = "rate" if an.metric.kind == "rate" else "events"
+        out += [f"Before exclusion: {md(a)} {baseline.facts[f'observed.a.{leaf}'].display}, "
+                f"{md(b)} {baseline.facts[f'observed.b.{leaf}'].display}, difference {baseline.facts['observed.gap'].display}.", ""]
     out += ["## 2. Observed result", "", f"**{md(verdict['headline'])}** {md(verdict['claim']['reason'])}", ""]
     rows = []
     for side, name in (("a", a), ("b", b)):
@@ -84,19 +90,19 @@ def report(dataset: Dataset, plan: Plan, spec: ScenarioSpec, resolved: Resolved,
     out += _table(head, rows)
     out += [f"Difference ({md(a)} minus {md(b)}): {an.facts['observed.gap'].display}.", ""]
     active = resolved.plan.filters
-    out += [f"Active filter: {m.stratum.noun} in {md(', '.join(active[0].values))}." if active else "Active filter: none.", ""]
+    out += [f"Active filter: {md(m.stratum.noun)} in {md(', '.join(active[0].values))}." if active else "Active filter: none.", ""]
 
-    out += ["## 3. The assumption tested", "", scenario_text(dataset, spec), ""]
+    out += ["## 3. The assumption tested", "", md(scenario_text(dataset, spec)), ""]
     if an.bounds is not None:
         lo, hi = (display(x.gap, "percentage_points") for x in (an.bounds.lower, an.bounds.upper))
-        out += [f"Across every shared {m.stratum.noun} mix with a minimum share of {percent_text(an.bounds.floor)}, the gap runs from {lo} to {hi}.",
+        out += [f"Across every shared {md(m.stratum.noun)} mix with a minimum share of {percent_text(an.bounds.floor)}, the gap runs from {lo} to {hi}.",
                 "Give each level its minimum, then put all remaining weight on the smallest or largest level gap. No other shared mix can go further.", ""]
-        out += _table([m.stratum.noun.capitalize(), "Weight at lower extreme", "Weight at upper extreme"],
+        out += _table([md(m.stratum.noun.capitalize()), "Weight at lower extreme", "Weight at upper extreme"],
                       [[md(c.label), an.facts[f"bounds.lower.weight.{c.key}"].display, an.facts[f"bounds.upper.weight.{c.key}"].display]
                        for c in an.scope_strata])
-    if resolved.view in ("mix.custom", "path.at"):
-        out += _table([m.stratum.noun.capitalize(), f"{md(a)} weight", f"{md(b)} weight"],
-                      [[md(c.label), *(an.facts[f"mix.custom.weight.{c.key}" if resolved.view == "mix.custom" else f"path.at.{s}.weight.{c.key}"].display
+    if resolved.view not in ("observed", "bounds") and f"{resolved.view}.gap" in an.facts:
+        out += _table([md(m.stratum.noun.capitalize()), f"{md(a)} weight", f"{md(b)} weight"],
+                      [[md(c.label), *(an.facts[f"{resolved.view}.weight.{c.key}" if resolved.view != "path.at" else f"path.at.{s}.weight.{c.key}"].display
                                        for s in ("a", "b"))] for c in an.scope_strata])
         out += [f"{md(a)} {an.facts[f'{resolved.view}.a.rate'].display}, {md(b)} {an.facts[f'{resolved.view}.b.rate'].display}, "
                 f"difference {an.facts[f'{resolved.view}.gap'].display}.", ""]
@@ -111,7 +117,7 @@ def report(dataset: Dataset, plan: Plan, spec: ScenarioSpec, resolved: Resolved,
         out += [f"- {md(clause['text'])} Evidence: {', '.join(f'`{f["id"]}` {f["display"]}' for f in clause['facts'])}"]
     out += [""] if clauses else []
 
-    out += [f"## 4. By {m.stratum.noun}", ""]
+    out += [f"## 4. By {md(m.stratum.noun)}", ""]
     rows = []
     for c in an.covered():
         prefix = f"{an.by}.{c.key}"
@@ -123,7 +129,7 @@ def report(dataset: Dataset, plan: Plan, spec: ScenarioSpec, resolved: Resolved,
             cells.append(f"{an.facts[f'{prefix}.{side}.rate'].display} ({events} / {an.facts[f'{prefix}.{side}.eligible'].display})"
                          if an.metric.kind == "rate" else events)
         rows.append([*cells, an.facts[f"{prefix}.gap"].display])
-    out += _table([m.stratum.noun.capitalize(), md(a), md(b), "Difference"], rows) if rows else ["Only one level is in scope.", ""]
+    out += _table([md(m.stratum.noun.capitalize()), md(a), md(b), "Difference"], rows) if rows else ["Only one level is in scope.", ""]
 
     out += ["## 5. Every check", ""]
     for r in an.results.values():

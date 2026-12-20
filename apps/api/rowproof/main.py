@@ -79,6 +79,18 @@ class ConfirmRequest(Strict):
     validate_only: bool = False
 
 
+class PreviewRequest(Strict):
+    claim: Text500
+    dataset_id: Annotated[str, Field(max_length=40)] | None = None
+    snapshot_id: Annotated[str, Field(max_length=60)] | None = None
+
+    @model_validator(mode="after")
+    def _target(self) -> PreviewRequest:
+        if (self.dataset_id is None) == (self.snapshot_id is None):
+            raise ValueError("send either dataset_id or snapshot_id")
+        return self
+
+
 class RunRequest(Strict):
     dataset_id: Annotated[str, Field(max_length=40)] | None = None
     snapshot_id: Annotated[str, Field(max_length=60)] | None = None
@@ -282,9 +294,19 @@ async def close_import(import_id: str, session: Writer, runs: Runs) -> None:
     runs.close_import(session, import_id)
 
 
+@api.get("/snapshots/{snapshot_id}", response_model=out.SnapshotDetails, response_model_by_alias=True)
+async def get_snapshot(snapshot_id: str, session: Reader, runs: Runs) -> dict:
+    return runs.snapshot_details(session, snapshot_id)
+
+
 @api.delete("/snapshots/{snapshot_id}", status_code=204)
 async def delete_snapshot(snapshot_id: str, session: Writer, runs: Runs) -> None:
     runs.delete_snapshot(session, snapshot_id)
+
+
+@api.post("/preview", response_model=out.InterpretationOut)
+async def preview(body: PreviewRequest, session: Writer, runs: Runs) -> dict:
+    return runs.preview(session, body.claim, body.dataset_id, body.snapshot_id)
 
 
 @api.post("/runs", response_model=out.RunAccepted, status_code=202)
@@ -328,6 +350,11 @@ async def repairs(run_id: str, body: RepairRequest, session: Writer, runs: Runs)
 @api.post("/runs/{run_id}/recheck", response_model=out.RecheckOut)
 async def recheck(run_id: str, body: RecheckRequest, session: Writer, runs: Runs) -> dict:
     return await runs.recheck(session, run_id, body.expected_revision, body.candidate_id)
+
+
+@api.get("/runs/{run_id}/scenarios/{scenario_id}", response_model=out.ScenarioOut)
+async def saved_scenario(run_id: str, scenario_id: str, session: Reader, runs: Runs) -> dict:
+    return await runs.saved_scenario(session, run_id, scenario_id)
 
 
 @api.post("/runs/{run_id}/scenarios", response_model=out.ScenarioOut)
