@@ -208,35 +208,40 @@ Observed differences do not show why flights were delayed or how either airline 
 
 ## Architecture
 
+```mermaid
+flowchart TB
+    subgraph Browser["Browser"]
+        UI["React client<br/>claim · scenarios · stress test · study"]
+        Verifier["Offline verifier<br/>Pyodide + bundled replay.py"]
+    end
+
+    subgraph Server["FastAPI service · one worker"]
+        API["HTTP API + SSE"]
+        Reader["Fixed-rule reader<br/>typed plan guard"]
+        Nexus["Nexus Auto<br/>interpret · map columns"]
+        Plan["Validated typed plan"]
+        Engine["Exact engine<br/>Fractions + DuckDB"]
+        Checks["Six checks<br/>accuracy · subgroups · mix · bounds · quality · replay"]
+        Wording["Verdict + checked wording"]
+        Bundle["Evidence ZIP<br/>rows · plan · scenario · facts · SQL · clauses"]
+        Study["Opt-in study<br/>grade-only SQLite"]
+    end
+
+    UI -->|"HTTP + SSE"| API
+    API --> Reader
+    Reader -->|"opt-in"| Nexus
+    Reader --> Plan
+    Nexus --> Plan
+    Plan --> Engine
+    Engine --> Checks
+    Checks --> Wording
+    Wording --> Bundle
+    API --> Study
+    Bundle -->|"download"| UI
+    UI -->|"ZIP file"| Verifier
 ```
-             ┌──────────────────────────────────────────────────────────────────────┐
-             │                         Browser client (React)                       │
-             │  claim editor · scenario controls · stress test · study dashboard    │
-             └───────────────┬──────────────────────────────────────┬───────────────┘
-                             │ typed HTTP + SSE                     │ offline verification
-                             ▼                                      ▼
-        ┌────────────────────────────────────┐        ┌─────────────────────────────┐
-        │      FastAPI service (one worker)   │        │  Browser verifier (Pyodide) │
-        │  preview → run → events → scenario  │        │  replay.py + WASM Python    │
-        │  challenge → recheck → PDF / ZIP    │        │  no network after load      │
-        └───────────┬──────────────┬──────────┘        └─────────────────────────────┘
-                    │              │
-       Nexus or fixed rules       │ exact engine
-                    │              ▼
-        ┌───────────▼──────┐  ┌───────────────────────────────────────┐
-        │ typed plan       │  │ Fractions + DuckDB                    │
-        │ validated, never │  │ pooled rates · subgroup checks ·      │
-        │ does arithmetic  │  │ equal / pooled / custom weights ·     │
-        └──────────────────┘  │ shared-mix bounds · tipping point     │
-                              └───────────────────┬───────────────────┘
-                                                  ▼
-                              ┌───────────────────────────────────────┐
-                              │ Evidence ZIP                          │
-                              │ rows · plan · scenario · facts ·      │
-                              │ checks · bounds · clauses · SQL ·     │
-                              │ report · independent replay.py        │
-                              └───────────────────────────────────────┘
-```
+
+GitHub renders this Mermaid diagram natively. The same components are described in the table below.
 
 | Layer | Responsibility |
 |---|---|
@@ -316,6 +321,26 @@ When a server-side Nexus key is configured and live mode is enabled, [Nexus Auto
 **Consent, privacy and budgets.** Copy `.env.example` to `.env` and set `FIREWORKS_API_KEY` to a **Nexus API key**. Nexus and Fireworks Platform accounts are separate; a Platform key received HTTP 403 during the [access check](docs/release-evidence.md#nexus-access-retest). The key stays server-side. Set `DAILY_CALL_LIMIT` and `LIVE_ENABLED=false` to disable inference. Uploaded tables reach the server; untrusted data is rendered as text, never HTML. Previews expire after 15 minutes; saved runs and tables expire within `RUN_TTL_HOURS` (max 24). No inference runs on page load. The live service currently caps provider attempts at 100 per UTC day.
 
 ## Verify an evidence bundle
+
+```mermaid
+sequenceDiagram
+    actor Editor
+    participant App as Rowproof
+    participant ZIP as Evidence ZIP
+    participant Verify as Offline verifier
+
+    Editor->>App: Review wording, apply and recheck
+    App->>ZIP: Export rows, plan, scenario, facts, clauses and replay.py
+    Editor->>ZIP: Download PDF + ZIP
+    Editor->>Verify: Open tab, wait for Ready, disconnect network
+    Editor->>Verify: Drop ZIP
+    Verify->>Verify: Rebuild facts, bounds, verdict and clauses independently
+    alt Included rows match the calculation
+        Verify-->>Editor: VERIFIED (exit 0)
+    else One count, plan field or checksum changed
+        Verify-->>Editor: MISMATCH (exit 1)
+    end
+```
 
 **In the browser.** Open [Verify](https://userowproof.xyz/verify) and wait for **Ready for offline use** (about 12 MB of WebAssembly and Python on first load). Disconnect the network, then choose or drop the ZIP. The archive stays on the device. Match three identifiers against the PDF: **Selection** identifies the chosen calculation, **Analysis** the result and **Wording** the editorial evidence. The verifier accepts Rowproof ZIPs up to 4 MiB compressed / 16 MiB unpacked; checks time out after 15 seconds.
 
