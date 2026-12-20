@@ -72,3 +72,32 @@ def test_archived_accounting_and_completeness():
             altered["records"].pop(0)
         with pytest.raises(ValueError):
             rescore(altered)
+
+
+def test_singleton_filter_correction_does_not_move_comparison():
+    from review_scores import normalize, review
+
+    results = review()
+    for name in ("observations", "regression"):
+        assert results[name]["original"] == results[name]["corrected"]
+    transfer = results["transfer-results"]
+    assert transfer["edits"] == [["T02", "fixed", "first option"]]
+    assert transfer["original"]["clear"]["after_first_option"] == 7
+    assert transfer["corrected"]["clear"]["after_first_option"] == 8
+    raw = load(HERE / "transfer-results.json")
+    raw["records"][1]["selection"]["plan"]["filters"][0]["values"].append("Returning")
+    with pytest.raises(ValueError, match="first offer"):
+        normalize(raw)
+    raw["records"][1]["options"][0] = deepcopy(raw["records"][1]["selection"]["plan"])
+    assert not normalize(raw)[1]
+
+
+def test_batches_match_frozen_application():
+    report = load(HERE / "observations.json")
+    assert report["commit"] == "b05d48c069021358872f400c09b2e700e0ccde9b"
+    assert sum(batch["sent"] for batch in report["batches"]) == report["sent"] == 24
+    assert sum(batch["limit"] for batch in report["batches"]) == report["limit"] <= 48
+    assert [b["first"] for b in report["batches"]] == ["R01", "R11"]
+    for batch in report["batches"]:
+        assert sum(r["calls"] for r in report["records"] if batch["first"] <= r["id"] <= batch["last"]) == batch["sent"]
+    assert rescore(report)["paired"] == 24
