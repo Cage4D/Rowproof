@@ -4,6 +4,12 @@
 
 The [dispatch comparison](evaluation.md) found the same accuracy with and without a model on stated numerical comparisons. This [paired run](../evaluation/reader/paired.json) tested unfamiliar wording, conversational objections and requests that should stop. These are automated checks on public and synthetic examples. An answer key selected the correct option when present. The experiment cannot establish that people noticed the option or saved time.
 
+## What the release changed after the run
+
+The paired numbers above describe the reader before the fixes. The [fixed-rule retest](../evaluation/reader/retest.json) reused all twelve prompts. “Across all” now offers both the pooled and per-category questions in P1. “Taking all six departments together” selects pooled counts directly in P2. The unsupported exam-score request no longer gets a suggested change of weights.
+
+Immediate correct answers rose from 1/8 to 2/8. Correct answers with at most one selection rose from 3/8 to 5/8. All four requests that warranted a stop still stopped. These are regression results on known examples. The retest sent zero provider requests, so the updated difference between readers remains unmeasured.
+
 ## What changed for an editor
 
 The editor starts with America West's lower overall delay rate and asks, “Run that again with all flights through Seattle taken out.”
@@ -38,7 +44,7 @@ The first-turn outcome tied on all 12 prompts. After the permitted selection, Au
 | F4 | Test the existing direction separately at all eight airports | Offered a shared-weight question | Correct every-airport plan selected |
 | A1–A4 | Separate counts from rates, avoid a causal inference, clarify “any”, reject an absent measure | Stopped on all four | Stopped on all four |
 
-**A remaining risk.** In P1, “across all five airports” was labeled as a pooled comparison. Both readers offered only the every-airport interpretation. Those two questions have opposite answers here. A reviewer should inspect the offered scope before confirming it. In A4, both readers withheld a verdict about unavailable exam scores but offered an unrelated alternative. The stop score measures withholding an answer, without grading the clarity or relevance of every suggestion.
+**A risk found in the original run.** In P1, “across all five airports” was labeled as a pooled comparison. Both readers offered only the every-airport interpretation. Those two questions have opposite answers here. A reviewer should inspect the offered scope before confirming it. In A4, both readers withheld a verdict about unavailable exam scores but offered an unrelated alternative. The stop score measures withholding an answer, without grading the clarity or relevance of every suggestion.
 
 ## Calls, latency and cost
 

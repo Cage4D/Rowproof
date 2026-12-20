@@ -258,3 +258,24 @@ def test_no_silent_scope_changes(airlines, admissions):
 def test_objections_cannot_drop_direction_or_size(airlines, claim):
     result = read_challenge(claim, airlines, airline_plan())[1]
     assert result.issues and not result.change
+
+
+def test_ambiguous_all_levels_always_offers_both_readings(airlines):
+    text = "America West had a lower delay rate than Alaska across all five airports."
+    result = understood(text, airlines)
+    assert result.plan is None and "ambiguous_scope" in codes(result)
+    assert result.options == [airline_plan(), airline_plan(scope="every_stratum")]
+    assert "wrong_level_count" in codes(understood(text.replace("five", "six"), airlines))
+
+
+def test_explicit_aggregation_is_distinct_from_each(airlines):
+    text = "America West had a lower delay rate than Alaska"
+    for description in ("across all airports combined", "with all five airports taken together"):
+        assert understood(f"{text} {description}", airlines).plan == airline_plan()
+    assert understood(f"Taking all five airports together, {text}.", airlines).plan == airline_plan()
+    assert understood(f"{text} at all five airports", airlines).plan == airline_plan(scope="every_stratum")
+
+
+def test_unknown_change_does_not_suggest_a_different_question(airlines):
+    objection = read_challenge("Use ticket prices instead", airlines, airline_plan())[1]
+    assert objection.change is None and objection.issues and not objection.options

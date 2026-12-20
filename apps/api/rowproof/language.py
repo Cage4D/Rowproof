@@ -183,6 +183,8 @@ def read(claim: str, dataset: Dataset, base: Plan | None = None) -> Reading:
     strata = _mentions(t, m.stratum, "\x03", bare_values=m.origin == "user_supplied")
     for _, start, end in groups:
         _bind(r, t, "group", start, end)
+    # An introductory participle in an explicit aggregate phrase is not a proper name.
+    t.take(rf"^\s*taking(?=\s+all\s+(?:the\s+)?(?:{_NUM}\s+)?{noun}\s+together\b)")
     _unknown_names(r, t, dataset)
     _subjects(r, t, groups, dataset, base)
 
@@ -251,7 +253,7 @@ def _unknown_names(r: Reading, t: _Text, dataset: Dataset) -> None:
     known = _FILLER | _vocabulary(dataset) | set(_WORDS)
     for match in re.finditer(r"(?<![\w'])[A-Z][\w]*", t.original):
         word = match.group().lower()
-        if t.low[match.start()] in "\x01\x03" or word in known or re.fullmatch(rf"{_LT}|{_GT}|better|worse", word):
+        if t.low[match.start()] in "\x01\x02\x03" or word in known or re.fullmatch(rf"{_LT}|{_GT}|better|worse", word):
             continue
         article = "an" if m.group.noun[:1].lower() in "aeiou" else "a"
         r.ask("unknown_name", f"\u201c{match.group()}\u201d is not {article} {m.group.noun} or {m.stratum.noun} in this dataset.")
@@ -380,6 +382,14 @@ def _scope(r: Reading, t: _Text, noun: str, m, k: int, *, challenge: bool) -> No
         return
 
     prep = r"(?:(?:at|in|for|across|within|during|on|by)\s+)?"
+    # A pooled comparison and a comparison at each level can give opposite answers.
+    # "Across all" without a qualifier is not enough to choose for the editor.
+    levels = rf"all(?:\s+of)?(?:\s+the)?(?:\s+(?P<n>{_NUM}))?\s+{noun}"
+    pooled = t.take(rf"{prep}\b{levels}\s+(?:taken\s+)?(?:together|combined|pooled)\b")
+    across = t.take(rf"\bacross\s+{levels}")
+    for x in (*pooled, *across):
+        if x["n"] and _number(x["n"]) != k:
+            r.ask("wrong_level_count", f"This selection has {k} {m.stratum.noun_plural}.")
     every = t.take(
         rf"{prep}\b(?:every(?:\s+single)?(?:\s+one\s+of\s+the)?|each(?:\s+and\s+every)?(?:\s+of)?(?:\s+the)?|all(?:\s+of)?(?:\s+the)?)"
         rf"(?:\s+(?P<n>{_NUM}))?\s+{noun}"
@@ -389,15 +399,19 @@ def _scope(r: Reading, t: _Text, noun: str, m, k: int, *, challenge: bool) -> No
         _bind(r, t, "scope", x.start(), x.end())
         if x["n"] and _number(x["n"]) != k:
             r.ask("wrong_level_count", f"This selection has {k} {m.stratum.noun_plural}.")
-    for x in overall:
+    overall.extend(pooled)
+    for x in (*overall, *across):
         _bind(r, t, "scope", x.start(), x.end())
     if every and overall:
         r.ask("multiple_assertions", "That makes two claims, one overall and one for every level. Check them one at a time.")
     r.scopes = (["overall"] if overall else []) + (["every_stratum"] if every else [])
+    if across and not r.scopes:
+        r.scopes = ["overall", "every_stratum"]
+        r.ask("ambiguous_scope", f"Combine the counts for all {m.stratum.noun_plural}, or check each {m.stratum.noun} separately?")
     if not challenge and t.take(_MODAL):
         # "Could A be lower?" asks about a possibility. The observed result alone does not answer that.
         r.ask("modal_wording", "Do you mean what the records show, or whether it could happen if both had the same mix?")
-        if not every:
+        if not every and not across:
             r.scopes = ["overall", "exists_shared"]
     if t.find(rf"\bany\s+{noun}"):
         r.ask("ambiguous_any", f"Say whether you mean at least one {m.stratum.noun} or every {m.stratum.noun}.")
@@ -692,10 +706,12 @@ def read_challenge(text: str, dataset: Dataset, base: Plan) -> tuple[Reading, Ch
             issues.append(Issue("floor_without_mix", "Ask about a shared mix first, then set its minimum share."))
             if operator:
                 changes = [Change(scope=s, operator=operator, minimum_share=floor) for s in ("exists_shared", "every_shared")]  # type: ignore
+    elif operator and any(i.code == "unsupported_precision" for i in issues) and dataset.metric(base).kind == "rate":
+        # A minimum share was requested, but could not be represented. Offer the two
+        # unrestricted questions explicitly, without applying an invented threshold.
+        changes = [Change(scope=s, operator=operator) for s in ("exists_shared", "every_shared")]  # type: ignore[arg-type]
     else:
         issues.append(Issue("no_change_found", "Ask about a shared mix, a minimum share or leaving one level out."))
-        if operator and dataset.manifest.metrics[base.metric].kind == "rate":
-            changes = [Change(scope="exists_shared", operator=operator)]  # type: ignore[arg-type]
 
     usable, refusals = [], []
     for change in changes:
