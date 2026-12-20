@@ -127,11 +127,19 @@ In fresh automated sessions the airport exception appeared in [3.76 seconds on d
 | [Reused regression cases](evaluation/README.md) | 100/100 after fixing two warning-priority misses. All 75 checked corrections replayed. Zero false reassurances among 45 misleading claims. |
 | [Wording and objections](docs/reader-comparison.md) | On eight clear prompts both readers answered 1/8 correctly on the first turn. With one answer-key selection, fixed rules reached 3/8 and Nexus Auto reached 6/8. Both withheld answers on 4/4 other prompts. After fixes, the fixed reader reached 5/8 on those known examples. Only the earlier run was paired. |
 | [Timing and routing](docs/benchmarks.md) | In [100 warm local HTTP runs](docs/checks/93fba7c-loopback.json) the median to the last check was 31.5 ms and p95 was 61.4 ms. The earlier 18-case live workflow median was 1.24 seconds. Actual billing is unknown. |
-| [Editor study](docs/study/README.md) | This release report makes no claim about human outcomes. [Preview the paired exercises](https://userowproof.xyz/study/preview) or [inspect the results](https://userowproof.xyz/study/results). Browser automation cannot measure human time saved. |
+| [Human editor study](docs/study/README.md) | [Participant results](https://userowproof.xyz/study/results) are reported separately by enrollment build. The automated sessions below contribute zero observations. |
 
 In the 18-case test both prompting approaches accepted a comparison missing a named group. Rowproof asked which group the writer meant. That safeguard also works offline. Nexus can map an editor’s phrasing to an explicit plan without making the editor fill out each field, then interpret a follow-up or select a validated correction. [An actual three-step trace](docs/checks/nexus-live-sequence.json) shows the returned models. A proposed plan never decides the arithmetic.
 
 To rescore the saved comparison without spending credits, run `uv run python evaluation/challenge.py --rescore evaluation/results/challenge-live.json`. The [evaluation instructions](evaluation/README.md#dispatch-comparison) separate the offline checks from a new paid run.
+
+### Study workflow simulation · 15 automated sessions, zero human participants
+
+Chrome completed **15/15** [preview sessions](https://userowproof.xyz/study/preview) on a local build. Each session used the same two synthetic exercises as the editor study. The script calculated one answer from the visible counts and read the other from Rowproof’s results table. It submitted both sourced sentences through the timed forms, skipped optional feedback and cleared the preview.
+
+All **30 submissions matched the scoring key**. The run covered all four task and tool orders. At each of three viewport widths (390, 820 and 1440 px), it tested direct CSV insertion, file download and re-entry, reload and resume, recovery from a truncated CSV, and decimal commas. The participant database remained empty, the grouped report stayed unchanged and no Nexus calls were made.
+
+[Inspect the recorded checks](evaluation/study_preview/simulation.json) or [review the browser script](evaluation/study_preview/sessions.cjs). These checks exercise the interface and calculations on two repeated tables. They give no estimate of human accuracy, time saved or willingness to use Rowproof again.
 
 ## Test it
 
@@ -141,6 +149,7 @@ To rescore the saved comparison without spending credits, run `uv run python eva
 | `make test` | Python lint and backend tests, offline |
 | `npm --prefix apps/web run lint` and `npm --prefix apps/web run typecheck` | Client static checks |
 | `npm --prefix apps/web test` | Browser checks against a separate local API process with live calls disabled. Build the client first and run `cd apps/web && npx playwright install chromium` once, or set `PW_CHANNEL=chrome` for installed Chrome |
+| `PW_CHANNEL=chrome uv run --frozen python evaluation/study_preview/run.py` | Repeat the 15-session simulation on a disposable local server after building the client. Use installed Chrome or omit `PW_CHANNEL=chrome` for Playwright Chromium. Results print as JSON. |
 | `make verify-data` | Checks the bundled data against its sources and fingerprints |
 | `make e2e` | Starts the real server, checks a claim and a messy spreadsheet, and verifies the bundle with networking off |
 | `make eval` | The 100 frozen cases |

@@ -1,0 +1,140 @@
+{
+  "kind": "Automated simulation of the study preview. Zero human participants.",
+  "scope": "Two repeated synthetic exercises. No human performance, time savings or feedback measured.",
+  "at": "2026-12-20T14:45:27+00:00",
+  "build": "93c02b1d592afc3d",
+  "browser": "159.0.8154.112",
+  "before": {
+    "participant_rows": 0,
+    "provider_calls": 0
+  },
+  "after": {
+    "participant_rows": 0,
+    "provider_calls": 0
+  },
+  "grouped_results_unchanged": true,
+  "preview_sessions_completed_and_cleared": 15,
+  "submissions_matching_key": 30,
+  "checks": [
+    {
+      "width": 1440,
+      "height": 900,
+      "path": "insert",
+      "first_task": "A",
+      "first_tool": "calculator",
+      "submissions_matching_key": 2
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "path": "csv-download",
+      "first_task": "A",
+      "first_tool": "rowproof",
+      "submissions_matching_key": 2
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "path": "reload",
+      "first_task": "A",
+      "first_tool": "calculator",
+      "submissions_matching_key": 2
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "path": "repair-paste",
+      "first_task": "A",
+      "first_tool": "calculator",
+      "submissions_matching_key": 2
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "path": "decimal-comma",
+      "first_task": "B",
+      "first_tool": "rowproof",
+      "submissions_matching_key": 2
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "path": "insert",
+      "first_task": "A",
+      "first_tool": "calculator",
+      "submissions_matching_key": 2
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "path": "csv-download",
+      "first_task": "A",
+      "first_tool": "rowproof",
+      "submissions_matching_key": 2
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "path": "reload",
+      "first_task": "B",
+      "first_tool": "calculator",
+      "submissions_matching_key": 2
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "path": "repair-paste",
+      "first_task": "A",
+      "first_tool": "calculator",
+      "submissions_matching_key": 2
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "path": "decimal-comma",
+      "first_task": "A",
+      "first_tool": "calculator",
+      "submissions_matching_key": 2
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "path": "insert",
+      "first_task": "B",
+      "first_tool": "rowproof",
+      "submissions_matching_key": 2
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "path": "csv-download",
+      "first_task": "B",
+      "first_tool": "calculator",
+      "submissions_matching_key": 2
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "path": "reload",
+      "first_task": "A",
+      "first_tool": "rowproof",
+      "submissions_matching_key": 2
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "path": "repair-paste",
+      "first_task": "B",
+      "first_tool": "calculator",
+      "submissions_matching_key": 2
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "path": "decimal-comma",
+      "first_task": "B",
+      "first_tool": "rowproof",
+      "submissions_matching_key": 2
+    }
+  ]
+}
