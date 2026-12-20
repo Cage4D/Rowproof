@@ -1,36 +1,42 @@
-# Observation sheet
+# Private observation sheet
 
-One per person. Leave blank what you did not observe.
+Use one copy per person. Read the relevant invitation before starting.
 
-**Read aloud:** "We are testing a tool, not you. You will check two short claims. We will write down your answers, times and comments under a number, not your name. We will not record sound or video. You can stop at any time, and we will delete your sheet if you ask. We may publish totals and short quotes without names. Do you agree to take part? May we quote you?"
+> We are testing whether a comparison tool helps editors. The paired session has two five-minute tasks. The separate short check asks you to read one screen for ten seconds. We use invented or public data. We would like to keep your answers, times, any help and comments under a number, with no name, audio or video. We may report anonymous totals. You may skip questions, stop at any time or ask us to delete your sheet using your number. May we proceed and keep those observations?
 
-| | |
+Ask separately whether anonymous individual times or anonymous quotes may be shared. Either can be declined. Stop and discard the sheet without consent to participate.
+
+| Session | Record |
 |---|---|
-| Participant number | |
-| Agreed to take part (yes/no, date) | |
-| Agreed to be quoted (yes/no) | |
-| Work they do | |
-| How often they publish comparisons | |
-| Observer | |
-| Build tested (commit) | |
+| Anonymous number, date, paired or short check | |
+| Agreed to participate and retain observations | |
+| Agreed to share individual anonymous times | |
+| Agreed to anonymous quotes | |
+| Broad role, comparison experience, recruitment channel | |
+| Build revision and device, observer number | |
 
-| | First task | Second task |
+## Paired tasks
+
+| Observation | First | Second |
 |---|---|---|
-| Task (A/B) | | |
-| With Rowproof (yes/no) | | |
-| Other tools used | | |
-| Start time | | |
-| End time | | |
-| Finished within 10 minutes (yes/no) | | |
-| Final sentence, word for word | | |
-| How sure are you? (1 to 5, asked before feedback) | | |
-| Help given, word for word | | |
-| Errors, dead ends, confusing moments | | |
-| Points 1 to 5 (scored later) | | |
+| Task, tool and actual software used | | |
+| Start and stop times, elapsed seconds (cap 300) | | |
+| Submitted within cap, stopped early or timed out | | |
+| Final sentence and source, verbatim | | |
+| How confident are you in your answer, from 1 to 5? | | |
+| Help given, verbatim, or none | | |
+| Corrections, errors, failed steps or pauses | | |
+| Grader 1 and 2 scores, disagreement | | |
+| Source resolves, final grade and primary error | | |
 
-After both tasks:
+After both attempts ask “What would stop you using this for real work?” and “What did you expect to happen that didn't?” Record the answers privately.
 
-1. What, if anything, would stop you using this for real work?
-2. What did you expect to happen that did not?
+## Separate ten-second check
 
-Ten-second check. Their exact words:
+| Observation | Record |
+|---|---|
+| Fresh viewer, desktop or phone, screen size | |
+| Time exposed to the equal-mix screen | |
+| Exact answer after hiding the screen, or no answer | |
+| Correct overall leader, correct direction after equalizing, both | |
+| Any help or protocol issue | |

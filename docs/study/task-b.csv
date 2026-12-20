@@ -1,9 +1,7 @@
 group,stratum,events,total
-Larch,Laptop,351,450
-Larch,Phone,48,120
-Larch,Tablet,84,120
-Larch,Printer,50,80
-Rowan,Laptop,101,120
-Rowan,Phone,202,450
-Rowan,Tablet,89,120
-Rowan,Printer,201,300
+Larch,Laptop,116,150
+Larch,Phone,162,300
+Larch,Tablet,246,300
+Rowan,Laptop,120,150
+Rowan,Phone,225,450
+Rowan,Tablet,51,60

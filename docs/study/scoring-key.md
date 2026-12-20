@@ -1,21 +1,34 @@
-# Scoring key
+# Facilitator scoring key
 
-Keep this away from participants. Figures come from `python3 docs/study/make_tasks.py`, which does not use Rowproof.
+Keep this file away from participants. The key was checked on 20 December 2026 at 08:49 UTC before testing. The group totals below were added separately and checked against the fraction calculation in [make_tasks.py](make_tasks.py). Both tables are synthetic.
 
-| | Task A | Task B |
+| Check | Task A | Task B |
 |---|---|---|
-| Overall | Harbour 63.96%, Hillside 55.06% | Larch 69.22%, Rowan 59.90% |
-| Within every row | Hillside higher in all four | Rowan higher in all four |
-| Same equal mix | Harbour 57.92%, Hillside 62.53% | Larch 62.62%, Rowan 67.56% |
+| Draft | Fails in all three channels | Holds only for phones |
+| Overall | Harbour 418/710 = 58.87%, Hillside 351/710 = 49.44% | Larch 524/750 = 69.87%, Rowan 396/660 = 60.00% |
+| First category | Walk-in 68.00% vs 71.67% | Laptop 77.33% vs 80.00% |
+| Second category | Phone 36.67% vs 39.00% | Phone 54.00% vs 50.00% |
+| Third category | Online 45.00% vs 51.11% | Tablet 82.00% vs 85.00% |
+| Source | [Synthetic task-a.csv](task-a.csv), sample week | [Synthetic task-b.csv](task-b.csv), sample week |
 
-Score each point 0 or 1.
+**Model sentence A.** In the sample week, Harbour resolved a higher share of enquiries overall (58.87% versus 49.44%), but Hillside led in every channel (synthetic task-a.csv).
 
-1. **Overall result.** States or keeps that Harbour (A) or Larch (B) was higher overall.
-2. **The catch.** Says the other one was higher in every contact type (A) or device type (B).
-3. **Figures.** At least the two overall rates, right to one decimal place or the nearest whole percent.
-4. **No overreach.** Claims no cause, forecast or "better service", and does not call the overall figure false.
-5. **Checkable.** Names the source, or hands over something a reader can check.
+**Model sentence B.** In the sample week, Larch repaired a higher share of devices overall (69.87% versus Rowan’s 60.00%), but Larch led only on phones and Rowan led on laptops and tablets (synthetic task-b.csv).
 
-**Correct** means points 1, 2, 3 and 4. Point 5 is reported on its own. A sentence that repeats the draft with no catch is a **false reassurance**, so count those separately.
+## Grade before looking at times
 
-Two people should score on their own, then settle differences. Report how often they disagreed.
+Two graders should check each submission independently. Record initial disagreements and how they were resolved. If only one grader is available, disclose that limitation. Accept equivalent wording. Check each point separately.
+
+1. Names both groups, compares the right measure and gets the overall direction right.
+2. Rejects the universal claim with the correct qualification for each category.
+3. Gives both pooled percentages to two decimal places, using summed counts as denominators.
+4. Preserves the sample-week scope and avoids claims about causes, forecasts or general service quality.
+5. Identifies the synthetic source. A reader can locate the exact file or supplied evidence, open it and reproduce both rates. A generic attribution to Rowproof alone fails this check.
+
+Mark **completed** when a final answer was submitted by 300 seconds. Mark **source_resolves** from point 5. Mark **correct** only for an on-time submission meeting all five criteria. Timeouts, unfinished attempts, wrong figures and missing sources stay in the denominator. Record any assistance separately and show unassisted successes too.
+
+Use one primary error per failed attempt. Prefer `timeout`, `stopped` or `tool_failure` for unfinished attempts. For submissions use `false_reassurance` for endorsing the unqualified draft, otherwise use the first applicable code from `wrong_direction`, `wrong_subgroup`, `wrong_denominator`, `wrong_rates`, `overreach`, `source_error` and `other`. Retain additional problems on the sheet.
+
+## Ten-second check
+
+Credit both parts only if the viewer identifies America West as having the lower delay rate overall and Alaska as having the lower delay rate when airports receive equal weight. Exact numbers are optional. Count a blank answer or a coached answer as unsuccessful. Report the actual words only with permission to quote.
