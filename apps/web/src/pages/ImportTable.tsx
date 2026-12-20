@@ -3,6 +3,8 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { base, forgetTable, providerMessage, request, useTask, type Schema, type Snapshot } from "../client";
 import { ColumnMapping, headerKey, roles, skippedRows, SpreadsheetPreview } from "./SpreadsheetPreview";
 import "./import-table.css";
+import returns from "./returns.csv?raw";
+import RateQuestion, { heading, sentQuestion } from "./RateQuestion";
 import dispatch from "./dispatch.csv?raw";
 
 const sample = "group,stratum,events,total\nA,Returning,90,100\nA,New,2,20\nB,Returning,19,20\nB,New,15,100";
@@ -21,6 +23,7 @@ const dispatchTemplate = {
   stratum_label: "zone", rate_label: "late delivery rate", higher_is_better: false,
   source_note: "Synthetic dispatch log for practice",
 };
+const returnsTemplate = { ...defaults, group_label: "courier", stratum_label: "area", source_note: "Synthetic parcel returns for practice" };
 const passengerTemplate = {
   group_label: "age group",
   event_label: "survivors",
@@ -104,11 +107,17 @@ export function ImportTable({
   const [params] = useSearchParams();
   const edit = params.has("edit") ? snapshot : undefined;
   const example = params.get("example") === "dispatch";
-  const [table, setTable] = useState(() => (edit ? editable(edit) : example ? dispatch.trim() : ""));
+  const parcelExample = !edit && params.get("example") === "returns";
+  const [question, setQuestion] = useState("");
+  const [rate, setRate] = useState<Schema["RateMatch"]>();
+  const [priorRate, setPriorRate] = useState<Schema["RateMatch"]>();
+  const [matching, setMatching] = useState(false);
+  const [table, setTable] = useState(() => (edit ? editable(edit) : example ? dispatch.trim() : parcelExample ? returns.trim() : ""));
   const [beforeAdvice, setBeforeAdvice] = useState<Schema["ColumnChoice"]>();
   const [advice, setAdvice] = useState<Schema["ColumnSuggestion"]>();
   const [dragging, setDragging] = useState(false);
   const [file, setFile] = useState<File>();
+  const isParcelSheet = !file && table === returns.trim();
   const previewTitle = useRef<HTMLHeadingElement>(null);
   const source = useRef<HTMLTextAreaElement>(null);
   const alert = useRef<HTMLDivElement>(null);
@@ -123,7 +132,7 @@ export function ImportTable({
     total: "",
   });
   const [meta, setMeta] = useState(() => {
-    if (!edit) return example ? dispatchTemplate : defaults;
+    if (!edit) return example ? dispatchTemplate : parcelExample ? returnsTemplate : defaults;
     const d = edit.dataset,
       m = d.metrics.find((x) => x.kind === "rate")!;
     return {
@@ -155,7 +164,13 @@ export function ImportTable({
     if (error) alert.current?.focus();
   }, [error]);
 
+  function clearQuestion() {
+    setRate(undefined);
+    setPriorRate(undefined);
+    setQuestion("");
+  }
   function reset(keepMapping = false) {
+    clearQuestion();
     setAdvice(undefined);
     setBeforeAdvice(undefined);
     if (!keepMapping) previous.current = undefined;
@@ -185,6 +200,8 @@ export function ImportTable({
     });
   }
   function mapSheet(next: Schema["ImportView"]) {
+    clearQuestion();
+    if (isParcelSheet) setQuestion(sentQuestion);
     setAdvice(undefined);
     setBeforeAdvice(undefined);
     setView(next);
@@ -231,6 +248,38 @@ export function ImportTable({
       area.setSelectionRange(start, start + (lines[errorLine - 1]?.length ?? 0));
     }
     area.scrollIntoView({ block: "center" });
+  }
+  function editQuestion(text: string) {
+    if (text === question) return;
+    if (rate?.preview.length === 2) setPriorRate(rate);
+    setRate(undefined);
+    setQuestion(text);
+    setError("");
+    setAdvice(undefined);
+    setBeforeAdvice(undefined);
+    // A changed question must not inherit a previous answer.
+    setColumns({ group: "", stratum: "", events: "", total: "" });
+    if (rate) setMeta({ ...defaults, period: meta.period, source_note: meta.source_note });
+  }
+  function matchRate(consent: boolean) {
+    if (!view) return;
+    setMatching(true);
+    void execute(async (signal) => {
+      const next = await request<Schema["RateMatch"]>(url + "/match", {
+        sheet: view.sheet, header_row: header, question, send_question_to_nexus: consent,
+      } satisfies Schema["MatchRequest"], signal);
+      if (signal.aborted) return;
+      setAdvice(undefined);
+      setBeforeAdvice(undefined);
+      setRate(next);
+      setColumns(Object.fromEntries(roles.map(r => [r, next.columns[r] ?? ""])) as Schema["ColumnChoice"]);
+      if (next.preview.length) {
+        const label = (r: keyof Schema["ColumnChoice"]) => heading(view, next.columns[r]).toLowerCase();
+        const name = label("events") + " per " + label("total");
+        setMeta({ ...meta, event_label: label("events"), total_label: label("total"), group_label: label("group"),
+          stratum_label: label("stratum"), rate_label: name.length <= 60 ? name : defaults.rate_label, higher_is_better: null });
+      }
+    }).finally(() => setMatching(false));
   }
   function save() {
     void execute(async (signal) => {
@@ -340,6 +389,7 @@ export function ImportTable({
               Use non-sensitive data. Preview sends the table to this server for 15 minutes.
               Confirmed data stays for up to 24 hours.
             </p>
+            {isParcelSheet && <p className="review"><b>Synthetic returns log</b> · Which courier has the higher return rate? Preview the table to try two definitions.</p>}
             {table === dispatch.trim() && !file && (
               <p className="review"><b>Synthetic dispatch log</b> · Which courier has fewer late deliveries per parcel?
                 Preview the table, then {live ? "ask Nexus about the four headings or choose the columns yourself" : "match each heading to its role"}.</p>
@@ -362,6 +412,11 @@ export function ImportTable({
                     setTable(dispatch.trim());
                     setMeta(dispatchTemplate);
                   }}>Try dispatch log</button>
+                  <button className="secondary" onClick={() => {
+                    reset();
+                    setTable(returns.trim());
+                    setMeta(returnsTemplate);
+                  }}>Try two return rates</button>
                   <button className="secondary" onClick={tryPassengers}>
                     {busy ? "Opening workbook…" : "Try passenger workbook"}
                   </button>
@@ -421,7 +476,10 @@ export function ImportTable({
             {!view.header_row && opened.sheets.length > 1 && (
               <p className="warn">This sheet may contain notes. Choose the sheet with your counts, or enter the header row and update the preview.</p>
             )}
+            {view.header_row && !headerChanged && !skip.trim() && <RateQuestion view={view} live={live} sample={isParcelSheet}
+              question={question} edit={editQuestion} match={matchRate} result={rate} previous={priorRate} busy={matching} />}
             <SpreadsheetPreview view={view} columns={columns} skip={skip} onSkip={(next) => {
+              clearQuestion();
               setSkip(next);
               setError("");
             }} />
@@ -451,6 +509,7 @@ export function ImportTable({
                         signal,
                       );
                       if (signal.aborted) return;
+                      clearQuestion();
                       setBeforeAdvice(columns);
                       setAdvice(result);
                       if (result.status === "validated")
@@ -502,7 +561,9 @@ export function ImportTable({
             )}
             {view.header_row !== null && (
               <>
-                <ColumnMapping view={view} columns={columns} advice={advice} update={(next) => {
+                <ColumnMapping view={view} columns={columns} advice={advice} rate={rate} update={(next) => {
+                  if (rate?.preview.length) setMeta({ ...defaults, source_note: meta.source_note, period: meta.period });
+                  clearQuestion();
                   setColumns(next);
                   setError("");
                 }} />
@@ -541,6 +602,7 @@ export function ImportTable({
                     <label>
                       Skip rows
                       <input placeholder="For example, 7, 8" value={skip} onChange={(e) => {
+                        clearQuestion();
                         setSkip(e.target.value);
                         setError("");
                       }} />

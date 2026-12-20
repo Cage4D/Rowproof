@@ -103,3 +103,32 @@
 .mapping-diff div { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 8px 0; }
 .mapping-diff div span:first-child { text-transform: capitalize; }
 .mapping-diff button { margin-top: 16px; }
+
+.workspace .table-upload .rate-question {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(14px, 2vw, 24px);
+  overflow-wrap: anywhere;
+}
+.workspace .rate-question > summary { font-size: 18px; color: var(--accent); }
+.workspace .rate-question[open] > summary { margin-bottom: 14px; }
+.workspace .rate-question .actions { margin: 14px 0; }
+.workspace .rate-question button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.workspace .table-upload .rate-question textarea { font-family: inherit; min-height: 68px; font-size: 16px; }
+.workspace .rate-question .muted { font-size: 14px; }
+.workspace .rate-question details { margin: 12px 0; }
+.workspace .rate-question [role="status"] > p:last-child { margin-bottom: 0; }
+.formula-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 312px), 1fr)); gap: 12px; margin: 12px 0; }
+.formula { padding: 16px; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; }
+.formula:last-child { border-color: var(--accent); }
+.formula b { display: block; margin: 5px 0 14px; }
+.formula small { color: var(--muted); }
+.formula .pool { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; border-top: 1px solid var(--line); padding: 9px 0; font-variant-numeric: tabular-nums; }
+.formula .pool strong { color: var(--accent); }
+.changed-leader { padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--accent-soft); }
+.workspace .table-upload .rate-question textarea { margin-bottom: 8px; field-sizing: content; }
+.workspace .rate-question .changed-leader { margin-bottom: 10px; max-width: none; }
+@media (max-width: 550px) {
+  .workspace .table-upload .rate-question textarea { min-height: 100px; }
+}

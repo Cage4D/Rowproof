@@ -366,3 +366,6 @@ footer .site-links > div:first-child a { margin-bottom: 12px; }
 .landing .stable-example p {margin-top:12px; max-width:58ch;}
 .landing .stable-example button {margin-top:0; text-align:left;}
 .landing .stable-example button .arrow {flex:none;}
+
+.landing .sheet-examples { display: flex; gap: 4px 24px; flex-wrap: wrap; margin-top: 20px; }
+.landing .sheet-examples .line-link { margin: 0; padding-inline: 6px; }

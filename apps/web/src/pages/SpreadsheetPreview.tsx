@@ -115,11 +115,12 @@ export function SpreadsheetPreview({
 }
 
 export function ColumnMapping({
-  view, columns, advice, update,
+  view, columns, advice, rate, update,
 }: {
   view: View;
   columns: Mapping;
   advice?: Schema["ColumnSuggestion"];
+  rate?: Schema["RateMatch"];
   update: (columns: Mapping) => void;
 }) {
   const missing = roles.filter((role) => !columns[role]);
@@ -131,7 +132,7 @@ export function ColumnMapping({
       <div className="grid mapping">
         {roles.map((r, i) => {
           const guess = view.suggestion.roles[r];
-          const status = !columns[r] ? "choose" : advice?.status === "validated" && columns[r] === advice.columns[r] ?
+          const status = !columns[r] ? "choose" : rate?.columns[r] === columns[r] ? (rate.trace ? "Nexus" : "rules") : advice?.status === "validated" && columns[r] === advice.columns[r] ?
             "Nexus" : columns[r] === guess.column ? guess.confidence : "manual";
           return (
             <label key={r}>

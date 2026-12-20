@@ -369,10 +369,15 @@ export function Landing() {
               <Link className="line-link" to="/method">
                 See the method <Arrow />
               </Link>
-              <p>Working with unfamiliar headings? Ask Nexus to match a dispatch log to the four columns Rowproof needs.</p>
-              <Link className="line-link" to="/import?example=dispatch">
-                Try the dispatch log <Arrow />
-              </Link>
+              <p>Same sheet, opposite ranking. Ask Nexus which parcels count toward a return rate, then inspect the numbers.</p>
+              <div className="sheet-examples">
+                <Link className="line-link" to="/import?example=returns">
+                  Try two return rates <Arrow />
+                </Link>
+                <Link className="line-link" to="/import?example=dispatch">
+                  Try the dispatch log <Arrow />
+                </Link>
+              </div>
             </div>
             <div className="stages reveal">
               {stages.map(([step, body], index) => (
