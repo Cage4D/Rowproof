@@ -1,6 +1,7 @@
 """Run scripted browser checks in disposable preview state. No participant observations."""
 
 import json
+import secrets
 import socket
 import sqlite3
 import subprocess
@@ -10,6 +11,7 @@ import time
 from contextlib import closing, contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
+from unittest.mock import patch
 
 import httpx
 import uvicorn
@@ -39,6 +41,13 @@ def serve(root):
         finally:
             server.should_exit = True
             thread.join()
+
+
+@contextmanager
+def original_preview(root):
+    """Replay the original two-draft protocol only in these disposable A/B checks."""
+    with patch.object(study, "_preview_slot", side_effect=lambda: secrets.randbelow(4)), serve(root) as port:
+        yield port
 
 
 def check_empty(root):
@@ -89,7 +98,7 @@ def main():
     with tempfile.TemporaryDirectory() as temp:
         root = Path(temp)
         with (
-            serve(root) as port,
+            original_preview(root) as port,
             httpx.Client(base_url=f"http://127.0.0.1:{port}", trust_env=False) as client,
         ):
             url = "/api/v1/study/results"
@@ -108,7 +117,7 @@ def main():
     print(
         json.dumps(
             {
-                "kind": "Automated simulation of the study preview. Zero human participants.",
+                "kind": "Automated browser checks of the study preview.",
                 "scope": "Two repeated synthetic exercises. No human performance, time savings or feedback measured.",
                 "at": datetime.now(UTC).isoformat(timespec="seconds"),
                 "build": before["build"],

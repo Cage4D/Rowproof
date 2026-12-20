@@ -40,10 +40,11 @@ function calculate(rows) {
 async function readCheck(page, expected, source) {
   const check = page.getByRole("region", { name: "Rowproof check" });
   await expect(check).toContainText(source);
-  const table = await check
+  const table = await page.getByRole("table", { name: "Checked rates by category" })
     .locator("tr")
     .evaluateAll((rows) => rows.map((r) => Array.from(r.cells, (c) => c.textContent.trim())));
-  const groups = table[0].slice(1);
+  expect(table[0][3]).toBe("Leader");
+  const groups = table[0].slice(1, 3);
   const ratesFor = (category) => {
     const row = table.find((r) => r[0] === category);
     return groups.map((_, i) => row[i + 1].replace(/%$/, ""));
@@ -58,12 +59,15 @@ async function readCheck(page, expected, source) {
   return shown;
 }
 
-async function task(page, order, path) {
+const since = (start) => Math.round(performance.now() - start);
+async function task(page, order, path, measurement) {
+  const start = performance.now();
   await button(page, "Start task " + order).click();
   await expect(page.getByRole("timer")).toBeVisible();
   const view = page.getByRole("table", { name: /Synthetic task-/ });
   const source = await view.getAttribute("aria-label");
   const code = source.match(/^Synthetic task-([ab])\.csv$/)[1].toUpperCase();
+  measurement.table_ms = since(start);
   const first = page.locator("input[name=first]");
   if (path === "reload") {
     await first.fill("1.23");
@@ -71,6 +75,7 @@ async function task(page, order, path) {
     await expect(page.getByRole("timer")).toBeVisible();
     await expect(view).toHaveAttribute("aria-label", source);
     await expect(first).toHaveValue("");
+    measurement.resumed = true;
   }
   const visible = await view
     .locator("tbody tr")
@@ -89,6 +94,7 @@ async function task(page, order, path) {
         .slice(1)
         .map((row) => row.split(",")),
     ).toEqual(visible);
+    measurement.download_matched = true;
   }
   const reference = calculate(visible);
   const submit = button(page, "Submit sentence");
@@ -100,11 +106,26 @@ async function task(page, order, path) {
       await input.fill(csv.trim().split("\n").slice(0, -1).join("\n"));
       await expect(page.getByRole("alert")).toContainText("differs");
       await expect(button(page, "Investigate")).toBeDisabled();
+      measurement.truncation_blocked = true;
     }
     if (csv) await input.fill(csv);
     else await button(page, "Insert supplied CSV").click();
-    await button(page, "Investigate").click();
+    const investigate = button(page, "Investigate");
+    const checkStart = performance.now();
+    if (path === "reload") {
+      await investigate.press("Enter");
+      measurement.activation = "keyboard";
+    } else if (page.viewportSize().width < 1000) {
+      await investigate.tap();
+      measurement.activation = "touch";
+    } else {
+      await investigate.click();
+      measurement.activation = "mouse";
+    }
+    await expect(page.getByRole("region", { name: "Rowproof check" })).toContainText(source);
+    measurement.check_ms = since(checkStart);
     values = await readCheck(page, reference, source);
+    measurement.rates_checked = 2 + 2 * values.breakdown.length;
   } else {
     await expect(button(page, "Investigate")).toHaveCount(0);
   }
@@ -132,21 +153,39 @@ async function task(page, order, path) {
     await expect(sentence).toContainText(label + " for " + cat);
   }
   await expect(sentence).toContainText(source);
+  measurement.sentence_ms = since(start);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   const posted = page.waitForRequest((r) => new URL(r.url()).pathname === "/api/v1/study/submit");
   await submit.click();
   await expect(page.getByRole("heading", { name: "Task ended" })).toBeVisible();
+  measurement.end_ms = since(start);
   await button(page, "Continue").click(); // No confidence or assistance reports.
   return { task: code, tool: isAssisted ? "rowproof" : "calculator", body: (await posted).postDataJSON() };
 }
 
-async function simulate(browser, width, height, path) {
-  const page = await browser.newPage({
+function contextOptions(browser, width, height, path) {
+  return {
     viewport: { width, height },
     hasTouch: width < 1000,
-    isMobile: width < 1000,
+    isMobile: browser.browserType().name() === "firefox" ? undefined : width < 1000,
+    locale: path === "decimal-comma" ? "de-DE" : "en-GB",
     serviceWorkers: "block",
-  });
+  };
+}
+
+async function observe(page, measurement) {
+  measurement.environment = await page.evaluate(() => ({
+    language: navigator.language,
+    user_agent: navigator.userAgent,
+    touch_points: navigator.maxTouchPoints,
+    pixel_ratio: devicePixelRatio,
+    viewport: [innerWidth, innerHeight],
+  }));
+}
+
+async function checkPreview(browser, width, height, path, measurement = {}) {
+  const page = await browser.newPage(contextOptions(browser, width, height, path));
+  page.setDefaultTimeout(10000);
   const errors = [],
     actions = [];
   page.on("pageerror", (e) => errors.push(e.message));
@@ -167,14 +206,22 @@ async function simulate(browser, width, height, path) {
     return route.continue();
   });
   try {
+    const start = performance.now();
     await page.goto(origin + "/study/preview");
     const ack = page.getByLabel("I understand this is a preview.");
     await expect(ack).toBeVisible();
+    measurement.ready_ms = since(start);
+    await observe(page, measurement);
     await page.getByLabel("Usual tool").selectOption("calculator");
     await ack.check();
     await button(page, "Continue").click();
     const tasks = [];
-    for (const order of [1, 2]) tasks.push(await task(page, order, path));
+    measurement.steps = [];
+    for (const order of [1, 2]) {
+      const step = {};
+      measurement.steps.push(step);
+      tasks.push(await task(page, order, path, step));
+    }
     await expect(page.getByRole("heading", { name: "Optional closing questions" })).toBeVisible();
     await button(page, "Finish study").click(); // Skip opinions and the optional comprehension question.
     await expect(page.getByText("Your preview is excluded from the study.")).toBeVisible();
@@ -191,6 +238,8 @@ async function simulate(browser, width, height, path) {
       "withdraw",
     ]);
     expect(errors).toEqual([]);
+    measurement.posts = actions.length;
+    measurement.cleared = true;
     return { width, height, path, tasks };
   } finally {
     await page.close();
@@ -204,7 +253,7 @@ async function main() {
     for (const [width, height] of devices) {
       for (const path of paths) {
         console.error("Automated preview", width, path);
-        sessions.push(await simulate(browser, width, height, path));
+        sessions.push(await checkPreview(browser, width, height, path));
       }
     }
     // run.py regrades the synthetic submissions in memory and publishes aggregate checks only.
@@ -213,7 +262,8 @@ async function main() {
     await browser.close();
   }
 }
-main().catch((e) => {
+module.exports = { checkPreview, contextOptions, observe, origin, button, paths, devices, since };
+if (require.main === module) main().catch((e) => {
   console.error(e);
   process.exitCode = 1;
 });

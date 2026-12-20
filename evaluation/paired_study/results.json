@@ -1,0 +1,2008 @@
+{
+  "automated": true,
+  "scheduled": 60,
+  "started": "2026-12-20T16:02:21.113096+00:00",
+  "sha256": {
+    "browser.cjs": "bc68b9f5b71a61639dc501f421152c4648e4db94608b9253a338935bba7e6e0d",
+    "collect.py": "08be9053095feeccb8c4cb8dab9553542756529b95011559fefdbfeb8ac8ac30",
+    "manifest.sha256": "83ea4800f733160becb3f9cc485f6d23a2289ee657fac8251ccdaa538fe0ff3a"
+  },
+  "batches": [
+    {
+      "engine": "chromium",
+      "path": "insert",
+      "build": "994e11d3994c952e",
+      "rows": [
+        {
+          "width": 1440,
+          "height": 900,
+          "version": "159.0.8154.112",
+          "started": "2026-12-20T16:02:21.719Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "A",
+              "tool": "usual",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 162,
+              "end_ms": 223
+            },
+            {
+              "code": "D",
+              "tool": "rowproof",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 359,
+              "end_ms": 408
+            }
+          ]
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "version": "159.0.8154.112",
+          "started": "2026-12-20T16:02:23.566Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "A",
+              "tool": "rowproof",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 382,
+              "end_ms": 436
+            },
+            {
+              "code": "D",
+              "tool": "usual",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 90,
+              "end_ms": 143
+            }
+          ]
+        },
+        {
+          "width": 820,
+          "height": 1180,
+          "version": "159.0.8154.112",
+          "started": "2026-12-20T16:02:25.337Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "C",
+              "tool": "usual",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 95,
+              "end_ms": 157
+            },
+            {
+              "code": "B",
+              "tool": "rowproof",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 371,
+              "end_ms": 426
+            }
+          ]
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "version": "159.0.8154.112",
+          "started": "2026-12-20T16:02:27.066Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "C",
+              "tool": "rowproof",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 384,
+              "end_ms": 438
+            },
+            {
+              "code": "B",
+              "tool": "usual",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 89,
+              "end_ms": 140
+            }
+          ]
+        }
+      ],
+      "participant_rows": 0,
+      "provider_calls": 0
+    },
+    {
+      "engine": "chromium",
+      "path": "csv-download",
+      "build": "994e11d3994c952e",
+      "rows": [
+        {
+          "width": 1440,
+          "height": 900,
+          "version": "159.0.8154.112",
+          "started": "2026-12-20T16:02:29.412Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "D",
+              "tool": "usual",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 249,
+              "end_ms": 305
+            },
+            {
+              "code": "A",
+              "tool": "rowproof",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 355,
+              "end_ms": 409
+            }
+          ]
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "version": "159.0.8154.112",
+          "started": "2026-12-20T16:02:31.289Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "D",
+              "tool": "rowproof",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 388,
+              "end_ms": 440
+            },
+            {
+              "code": "A",
+              "tool": "usual",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 120,
+              "end_ms": 174
+            }
+          ]
+        },
+        {
+          "width": 820,
+          "height": 1180,
+          "version": "159.0.8154.112",
+          "started": "2026-12-20T16:02:33.060Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "B",
+              "tool": "usual",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 154,
+              "end_ms": 210
+            },
+            {
+              "code": "C",
+              "tool": "rowproof",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 372,
+              "end_ms": 424
+            }
+          ]
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "version": "159.0.8154.112",
+          "started": "2026-12-20T16:02:34.833Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "B",
+              "tool": "rowproof",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 402,
+              "end_ms": 458
+            },
+            {
+              "code": "C",
+              "tool": "usual",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 216,
+              "end_ms": 277
+            }
+          ]
+        }
+      ],
+      "participant_rows": 0,
+      "provider_calls": 0
+    },
+    {
+      "engine": "chromium",
+      "path": "reload",
+      "build": "994e11d3994c952e",
+      "rows": [
+        {
+          "width": 1440,
+          "height": 900,
+          "version": "159.0.8154.112",
+          "started": "2026-12-20T16:02:37.527Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "A",
+              "tool": "rowproof",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 1202,
+              "end_ms": 1259
+            },
+            {
+              "code": "D",
+              "tool": "usual",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 926,
+              "end_ms": 977
+            }
+          ]
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "version": "159.0.8154.112",
+          "started": "2026-12-20T16:02:40.966Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "C",
+              "tool": "usual",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 928,
+              "end_ms": 991
+            },
+            {
+              "code": "B",
+              "tool": "rowproof",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 1157,
+              "end_ms": 1212
+            }
+          ]
+        },
+        {
+          "width": 820,
+          "height": 1180,
+          "version": "159.0.8154.112",
+          "started": "2026-12-20T16:02:44.354Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "C",
+              "tool": "rowproof",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 1223,
+              "end_ms": 1276
+            },
+            {
+              "code": "B",
+              "tool": "usual",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 927,
+              "end_ms": 978
+            }
+          ]
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "version": "159.0.8154.112",
+          "started": "2026-12-20T16:02:47.788Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "A",
+              "tool": "usual",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 929,
+              "end_ms": 988
+            },
+            {
+              "code": "D",
+              "tool": "rowproof",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 1156,
+              "end_ms": 1209
+            }
+          ]
+        }
+      ],
+      "participant_rows": 0,
+      "provider_calls": 0
+    },
+    {
+      "engine": "chromium",
+      "path": "repair-paste",
+      "build": "994e11d3994c952e",
+      "rows": [
+        {
+          "width": 1440,
+          "height": 900,
+          "version": "159.0.8154.112",
+          "started": "2026-12-20T16:02:51.876Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "D",
+              "tool": "rowproof",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 436,
+              "end_ms": 490
+            },
+            {
+              "code": "A",
+              "tool": "usual",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 121,
+              "end_ms": 176
+            }
+          ]
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "version": "159.0.8154.112",
+          "started": "2026-12-20T16:02:53.701Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "B",
+              "tool": "usual",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 135,
+              "end_ms": 187
+            },
+            {
+              "code": "C",
+              "tool": "rowproof",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 356,
+              "end_ms": 409
+            }
+          ]
+        },
+        {
+          "width": 820,
+          "height": 1180,
+          "version": "159.0.8154.112",
+          "started": "2026-12-20T16:02:55.442Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "B",
+              "tool": "rowproof",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 401,
+              "end_ms": 454
+            },
+            {
+              "code": "C",
+              "tool": "usual",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 118,
+              "end_ms": 176
+            }
+          ]
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "version": "159.0.8154.112",
+          "started": "2026-12-20T16:02:57.236Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "D",
+              "tool": "usual",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 151,
+              "end_ms": 201
+            },
+            {
+              "code": "A",
+              "tool": "rowproof",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 372,
+              "end_ms": 426
+            }
+          ]
+        }
+      ],
+      "participant_rows": 0,
+      "provider_calls": 0
+    },
+    {
+      "engine": "chromium",
+      "path": "decimal-comma",
+      "build": "994e11d3994c952e",
+      "rows": [
+        {
+          "width": 1440,
+          "height": 900,
+          "version": "159.0.8154.112",
+          "started": "2026-12-20T16:02:59.714Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "C",
+              "tool": "usual",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 152,
+              "end_ms": 208
+            },
+            {
+              "code": "B",
+              "tool": "rowproof",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 356,
+              "end_ms": 407
+            }
+          ]
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "version": "159.0.8154.112",
+          "started": "2026-12-20T16:03:01.506Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "C",
+              "tool": "rowproof",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 372,
+              "end_ms": 425
+            },
+            {
+              "code": "B",
+              "tool": "usual",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 93,
+              "end_ms": 143
+            }
+          ]
+        },
+        {
+          "width": 820,
+          "height": 1180,
+          "version": "159.0.8154.112",
+          "started": "2026-12-20T16:03:03.223Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "A",
+              "tool": "usual",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 103,
+              "end_ms": 158
+            },
+            {
+              "code": "D",
+              "tool": "rowproof",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 369,
+              "end_ms": 424
+            }
+          ]
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "version": "159.0.8154.112",
+          "started": "2026-12-20T16:03:04.978Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "A",
+              "tool": "rowproof",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 385,
+              "end_ms": 438
+            },
+            {
+              "code": "D",
+              "tool": "usual",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 98,
+              "end_ms": 168
+            }
+          ]
+        }
+      ],
+      "participant_rows": 0,
+      "provider_calls": 0
+    },
+    {
+      "engine": "firefox",
+      "path": "insert",
+      "build": "994e11d3994c952e",
+      "rows": [
+        {
+          "width": 1440,
+          "height": 900,
+          "version": "162.0.1",
+          "started": "2026-12-20T16:03:08.414Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "B",
+              "tool": "rowproof",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 275,
+              "end_ms": 317
+            },
+            {
+              "code": "C",
+              "tool": "usual",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 92,
+              "end_ms": 127
+            }
+          ]
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "version": "162.0.1",
+          "started": "2026-12-20T16:03:09.632Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "D",
+              "tool": "usual",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 113,
+              "end_ms": 192
+            },
+            {
+              "code": "A",
+              "tool": "rowproof",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 390,
+              "end_ms": 430
+            }
+          ]
+        },
+        {
+          "width": 820,
+          "height": 1180,
+          "version": "162.0.1",
+          "started": "2026-12-20T16:03:11.442Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "D",
+              "tool": "rowproof",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 261,
+              "end_ms": 303
+            },
+            {
+              "code": "A",
+              "tool": "usual",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 82,
+              "end_ms": 150
+            }
+          ]
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "version": "162.0.1",
+          "started": "2026-12-20T16:03:13.053Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "B",
+              "tool": "usual",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 102,
+              "end_ms": 141
+            },
+            {
+              "code": "C",
+              "tool": "rowproof",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 253,
+              "end_ms": 329
+            }
+          ]
+        }
+      ],
+      "participant_rows": 0,
+      "provider_calls": 0
+    },
+    {
+      "engine": "firefox",
+      "path": "csv-download",
+      "build": "994e11d3994c952e",
+      "rows": [
+        {
+          "width": 1440,
+          "height": 900,
+          "version": "162.0.1",
+          "started": "2026-12-20T16:03:16.267Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "A",
+              "tool": "usual",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 171,
+              "end_ms": 238
+            },
+            {
+              "code": "D",
+              "tool": "rowproof",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 279,
+              "end_ms": 320
+            }
+          ]
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "version": "162.0.1",
+          "started": "2026-12-20T16:03:17.610Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "A",
+              "tool": "rowproof",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 396,
+              "end_ms": 438
+            },
+            {
+              "code": "D",
+              "tool": "usual",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 160,
+              "end_ms": 221
+            }
+          ]
+        },
+        {
+          "width": 820,
+          "height": 1180,
+          "version": "162.0.1",
+          "started": "2026-12-20T16:03:19.429Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "C",
+              "tool": "usual",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 151,
+              "end_ms": 222
+            },
+            {
+              "code": "B",
+              "tool": "rowproof",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 361,
+              "end_ms": 396
+            }
+          ]
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "version": "162.0.1",
+          "started": "2026-12-20T16:03:21.211Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "C",
+              "tool": "rowproof",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 313,
+              "end_ms": 347
+            },
+            {
+              "code": "B",
+              "tool": "usual",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 110,
+              "end_ms": 145
+            }
+          ]
+        }
+      ],
+      "participant_rows": 0,
+      "provider_calls": 0
+    },
+    {
+      "engine": "firefox",
+      "path": "reload",
+      "build": "994e11d3994c952e",
+      "rows": [
+        {
+          "width": 1440,
+          "height": 900,
+          "version": "162.0.1",
+          "started": "2026-12-20T16:03:24.097Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "D",
+              "tool": "usual",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 990,
+              "end_ms": 1067
+            },
+            {
+              "code": "A",
+              "tool": "rowproof",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 794,
+              "end_ms": 879
+            }
+          ]
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "version": "162.0.1",
+          "started": "2026-12-20T16:03:26.882Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "D",
+              "tool": "rowproof",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 706,
+              "end_ms": 754
+            },
+            {
+              "code": "A",
+              "tool": "usual",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 456,
+              "end_ms": 496
+            }
+          ]
+        },
+        {
+          "width": 820,
+          "height": 1180,
+          "version": "162.0.1",
+          "started": "2026-12-20T16:03:28.887Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "B",
+              "tool": "usual",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 505,
+              "end_ms": 579
+            },
+            {
+              "code": "C",
+              "tool": "rowproof",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 874,
+              "end_ms": 917
+            }
+          ]
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "version": "162.0.1",
+          "started": "2026-12-20T16:03:31.147Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "B",
+              "tool": "rowproof",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 939,
+              "end_ms": 1017
+            },
+            {
+              "code": "C",
+              "tool": "usual",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 479,
+              "end_ms": 553
+            }
+          ]
+        }
+      ],
+      "participant_rows": 0,
+      "provider_calls": 0
+    },
+    {
+      "engine": "firefox",
+      "path": "repair-paste",
+      "build": "994e11d3994c952e",
+      "rows": [
+        {
+          "width": 1440,
+          "height": 900,
+          "version": "162.0.1",
+          "started": "2026-12-20T16:03:35.324Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "A",
+              "tool": "rowproof",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 554,
+              "end_ms": 595
+            },
+            {
+              "code": "D",
+              "tool": "usual",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 125,
+              "end_ms": 161
+            }
+          ]
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "version": "162.0.1",
+          "started": "2026-12-20T16:03:36.899Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "C",
+              "tool": "usual",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 150,
+              "end_ms": 197
+            },
+            {
+              "code": "B",
+              "tool": "rowproof",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 404,
+              "end_ms": 446
+            }
+          ]
+        },
+        {
+          "width": 820,
+          "height": 1180,
+          "version": "162.0.1",
+          "started": "2026-12-20T16:03:38.739Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "C",
+              "tool": "rowproof",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 483,
+              "end_ms": 521
+            },
+            {
+              "code": "B",
+              "tool": "usual",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 1851,
+              "end_ms": 1966
+            }
+          ]
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "version": "162.0.1",
+          "started": "2026-12-20T16:03:42.899Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "A",
+              "tool": "usual",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 171,
+              "end_ms": 241
+            },
+            {
+              "code": "D",
+              "tool": "rowproof",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 607,
+              "end_ms": 752
+            }
+          ]
+        }
+      ],
+      "participant_rows": 0,
+      "provider_calls": 0
+    },
+    {
+      "engine": "firefox",
+      "path": "decimal-comma",
+      "build": "994e11d3994c952e",
+      "rows": [
+        {
+          "width": 1440,
+          "height": 900,
+          "version": "162.0.1",
+          "started": "2026-12-20T16:03:48.269Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "D",
+              "tool": "rowproof",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 806,
+              "end_ms": 851
+            },
+            {
+              "code": "A",
+              "tool": "usual",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 123,
+              "end_ms": 211
+            }
+          ]
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "version": "162.0.1",
+          "started": "2026-12-20T16:03:50.930Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "B",
+              "tool": "usual",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 124,
+              "end_ms": 163
+            },
+            {
+              "code": "C",
+              "tool": "rowproof",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 403,
+              "end_ms": 444
+            }
+          ]
+        },
+        {
+          "width": 820,
+          "height": 1180,
+          "version": "162.0.1",
+          "started": "2026-12-20T16:03:52.728Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "B",
+              "tool": "rowproof",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 499,
+              "end_ms": 542
+            },
+            {
+              "code": "C",
+              "tool": "usual",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 72,
+              "end_ms": 113
+            }
+          ]
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "version": "162.0.1",
+          "started": "2026-12-20T16:03:54.566Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "D",
+              "tool": "usual",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 97,
+              "end_ms": 137
+            },
+            {
+              "code": "A",
+              "tool": "rowproof",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 440,
+              "end_ms": 476
+            }
+          ]
+        }
+      ],
+      "participant_rows": 0,
+      "provider_calls": 0
+    },
+    {
+      "engine": "webkit",
+      "path": "insert",
+      "build": "994e11d3994c952e",
+      "rows": [
+        {
+          "width": 1440,
+          "height": 900,
+          "version": "27.2",
+          "started": "2026-12-20T16:03:57.850Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "C",
+              "tool": "rowproof",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 386,
+              "end_ms": 416
+            },
+            {
+              "code": "B",
+              "tool": "usual",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 177,
+              "end_ms": 207
+            }
+          ]
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "version": "27.2",
+          "started": "2026-12-20T16:03:59.312Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "A",
+              "tool": "usual",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 109,
+              "end_ms": 141
+            },
+            {
+              "code": "D",
+              "tool": "rowproof",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 378,
+              "end_ms": 465
+            }
+          ]
+        },
+        {
+          "width": 820,
+          "height": 1180,
+          "version": "27.2",
+          "started": "2026-12-20T16:04:01.101Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "A",
+              "tool": "rowproof",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 356,
+              "end_ms": 387
+            },
+            {
+              "code": "D",
+              "tool": "usual",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 101,
+              "end_ms": 140
+            }
+          ]
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "version": "27.2",
+          "started": "2026-12-20T16:04:02.879Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "C",
+              "tool": "usual",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 101,
+              "end_ms": 141
+            },
+            {
+              "code": "B",
+              "tool": "rowproof",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 389,
+              "end_ms": 421
+            }
+          ]
+        }
+      ],
+      "participant_rows": 0,
+      "provider_calls": 0
+    },
+    {
+      "engine": "webkit",
+      "path": "csv-download",
+      "build": "994e11d3994c952e",
+      "rows": [
+        {
+          "width": 1440,
+          "height": 900,
+          "version": "27.2",
+          "started": "2026-12-20T16:04:05.362Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "B",
+              "tool": "rowproof",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 406,
+              "end_ms": 435
+            },
+            {
+              "code": "C",
+              "tool": "usual",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 142,
+              "end_ms": 173
+            }
+          ]
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "version": "27.2",
+          "started": "2026-12-20T16:04:07.262Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "D",
+              "tool": "usual",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 125,
+              "end_ms": 158
+            },
+            {
+              "code": "A",
+              "tool": "rowproof",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 385,
+              "end_ms": 427
+            }
+          ]
+        },
+        {
+          "width": 820,
+          "height": 1180,
+          "version": "27.2",
+          "started": "2026-12-20T16:04:09.050Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "D",
+              "tool": "rowproof",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 362,
+              "end_ms": 413
+            },
+            {
+              "code": "A",
+              "tool": "usual",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 132,
+              "end_ms": 174
+            }
+          ]
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "version": "27.2",
+          "started": "2026-12-20T16:04:10.852Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "B",
+              "tool": "usual",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 122,
+              "end_ms": 156
+            },
+            {
+              "code": "C",
+              "tool": "rowproof",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 359,
+              "end_ms": 390
+            }
+          ]
+        }
+      ],
+      "participant_rows": 0,
+      "provider_calls": 0
+    },
+    {
+      "engine": "webkit",
+      "path": "reload",
+      "build": "994e11d3994c952e",
+      "rows": [
+        {
+          "width": 1440,
+          "height": 900,
+          "version": "27.2",
+          "started": "2026-12-20T16:04:13.398Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "A",
+              "tool": "usual",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 947,
+              "end_ms": 982
+            },
+            {
+              "code": "D",
+              "tool": "rowproof",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 1176,
+              "end_ms": 1207
+            }
+          ]
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "version": "27.2",
+          "started": "2026-12-20T16:04:16.431Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "A",
+              "tool": "rowproof",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 1165,
+              "end_ms": 1195
+            },
+            {
+              "code": "D",
+              "tool": "usual",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 945,
+              "end_ms": 992
+            }
+          ]
+        },
+        {
+          "width": 820,
+          "height": 1180,
+          "version": "27.2",
+          "started": "2026-12-20T16:04:19.828Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "C",
+              "tool": "usual",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 965,
+              "end_ms": 1031
+            },
+            {
+              "code": "B",
+              "tool": "rowproof",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 1192,
+              "end_ms": 1224
+            }
+          ]
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "version": "27.2",
+          "started": "2026-12-20T16:04:23.294Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "C",
+              "tool": "rowproof",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 1162,
+              "end_ms": 1261
+            },
+            {
+              "code": "B",
+              "tool": "usual",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 943,
+              "end_ms": 975
+            }
+          ]
+        }
+      ],
+      "participant_rows": 0,
+      "provider_calls": 0
+    },
+    {
+      "engine": "webkit",
+      "path": "repair-paste",
+      "build": "994e11d3994c952e",
+      "rows": [
+        {
+          "width": 1440,
+          "height": 900,
+          "version": "27.2",
+          "started": "2026-12-20T16:04:27.331Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "D",
+              "tool": "usual",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 194,
+              "end_ms": 233
+            },
+            {
+              "code": "A",
+              "tool": "rowproof",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 391,
+              "end_ms": 424
+            }
+          ]
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "version": "27.2",
+          "started": "2026-12-20T16:04:29.244Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "D",
+              "tool": "rowproof",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 436,
+              "end_ms": 467
+            },
+            {
+              "code": "A",
+              "tool": "usual",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 125,
+              "end_ms": 156
+            }
+          ]
+        },
+        {
+          "width": 820,
+          "height": 1180,
+          "version": "27.2",
+          "started": "2026-12-20T16:04:31.100Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "B",
+              "tool": "usual",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 168,
+              "end_ms": 202
+            },
+            {
+              "code": "C",
+              "tool": "rowproof",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 374,
+              "end_ms": 406
+            }
+          ]
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "version": "27.2",
+          "started": "2026-12-20T16:04:32.964Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "B",
+              "tool": "rowproof",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 368,
+              "end_ms": 399
+            },
+            {
+              "code": "C",
+              "tool": "usual",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 129,
+              "end_ms": 159
+            }
+          ]
+        }
+      ],
+      "participant_rows": 0,
+      "provider_calls": 0
+    },
+    {
+      "engine": "webkit",
+      "path": "decimal-comma",
+      "build": "994e11d3994c952e",
+      "rows": [
+        {
+          "width": 1440,
+          "height": 900,
+          "version": "27.2",
+          "started": "2026-12-20T16:04:35.472Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "A",
+              "tool": "rowproof",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 401,
+              "end_ms": 432
+            },
+            {
+              "code": "D",
+              "tool": "usual",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 119,
+              "end_ms": 154
+            }
+          ]
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "version": "27.2",
+          "started": "2026-12-20T16:04:37.344Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "C",
+              "tool": "usual",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 99,
+              "end_ms": 137
+            },
+            {
+              "code": "B",
+              "tool": "rowproof",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 357,
+              "end_ms": 389
+            }
+          ]
+        },
+        {
+          "width": 820,
+          "height": 1180,
+          "version": "27.2",
+          "started": "2026-12-20T16:04:39.091Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "C",
+              "tool": "rowproof",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 373,
+              "end_ms": 403
+            },
+            {
+              "code": "B",
+              "tool": "usual",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 103,
+              "end_ms": 138
+            }
+          ]
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "version": "27.2",
+          "started": "2026-12-20T16:04:40.837Z",
+          "cleared": true,
+          "steps": [
+            {
+              "code": "A",
+              "tool": "usual",
+              "expected": "revise",
+              "submitted": true,
+              "correct": true,
+              "decision": "revise",
+              "error": "",
+              "sentence_ms": 102,
+              "end_ms": 139
+            },
+            {
+              "code": "D",
+              "tool": "rowproof",
+              "expected": "publish",
+              "submitted": true,
+              "correct": true,
+              "decision": "publish",
+              "error": "",
+              "sentence_ms": 358,
+              "end_ms": 388
+            }
+          ]
+        }
+      ],
+      "participant_rows": 0,
+      "provider_calls": 0
+    }
+  ],
+  "ended": "2026-12-20T16:04:42.570973+00:00"
+}

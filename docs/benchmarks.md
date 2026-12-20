@@ -72,19 +72,19 @@ The previous 19 December run at `5c135cb` used x86-64 Linux under WSL2, Python 3
 The [batch script](../scripts/benchmark_concurrency.py) compares the same eight claims with one worker and four workers. It alternates which run goes first and records the ratio of sequential to concurrent wall time for each pair. Each investigation uses the production interpretation and calculation path. An objection depends on the earlier result and stays outside the parallel work. Both arms keep the same prompts, requested route, retry policy and calculation cache. Model replies are never cached. A claim's own time starts after acquiring its worker slot.
 
 ```bash
-uv run python scripts/benchmark_concurrency.py --pairs 6 --out /tmp/rowproof-simulation.json
+uv run python scripts/benchmark_concurrency.py --pairs 6 --out /tmp/rowproof-scheduling.json
 uv run python scripts/benchmark_concurrency.py --live --pairs 3 --estimate
 ```
 
-### Simulated delays on 20 December
+### Scheduling test with artificial delays on 20 December
 
-The [93fba7c simulated run](checks/93fba7c-simulated-batches.json) completed six alternating pairs after one warm-up. For batches of eight independent claims, median wall time went from 12.61 s sequentially to 3.83 s with four workers. The median of the six paired ratios was 3.06× (2.90–3.64×). Both arms scored 48/48. The median for **one** claim stayed at 1.51 s, with p95 of 2.34 s and 2.33 s respectively. This tests scheduling with artificial delays. There were no provider calls or token charges, and no live speed claim follows.
+The [93fba7c scheduling test](checks/93fba7c-mock-batches.json) completed six alternating pairs after one warm-up. For batches of eight independent claims, median wall time went from 12.61 s sequentially to 3.83 s with four workers. The median of the six paired ratios was 3.06× (2.90–3.64×). Both arms scored 48/48. The median for **one** claim stayed at 1.51 s, with p95 of 2.34 s and 2.33 s respectively. This tests scheduling with artificial delays. There were no provider calls or token charges, and no live speed claim follows.
 
-The [earlier six-pair retest](../evaluation/results/concurrency-simulated-280b539.json) used `280b539` with local edits and the same mock, one excluded warm-up batch, Python 3.14.4 and arm64. Sequential versus concurrent batch medians were 12.57 s and 3.83 s, with ranges of 10.63–13.33 s and 3.34–4.44 s. The median paired ratio was 3.04×, range 2.93–3.69×. Both arms returned 48/48 correct verdicts and no failed attempts. Individual median times rose from 1.48 s to 1.51 s and p95 from 2.32 s to 2.33 s. No provider traffic, token usage or cost was measured. This tests scheduling, with no new claim about live batch speed.
+The [earlier six-pair retest](../evaluation/results/concurrency-mock-280b539.json) used `280b539` with local edits and the same mock, one excluded warm-up batch, Python 3.14.4 and arm64. Sequential versus concurrent batch medians were 12.57 s and 3.83 s, with ranges of 10.63–13.33 s and 3.34–4.44 s. The median paired ratio was 3.04×, range 2.93–3.69×. Both arms returned 48/48 correct verdicts and no failed attempts. Individual median times rose from 1.48 s to 1.51 s and p95 from 2.32 s to 2.33 s. No provider traffic, token usage or cost was measured. This tests scheduling, with no new claim about live batch speed.
 
-#### Earlier simulation
+#### Earlier scheduling test
 
-[Six pairs including per-claim traces](../evaluation/results/concurrency-simulated-2026-12-20.json) used `3e77df5` with local edits, arm64, Python 3.14.4 and one excluded warm-up batch. A mock supplied plans with the same seeded 0.6–2.4 second delays in each pair. Other local checks were running. There were zero live calls, no billable provider use and no token measurements. The run tests scheduling and verdict preservation.
+[Six pairs including per-claim traces](../evaluation/results/concurrency-mock-2026-12-20.json) used `3e77df5` with local edits, arm64, Python 3.14.4 and one excluded warm-up batch. A mock supplied plans with the same seeded 0.6–2.4 second delays in each pair. Other local checks were running. There were zero live calls, no billable provider use and no token measurements. The run tests scheduling and verdict preservation.
 
 | Measure | Sequential | Four workers |
 |---|---:|---:|
@@ -96,7 +96,7 @@ The [earlier six-pair retest](../evaluation/results/concurrency-simulated-280b53
 | Right verdict | 48/48 | 48/48 |
 | Failed mock attempts | 0/48 | 0/48 |
 
-Median paired ratio was 3.085×, with a 2.92–3.72× range. Single-claim median time increased slightly. This simulation gives no estimate of current Nexus latency. An [earlier simulation](../evaluation/results/concurrency-simulated.json) remains available.
+Median paired ratio was 3.085×, with a 2.92–3.72× range. Single-claim median time increased slightly. The artificial delays tell us nothing about current Nexus latency. An [earlier scheduling test](../evaluation/results/concurrency-mock.json) remains available.
 
 ### Historical live run on 19 December
 

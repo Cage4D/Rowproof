@@ -1,6 +1,6 @@
 """Does running independent investigations at the same time save time, and does it change any answer?
 
-    uv run python scripts/benchmark_concurrency.py                                    simulated model delays. Free
+    uv run python scripts/benchmark_concurrency.py                                    artificial model delays. Free
     uv run python scripts/benchmark_concurrency.py --live --pairs 3 --estimate        show the calls a live run would make
     uv run --env-file .env python scripts/benchmark_concurrency.py --live --pairs 3 --confirm-spend
 
@@ -47,7 +47,7 @@ BATCH = [  # dataset, claim, expected status
 ]
 
 
-class Simulated:
+class MockProvider:
     """Stands in for the provider. Waits a seeded time, then answers with the plan the fixed rules find."""
 
     def __init__(self, catalog: Catalog) -> None:
@@ -65,7 +65,7 @@ class Simulated:
     async def __call__(self, request: httpx.Request) -> httpx.Response:
         claim = json.loads(json.loads(request.content)["messages"][1]["content"])["claim"]
         await asyncio.sleep(self.delays[claim])
-        return httpx.Response(200, json={"model": "simulated", "choices": [{"message": {"content": json.dumps(self.replies[claim])}}], "usage": {}})
+        return httpx.Response(200, json={"model": "mock", "choices": [{"message": {"content": json.dumps(self.replies[claim])}}], "usage": {}})
 
 
 @asynccontextmanager
@@ -118,12 +118,12 @@ def summary(results: list[dict], live: bool) -> dict:
             "results": dict(Counter(x["got"] for x in runs)), "provider_status": dict(Counter(x["provider"] for x in runs)),
             "calls": len(calls), "failed_calls": sum(c["status"] != "validated" for c in calls), "tokens": sum(used) if used else None,
             "calls_with_token_usage": len(used), "live_calls": len(calls) if live else 0,
-            "cost": "Unknown. No price in the provider trace." if live else "No provider calls. Simulated delays.",
+            "cost": "Unknown. No price in the provider trace." if live else "No provider calls. Artificial delays.",
             "models": dict(Counter(c["returned"] or "undisclosed" for c in calls))}
 
 
 async def measure(opt, settings: Settings) -> dict:
-    stub = None if opt.live else Simulated(Catalog.load(settings.data_dir))
+    stub = None if opt.live else MockProvider(Catalog.load(settings.data_dir))
     app = create_app(settings, transport=None if opt.live else httpx.MockTransport(stub))
     found: dict[str, list[dict]] = {"sequential": [], "concurrent": []}
     async with app.router.lifespan_context(app):
@@ -142,7 +142,7 @@ async def measure(opt, settings: Settings) -> dict:
             for batch in batches:
                 for run in batch["runs"]:
                     if run["provider"] == "live":
-                        run["provider"] = "simulated"
+                        run["provider"] = "mock"
     return {"arms": {k: summary(v, opt.live) for k, v in found.items()}, "speedup_by_pair": ratios,
             "speedup_median": statistics.median(ratios), "observations": found}
 
@@ -167,18 +167,18 @@ def main() -> int:
             print("Add --confirm-spend to run it.")
             return 2
     elif opt.estimate:
-        print("No provider calls. The default benchmark uses simulated delays.")
+        print("No provider calls. The default benchmark uses artificial delays.")
         return 0
     if opt.live and not Settings.from_env().live_available:
         print("Set FIREWORKS_API_KEY and enable live calls first.")
         return 2
     with tempfile.TemporaryDirectory() as state:
-        base = Settings.from_env() if opt.live else Settings(api_key="simulated")
+        base = Settings.from_env() if opt.live else Settings(api_key="mock")
         many = 10**6
         settings = replace(base, state_dir=Path(state), live_runs_per_minute=many, live_runs_per_minute_ip=many, requests_per_minute_ip=many,
                            concurrent_calls=WORKERS)
         got = asyncio.run(measure(opt, settings))
-    out = {"timings": "live Nexus Auto calls" if opt.live else f"SIMULATED model delays of {LOW} to {HIGH} seconds. Says nothing about Nexus speed",
+    out = {"timings": "live Nexus Auto calls" if opt.live else f"Artificial model delays of {LOW} to {HIGH} seconds. Says nothing about Nexus speed",
            "date": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "python": platform.python_version(), "pairs": opt.pairs,
            "machine": platform.machine(), "live": opt.live, "warmup_batches_excluded": 0 if opt.live else 1,
            "requested": "auto", "max_retries_per_claim": 1, "completion_limit": MAX_TOKENS["interpret"],

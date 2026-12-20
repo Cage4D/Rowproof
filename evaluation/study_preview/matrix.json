@@ -1,0 +1,2729 @@
+{
+  "automated": true,
+  "scope": "Local structured API. Desktop browser engines, emulated sizes. No human observations.",
+  "started_utc": "2026-12-20T15:20:16+00:00",
+  "host": [
+    "Darwin",
+    "arm64"
+  ],
+  "scheduled": 63,
+  "sha256": {
+    "PROTOCOL.md": "46f20fe3c320119fe2aaba645c0efd8dd0a9caf1cd53375037d4c4f7ffbb911d",
+    "matrix.cjs": "4f11cc919d30f18d863c5ff3326bfbaf158b255ce753f3b2ee415efb2eff1fb4",
+    "matrix.py": "6f903ea44378d666f95a477a774ef02250b7618eb068c814d6b7ec305dd726cb",
+    "sessions.cjs": "d77ebed518d69381c5ec01b33e240fb6b67c32fd8acab63f3160abe65bce74d1",
+    "run.py": "d7a0e241d796665b4654c312652fd736303d7d20d34addb02a5ab64c2d0eea34"
+  },
+  "batches": [
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "build": "361d175551a43aea",
+      "before": {
+        "participant_rows": 0,
+        "provider_calls": 0
+      },
+      "after": {
+        "participant_rows": 0,
+        "provider_calls": 0
+      },
+      "grouped_results_unchanged": true,
+      "exit_code": 0,
+      "rows": [
+        {
+          "engine": "chromium",
+          "version": "159.0.8154.112",
+          "channel": "chrome",
+          "playwright": "1.66.1",
+          "width": 1440,
+          "height": 900,
+          "path": "airline",
+          "started_utc": "2026-12-20T15:20:17.125Z",
+          "ready_ms": 103,
+          "reversal_ms": 233,
+          "equal_mix_ms": 735,
+          "sourced_ms": 973,
+          "verified_ms": 1035,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              1440,
+              900
+            ]
+          },
+          "elapsed_ms": 1211
+        },
+        {
+          "engine": "chromium",
+          "version": "159.0.8154.112",
+          "channel": "chrome",
+          "playwright": "1.66.1",
+          "width": 1440,
+          "height": 900,
+          "path": "campaign",
+          "started_utc": "2026-12-20T15:20:18.336Z",
+          "constant_ms": 2512,
+          "rejected_ms": 3053,
+          "invalid_status": 422,
+          "error_cell": "C3",
+          "corrected_ms": 4146,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              1440,
+              900
+            ]
+          },
+          "elapsed_ms": 4249
+        },
+        {
+          "engine": "chromium",
+          "version": "159.0.8154.112",
+          "channel": "chrome",
+          "playwright": "1.66.1",
+          "width": 1440,
+          "height": 900,
+          "path": "insert",
+          "started_utc": "2026-12-20T15:20:22.585Z",
+          "ready_ms": 836,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              1440,
+              900
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 123,
+              "sentence_ms": 173,
+              "end_ms": 235,
+              "task": "A",
+              "tool": "calculator",
+              "passed": true
+            },
+            {
+              "table_ms": 73,
+              "activation": "mouse",
+              "check_ms": 218,
+              "rates_checked": 8,
+              "sentence_ms": 337,
+              "end_ms": 392,
+              "task": "B",
+              "tool": "rowproof",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 2648
+        },
+        {
+          "engine": "chromium",
+          "version": "159.0.8154.112",
+          "channel": "chrome",
+          "playwright": "1.66.1",
+          "width": 1440,
+          "height": 900,
+          "path": "csv-download",
+          "started_utc": "2026-12-20T15:20:25.233Z",
+          "ready_ms": 847,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              1440,
+              900
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 126,
+              "download_matched": true,
+              "sentence_ms": 209,
+              "end_ms": 262,
+              "task": "B",
+              "tool": "calculator",
+              "passed": true
+            },
+            {
+              "table_ms": 72,
+              "download_matched": true,
+              "activation": "mouse",
+              "check_ms": 209,
+              "rates_checked": 8,
+              "sentence_ms": 357,
+              "end_ms": 417,
+              "task": "A",
+              "tool": "rowproof",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 2764
+        },
+        {
+          "engine": "chromium",
+          "version": "159.0.8154.112",
+          "channel": "chrome",
+          "playwright": "1.66.1",
+          "width": 1440,
+          "height": 900,
+          "path": "reload",
+          "started_utc": "2026-12-20T15:20:27.997Z",
+          "ready_ms": 832,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              1440,
+              900
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 124,
+              "resumed": true,
+              "activation": "keyboard",
+              "check_ms": 188,
+              "rates_checked": 8,
+              "sentence_ms": 1190,
+              "end_ms": 1239,
+              "task": "A",
+              "tool": "rowproof",
+              "passed": true
+            },
+            {
+              "table_ms": 72,
+              "resumed": true,
+              "sentence_ms": 950,
+              "end_ms": 1012,
+              "task": "B",
+              "tool": "calculator",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 4264
+        },
+        {
+          "engine": "chromium",
+          "version": "159.0.8154.112",
+          "channel": "chrome",
+          "playwright": "1.66.1",
+          "width": 1440,
+          "height": 900,
+          "path": "repair-paste",
+          "started_utc": "2026-12-20T15:20:32.261Z",
+          "ready_ms": 834,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              1440,
+              900
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 125,
+              "download_matched": true,
+              "truncation_blocked": true,
+              "activation": "mouse",
+              "check_ms": 215,
+              "rates_checked": 8,
+              "sentence_ms": 423,
+              "end_ms": 475,
+              "task": "A",
+              "tool": "rowproof",
+              "passed": true
+            },
+            {
+              "table_ms": 74,
+              "download_matched": true,
+              "sentence_ms": 126,
+              "end_ms": 174,
+              "task": "B",
+              "tool": "calculator",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 2661
+        },
+        {
+          "engine": "chromium",
+          "version": "159.0.8154.112",
+          "channel": "chrome",
+          "playwright": "1.66.1",
+          "width": 1440,
+          "height": 900,
+          "path": "decimal-comma",
+          "started_utc": "2026-12-20T15:20:34.923Z",
+          "ready_ms": 829,
+          "environment": {
+            "language": "de-DE",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              1440,
+              900
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 129,
+              "sentence_ms": 166,
+              "end_ms": 225,
+              "task": "A",
+              "tool": "calculator",
+              "passed": true
+            },
+            {
+              "table_ms": 76,
+              "activation": "mouse",
+              "check_ms": 217,
+              "rates_checked": 8,
+              "sentence_ms": 339,
+              "end_ms": 393,
+              "task": "B",
+              "tool": "rowproof",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 2597
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 820,
+      "build": "361d175551a43aea",
+      "before": {
+        "participant_rows": 0,
+        "provider_calls": 0
+      },
+      "after": {
+        "participant_rows": 0,
+        "provider_calls": 0
+      },
+      "grouped_results_unchanged": true,
+      "exit_code": 0,
+      "rows": [
+        {
+          "engine": "chromium",
+          "version": "159.0.8154.112",
+          "channel": "chrome",
+          "playwright": "1.66.1",
+          "width": 820,
+          "height": 1180,
+          "path": "airline",
+          "started_utc": "2026-12-20T15:20:38.294Z",
+          "ready_ms": 89,
+          "reversal_ms": 226,
+          "equal_mix_ms": 649,
+          "sourced_ms": 864,
+          "verified_ms": 925,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "touch_points": 1,
+            "pixel_ratio": 1,
+            "viewport": [
+              820,
+              1180
+            ]
+          },
+          "elapsed_ms": 1086
+        },
+        {
+          "engine": "chromium",
+          "version": "159.0.8154.112",
+          "channel": "chrome",
+          "playwright": "1.66.1",
+          "width": 820,
+          "height": 1180,
+          "path": "campaign",
+          "started_utc": "2026-12-20T15:20:39.381Z",
+          "constant_ms": 2399,
+          "rejected_ms": 2930,
+          "invalid_status": 422,
+          "error_cell": "C3",
+          "corrected_ms": 3957,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "touch_points": 1,
+            "pixel_ratio": 1,
+            "viewport": [
+              820,
+              1180
+            ]
+          },
+          "elapsed_ms": 4051
+        },
+        {
+          "engine": "chromium",
+          "version": "159.0.8154.112",
+          "channel": "chrome",
+          "playwright": "1.66.1",
+          "width": 820,
+          "height": 1180,
+          "path": "insert",
+          "started_utc": "2026-12-20T15:20:43.432Z",
+          "ready_ms": 834,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "touch_points": 1,
+            "pixel_ratio": 1,
+            "viewport": [
+              820,
+              1180
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 124,
+              "activation": "touch",
+              "check_ms": 240,
+              "rates_checked": 8,
+              "sentence_ms": 422,
+              "end_ms": 488,
+              "task": "B",
+              "tool": "rowproof",
+              "passed": true
+            },
+            {
+              "table_ms": 74,
+              "sentence_ms": 100,
+              "end_ms": 157,
+              "task": "A",
+              "tool": "calculator",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 2646
+        },
+        {
+          "engine": "chromium",
+          "version": "159.0.8154.112",
+          "channel": "chrome",
+          "playwright": "1.66.1",
+          "width": 820,
+          "height": 1180,
+          "path": "csv-download",
+          "started_utc": "2026-12-20T15:20:46.078Z",
+          "ready_ms": 838,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "touch_points": 1,
+            "pixel_ratio": 1,
+            "viewport": [
+              820,
+              1180
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 95,
+              "download_matched": true,
+              "sentence_ms": 149,
+              "end_ms": 207,
+              "task": "B",
+              "tool": "calculator",
+              "passed": true
+            },
+            {
+              "table_ms": 73,
+              "download_matched": true,
+              "activation": "touch",
+              "check_ms": 225,
+              "rates_checked": 8,
+              "sentence_ms": 349,
+              "end_ms": 409,
+              "task": "A",
+              "tool": "rowproof",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 2642
+        },
+        {
+          "engine": "chromium",
+          "version": "159.0.8154.112",
+          "channel": "chrome",
+          "playwright": "1.66.1",
+          "width": 820,
+          "height": 1180,
+          "path": "reload",
+          "started_utc": "2026-12-20T15:20:48.720Z",
+          "ready_ms": 831,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "touch_points": 1,
+            "pixel_ratio": 1,
+            "viewport": [
+              820,
+              1180
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 78,
+              "resumed": true,
+              "activation": "keyboard",
+              "check_ms": 188,
+              "rates_checked": 8,
+              "sentence_ms": 1139,
+              "end_ms": 1192,
+              "task": "B",
+              "tool": "rowproof",
+              "passed": true
+            },
+            {
+              "table_ms": 76,
+              "resumed": true,
+              "sentence_ms": 931,
+              "end_ms": 996,
+              "task": "A",
+              "tool": "calculator",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 4224
+        },
+        {
+          "engine": "chromium",
+          "version": "159.0.8154.112",
+          "channel": "chrome",
+          "playwright": "1.66.1",
+          "width": 820,
+          "height": 1180,
+          "path": "repair-paste",
+          "started_utc": "2026-12-20T15:20:52.944Z",
+          "ready_ms": 836,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "touch_points": 1,
+            "pixel_ratio": 1,
+            "viewport": [
+              820,
+              1180
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 71,
+              "download_matched": true,
+              "sentence_ms": 148,
+              "end_ms": 208,
+              "task": "A",
+              "tool": "calculator",
+              "passed": true
+            },
+            {
+              "table_ms": 72,
+              "download_matched": true,
+              "truncation_blocked": true,
+              "activation": "touch",
+              "check_ms": 231,
+              "rates_checked": 8,
+              "sentence_ms": 365,
+              "end_ms": 425,
+              "task": "B",
+              "tool": "rowproof",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 2666
+        },
+        {
+          "engine": "chromium",
+          "version": "159.0.8154.112",
+          "channel": "chrome",
+          "playwright": "1.66.1",
+          "width": 820,
+          "height": 1180,
+          "path": "decimal-comma",
+          "started_utc": "2026-12-20T15:20:55.611Z",
+          "ready_ms": 840,
+          "environment": {
+            "language": "de-DE",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "touch_points": 1,
+            "pixel_ratio": 1,
+            "viewport": [
+              820,
+              1180
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 106,
+              "activation": "touch",
+              "check_ms": 235,
+              "rates_checked": 8,
+              "sentence_ms": 403,
+              "end_ms": 458,
+              "task": "A",
+              "tool": "rowproof",
+              "passed": true
+            },
+            {
+              "table_ms": 72,
+              "sentence_ms": 92,
+              "end_ms": 141,
+              "task": "B",
+              "tool": "calculator",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 2625
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "build": "361d175551a43aea",
+      "before": {
+        "participant_rows": 0,
+        "provider_calls": 0
+      },
+      "after": {
+        "participant_rows": 0,
+        "provider_calls": 0
+      },
+      "grouped_results_unchanged": true,
+      "exit_code": 0,
+      "rows": [
+        {
+          "engine": "chromium",
+          "version": "159.0.8154.112",
+          "channel": "chrome",
+          "playwright": "1.66.1",
+          "width": 390,
+          "height": 844,
+          "path": "airline",
+          "started_utc": "2026-12-20T15:20:59.009Z",
+          "ready_ms": 90,
+          "reversal_ms": 215,
+          "equal_mix_ms": 641,
+          "sourced_ms": 908,
+          "verified_ms": 966,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "touch_points": 1,
+            "pixel_ratio": 1,
+            "viewport": [
+              390,
+              844
+            ]
+          },
+          "elapsed_ms": 1133
+        },
+        {
+          "engine": "chromium",
+          "version": "159.0.8154.112",
+          "channel": "chrome",
+          "playwright": "1.66.1",
+          "width": 390,
+          "height": 844,
+          "path": "campaign",
+          "started_utc": "2026-12-20T15:21:00.143Z",
+          "constant_ms": 2329,
+          "rejected_ms": 2874,
+          "invalid_status": 422,
+          "error_cell": "C3",
+          "corrected_ms": 3977,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "touch_points": 1,
+            "pixel_ratio": 1,
+            "viewport": [
+              390,
+              844
+            ]
+          },
+          "elapsed_ms": 4089
+        },
+        {
+          "engine": "chromium",
+          "version": "159.0.8154.112",
+          "channel": "chrome",
+          "playwright": "1.66.1",
+          "width": 390,
+          "height": 844,
+          "path": "insert",
+          "started_utc": "2026-12-20T15:21:04.232Z",
+          "ready_ms": 845,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "touch_points": 1,
+            "pixel_ratio": 1,
+            "viewport": [
+              390,
+              844
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 75,
+              "activation": "touch",
+              "check_ms": 235,
+              "rates_checked": 8,
+              "sentence_ms": 373,
+              "end_ms": 425,
+              "task": "A",
+              "tool": "rowproof",
+              "passed": true
+            },
+            {
+              "table_ms": 74,
+              "sentence_ms": 94,
+              "end_ms": 142,
+              "task": "B",
+              "tool": "calculator",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 2619
+        },
+        {
+          "engine": "chromium",
+          "version": "159.0.8154.112",
+          "channel": "chrome",
+          "playwright": "1.66.1",
+          "width": 390,
+          "height": 844,
+          "path": "csv-download",
+          "started_utc": "2026-12-20T15:21:06.852Z",
+          "ready_ms": 852,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "touch_points": 1,
+            "pixel_ratio": 1,
+            "viewport": [
+              390,
+              844
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 82,
+              "download_matched": true,
+              "activation": "touch",
+              "check_ms": 233,
+              "rates_checked": 8,
+              "sentence_ms": 404,
+              "end_ms": 459,
+              "task": "B",
+              "tool": "rowproof",
+              "passed": true
+            },
+            {
+              "table_ms": 72,
+              "download_matched": true,
+              "sentence_ms": 131,
+              "end_ms": 189,
+              "task": "A",
+              "tool": "calculator",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 2710
+        },
+        {
+          "engine": "chromium",
+          "version": "159.0.8154.112",
+          "channel": "chrome",
+          "playwright": "1.66.1",
+          "width": 390,
+          "height": 844,
+          "path": "reload",
+          "started_utc": "2026-12-20T15:21:09.561Z",
+          "ready_ms": 833,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "touch_points": 1,
+            "pixel_ratio": 1,
+            "viewport": [
+              390,
+              844
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 79,
+              "resumed": true,
+              "activation": "keyboard",
+              "check_ms": 186,
+              "rates_checked": 8,
+              "sentence_ms": 1140,
+              "end_ms": 1194,
+              "task": "A",
+              "tool": "rowproof",
+              "passed": true
+            },
+            {
+              "table_ms": 72,
+              "resumed": true,
+              "sentence_ms": 940,
+              "end_ms": 995,
+              "task": "B",
+              "tool": "calculator",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 4257
+        },
+        {
+          "engine": "chromium",
+          "version": "159.0.8154.112",
+          "channel": "chrome",
+          "playwright": "1.66.1",
+          "width": 390,
+          "height": 844,
+          "path": "repair-paste",
+          "started_utc": "2026-12-20T15:21:13.819Z",
+          "ready_ms": 844,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "touch_points": 1,
+            "pixel_ratio": 1,
+            "viewport": [
+              390,
+              844
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 76,
+              "download_matched": true,
+              "sentence_ms": 154,
+              "end_ms": 213,
+              "task": "A",
+              "tool": "calculator",
+              "passed": true
+            },
+            {
+              "table_ms": 73,
+              "download_matched": true,
+              "truncation_blocked": true,
+              "activation": "touch",
+              "check_ms": 235,
+              "rates_checked": 8,
+              "sentence_ms": 366,
+              "end_ms": 427,
+              "task": "B",
+              "tool": "rowproof",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 2702
+        },
+        {
+          "engine": "chromium",
+          "version": "159.0.8154.112",
+          "channel": "chrome",
+          "playwright": "1.66.1",
+          "width": 390,
+          "height": 844,
+          "path": "decimal-comma",
+          "started_utc": "2026-12-20T15:21:16.521Z",
+          "ready_ms": 837,
+          "environment": {
+            "language": "de-DE",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+            "touch_points": 1,
+            "pixel_ratio": 1,
+            "viewport": [
+              390,
+              844
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 73,
+              "activation": "touch",
+              "check_ms": 236,
+              "rates_checked": 8,
+              "sentence_ms": 370,
+              "end_ms": 423,
+              "task": "A",
+              "tool": "rowproof",
+              "passed": true
+            },
+            {
+              "table_ms": 72,
+              "sentence_ms": 93,
+              "end_ms": 144,
+              "task": "B",
+              "tool": "calculator",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 2549
+        }
+      ]
+    },
+    {
+      "engine": "firefox",
+      "width": 1440,
+      "build": "361d175551a43aea",
+      "before": {
+        "participant_rows": 0,
+        "provider_calls": 0
+      },
+      "after": {
+        "participant_rows": 0,
+        "provider_calls": 0
+      },
+      "grouped_results_unchanged": true,
+      "exit_code": 0,
+      "rows": [
+        {
+          "engine": "firefox",
+          "version": "162.0.1",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 1440,
+          "height": 900,
+          "path": "airline",
+          "started_utc": "2026-12-20T15:21:20.178Z",
+          "ready_ms": 267,
+          "reversal_ms": 464,
+          "equal_mix_ms": 833,
+          "sourced_ms": 1115,
+          "verified_ms": 1230,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:162.0) Gecko/20100101 Firefox/162.0",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              1440,
+              900
+            ]
+          },
+          "elapsed_ms": 1715
+        },
+        {
+          "engine": "firefox",
+          "version": "162.0.1",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 1440,
+          "height": 900,
+          "path": "campaign",
+          "started_utc": "2026-12-20T15:21:21.892Z",
+          "constant_ms": 1601,
+          "rejected_ms": 2554,
+          "invalid_status": 422,
+          "error_cell": "C3",
+          "corrected_ms": 3549,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:162.0) Gecko/20100101 Firefox/162.0",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              1440,
+              900
+            ]
+          },
+          "elapsed_ms": 3675
+        },
+        {
+          "engine": "firefox",
+          "version": "162.0.1",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 1440,
+          "height": 900,
+          "path": "insert",
+          "started_utc": "2026-12-20T15:21:25.568Z",
+          "ready_ms": 355,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:162.0) Gecko/20100101 Firefox/162.0",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              1440,
+              900
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 58,
+              "sentence_ms": 106,
+              "end_ms": 150,
+              "task": "A",
+              "tool": "calculator",
+              "passed": true
+            },
+            {
+              "table_ms": 61,
+              "activation": "mouse",
+              "check_ms": 238,
+              "rates_checked": 8,
+              "sentence_ms": 367,
+              "end_ms": 406,
+              "task": "B",
+              "tool": "rowproof",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 1584
+        },
+        {
+          "engine": "firefox",
+          "version": "162.0.1",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 1440,
+          "height": 900,
+          "path": "csv-download",
+          "started_utc": "2026-12-20T15:21:27.152Z",
+          "ready_ms": 344,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:162.0) Gecko/20100101 Firefox/162.0",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              1440,
+              900
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 64,
+              "download_matched": true,
+              "activation": "mouse",
+              "check_ms": 243,
+              "rates_checked": 8,
+              "sentence_ms": 424,
+              "end_ms": 464,
+              "task": "A",
+              "tool": "rowproof",
+              "passed": true
+            },
+            {
+              "table_ms": 58,
+              "download_matched": true,
+              "sentence_ms": 126,
+              "end_ms": 166,
+              "task": "B",
+              "tool": "calculator",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 1742
+        },
+        {
+          "engine": "firefox",
+          "version": "162.0.1",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 1440,
+          "height": 900,
+          "path": "reload",
+          "started_utc": "2026-12-20T15:21:28.894Z",
+          "ready_ms": 345,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:162.0) Gecko/20100101 Firefox/162.0",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              1440,
+              900
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 68,
+              "resumed": true,
+              "sentence_ms": 999,
+              "end_ms": 1066,
+              "task": "B",
+              "tool": "calculator",
+              "passed": true
+            },
+            {
+              "table_ms": 62,
+              "resumed": true,
+              "activation": "keyboard",
+              "check_ms": 240,
+              "rates_checked": 8,
+              "sentence_ms": 1265,
+              "end_ms": 1299,
+              "task": "A",
+              "tool": "rowproof",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 3878
+        },
+        {
+          "engine": "firefox",
+          "version": "162.0.1",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 1440,
+          "height": 900,
+          "path": "repair-paste",
+          "started_utc": "2026-12-20T15:21:32.772Z",
+          "ready_ms": 855,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:162.0) Gecko/20100101 Firefox/162.0",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              1440,
+              900
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 93,
+              "download_matched": true,
+              "sentence_ms": 185,
+              "end_ms": 255,
+              "task": "B",
+              "tool": "calculator",
+              "passed": true
+            },
+            {
+              "table_ms": 60,
+              "download_matched": true,
+              "truncation_blocked": true,
+              "activation": "mouse",
+              "check_ms": 258,
+              "rates_checked": 8,
+              "sentence_ms": 427,
+              "end_ms": 471,
+              "task": "A",
+              "tool": "rowproof",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 2241
+        },
+        {
+          "engine": "firefox",
+          "version": "162.0.1",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 1440,
+          "height": 900,
+          "path": "decimal-comma",
+          "started_utc": "2026-12-20T15:21:35.014Z",
+          "ready_ms": 846,
+          "environment": {
+            "language": "de-DE",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:162.0) Gecko/20100101 Firefox/162.0",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              1440,
+              900
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 63,
+              "sentence_ms": 106,
+              "end_ms": 139,
+              "task": "B",
+              "tool": "calculator",
+              "passed": true
+            },
+            {
+              "table_ms": 88,
+              "activation": "mouse",
+              "check_ms": 236,
+              "rates_checked": 8,
+              "sentence_ms": 390,
+              "end_ms": 430,
+              "task": "A",
+              "tool": "rowproof",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 2567
+        }
+      ]
+    },
+    {
+      "engine": "firefox",
+      "width": 820,
+      "build": "361d175551a43aea",
+      "before": {
+        "participant_rows": 0,
+        "provider_calls": 0
+      },
+      "after": {
+        "participant_rows": 0,
+        "provider_calls": 0
+      },
+      "grouped_results_unchanged": true,
+      "exit_code": 0,
+      "rows": [
+        {
+          "engine": "firefox",
+          "version": "162.0.1",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 820,
+          "height": 1180,
+          "path": "airline",
+          "started_utc": "2026-12-20T15:21:38.572Z",
+          "ready_ms": 231,
+          "reversal_ms": 564,
+          "equal_mix_ms": 937,
+          "sourced_ms": 1214,
+          "verified_ms": 1318,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:162.0) Gecko/20100101 Firefox/162.0",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              820,
+              1180
+            ]
+          },
+          "elapsed_ms": 1748
+        },
+        {
+          "engine": "firefox",
+          "version": "162.0.1",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 820,
+          "height": 1180,
+          "path": "campaign",
+          "started_utc": "2026-12-20T15:21:40.320Z",
+          "constant_ms": 2229,
+          "rejected_ms": 3174,
+          "invalid_status": 422,
+          "error_cell": "C3",
+          "corrected_ms": 4146,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:162.0) Gecko/20100101 Firefox/162.0",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              820,
+              1180
+            ]
+          },
+          "elapsed_ms": 4264
+        },
+        {
+          "engine": "firefox",
+          "version": "162.0.1",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 820,
+          "height": 1180,
+          "path": "insert",
+          "started_utc": "2026-12-20T15:21:44.584Z",
+          "ready_ms": 860,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:162.0) Gecko/20100101 Firefox/162.0",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              820,
+              1180
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 69,
+              "sentence_ms": 122,
+              "end_ms": 191,
+              "task": "B",
+              "tool": "calculator",
+              "passed": true
+            },
+            {
+              "table_ms": 81,
+              "activation": "touch",
+              "check_ms": 236,
+              "rates_checked": 8,
+              "sentence_ms": 400,
+              "end_ms": 449,
+              "task": "A",
+              "tool": "rowproof",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 2690
+        },
+        {
+          "engine": "firefox",
+          "version": "162.0.1",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 820,
+          "height": 1180,
+          "path": "csv-download",
+          "started_utc": "2026-12-20T15:21:47.275Z",
+          "ready_ms": 851,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:162.0) Gecko/20100101 Firefox/162.0",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              820,
+              1180
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 71,
+              "download_matched": true,
+              "activation": "touch",
+              "check_ms": 240,
+              "rates_checked": 8,
+              "sentence_ms": 417,
+              "end_ms": 488,
+              "task": "A",
+              "tool": "rowproof",
+              "passed": true
+            },
+            {
+              "table_ms": 52,
+              "download_matched": true,
+              "sentence_ms": 125,
+              "end_ms": 163,
+              "task": "B",
+              "tool": "calculator",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 2716
+        },
+        {
+          "engine": "firefox",
+          "version": "162.0.1",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 820,
+          "height": 1180,
+          "path": "reload",
+          "started_utc": "2026-12-20T15:21:49.991Z",
+          "ready_ms": 860,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:162.0) Gecko/20100101 Firefox/162.0",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              820,
+              1180
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 96,
+              "resumed": true,
+              "sentence_ms": 1043,
+              "end_ms": 1076,
+              "task": "B",
+              "tool": "calculator",
+              "passed": true
+            },
+            {
+              "table_ms": 53,
+              "resumed": true,
+              "activation": "keyboard",
+              "check_ms": 232,
+              "rates_checked": 8,
+              "sentence_ms": 1250,
+              "end_ms": 1291,
+              "task": "A",
+              "tool": "rowproof",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 4441
+        },
+        {
+          "engine": "firefox",
+          "version": "162.0.1",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 820,
+          "height": 1180,
+          "path": "repair-paste",
+          "started_utc": "2026-12-20T15:21:54.432Z",
+          "ready_ms": 851,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:162.0) Gecko/20100101 Firefox/162.0",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              820,
+              1180
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 96,
+              "download_matched": true,
+              "sentence_ms": 180,
+              "end_ms": 216,
+              "task": "A",
+              "tool": "calculator",
+              "passed": true
+            },
+            {
+              "table_ms": 50,
+              "download_matched": true,
+              "truncation_blocked": true,
+              "activation": "touch",
+              "check_ms": 239,
+              "rates_checked": 8,
+              "sentence_ms": 392,
+              "end_ms": 433,
+              "task": "B",
+              "tool": "rowproof",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 2692
+        },
+        {
+          "engine": "firefox",
+          "version": "162.0.1",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 820,
+          "height": 1180,
+          "path": "decimal-comma",
+          "started_utc": "2026-12-20T15:21:57.125Z",
+          "ready_ms": 850,
+          "environment": {
+            "language": "de-DE",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:162.0) Gecko/20100101 Firefox/162.0",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              820,
+              1180
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 57,
+              "activation": "touch",
+              "check_ms": 243,
+              "rates_checked": 8,
+              "sentence_ms": 378,
+              "end_ms": 451,
+              "task": "A",
+              "tool": "rowproof",
+              "passed": true
+            },
+            {
+              "table_ms": 82,
+              "sentence_ms": 116,
+              "end_ms": 151,
+              "task": "B",
+              "tool": "calculator",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 2625
+        }
+      ]
+    },
+    {
+      "engine": "firefox",
+      "width": 390,
+      "build": "361d175551a43aea",
+      "before": {
+        "participant_rows": 0,
+        "provider_calls": 0
+      },
+      "after": {
+        "participant_rows": 0,
+        "provider_calls": 0
+      },
+      "grouped_results_unchanged": true,
+      "exit_code": 0,
+      "rows": [
+        {
+          "engine": "firefox",
+          "version": "162.0.1",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 390,
+          "height": 844,
+          "path": "airline",
+          "started_utc": "2026-12-20T15:22:00.709Z",
+          "ready_ms": 194,
+          "reversal_ms": 440,
+          "equal_mix_ms": 810,
+          "sourced_ms": 1098,
+          "verified_ms": 1207,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:162.0) Gecko/20100101 Firefox/162.0",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              390,
+              844
+            ]
+          },
+          "elapsed_ms": 1641
+        },
+        {
+          "engine": "firefox",
+          "version": "162.0.1",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 390,
+          "height": 844,
+          "path": "campaign",
+          "started_utc": "2026-12-20T15:22:02.351Z",
+          "constant_ms": 2235,
+          "rejected_ms": 3184,
+          "invalid_status": 422,
+          "error_cell": "C3",
+          "corrected_ms": 3671,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:162.0) Gecko/20100101 Firefox/162.0",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              390,
+              844
+            ]
+          },
+          "elapsed_ms": 3791
+        },
+        {
+          "engine": "firefox",
+          "version": "162.0.1",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 390,
+          "height": 844,
+          "path": "insert",
+          "started_utc": "2026-12-20T15:22:06.141Z",
+          "ready_ms": 855,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:162.0) Gecko/20100101 Firefox/162.0",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              390,
+              844
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 96,
+              "sentence_ms": 153,
+              "end_ms": 196,
+              "task": "B",
+              "tool": "calculator",
+              "passed": true
+            },
+            {
+              "table_ms": 57,
+              "activation": "touch",
+              "check_ms": 236,
+              "rates_checked": 8,
+              "sentence_ms": 382,
+              "end_ms": 433,
+              "task": "A",
+              "tool": "rowproof",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 2671
+        },
+        {
+          "engine": "firefox",
+          "version": "162.0.1",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 390,
+          "height": 844,
+          "path": "csv-download",
+          "started_utc": "2026-12-20T15:22:08.813Z",
+          "ready_ms": 407,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:162.0) Gecko/20100101 Firefox/162.0",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              390,
+              844
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 63,
+              "download_matched": true,
+              "activation": "touch",
+              "check_ms": 232,
+              "rates_checked": 8,
+              "sentence_ms": 398,
+              "end_ms": 467,
+              "task": "A",
+              "tool": "rowproof",
+              "passed": true
+            },
+            {
+              "table_ms": 59,
+              "download_matched": true,
+              "sentence_ms": 146,
+              "end_ms": 190,
+              "task": "B",
+              "tool": "calculator",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 2357
+        },
+        {
+          "engine": "firefox",
+          "version": "162.0.1",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 390,
+          "height": 844,
+          "path": "reload",
+          "started_utc": "2026-12-20T15:22:11.170Z",
+          "ready_ms": 387,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:162.0) Gecko/20100101 Firefox/162.0",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              390,
+              844
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 62,
+              "resumed": true,
+              "activation": "keyboard",
+              "check_ms": 233,
+              "rates_checked": 8,
+              "sentence_ms": 1225,
+              "end_ms": 1302,
+              "task": "A",
+              "tool": "rowproof",
+              "passed": true
+            },
+            {
+              "table_ms": 55,
+              "resumed": true,
+              "sentence_ms": 483,
+              "end_ms": 558,
+              "task": "B",
+              "tool": "calculator",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 3423
+        },
+        {
+          "engine": "firefox",
+          "version": "162.0.1",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 390,
+          "height": 844,
+          "path": "repair-paste",
+          "started_utc": "2026-12-20T15:22:14.594Z",
+          "ready_ms": 370,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:162.0) Gecko/20100101 Firefox/162.0",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              390,
+              844
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 68,
+              "download_matched": true,
+              "truncation_blocked": true,
+              "activation": "touch",
+              "check_ms": 321,
+              "rates_checked": 8,
+              "sentence_ms": 580,
+              "end_ms": 680,
+              "task": "A",
+              "tool": "rowproof",
+              "passed": true
+            },
+            {
+              "table_ms": 76,
+              "download_matched": true,
+              "sentence_ms": 211,
+              "end_ms": 343,
+              "task": "B",
+              "tool": "calculator",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 2469
+        },
+        {
+          "engine": "firefox",
+          "version": "162.0.1",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 390,
+          "height": 844,
+          "path": "decimal-comma",
+          "started_utc": "2026-12-20T15:22:17.063Z",
+          "ready_ms": 410,
+          "environment": {
+            "language": "de-DE",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:162.0) Gecko/20100101 Firefox/162.0",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              390,
+              844
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 126,
+              "activation": "touch",
+              "check_ms": 309,
+              "rates_checked": 8,
+              "sentence_ms": 562,
+              "end_ms": 623,
+              "task": "A",
+              "tool": "rowproof",
+              "passed": true
+            },
+            {
+              "table_ms": 100,
+              "sentence_ms": 243,
+              "end_ms": 347,
+              "task": "B",
+              "tool": "calculator",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 2460
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "build": "361d175551a43aea",
+      "before": {
+        "participant_rows": 0,
+        "provider_calls": 0
+      },
+      "after": {
+        "participant_rows": 0,
+        "provider_calls": 0
+      },
+      "grouped_results_unchanged": true,
+      "exit_code": 0,
+      "rows": [
+        {
+          "engine": "webkit",
+          "version": "27.2",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 1440,
+          "height": 900,
+          "path": "airline",
+          "started_utc": "2026-12-20T15:22:25.834Z",
+          "ready_ms": 430,
+          "reversal_ms": 567,
+          "equal_mix_ms": 975,
+          "sourced_ms": 1210,
+          "verified_ms": 1532,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              1440,
+              900
+            ]
+          },
+          "elapsed_ms": 2493
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 1440,
+          "height": 900,
+          "path": "campaign",
+          "started_utc": "2026-12-20T15:22:28.328Z",
+          "constant_ms": 2317,
+          "rejected_ms": 2840,
+          "invalid_status": 422,
+          "error_cell": "C3",
+          "corrected_ms": 3414,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              1440,
+              900
+            ]
+          },
+          "elapsed_ms": 3572
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 1440,
+          "height": 900,
+          "path": "insert",
+          "started_utc": "2026-12-20T15:22:31.900Z",
+          "ready_ms": 829,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              1440,
+              900
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 85,
+              "sentence_ms": 155,
+              "end_ms": 203,
+              "task": "A",
+              "tool": "calculator",
+              "passed": true
+            },
+            {
+              "table_ms": 73,
+              "activation": "mouse",
+              "check_ms": 220,
+              "rates_checked": 8,
+              "sentence_ms": 377,
+              "end_ms": 424,
+              "task": "B",
+              "tool": "rowproof",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 2675
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 1440,
+          "height": 900,
+          "path": "csv-download",
+          "started_utc": "2026-12-20T15:22:34.576Z",
+          "ready_ms": 845,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              1440,
+              900
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 88,
+              "download_matched": true,
+              "activation": "mouse",
+              "check_ms": 214,
+              "rates_checked": 8,
+              "sentence_ms": 407,
+              "end_ms": 441,
+              "task": "B",
+              "tool": "rowproof",
+              "passed": true
+            },
+            {
+              "table_ms": 78,
+              "download_matched": true,
+              "sentence_ms": 260,
+              "end_ms": 337,
+              "task": "A",
+              "tool": "calculator",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 2904
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 1440,
+          "height": 900,
+          "path": "reload",
+          "started_utc": "2026-12-20T15:22:37.480Z",
+          "ready_ms": 841,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              1440,
+              900
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 84,
+              "resumed": true,
+              "activation": "keyboard",
+              "check_ms": 297,
+              "rates_checked": 8,
+              "sentence_ms": 1300,
+              "end_ms": 1365,
+              "task": "B",
+              "tool": "rowproof",
+              "passed": true
+            },
+            {
+              "table_ms": 77,
+              "resumed": true,
+              "sentence_ms": 1004,
+              "end_ms": 1087,
+              "task": "A",
+              "tool": "calculator",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 4554
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 1440,
+          "height": 900,
+          "path": "repair-paste",
+          "started_utc": "2026-12-20T15:22:42.034Z",
+          "ready_ms": 834,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              1440,
+              900
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 87,
+              "download_matched": true,
+              "truncation_blocked": true,
+              "activation": "mouse",
+              "check_ms": 858,
+              "rates_checked": 8,
+              "sentence_ms": 1087,
+              "end_ms": 1169,
+              "task": "A",
+              "tool": "rowproof",
+              "passed": true
+            },
+            {
+              "table_ms": 75,
+              "download_matched": true,
+              "sentence_ms": 143,
+              "end_ms": 197,
+              "task": "B",
+              "tool": "calculator",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 3436
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 1440,
+          "height": 900,
+          "path": "decimal-comma",
+          "started_utc": "2026-12-20T15:22:45.470Z",
+          "ready_ms": 837,
+          "environment": {
+            "language": "de-DE",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              1440,
+              900
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 85,
+              "sentence_ms": 143,
+              "end_ms": 191,
+              "task": "B",
+              "tool": "calculator",
+              "passed": true
+            },
+            {
+              "table_ms": 73,
+              "activation": "mouse",
+              "check_ms": 218,
+              "rates_checked": 8,
+              "sentence_ms": 373,
+              "end_ms": 407,
+              "task": "A",
+              "tool": "rowproof",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 2252
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "width": 820,
+      "build": "361d175551a43aea",
+      "before": {
+        "participant_rows": 0,
+        "provider_calls": 0
+      },
+      "after": {
+        "participant_rows": 0,
+        "provider_calls": 0
+      },
+      "grouped_results_unchanged": true,
+      "exit_code": 0,
+      "rows": [
+        {
+          "engine": "webkit",
+          "version": "27.2",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 820,
+          "height": 1180,
+          "path": "airline",
+          "started_utc": "2026-12-20T15:22:48.641Z",
+          "ready_ms": 234,
+          "reversal_ms": 379,
+          "equal_mix_ms": 863,
+          "sourced_ms": 1113,
+          "verified_ms": 1178,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              820,
+              1180
+            ]
+          },
+          "elapsed_ms": 1536
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 820,
+          "height": 1180,
+          "path": "campaign",
+          "started_utc": "2026-12-20T15:22:50.178Z",
+          "constant_ms": 2388,
+          "rejected_ms": 3351,
+          "invalid_status": 422,
+          "error_cell": "C3",
+          "corrected_ms": 4385,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              820,
+              1180
+            ]
+          },
+          "elapsed_ms": 4542
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 820,
+          "height": 1180,
+          "path": "insert",
+          "started_utc": "2026-12-20T15:22:54.720Z",
+          "ready_ms": 830,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              820,
+              1180
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 77,
+              "activation": "touch",
+              "check_ms": 221,
+              "rates_checked": 8,
+              "sentence_ms": 379,
+              "end_ms": 424,
+              "task": "B",
+              "tool": "rowproof",
+              "passed": true
+            },
+            {
+              "table_ms": 75,
+              "sentence_ms": 111,
+              "end_ms": 140,
+              "task": "A",
+              "tool": "calculator",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 2610
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 820,
+          "height": 1180,
+          "path": "csv-download",
+          "started_utc": "2026-12-20T15:22:57.330Z",
+          "ready_ms": 834,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              820,
+              1180
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 102,
+              "download_matched": true,
+              "sentence_ms": 213,
+              "end_ms": 260,
+              "task": "A",
+              "tool": "calculator",
+              "passed": true
+            },
+            {
+              "table_ms": 90,
+              "download_matched": true,
+              "activation": "touch",
+              "check_ms": 223,
+              "rates_checked": 8,
+              "sentence_ms": 393,
+              "end_ms": 425,
+              "task": "B",
+              "tool": "rowproof",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 2765
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 820,
+          "height": 1180,
+          "path": "reload",
+          "started_utc": "2026-12-20T15:23:00.096Z",
+          "ready_ms": 832,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              820,
+              1180
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 82,
+              "resumed": true,
+              "activation": "keyboard",
+              "check_ms": 205,
+              "rates_checked": 8,
+              "sentence_ms": 1194,
+              "end_ms": 1236,
+              "task": "A",
+              "tool": "rowproof",
+              "passed": true
+            },
+            {
+              "table_ms": 74,
+              "resumed": true,
+              "sentence_ms": 980,
+              "end_ms": 1026,
+              "task": "B",
+              "tool": "calculator",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 4337
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 820,
+          "height": 1180,
+          "path": "repair-paste",
+          "started_utc": "2026-12-20T15:23:04.436Z",
+          "ready_ms": 850,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              820,
+              1180
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 76,
+              "download_matched": true,
+              "sentence_ms": 173,
+              "end_ms": 210,
+              "task": "A",
+              "tool": "calculator",
+              "passed": true
+            },
+            {
+              "table_ms": 79,
+              "download_matched": true,
+              "truncation_blocked": true,
+              "activation": "touch",
+              "check_ms": 226,
+              "rates_checked": 8,
+              "sentence_ms": 421,
+              "end_ms": 456,
+              "task": "B",
+              "tool": "rowproof",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 2770
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 820,
+          "height": 1180,
+          "path": "decimal-comma",
+          "started_utc": "2026-12-20T15:23:07.206Z",
+          "ready_ms": 832,
+          "environment": {
+            "language": "de-DE",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              820,
+              1180
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 61,
+              "activation": "touch",
+              "check_ms": 223,
+              "rates_checked": 8,
+              "sentence_ms": 368,
+              "end_ms": 405,
+              "task": "B",
+              "tool": "rowproof",
+              "passed": true
+            },
+            {
+              "table_ms": 74,
+              "sentence_ms": 108,
+              "end_ms": 141,
+              "task": "A",
+              "tool": "calculator",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 2613
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "build": "361d175551a43aea",
+      "before": {
+        "participant_rows": 0,
+        "provider_calls": 0
+      },
+      "after": {
+        "participant_rows": 0,
+        "provider_calls": 0
+      },
+      "grouped_results_unchanged": true,
+      "exit_code": 0,
+      "rows": [
+        {
+          "engine": "webkit",
+          "version": "27.2",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 390,
+          "height": 844,
+          "path": "airline",
+          "started_utc": "2026-12-20T15:23:10.348Z",
+          "ready_ms": 114,
+          "reversal_ms": 242,
+          "equal_mix_ms": 674,
+          "sourced_ms": 924,
+          "verified_ms": 1053,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              390,
+              844
+            ]
+          },
+          "elapsed_ms": 1253
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 390,
+          "height": 844,
+          "path": "campaign",
+          "started_utc": "2026-12-20T15:23:11.602Z",
+          "constant_ms": 1906,
+          "rejected_ms": 2857,
+          "invalid_status": 422,
+          "error_cell": "C3",
+          "corrected_ms": 3438,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              390,
+              844
+            ]
+          },
+          "elapsed_ms": 3581
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 390,
+          "height": 844,
+          "path": "insert",
+          "started_utc": "2026-12-20T15:23:15.183Z",
+          "ready_ms": 844,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              390,
+              844
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 66,
+              "activation": "touch",
+              "check_ms": 217,
+              "rates_checked": 8,
+              "sentence_ms": 425,
+              "end_ms": 509,
+              "task": "A",
+              "tool": "rowproof",
+              "passed": true
+            },
+            {
+              "table_ms": 102,
+              "sentence_ms": 250,
+              "end_ms": 321,
+              "task": "B",
+              "tool": "calculator",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 3099
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 390,
+          "height": 844,
+          "path": "csv-download",
+          "started_utc": "2026-12-20T15:23:18.283Z",
+          "ready_ms": 853,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              390,
+              844
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 77,
+              "download_matched": true,
+              "activation": "touch",
+              "check_ms": 220,
+              "rates_checked": 8,
+              "sentence_ms": 397,
+              "end_ms": 439,
+              "task": "B",
+              "tool": "rowproof",
+              "passed": true
+            },
+            {
+              "table_ms": 74,
+              "download_matched": true,
+              "sentence_ms": 141,
+              "end_ms": 174,
+              "task": "A",
+              "tool": "calculator",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 2266
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 390,
+          "height": 844,
+          "path": "reload",
+          "started_utc": "2026-12-20T15:23:20.548Z",
+          "ready_ms": 845,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              390,
+              844
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 86,
+              "resumed": true,
+              "activation": "keyboard",
+              "check_ms": 196,
+              "rates_checked": 8,
+              "sentence_ms": 1179,
+              "end_ms": 1216,
+              "task": "B",
+              "tool": "rowproof",
+              "passed": true
+            },
+            {
+              "table_ms": 70,
+              "resumed": true,
+              "sentence_ms": 952,
+              "end_ms": 989,
+              "task": "A",
+              "tool": "calculator",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 4256
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 390,
+          "height": 844,
+          "path": "repair-paste",
+          "started_utc": "2026-12-20T15:23:24.805Z",
+          "ready_ms": 832,
+          "environment": {
+            "language": "en-GB",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              390,
+              844
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 83,
+              "download_matched": true,
+              "sentence_ms": 175,
+              "end_ms": 223,
+              "task": "B",
+              "tool": "calculator",
+              "passed": true
+            },
+            {
+              "table_ms": 73,
+              "download_matched": true,
+              "truncation_blocked": true,
+              "activation": "touch",
+              "check_ms": 227,
+              "rates_checked": 8,
+              "sentence_ms": 404,
+              "end_ms": 443,
+              "task": "A",
+              "tool": "rowproof",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 2737
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2",
+          "channel": "playwright",
+          "playwright": "1.66.1",
+          "width": 390,
+          "height": 844,
+          "path": "decimal-comma",
+          "started_utc": "2026-12-20T15:23:27.542Z",
+          "ready_ms": 832,
+          "environment": {
+            "language": "de-DE",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+            "touch_points": 0,
+            "pixel_ratio": 1,
+            "viewport": [
+              390,
+              844
+            ]
+          },
+          "steps": [
+            {
+              "table_ms": 86,
+              "activation": "touch",
+              "check_ms": 323,
+              "rates_checked": 8,
+              "sentence_ms": 494,
+              "end_ms": 541,
+              "task": "A",
+              "tool": "rowproof",
+              "passed": true
+            },
+            {
+              "table_ms": 73,
+              "sentence_ms": 111,
+              "end_ms": 157,
+              "task": "B",
+              "tool": "calculator",
+              "passed": true
+            }
+          ],
+          "posts": 10,
+          "cleared": true,
+          "elapsed_ms": 2747
+        }
+      ]
+    }
+  ],
+  "ended_utc": "2026-12-20T15:23:30+00:00"
+}

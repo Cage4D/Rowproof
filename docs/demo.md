@@ -30,7 +30,13 @@
 | 3:35–3:49 | Return to the sourced airline revision. Give your true development example. | Name your coding agent, actual track and model category. Describe your favorite Nexus feature and one development decision it changed. Distinguish the observed routing result from your own account usage. |
 | 3:49–4:00 | Return to the airline revision. | “Here’s what I’d publish. America West had a lower delay rate overall in this sample. Alaska had the lower rate at each of the five airports.” |
 
-If verified participants have finished, use the [study report](https://userowproof.xyz/study/results) to give the sample size, correct submissions over attempts for both conditions and median time among correct answers. Keep suppressed values private. Shorten the offline terminal sequence to make room. Otherwise leave human outcomes unclaimed.
+## Questions after the demo
+
+**What did the checks catch?** Show [case 03](evidence-brief.md). “Thirty percent versus twenty percent means ten percentage points, or fifty percent higher. Both prompts approved ‘ten percent higher.’ Rowproof caught the error with or without Nexus. All four workflows accepted every supported claim in this 18-case test.”
+
+**Did editors do better?** Open the [study results](https://userowproof.xyz/study/results) and select build `da04ba9621e20e5a` before quoting the 20 December results. “Rowproof had four answers with every category right versus two with usual tools. The usual tools led on publication decisions, five to four. Only one answer met the full sourcing and accuracy standard, so we cannot claim time savings.” Keep the build and sample size visible.
+
+For a short [browser reliability example](../evaluation/study_preview/README.md), show the synthetic campaign at the C3 error and after repair. “In all nine automated browser configurations, Rowproof flagged 21 events out of 20. When we changed it to four, one category switched leaders. Rowproof withdrew the five-point claim.”
 
 ## Verification and recovery
 

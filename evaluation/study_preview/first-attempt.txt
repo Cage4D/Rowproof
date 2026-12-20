@@ -1,0 +1,52 @@
+Automated browser benchmark · 20 Dec 2026 · first attempt, interrupted
+One fresh local server per engine. Sanitized lines from the original stderr log.
+Columns are engine, width, workflow, browser check status and elapsed milliseconds.
+41 browser checks reached their final assertion. One failed. 21 WebKit checks did not run.
+The collector stopped before writing its graded report, so these rows are excluded from the retest statistics.
+
+chromium 1440 airline checked 1921
+chromium 1440 campaign checked 4122
+chromium 1440 insert checked 3046
+chromium 1440 csv-download checked 2696
+chromium 1440 reload checked 4649
+chromium 1440 repair-paste checked 2998
+chromium 1440 decimal-comma checked 2842
+chromium 820 airline checked 1213
+chromium 820 campaign checked 4158
+chromium 820 insert checked 2642
+chromium 820 csv-download checked 2690
+chromium 820 reload checked 4284
+chromium 820 repair-paste checked 2709
+chromium 820 decimal-comma checked 2624
+chromium 390 airline checked 1166
+chromium 390 campaign checked 3594
+chromium 390 insert checked 2436
+chromium 390 csv-download checked 3997
+chromium 390 reload checked 4102
+chromium 390 repair-paste checked 2712
+chromium 390 decimal-comma checked 2866
+firefox 1440 airline checked 6878
+firefox 1440 campaign checked 3823
+firefox 1440 insert checked 3004
+firefox 1440 csv-download checked 4382
+firefox 1440 reload checked 3024
+firefox 1440 repair-paste checked 2115
+firefox 1440 decimal-comma checked 1909
+firefox 820 airline checked 1715
+firefox 820 campaign checked 3597
+firefox 820 insert checked 2581
+firefox 820 csv-download checked 2602
+firefox 820 reload checked 2588
+firefox 820 repair-paste checked 1687
+firefox 820 decimal-comma checked 1823
+firefox 390 airline checked 1152
+firefox 390 campaign checked 4297
+firefox 390 insert checked 2319
+firefox 390 csv-download checked 1705
+firefox 390 reload checked 3017
+firefox 390 repair-paste checked 2561
+firefox 390 decimal-comma FAIL 6805
+
+Firefox at 390 px, decimal comma, after Finish study
+UI message: Too many requests from this network. Try again in a minute.
+GET /api/v1/study/results: 429 Too Many Requests
