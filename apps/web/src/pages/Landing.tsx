@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { request, saveDraft, useTask, type Schema } from "../client";
+import { Link, useNavigate } from "react-router-dom";
 import { Arrow, Brand, appLinks } from "../components/Brand";
 import { Icon } from "../components/Icon";
 import Menu01Icon from "@hugeicons/core-free-icons/Menu01Icon";
@@ -243,6 +244,23 @@ function Principles() {
 }
 
 export function Landing() {
+  const navigate = useNavigate();
+  const { busy, execute, error } = useTask();
+  function investigate() {
+    void execute(async (signal) => {
+      const claim = cases[0][1];
+      const run = await request<Schema["RunAccepted"]>("/runs", {
+        dataset_id: "airlines",
+        client_request_id: crypto.randomUUID(),
+        claim,
+        mode: "structured",
+        interpret_with_nexus: false,
+      } satisfies Schema["RunRequest"], signal);
+      if (signal.aborted) return;
+      saveDraft(run.run_id, claim);
+      navigate("/runs/" + run.run_id);
+    });
+  }
   const page = useRef<HTMLDivElement>(null);
   const motion = useMotion();
   useEffect(() => {
@@ -267,19 +285,24 @@ export function Landing() {
         <div className="intro">
           <h1>
             <span>
-              <span>Check the headline,</span>
+              <span>A headline can be true</span>
             </span>{" "}
             <span>
-              <span>row by row.</span>
+              <span>and still be misleading.</span>
             </span>
           </h1>
           <p>
-            Rowproof checks your claim against the data, finds hidden reversals and gives you a sentence you can
-            cite.
+            Rowproof helps editors catch hidden statistical reversals before publication and write a corrected
+            sentence anyone can verify.
           </p>
-          <Link className="line-link" to="/dashboard">
-            Launch dashboard
-          </Link>
+          <div className="intro-actions">
+            <button onClick={investigate} disabled={busy}>
+              {busy ? "Checking flights…" : "See the airline reversal"} <Arrow />
+            </button>
+            <Link to="/check">Check a claim</Link>
+            <Link to="/import">Upload a table</Link>
+          </div>
+          {error && <p role="alert">{error} <Link to="/dashboard">Open the dashboard</Link></p>}
         </div>
         <Glass motion={motion} />
       </div>
@@ -293,8 +316,7 @@ export function Landing() {
             Two ways to test it.
           </h2>
           <p className="reveal">
-            Does the headline hold up when you split the totals into smaller groups? Try a comparison from either
-            table.
+            America West had a lower delay rate overall. Alaska had the lower rate at every airport. Which would you publish?
           </p>
           <div className="pair">
             {examples.map(({ title, image, action, path, body }) => (
@@ -322,8 +344,8 @@ export function Landing() {
                 to evidence.
               </h2>
               <p>
-                A headline may describe the totals perfectly and still miss the story in every row. Check both
-                before you publish.
+                A reader choosing a flight from Phoenix could pick the wrong airline based on the totals alone.
+                Check what changes when you compare flights from the same airport.
               </p>
               <Link className="line-link" to="/method">
                 See the method <Arrow />
@@ -389,13 +411,14 @@ export function Landing() {
         <SiteLinks label="Footer" />
         <div className="footer-row">
           <span>© {copyrightYear} Rowproof</span>
+          <Link to="/study">Join the editorial study <Arrow /></Link>
           <span>Use non-sensitive data. Check the source before publishing.</span>
           <button onClick={motion.toggle}>{motion.paused ? "Play animation" : "Pause animation"}</button>
           <a href={source} target="_blank" rel="noreferrer">
             GitHub <Arrow />
           </a>
         </div>
-        <a href="#top" className="signature" aria-label="Back to top">
+        <a href="#top" className="signature" aria-label="Rowproof Studio — Back to top">
           Rowproof <img src="/rowproof.svg" alt="" width="64" height="54" /> Studio
         </a>
       </footer>

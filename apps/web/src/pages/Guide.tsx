@@ -31,7 +31,7 @@ const pages: Record<string, [string, string][]> = {
     ],
     [
       "Run the offline check",
-      "Unzip the bundle, open a terminal in the folder containing replay.py and run the command below with Python 3. No network connection or Rowproof installation is required.",
+      "Check replay.py against the published verifier before running it. Unzip the bundle and run this command in its folder with Python 3.11 or later. No network connection or Rowproof installation is required.",
     ],
     [
       "Read the result",
@@ -45,7 +45,7 @@ const pages: Record<string, [string, string][]> = {
     ],
     [
       "Check the headline",
-      "Open the dashboard and select Investigate. Read the overall verdict and the result within each airport. Select a rate to see exactly which counts produced it.",
+      "Choose See the airline reversal on the homepage. Read the overall verdict and the result within each airport. Select a rate to see exactly which counts produced it.",
     ],
     [
       "Change the comparison",
@@ -76,20 +76,21 @@ export function Guide({ page }: { page: string }) {
           <h3>How we tested this</h3>
           <p>
             In a repeat test of 100 frozen examples using fixed rules, 75 comparisons had the correct verdict and
-            numerical gap. The other 25 stopped for clarification. Two cases ranked a mix reversal above a mixed
-            subgroup warning, so 98 of 100 passed every scoring criterion.
+            numerical gap. The other 25 stopped for clarification. After correcting the order of competing
+            warnings, all 100 passed. These examples were used during development.
           </p>
           <p>
             In the missed-appointments example, Eastside had 91 misses in 195 visits and Westgate had 327 in 975.
             Eastside had a higher overall rate and a lower rate for both routine and urgent visits.
           </p>
           <p>
-            Two cases involving tickets and course results show a limitation. Their subgroup directions differed.
-            The test expected that finding first, and the report led with the change under shared weights.
+            On 18 new synthetic cases, direct and structured Nexus prompts each passed 15. Rowproof passed 18
+            with Nexus enabled, including two fallbacks and three invalid tables blocked before inference.
+            Fixed rules alone matched that result. The small sample cannot establish a general advantage.
           </p>
           <p>
-            The examples were reused during development. These figures describe that test set. We have no user
-            study results yet.
+            <a href="https://github.com/Cage4D/Rowproof/blob/main/docs/evaluation.md">Inspect the cases and scoring</a>
+            {" · "}<Link to="/study/results">See the separate editor study</Link>
           </p>
         </article>
       )}

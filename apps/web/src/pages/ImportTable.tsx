@@ -66,6 +66,7 @@ export function ImportTable({
   const edit = params.has("edit") ? snapshot : undefined;
   const [table, setTable] = useState(() => (edit ? editable(edit) : ""));
   const [advice, setAdvice] = useState<Schema["ColumnSuggestion"]>();
+  const [dragging, setDragging] = useState(false);
   const [file, setFile] = useState<File>();
   const [opened, setOpened] = useState<Schema["ImportOut"]>();
   const [view, setView] = useState<Schema["ImportView"]>();
@@ -100,6 +101,17 @@ export function ImportTable({
     setOpened(undefined);
     setError("");
     setSkip("");
+  }
+  function selectFile(selected: File) {
+    reset();
+    setTable("");
+    setFile(undefined);
+    setMeta(defaults);
+    if (!/\.(csv|tsv|xlsx)$/i.test(selected.name) || !selected.size || selected.size > 1024 * 1024) {
+      setError("Choose a nonempty CSV, TSV or XLSX file up to 1 MB.");
+      return;
+    }
+    setFile(selected);
   }
   function mapSheet(next: Schema["ImportView"]) {
     setAdvice(undefined);
@@ -152,8 +164,9 @@ export function ImportTable({
     <section>
       <h2>Paste a table</h2>
       <p>
-        Compare two groups across the same categories. Include counts for events and totals. Use non-sensitive data
-        only. Preview sends the table to this server for 15 minutes. A confirmed table stays for up to 24 hours.
+        Use one row per group and category. Enter counts, such as delayed flights and all flights, instead of
+        percentages. Leave out subtotals. Preview sends the file to this server for 15 minutes. Confirmed tables
+        stay up to 24 hours. Use non-sensitive data only.
       </p>
       {snapshot?.snapshot_id && (
         <div className="actions">
@@ -169,7 +182,42 @@ export function ImportTable({
         </div>
       )}
       <fieldset disabled={busy} className="importer">
-        <label>
+        <div className={"drop-zone" + (dragging ? " dropping" : "")}
+          onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+          onDragLeave={() => setDragging(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setDragging(false);
+            if (busy) return;
+            if (e.dataTransfer.files.length !== 1) return setError("Drop one spreadsheet at a time.");
+            selectFile(e.dataTransfer.files[0]);
+          }}>
+          <label className="file-input">
+            Open file
+            <input type="file" accept=".csv,.tsv,.xlsx" onChange={(e) => {
+              const selected = e.target.files?.[0];
+              if (selected) selectFile(selected);
+              e.target.value = "";
+            }} />
+          </label>
+          <span role="status">{file?.name ?? "or drop a CSV, TSV or XLSX here · up to 1 MB"}</span>
+        </div>
+        {file && <button type="button" className="secondary" onClick={() => {
+          reset(); setFile(undefined); setMeta(defaults);
+        }}>Remove file</button>}
+        {!file && !view && (
+          <details>
+            <summary>Need a template? Try a real passenger table</summary>
+            <p>
+              <a download href="/examples/passengers.xlsx">Download the Excel workbook</a>, then open it above.
+              Group is age, category is ticket class, events are survivors and total is passengers.
+              Name the rate “survival rate” and credit “R datasets, Titanic, 1912”.
+              The table excludes crew. <a target="_blank" rel="noreferrer"
+              href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Titanic.html">View source</a>
+            </p>
+          </details>
+        )}
+        <label hidden={!!file}>
           CSV or TSV
           <textarea
             rows={6}
@@ -178,28 +226,12 @@ export function ImportTable({
             onChange={(e) => {
               reset();
               setTable(e.target.value);
+              if (file || !edit) setMeta(defaults);
               setFile(undefined);
             }}
           />
         </label>
         <div className="actions">
-          <label className="file-input">
-            Open file
-            <input
-              type="file"
-              accept=".csv,.tsv,.xlsx"
-              onChange={(e) => {
-                const selected = e.target.files?.[0];
-                if (selected) {
-                  reset();
-                  setFile(selected);
-                  setTable("");
-                  setMeta({ ...meta, source_note: defaults.source_note });
-                }
-                e.target.value = "";
-              }}
-            />
-          </label>
           <button
             className="secondary"
             onClick={() => {
@@ -211,20 +243,19 @@ export function ImportTable({
           >
             Use synthetic example
           </button>
-          <span className="muted">{file?.name ?? "CSV, TSV or XLSX up to 1 MB"}</span>
+          {!view && (
+            <button disabled={!file && !table.trim()} onClick={preview}>
+              {busy ? "Reading…" : "Preview table"}
+            </button>
+          )}
         </div>
-        {!view && (
-          <button disabled={!file && !table.trim()} onClick={preview}>
-            {busy ? "Reading…" : "Preview table"}
-          </button>
-        )}
         {view && opened && (
           <>
             <h3>Check the columns</h3>
             <p>{opened.disclosure}</p>
-            <p className="muted">
-              File SHA-256 <code>{opened.file_sha256}</code>
-            </p>
+            <details><summary>File fingerprint</summary>
+              <p className="muted">SHA-256 <code>{opened.file_sha256}</code></p>
+            </details>
             <div className="grid">
               {opened.format === "xlsx" && (
                 <label>
@@ -320,6 +351,8 @@ export function ImportTable({
                 )}
               </details>
             )}
+            <h3>Match the four columns</h3>
+            <p>Review the suggestions. Each event count must be part of the total in the same row.</p>
             <div className="grid mapping">
               {roles.map((r, i) => (
                 <label key={r}>

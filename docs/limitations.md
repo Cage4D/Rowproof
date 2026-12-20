@@ -17,4 +17,6 @@
 
 The browser keeps original wording in memory and uses the normalized claim after reload. An approved alternative is a separate comparison. The raw draft is never a checked sentence. Earlier snapshots remain readable for their lifetime when they have saved investigations. The evidence download retains any checked wording for the original plan, even when viewing a different scenario.
 
-The 100-case suite has two known disagreements on the first warning. See [evaluation](evaluation.md). Performance figures are local or archived. User benefit and current live performance are unmeasured.
+The original 100 cases now pass after changes to warning order. All were visible during development. The [live comparison](evaluation.md) used 18 team-authored synthetic cases, a single pass and automatic routing. Five editorial labels there and 15 earlier wording labels still need external review. The small sample cannot establish a general model advantage or a typical dollar cost.
+
+The [pilot](study/README.md) measures structured decisions. Both drafts need revision, so guessing the decision can be misleading. We also score the two rates, subgroup findings and source. Practice, similar tasks, self-selection, repeat sessions, network time and unobserved help can bias results. The public totals count sessions. No verified human time savings are claimed.

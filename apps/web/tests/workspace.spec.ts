@@ -12,7 +12,7 @@ test("home and about lead to the direct editor without starting an investigation
   });
   await page.goto("/about");
   const home = page.getByRole("link", { name: "Rowproof home" });
-  const headline = page.getByRole("heading", { name: "Check the headline, row by row." });
+  const headline = page.getByRole("heading", { name: "A headline can be true and still be misleading." });
   await expect(headline).toBeVisible();
   await home.click();
   await expect(page).toHaveURL("/");
@@ -35,12 +35,12 @@ test("landing, navigation, airline reversal, source, adjustments and checked exp
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Check the headline, row by row." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "A headline can be true and still be misleading." })).toBeVisible();
   await expect(page.locator("#opening")).toHaveCount(0);
   await button(page, "Menu").click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.keyboard.press("Escape");
-  await page.locator(".intro a").click();
+  await page.locator("#start").getByRole("link", { name: "Launch dashboard" }).click();
   await expect(page.locator(".statistics")).toContainText("11,000");
   await button(page, "Collapse sidebar").click();
   await button(page, "Expand sidebar").click();
@@ -82,7 +82,7 @@ test("mobile import, preview, exact tie and replay", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await checkWidth(page);
-  await page.locator(".intro a").click();
+  await page.locator("#start").getByRole("link", { name: "Launch dashboard" }).click();
   await button(page, "Open menu").click();
   await page.getByRole("dialog").getByText("Paste a table").click();
   await button(page, "Use synthetic example").click();

@@ -97,7 +97,7 @@ html:has(.masthead dialog[open]) { overflow: hidden; }
 .intro h1 > span > span { display: block; animation: lift .88s var(--ease) backwards; }
 .intro h1 > span + span > span { animation-delay: .08s; }
 .intro p { animation: appear .8s .2s var(--ease) backwards; }
-.intro .line-link { animation: appear .8s .3s var(--ease) backwards; }
+
 @keyframes lift { from { transform: translateY(115%); } }
 @keyframes appear { from { opacity: 0; transform: translateY(16px); } }
 .glass { margin-top: clamp(48px, 4.3vw, 82px); height: max(295px, 31.3vw); }
@@ -290,7 +290,7 @@ footer .site-links > div:first-child a { margin-bottom: 12px; }
   .site-links > div:nth-child(2) a { padding-block: 12px; }
   .menu-panel .site-links > div:nth-child(2) { padding-block: 24px; }
   .intro { margin-top: 34px; }
-  .intro h1 { font-size: min(calc((100vw - 34px) / 8.92), var(--display)); }
+
   .intro p { max-width: min(24em, 94%); font-size: 15px; }
   .landing p { font-size: 15px; }
   #start .reveal::before, .night .outcomes > div::before {
@@ -301,7 +301,7 @@ footer .site-links > div:first-child a { margin-bottom: 12px; }
   #start h2 { font-size: min(9.65vw, 50px); }
   #example > .reveal { text-shadow: 0 0 6px white; }
   .night #example > .reveal { text-shadow: 0 0 6px var(--night); }
-  .intro .line-link { margin-top: 44px; }
+
   .glass { height: max(290px, 50vw); margin-top: 30px; }
   .glass img { top: auto; bottom: -60px; height: 460px; }
   .pair, .principles { grid-template-columns: 1fr; gap: 48px; }
@@ -324,4 +324,40 @@ footer .site-links > div:first-child a { margin-bottom: 12px; }
   .footer-row { margin-top: 20px; gap: 14px; }
   .footer-row button { margin-left: 0; }
   .footer-row a { margin-left: auto; }
+}
+
+.intro-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px 24px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+  font-weight: 520;
+  animation: appear .6s .25s var(--ease) backwards;
+}
+.intro-actions button {
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+  padding: 15px 22px;
+  border-radius: 32px;
+  color: white;
+  background: var(--accent);
+  transition: background .2s;
+}
+.intro-actions button:hover { background: var(--ink); }
+.intro-actions button:hover .arrow { translate: 2px -2px; }
+.intro-actions a { padding: 12px 0; color: var(--accent); border-bottom: 1px solid currentColor; }
+.intro-actions a:hover { color: var(--ink); }
+@media (max-width: 720px) {
+  .intro h1 { font-size: min(calc((100vw - 42px) / 10.1), var(--display)); }
+  .intro-actions { max-width: 345px; }
+}
+
+@media (max-width: 1050px) {
+  .intro-actions { max-width: 348px; }
+  .intro-actions a { background:var(--surface); box-shadow: 0 0 12px 6px var(--surface); }
+}
+@media (max-width: 720px) {
+  .glass canvas, .glass img { mask-image: linear-gradient(to bottom, transparent 36%, #000 58%); }
 }

@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { percent } from "./PlanEditor";
 import { request, useTask, type Run, type Schema } from "../client";
 
@@ -28,6 +28,18 @@ export function Mix({ download, setChanging, run, scenario, onChange, show, lock
         )
       : "10",
   );
+  const controls = useRef<HTMLDivElement>(null);
+  const revealMix = useRef(false);
+  useLayoutEffect(() => {
+    if (!revealMix.current) return;
+    revealMix.current = false;
+    const panel = controls.current;
+    const shares = panel?.parentElement?.querySelector(".shares");
+    if (panel && shares && shares.getBoundingClientRect().bottom > window.innerHeight &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      panel.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }, [scenario]);
   const breakdown = useRef<HTMLDetailsElement>(null);
   const [target, setTarget] = useState<NonNullable<Spec["target"]>>(scenario?.scenario.target ?? "equal");
   const [slider, setSlider] = useState<number>();
@@ -63,6 +75,7 @@ export function Mix({ download, setChanging, run, scenario, onChange, show, lock
       );
       if (!signal.aborted) {
         setSlider(undefined);
+        revealMix.current = next.kind === "equal" || next.kind === "pooled";
         onChange(response);
       }
     }).finally(() => setChanging(false));
@@ -113,6 +126,9 @@ export function Mix({ download, setChanging, run, scenario, onChange, show, lock
     ) : null;
   }
 
+  // Share and gap cells are computed by the engine. The animation interpolates
+  // from the observed mix to the shared mix with within-category rates fixed.
+  const blend = spec?.kind === "equal" || spec?.kind === "pooled";
   const extent = Math.max(
     Math.abs(gap?.approx ?? 0),
     Math.abs(view.gap?.approx ?? 0),
@@ -146,7 +162,7 @@ export function Mix({ download, setChanging, run, scenario, onChange, show, lock
       )}
       {!locked && !omitted && initial.bounds && (
         <>
-          <div className="actions scenario-controls">
+          <div className="actions scenario-controls" ref={controls}>
             {(["equal", "pooled"] as const).map((kind) => (
               <button
                 key={kind}
@@ -183,7 +199,7 @@ export function Mix({ download, setChanging, run, scenario, onChange, show, lock
             </strong>
             {view.gap && (
               <div className="new-gap">
-                <b>{show(view.gap)}</b>
+                <b>{blend && gap && <>{show(gap, true)} → </>}{show(view.gap)}</b>
                 <span>
                   {view.direction === "tied"
                     ? "The groups tie"
@@ -310,12 +326,18 @@ export function Mix({ download, setChanging, run, scenario, onChange, show, lock
         <div className="plot">
           <div>
             <span>{a.label} lower</span>
-            <span>0</span>
-            <span>{a.label} higher</span>
+            <span>Tie</span>
+            <span>{b.label} lower</span>
           </div>
           <div className="track">
             <i className="observed" style={{ left: position(gap) }} />
-            {spec && view.gap && <i style={{ left: position(view.gap) }} />}
+            {spec && view.gap && (
+              <i
+                key={scenario?.scenario_id}
+                className={blend ? "moving-gap" : undefined}
+                style={{ left: position(view.gap), "--start": position(gap) } as React.CSSProperties}
+              />
+            )}
             {view.range?.lower && view.range.upper && (
               <span
                 className="interval"
@@ -341,6 +363,39 @@ export function Mix({ download, setChanging, run, scenario, onChange, show, lock
               </>
             )}
           </p>
+          {blend && view.weights.length <= 10 && (
+            <div className="shares" key={scenario?.scenario_id}>
+              <strong>What changed?</strong>
+              <span>Only the weights moved. The rates inside each category stayed fixed.</span>
+              <div className="shares-grid">
+                <span>Share of each group</span>
+                <b>{a.label}</b><b>{b.label}</b>
+                {view.weights.map((row) => {
+                  const from = strata.find((s) => s.key === row.key);
+                  return (
+                    <div key={row.key} className="share-row">
+                      <span>{row.label}</span>
+                      {[from?.a.share, from?.b.share].map((start, i) => {
+                        const end = i ? row.b_weight : row.a_weight;
+                        return (
+                          <div key={i} className="share-change">
+                            {start && end && (
+                              <>
+                                <div>{show(start, true)} → {show(end)}</div>
+                                <div className="share-bar" aria-hidden="true">
+                                  <i style={{ "--start": start.approx + "%", width: end.approx + "%" } as React.CSSProperties} />
+                                </div>
+                              </>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
       )}
       {initial.bounds && !omitted && (

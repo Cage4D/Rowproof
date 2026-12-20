@@ -103,8 +103,9 @@ export function Wording({ run, mismatch, invalidate }: { run: Run; mismatch: boo
       )}
       {options?.candidates.map((option) => (
         <div className="review" key={option.id}>
-          {option.id === options.suggested_id && <strong>Suggested wording</strong>}
-          <p>{option.text}</p>
+          {checked?.candidate_id === option.id && checked.checked
+            ? <strong>Checked against the source rows</strong>
+            : <>{option.id === options.suggested_id && <strong>Suggested wording</strong>}<p>{option.text}</p></>}
           {option.changed_fields.map((c) => (
             <p className="muted" key={c.field}>
               {c.field.replaceAll("_", " ")} · {JSON.stringify(c.from) ?? "none"} → {JSON.stringify(c.to)}

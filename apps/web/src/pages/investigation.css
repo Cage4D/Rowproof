@@ -528,3 +528,33 @@
  .workspace .results .key-finding a {font-size:13px;}
 }
 @media print {.workspace .results{display:block;}.support{border:none;}.key-finding a{display:none}}
+.next-actions { display:flex; flex-wrap:wrap; gap:6px 18px; }
+.workspace .scenario-controls { scroll-margin-top:calc(var(--bar) + 76px); }
+.results .track { background:linear-gradient(to right, var(--call) 50%, var(--accent) 50%); }
+.results .moving-gap { box-shadow:0 0 0 4px white; width:16px; height:16px; animation:gap-shift 1.65s linear; }
+@keyframes gap-shift { from { left:var(--start); } }
+@keyframes weight-shift { from { width:var(--start); } }
+.shares { margin:16px 0 24px; border-top:1px solid var(--line); padding-top:16px; font-size:14px; }
+.shares strong { font-size:18px; font-weight:580; margin-right:10px; }
+.shares-grid { display:grid; grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,1.3fr)); gap:10px 16px; margin-top:14px; align-items:center; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.shares-grid > b { font-weight:560; }
+.share-row { display:contents; }
+.share-bar { height:6px; border-radius:2px; margin-top:4px; background:var(--tint); }
+.share-bar i { display:block; background:var(--call); height:100%; border-radius:inherit; animation:weight-shift 1.65s linear; }
+.share-change:last-child .share-bar i { background:var(--accent); }
+.workspace .share-change button.number { min-height:24px; }
+@media (max-width:620px) {
+  .shares-grid { font-size:13px; gap:8px; grid-template-columns:minmax(0,.85fr) repeat(2,minmax(0,1.35fr)); }
+  .share-change > div:first-child { display:flex; flex-wrap:wrap; align-items:center; column-gap:4px; }
+}
+.importer .drop-zone { display:flex; gap:12px; align-items:center; padding:18px; flex-wrap:wrap; border:1px dashed #8999b5; border-radius:12px; background:var(--paper); font-size:14px; color:var(--muted); }
+.importer .drop-zone.dropping { border-color:var(--accent); background:var(--accent-soft); }
+.drop-zone .file-input { background:white; border-color:var(--accent); color:var(--accent); }
+.drop-zone span { max-width:100%; overflow-wrap:anywhere; }
+.importer .actions { margin:0; }
+.importer .actions button:not(.secondary) { order:-1; }
+.importer > label > textarea { display:block; margin-top:6px; }
+@media (max-width:440px) {
+  .workspace .results .scenario-controls { display:grid; grid-template-columns:1fr 1fr; }
+  .workspace .results .scenario-controls button { width:100%; padding-inline:4px; }
+}

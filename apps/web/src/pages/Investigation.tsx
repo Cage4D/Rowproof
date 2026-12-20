@@ -346,7 +346,12 @@ function Results({
         <p className="claim">“{claim || verdict.normalized_claim}”</p>
         <div className="key-finding">
           {verdict.qualification && <p className="qualification">{verdict.qualification}</p>}
-          {!locked && <a href="#challenge">Challenge this result</a>}
+          {!locked && (
+            <div className="next-actions">
+              <a href="#wording">Review correction</a>
+              <a href="#challenge">Challenge this result</a>
+            </div>
+          )}
         </div>
         {verdict.claim.counterexample && (
           <p className="warn">
