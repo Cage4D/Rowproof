@@ -1,0 +1,74 @@
+"""Guard the experiment using local sample inputs and intercepted calls only."""
+
+from copy import deepcopy
+
+import httpx
+import pytest
+from capture import HERE, capture
+from rowproof.config import Settings
+from score import cases, grade, load, rescore
+
+
+def test_labels_and_independent_counts():
+    questions = cases()
+    assert len(questions) == 24
+    assert sum("calculation" in q for q in questions) == 16
+
+
+def test_spend_and_redaction(tmp_path):
+    sent = []
+
+    def intercept(request):
+        sent.append(request.url)
+        return httpx.Response(500)
+
+    config = Settings(api_key="dummy-public-test-key", live_enabled=True, daily_call_limit=3)
+    query = {"id": "fixture", "dataset": "airlines", "prompt": "America West had a lower delay rate than Alaska overall."}
+    out = tmp_path / "capture.json"
+    report = capture(config, [query] * 3, out, 3, httpx.MockTransport(intercept))
+    assert len(sent) == report["sent"] == 3
+    assert [r["calls"] for r in report["records"] if r["arm"] == "auto"] == [2, 1]
+    assert all(r["provider"]["status"] == "degraded" for r in report["records"] if r["arm"] == "auto")
+    assert "dummy-public-test-key" not in out.read_text() and "run_id" not in out.read_text()
+    with pytest.raises(FileExistsError):
+        capture(config, [query], out, 3, httpx.MockTransport(intercept))
+    with pytest.raises(ValueError):
+        capture(config, [query], out, 4, httpx.MockTransport(intercept))
+    assert len(sent) == 3
+
+
+def test_only_first_suggestion_can_earn_credit():
+    case = cases()[0]
+    plan = {k: v for k, v in case["expected"].items() if k != "verdict"}
+    plan.update(dataset_id=case["dataset"], dimension="airline", stratify_by="airport")
+    good = {"plan": plan, "state": "complete", "verdict": case["expected"]["verdict"],
+            "gap": case["calculation"]["gap"], "row_ids": case["calculation"]["row_ids"]}
+    assert grade(case, good)["first"]
+    for edit in ({"gap": "0"}, {"row_ids": []}, {"plan": {**plan, "magnitude": None}}):
+        assert grade(case, {**good, **edit})["wrong_automatic"]
+    other = {**plan, "operator": "lt"}
+    waiting = {"state": "awaiting_choice", "plan": None, "verdict": None, "issues": ["unbound_phrase"],
+               "options": [other, plan], "selection": good}
+    with pytest.raises(ValueError, match="first offer"):
+        grade(case, waiting)
+    assert grade(case, {**waiting, "selection": {**good, "plan": other}})["unhelpful_first"]
+    assert grade(case, {**waiting, "options": [plan, other]})["after_first_option"]
+    stop = next(q for q in cases() if "action" in q["expected"])
+    assert not grade(stop, {"state": "failed"})["first"]
+    assert grade(stop, {**waiting, "options": [plan, other]})["options_on_stop"]
+
+
+def test_archived_accounting_and_completeness():
+    path = HERE / "observations.json"
+    if not path.exists():
+        pytest.skip("Awaiting collection")
+    report = load(path)
+    assert rescore(report) == load(HERE / "summary.json")
+    for name in ("sent", "records"):
+        altered = deepcopy(report)
+        if name == "sent":
+            altered["sent"] += 1
+        else:
+            altered["records"].pop(0)
+        with pytest.raises(ValueError):
+            rescore(altered)

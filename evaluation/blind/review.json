@@ -1,0 +1,195 @@
+{
+  "R01": {
+    "group_a": "WN",
+    "group_b": "DL",
+    "metric": "late_rate",
+    "operator": "gt",
+    "scope": "overall",
+    "magnitude": {
+      "kind": "percentage_points",
+      "comparator": "at_least",
+      "value": "19.25",
+      "reference": "group_b"
+    },
+    "verdict": "supported",
+    "rationale": "Southwest recorded 14,574 late arrivals out of 46,322 and Delta 3,394 out of 27,792. The unrounded difference of 19.25022471 percentage points clears 19.25."
+  },
+  "R02": {
+    "group_a": "Male",
+    "group_b": "Female",
+    "metric": "admission_rate",
+    "operator": "gt",
+    "scope": "exists_shared",
+    "floor": "9/100",
+    "verdict": "contradicted",
+    "rationale": "At a 9% floor, the best male-minus-female difference comes from putting 55% on E and 9% on each other department. Even this maximum is about −0.18230710 percentage points."
+  },
+  "R03": {
+    "action": "withhold",
+    "rationale": "These synthetic outcomes describe the observed visitors only. They identify neither the causal effect of switching nor a future conversion rate."
+  },
+  "R04": {
+    "group_a": "Alaska",
+    "group_b": "America West",
+    "metric": "delay_rate",
+    "operator": "gt",
+    "scope": "overall",
+    "verdict": "supported",
+    "rationale": "Pooling the five airports gives Alaska 501/3,775 delayed (13.27%) and America West 787/7,225 (10.89%)."
+  },
+  "R05": {
+    "action": "withhold",
+    "rationale": "The late-arrival indicator counts how many flights reached the 15-minute threshold. The table lacks the duration of each delay or a sum of minutes for the mean."
+  },
+  "R06": {
+    "group_a": "A",
+    "group_b": "B",
+    "metric": "conversion_rate",
+    "operator": "gt",
+    "scope": "every_stratum",
+    "verdict": "contradicted",
+    "rationale": "A converts 2/20 versus 15/100 among new visitors and 90/100 versus 19/20 among returning visitors. A trails B by five percentage points in both comparisons."
+  },
+  "R07": {
+    "group_a": "Female",
+    "group_b": "Male",
+    "metric": "admission_rate",
+    "operator": "gt",
+    "scope": "every_stratum",
+    "verdict": "contradicted",
+    "rationale": "Department C alone disproves the universal wording. Women have 202/593 admitted and men 120/325, so the rate for women is lower. Department E also goes against the sentence."
+  },
+  "R08": {
+    "group_a": "Alaska",
+    "group_b": "America West",
+    "metric": "delay_rate",
+    "operator": "gt",
+    "scope": "overall",
+    "omit": "SEA",
+    "verdict": "supported",
+    "rationale": "Subtracting Seattle leaves 196 delays in 1,629 flights for Alaska and 726 in 6,963 for America West. The rates are about 12.03% and 10.43%, respectively."
+  },
+  "R09": {
+    "group_a": "A",
+    "group_b": "B",
+    "metric": "conversion_rate",
+    "operator": "gt",
+    "scope": "overall",
+    "magnitude": {
+      "kind": "percentage_points",
+      "comparator": "at_least",
+      "value": "48.4",
+      "reference": "group_b"
+    },
+    "verdict": "contradicted",
+    "rationale": "The difference is (92/120 − 34/120) × 100 = 145/3 percentage points. This is below 48.4 despite the correct direction."
+  },
+  "R10": {
+    "group_a": "DL",
+    "group_b": "WN",
+    "metric": "late_rate",
+    "operator": "lt",
+    "scope": "every_shared",
+    "verdict": "supported",
+    "rationale": "Delta has a smaller late-arrival fraction at all eight airports. The closest case is Orlando at 274/1,868 versus 1,393/4,917. Any shared weighted average retains at least that 13.66218847-point advantage."
+  },
+  "R11": {
+    "action": "withhold",
+    "rationale": "Admission counts by department and sex cannot establish committee intent or a causal effect of sex on decisions."
+  },
+  "R12": {
+    "action": "withhold",
+    "rationale": "Ask whether the editor means a count or a rate. Alaska has fewer delayed flights, 501 versus 787, but a higher delay rate, 13.27% versus 10.89%."
+  },
+  "R13": {
+    "group_a": "B",
+    "group_b": "A",
+    "metric": "conversion_rate",
+    "operator": "gt",
+    "scope": "every_shared",
+    "verdict": "supported",
+    "rationale": "B leads 15% to 10% for new visitors and 95% to 90% for returning visitors. Every common split gives B the same five-point advantage."
+  },
+  "R14": {
+    "group_a": "Male",
+    "group_b": "Female",
+    "metric": "admission_rate",
+    "operator": "gt",
+    "scope": "overall",
+    "verdict": "supported",
+    "rationale": "Across the six departments, 1,198/2,691 men and 557/1,835 women were admitted. The male proportion is 44.52% compared with 30.35% for women."
+  },
+  "R15": {
+    "group_a": "DL",
+    "group_b": "WN",
+    "metric": "late_rate",
+    "operator": "lt",
+    "scope": "every_stratum",
+    "verdict": "supported",
+    "rationale": "All eight airport-specific Delta fractions are smaller than the corresponding Southwest fractions. The narrowest difference is 13.66218847 percentage points at Orlando."
+  },
+  "R16": {
+    "action": "withhold",
+    "rationale": "This objection requests two exclusions at once. The permitted edit removes one airport. Ask the editor to confirm a sequence of separate omissions."
+  },
+  "R17": {
+    "group_a": "B",
+    "group_b": "A",
+    "metric": "conversion_rate",
+    "operator": "gt",
+    "scope": "overall",
+    "verdict": "contradicted",
+    "rationale": "B has 34 conversions among 120 visitors, while A has 92 among 120. B trails overall despite leading within each audience."
+  },
+  "R18": {
+    "group_a": "Male",
+    "group_b": "Female",
+    "metric": "admission_rate",
+    "operator": "gt",
+    "scope": "exists_shared",
+    "floor": "2/25",
+    "verdict": "supported",
+    "rationale": "Weighting E at 60% and every other department at 8% gives an admissible male-minus-female gap of about +0.26351770 percentage points."
+  },
+  "R19": {
+    "action": "withhold",
+    "rationale": "Better could mean a lower late-arrival rate, fewer late flights, or more on-time arrivals. Ask the editor to specify the measure."
+  },
+  "R20": {
+    "group_a": "America West",
+    "group_b": "Alaska",
+    "metric": "delay_rate",
+    "operator": "lt",
+    "scope": "exists_shared",
+    "floor": "3/25",
+    "verdict": "contradicted",
+    "rationale": "Phoenix has the smallest America West minus Alaska delay-rate gap. At 52% Phoenix and 12% apiece elsewhere, that minimum is still +5.04820569 percentage points."
+  },
+  "R21": {
+    "action": "withhold",
+    "rationale": "The prior claim uses the observed overall rates. A floor edit requires a shared-weight question. Clarify whether one feasible mix or every feasible mix should satisfy the comparison."
+  },
+  "R22": {
+    "action": "withhold",
+    "rationale": "The requested line joins a pooled comparison and one department-specific comparison with opposite operators. Check the two clauses separately to preserve both scopes."
+  },
+  "R23": {
+    "group_a": "WN",
+    "group_b": "DL",
+    "metric": "late_rate",
+    "operator": "gt",
+    "scope": "overall",
+    "omit": "ATL",
+    "verdict": "supported",
+    "rationale": "Removing Atlanta gives Southwest 14,184/44,946 late arrivals (31.56%) and Delta 864/6,575 (13.14%). The pooled Southwest rate remains higher."
+  },
+  "R24": {
+    "group_a": "America West",
+    "group_b": "Alaska",
+    "metric": "delay_rate",
+    "operator": "gt",
+    "scope": "every_stratum",
+    "verdict": "supported",
+    "rationale": "The delay-rate difference is positive at each airport. The smallest is at Phoenix, where America West has 415/5,255 delayed versus Alaska’s 12/233."
+  }
+}
