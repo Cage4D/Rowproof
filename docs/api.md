@@ -68,6 +68,7 @@ Each takes `expected_revision`, which is the `revision` of the run on screen.
 | Edit the claim | `POST /runs` with `parent_run_id` | Same dataset only. Supersedes the parent, whose corrections stop working |
 | Suggest corrections | `POST /repairs` | Over the live limit it still answers, with `selection.reason` set to `rate_limited`. Where `scope_change` is true, say so before the person accepts |
 | Accept a correction | `POST /recheck` with `candidate_id` | Enable copy only when `checked` is true |
+| Print a checked revision | `POST /report` with `expected_revision`, `candidate_id` and optional `scenario_id` | Returns an `application/pdf` attachment after replay. A stale selection is refused. |
 | Replay | `POST /replay` | Compares a fresh calculation and the independent verifier |
 | Download | `GET /bundle` | ZIP |
 | Cancel | `POST /cancel` | Late model replies are dropped |

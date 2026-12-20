@@ -2,7 +2,7 @@
 
 **A headline can be true and still be misleading.**
 
-[See the airline reversal](https://userowproof.xyz/) · [Check your own claim](https://userowproof.xyz/check) · [Upload a spreadsheet](https://userowproof.xyz/import) · [Four-minute demo guide](docs/demo.md)
+[See the airline reversal](https://userowproof.xyz/) · [Check your own claim](https://userowproof.xyz/check) · [Upload a spreadsheet](https://userowproof.xyz/import) · [Verify an evidence ZIP](https://userowproof.xyz/verify) · [Four-minute demo guide](docs/demo.md)
 
 Rowproof catches hidden statistical reversals before you publish and gives you a corrected sentence anyone can verify.
 
@@ -16,8 +16,9 @@ A desk editor has a spreadsheet, a draft and a deadline. A pivot table can repro
 
 1. Open the [homepage](https://userowproof.xyz/) and choose **See the airline reversal**. Select **10.89%** to inspect the counts.
 2. Choose **Equal mix**. Watch the two shares for Phoenix move to 20%. The rates within airports stay fixed. This describes a different mix of flights and cannot explain what caused a delay.
-3. Choose **Review correction**, **Review wording**, then **Apply and recheck**. Copy the sourced sentence and inspect the facts behind each clause.
-4. Select **Verify evidence** and **Download evidence**. [Check the file independently](#verify-a-bundle), even after the session expires.
+3. Choose **Review correction** and **Review wording**. Read the highlighted changes against the original comparison. Choose **Apply and recheck** to copy the sourced sentence or inspect the facts behind each clause.
+4. Choose **Download PDF** and **Save evidence ZIP**. The [editor’s PDF](docs/checks/airline-review.pdf) separates the original result from your scenario. Send both files to a colleague who can [check the ZIP offline](#verify-a-bundle) and compare the identifiers.
+5. Return to the homepage and choose **Compare Delta and Southwest**. Delta’s lower late-arrival rate holds overall and at all eight selected airports. The same checks can confirm a headline as well as qualify it.
 
 [Desktop result](docs/screenshots/1440-observed.png) · [Weights at every airport](docs/screenshots/weights.png) · [Mobile result](docs/screenshots/390-observed.png) · [Mobile comparison](docs/screenshots/390-equal.png) · [Checked wording](docs/screenshots/checked.png)
 
@@ -51,7 +52,7 @@ To review an interpretation before computing, select **Preview interpretation**.
 
 ## Use your own table
 
-Start with the [passenger workbook](docs/passengers.md) or use your own counts for two groups split into the same categories. Paste it or open a CSV, TSV or XLSX file. Rowproof suggests which column is which, and nothing is used until you confirm. It keeps the address of every cell it read, refuses formulas and percentages, and tells you which cell to fix.
+Choose **Try passenger workbook** on the [import page](https://userowproof.xyz/import) to inspect a [real Excel table](docs/passengers.md) or use your own counts for two groups split into the same categories. Paste it or open a CSV, TSV or XLSX file. Rowproof suggests which column is which, and nothing is used until you confirm. It keeps the address of every cell it read, refuses formulas and percentages, and tells you which cell to fix.
 
 Use public, non-sensitive counts only. Uploaded data reaches this server. An open preview expires after 15 minutes. Saved tables and runs expire within 24 hours. **Edit table** makes an editable copy with a new file fingerprint. **Delete table** removes that snapshot and its runs.
 
@@ -59,7 +60,9 @@ The [practice files](examples) contain synthetic counts. Select **Use synthetic 
 
 ## Verify a bundle
 
-Review the downloaded verifier before executing it. Extract the ZIP, open its folder and use Python 3.11+ with no external packages.
+Open [Verify](https://userowproof.xyz/verify) in a separate tab. Wait for **Ready for offline use**. You can disconnect now. Choose the ZIP or drop it into the tab. The browser uses the verifier served by Rowproof and keeps the archive on the device. Compare the checked wording and the three codes with the PDF. Selection identifies the chosen calculation, Analysis identifies the result and Wording identifies the editorial evidence. A match establishes consistency with the included counts. Check the source separately.
+
+For a standalone check without the site, review the downloaded verifier before executing it. Extract the ZIP, open its folder and use Python 3.11+ with no external packages.
 
 ```bash
 python3 -I replay.py --verify
@@ -115,6 +118,7 @@ In [two automated public sessions](docs/release-evidence.md#automated-browser-ti
 |---|---|
 | [Live comparison](docs/evaluation.md) · [Raw results](evaluation/results/challenge-live.json) | On 18 new team-authored synthetic cases, direct Nexus Auto and a structured prompt each passed 15. Rowproof with Auto passed 18, including two recoveries and three invalid tables stopped before inference. Fixed rules alone also passed 18. |
 | [Reused regression cases](evaluation/README.md) | 100/100 after fixing two warning-priority misses. All 75 checked corrections replayed. Zero false reassurances among 45 misleading claims. |
+| [Wording and objections](docs/reader-comparison.md) | On eight clear prompts both readers answered 1/8 correctly on the first turn. With one answer-key selection, fixed rules reached 3/8 and Nexus Auto reached 6/8. Both withheld answers on 4/4 other prompts. After fixes, the fixed reader reached 5/8 on those known examples. Only the earlier run was paired. |
 | [Timing and routing](docs/benchmarks.md) | In 100 warm local HTTP runs the median to the last check was 17.6 ms and p95 was 28.8 ms. The 18-case live workflow median was 1.24 seconds. Prices were unavailable. |
 | [Editor study](docs/study/README.md) | No verified human outcomes at release. [Preview the paired exercises](https://userowproof.xyz/study/preview) or [inspect the results](https://userowproof.xyz/study/results). Browser automation cannot measure human time saved. |
 
