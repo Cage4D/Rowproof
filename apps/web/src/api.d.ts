@@ -1516,6 +1516,11 @@ export interface components {
             columns: {
                 [key: string]: string | null;
             };
+            /**
+             * Eligible Totals
+             * @description Numerically possible alternatives. An editor must establish eligibility.
+             */
+            eligible_totals: string[];
             /** Fixed */
             fixed: {
                 [key: string]: string | null;

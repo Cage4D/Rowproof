@@ -335,6 +335,9 @@ class Coordinator:
         fixed = rate_question.fixed(cols, question)
         if imports.inconsistent_counts(table, header_row, fixed):
             fixed.update(events=None, total=None)
+        alternatives = rate_question.possible_totals(cols, table, header_row, question, fixed)
+        if alternatives:
+            fixed["total"] = None
         found = fixed.copy()
         reason = next((r for r in imports.ROLES if not found[r]), None)
         status, sent, traces = "rules", [], []
@@ -342,7 +345,7 @@ class Coordinator:
             reason = "unavailable"
         elif len(rate_question.count_columns(rate_question.eligible(cols))) < 2:
             reason = "unavailable"
-        elif reason and consent:
+        elif reason and consent and not alternatives:
             headings = imports.headings(cols)
             try:
                 if self.nexus.available:
@@ -354,6 +357,9 @@ class Coordinator:
                 if imports.inconsistent_counts(table, header_row, found):
                     found.update(events=None, total=None)
                     reason = "inconsistent_counts"
+                elif alternatives := rate_question.possible_totals(cols, table, header_row, question, found):
+                    found["total"] = None
+                    reason = "total"
             except Degraded as exc:
                 status, reason = "degraded", exc.reason
             if traces:
@@ -361,7 +367,7 @@ class Coordinator:
         preview = rate_question.preview(book, table, header_row, found) if all(found.values()) else []
         if not preview and all(found.values()):
             reason = "invalid_table"
-        return {"status": status, "reason": reason, "columns": found, "fixed": fixed, "preview": preview,
+        return {"status": status, "reason": reason, "columns": found, "fixed": fixed, "preview": preview, "eligible_totals": alternatives,
                 "sent": sent, "trace": traces[-1] if traces else None}
 
     def confirm_import(self, session: Session, import_id: str, *, sheet: str | None, header_row: int, columns: dict[str, str], skip_rows: list[int],

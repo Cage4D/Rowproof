@@ -121,3 +121,43 @@ def test_strong_literal_and_alias_baseline(tmp_path, question):
         got = api.post(upload(api, table), {**BODY, "question": question}).json()
         assert not stub.requests and got["status"] == "rules" and not got["reason"]
         assert [(s["events"], s["total"]) for s in got["preview"]] == [(3, 14), (6, 11)]
+
+
+@pytest.mark.parametrize("population", ["C", "D"])
+def test_multiple_valid_bases_require_an_editor_even_when_the_model_is_confident(tmp_path, population):
+    sheet = (b"Clinic,City,Walk-ins,Consultations,Recoveries\n"
+             b"Red,A,99,55,15\nRed,B,80,22,12\nGreen,A,99,78,18\nGreen,B,90,80,16")
+    stub = Stub({**MAP, "total": population})
+    with serve(tmp_path, stub) as api:
+        url = upload(api, sheet)
+        result = api.post(url, {**BODY, "question": "Which clinic had the highest recovery rate by city?"}).json()
+        assert result["reason"] == "total" and result["eligible_totals"] == ["C", "D"]
+        assert not result["preview"] and result["columns"]["total"] is None and result["columns"]["events"] == "E"
+        assert len(stub.requests) == 1
+
+
+def test_extra_outcome_does_not_obscure_explicit_population(tmp_path):
+    sheet = (b"Clinic,City,Walk-ins,Consultations,Recoveries\n"
+             b"Red,A,99,55,15\nRed,B,80,22,12\nGreen,A,99,78,18\nGreen,B,90,80,16")
+    stub = Stub()
+    with serve(tmp_path, stub) as api:
+        question = "Compare clinics by city on recoveries as a share of consultations."
+        result = api.post(upload(api, sheet), {**BODY, "question": question}).json()
+        assert result["columns"]["total"] == "D" and result["preview"] and not result["eligible_totals"]
+        assert not stub.requests
+
+
+def test_duplicate_pair_reports_incomplete_table(tmp_path):
+    with serve(tmp_path) as api:
+        url = upload(api, CSV.replace(b"Pine,West", b"Pine,East"))
+        body = {**BODY, "question": "Compare dispatch partners on items returned per parcels sent by drop-off area"}
+        got = api.post(url, body).json()
+        assert got["reason"] == "invalid_table" and not got["preview"]
+
+
+def test_a_model_cannot_override_a_literal_population(tmp_path):
+    stub = Stub({**MAP, "total": "C"})
+    with serve(tmp_path, stub) as api:
+        got = api.post(upload(api), {**BODY, "question": "Which courier sees more returns per parcels delivered, by area?"}).json()
+        assert got["reason"] == "total" and got["eligible_totals"] == ["C", "D"]
+        assert got["columns"]["total"] is None and not got["preview"]

@@ -507,6 +507,7 @@ class RateMatch(Out):
     fixed: dict[str, str | None]
     columns: dict[str, str | None]
     preview: list[PooledCount]
+    eligible_totals: Annotated[list[str], Field(description="Numerically possible alternatives. An editor must establish eligibility.")]
     sent: list[dict[str, Any]]
     trace: TraceOut | None
 

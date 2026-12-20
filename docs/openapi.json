@@ -2869,6 +2869,14 @@
       "title": "Columns",
       "type": "object"
      },
+     "eligible_totals": {
+      "description": "Numerically possible alternatives. An editor must establish eligibility.",
+      "items": {
+       "type": "string"
+      },
+      "title": "Eligible Totals",
+      "type": "array"
+     },
      "fixed": {
       "additionalProperties": {
        "anyOf": [
@@ -2935,6 +2943,7 @@
      "fixed",
      "columns",
      "preview",
+     "eligible_totals",
      "sent",
      "trace"
     ],
