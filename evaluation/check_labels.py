@@ -59,9 +59,11 @@ def derive(case):
     out = {"gap": (ra - rb) * 100, "warning": "none"}
     if "mix" in claim:
         least = int(m[1]) if (m := re.search(r"at least (\d+)% for each", claim)) else 0
-        results = [sum(Decimal(c) / STEPS * by[s] for c, s in zip(w, strata, strict=True)) * way > 0
-                   for w in grid(len(strata)) if min(w) * 100 >= least * STEPS]
-        return {**out, "verdict": "supported" if (all if "every shared" in claim else any)(results) else "contradicted"}
+        gaps = [sum(Decimal(c) / STEPS * by[s] for c, s in zip(w, strata, strict=True))
+                for w in grid(len(strata)) if min(w) * 100 >= least * STEPS]
+        holds = (all if "every shared" in claim else any)(g * way > 0 for g in gaps)
+        return {**out, "verdict": "supported" if holds else "contradicted", "floor": Decimal(least) / 100,
+                "limits_pp": [100 * min(gaps), 100 * max(gaps)]}
     if "in every" in claim:
         return {**out, "verdict": "supported" if all(d * way > 0 for d in by.values()) else "contradicted"}
     holds = (ra - rb) * way > 0
@@ -87,21 +89,29 @@ def derive(case):
     return {**out, "verdict": "supported"}
 
 
+def agrees(observed, fraction):
+    top, _, bottom = fraction.partition("/")
+    return abs(observed - Decimal(top) / Decimal(bottom or 1)) < Decimal("1e-20")
+
+
 def main():
     cases = [json.loads(x) for x in (Path(__file__).parent / "cases.jsonl").read_text("utf-8").splitlines()]
-    wrong, arithmetic = [], 0
+    wrong, arithmetic, bounds = [], 0, 0
     for c in cases:
         mine, want = derive(c), c["expected"]
         arithmetic += c["category"] not in ("ambiguous", "causal", "unsupported")
         same = mine["verdict"] == want["verdict"] and mine.get("warning", "none") == want["warning"]
         if "gap" in mine and want["gap_pp"]:
-            top, _, bottom = want["gap_pp"].partition("/")
-            same &= abs(mine["gap"] - Decimal(top) / Decimal(bottom or 1)) < Decimal("1e-20")
+            same &= agrees(mine["gap"], want["gap_pp"])
+        if "limits_pp" in want:
+            bounds += 1
+            same &= agrees(mine["floor"], want["floor"])
+            same &= all(agrees(got, expected) for got, expected in zip(mine["limits_pp"], want["limits_pp"], strict=True))
         if not same:
             wrong.append((c["id"], mine, want))
     for w in wrong:
         print("DIFFERS", *w)
-    print(f"{arithmetic} labels derived again from expanded records, {len(wrong)} differ. "
+    print(f"{arithmetic} labels derived again from expanded records including {bounds} floor and range checks, {len(wrong)} differ. "
           f"{len(cases) - arithmetic} wording labels need a human reader.")
     return bool(wrong)
 
