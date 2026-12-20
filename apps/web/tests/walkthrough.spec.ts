@@ -58,7 +58,7 @@ for (const [width, height] of [
         writeFileSync(join(out, name + "-verification.txt"), proof);
       }
     }
-    await page.goto("/");
+    await page.goto("/check");
     await expect(page.getByRole("textbox", { name: "Claim", exact: true })).toBeVisible();
     mark("editor");
     await capture("editor");

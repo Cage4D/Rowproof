@@ -14,7 +14,8 @@ function Pages() {
     const anchor = document.getElementById(hash.slice(1));
     if (anchor) anchor.scrollIntoView({ behavior: "instant" });
     else window.scrollTo({ top: 0, behavior: "instant" });
-    document.title = pathname === "/" ? "Rowproof — Check the headline" : "Rowproof — Workspace";
+    document.title =
+      pathname === "/" || pathname === "/about" ? "Rowproof — Check the headline" : "Rowproof — Workspace";
   }, [pathname, hash]);
   return (
     <Suspense
@@ -26,6 +27,7 @@ function Pages() {
     >
       {pathname === "/about" && <Opening />}
       <Routes>
+        <Route path="/" element={<Landing />} />
         <Route path="/about" element={<Landing />} />
         <Route path="*" element={<Workspace />} />
       </Routes>

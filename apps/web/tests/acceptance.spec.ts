@@ -23,7 +23,7 @@ test("direct editor, no inference on load, keyboard, scope recovery and source r
     if (r.method() === "POST") posted.push(r.url());
   });
   await page.setViewportSize({ width: 1280, height: 720 });
-  await page.goto("/");
+  await page.goto("/check");
   const claim = page.getByRole("textbox", { name: "Claim", exact: true });
   await expect(claim).toHaveValue("America West had a lower delay rate than Alaska overall.");
   await expect(page.locator("#opening")).toHaveCount(0);
@@ -68,7 +68,7 @@ test("simulated Nexus access denial explains the fallback and preserves evidence
       ...run, mode: "live", provider: { status: "degraded", reason: "provider_access_denied" },
     } });
   });
-  await page.goto("/");
+  await page.goto("/check");
   await investigate(page);
   await expect(page.getByText(/Fireworks denied access/)).toContainText("Rowproof used fixed rules.");
   await expect(page.locator(".statistics")).toContainText("10.89%");
@@ -79,7 +79,7 @@ test("simulated Nexus access denial explains the fallback and preserves evidence
 test("clarification cannot attribute a verdict to a rejected draft, edit supersedes old wording", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/check");
   const rejected = "America West did not have a lower delay rate than Alaska overall.";
   await page.getByRole("textbox", { name: "Claim", exact: true }).fill(rejected);
   await investigate(page);
@@ -266,7 +266,7 @@ test("TSV, long labels, reversed group order, count-only reset and polling fallb
 });
 
 test("preview grammar, select a filter, inspect a trace, and recover from invalid input", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/check");
   const claim = page.getByRole("textbox", { name: "Claim", exact: true });
   await claim.fill("Who had fewer delays?");
   await button(page, "Preview interpretation").click();
@@ -293,7 +293,7 @@ test("cancel an unresolved claim, edit, and recover from clipboard denial", asyn
       },
     }),
   );
-  await page.goto("/");
+  await page.goto("/check");
   const claim = page.getByRole("textbox", { name: "Claim", exact: true });
   await claim.fill("Who had fewer delays?");
   await investigate(page);
@@ -329,7 +329,7 @@ test("a duplicate submit creates one run and a new browser session cannot read i
   page.on("request", (r) => {
     if (r.method() === "POST" && r.url().endsWith("/api/v1/runs")) starts++;
   });
-  await page.goto("/");
+  await page.goto("/check");
   await button(page, "Investigate").dblclick();
   await expect(page.locator(".statistics")).toBeVisible();
   expect(starts).toBe(1);
@@ -343,7 +343,7 @@ test("a duplicate submit creates one run and a new browser session cannot read i
 });
 
 test("pending adjustments cannot verify or download the previous view", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/check");
   await investigate(page);
   await expect(page.locator(".statistics")).toBeVisible();
   let finish!: () => void;

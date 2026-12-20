@@ -68,7 +68,7 @@ export default function Workspace() {
           <p role="status">Loading datasets…</p>
         ) : (
           <Routes key={pathname + search}>
-            {["/", "/dashboard", "/check"].map((path) => (
+            {["/dashboard", "/check"].map((path) => (
               <Route
                 key={path}
                 path={path}

@@ -5,6 +5,28 @@ const checkWidth = async (page: Page) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 };
 
+test("home and about lead to the direct editor without starting an investigation", async ({ page }) => {
+  const posts: string[] = [];
+  page.on("request", (request) => {
+    if (request.method() === "POST") posts.push(request.url());
+  });
+  await page.goto("/about");
+  const home = page.getByRole("link", { name: "Rowproof home" });
+  const headline = page.getByRole("heading", { name: "Check the headline, row by row." });
+  await expect(headline).toBeVisible();
+  await home.click();
+  await expect(page).toHaveURL("/");
+  await expect(headline).toBeVisible();
+  await button(page, "Menu").click();
+  await page.getByRole("dialog").getByRole("link", { name: "Check a claim" }).click();
+  await expect(page).toHaveURL("/check");
+  await expect(page.getByRole("textbox", { name: "Claim", exact: true })).toBeVisible();
+  await home.click();
+  await expect(page).toHaveURL("/");
+  await expect(headline).toBeVisible();
+  expect(posts).toEqual([]);
+});
+
 test("landing, navigation, airline reversal, source, adjustments and checked export", async ({
   page,
   context,
@@ -12,7 +34,8 @@ test("landing, navigation, airline reversal, source, adjustments and checked exp
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/about");
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Check the headline, row by row." })).toBeVisible();
   await expect(page.locator("#opening")).toHaveCount(0);
   await button(page, "Menu").click();
   await expect(page.getByRole("dialog")).toBeVisible();
@@ -57,7 +80,7 @@ test("landing, navigation, airline reversal, source, adjustments and checked exp
 
 test("mobile import, preview, exact tie and replay", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/about");
+  await page.goto("/");
   await checkWidth(page);
   await page.locator(".intro a").click();
   await button(page, "Open menu").click();

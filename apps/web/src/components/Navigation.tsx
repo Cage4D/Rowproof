@@ -49,11 +49,7 @@ function Sidebar({ close, children }: { close?: () => void; children?: ReactNode
                 aria-label={label}
                 onClick={close}
                 className={({ isActive }) =>
-                  isActive ||
-                  (pathname === "/" && to === "/check") ||
-                  (to === "/history" && pathname.startsWith("/runs/"))
-                    ? "active"
-                    : ""
+                  isActive || (to === "/history" && pathname.startsWith("/runs/")) ? "active" : ""
                 }
               >
                 <Icon icon={icons[to]} />

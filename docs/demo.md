@@ -1,6 +1,6 @@
 # Four-minute human walkthrough
 
-Open [the editor](http://127.0.0.1:8000/) in a fresh browser session after the [quickstart](../README.md#run-it). Keep a terminal at the repository root. Download the two local evidence ZIPs once before recording. Use the original files for replay. The [submission guide](https://ultra-fast-buildathon.fireworks.ai/what-to-submit) requires the builder's own voice and a maximum of five minutes.
+Open [the live editor](https://userowproof.xyz/check) in a fresh browser session. For a local demo, follow the [quickstart](../README.md#run-it) and open [the local editor](http://127.0.0.1:8000/check). Keep a terminal at the repository root. Download the two local evidence ZIPs once before recording. Use the original files for replay. The [submission guide](https://ultra-fast-buildathon.fireworks.ai/what-to-submit) requires the builder's own voice and a maximum of five minutes.
 
 | Elapsed | Screen and action | Narration cue |
 |---|---|---|

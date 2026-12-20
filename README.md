@@ -1,5 +1,7 @@
 # Rowproof
 
+[Open Rowproof](https://userowproof.xyz/) · [Check a claim](https://userowproof.xyz/check)
+
 Editors can check a comparison before publishing. Rowproof finds hidden reversals, suggests sourced wording and exports evidence anyone can verify offline.
 
 **Would you publish “America West had a lower delay rate than Alaska overall”?** The historical counts support it. America West recorded 787 delays in 7,225 flights (10.89%) and Alaska recorded 501 in 3,775 (13.27%). Alaska had the lower rate at each of the five airports. Assigning each airport a fifth of both airlines’ flights moves the difference from −2.38 to +6.58 percentage points.
@@ -24,7 +26,7 @@ npm --prefix apps/web run build
 make dev
 ```
 
-Open [Rowproof](http://127.0.0.1:8000/) or go straight to the [dashboard](http://127.0.0.1:8000/dashboard). Click **Investigate** to check the sample, then **Equal mix** to compare both airlines at the same airports with equal weights. The client uses fixed rules by default. When a server key is configured, you can opt into Nexus before submitting.
+Open the [homepage](http://127.0.0.1:8000/) and select **Launch dashboard**, or go straight to the [claim editor](http://127.0.0.1:8000/check). Click **Investigate** to check the sample, then **Equal mix** to compare both airlines at the same airports with equal weights. The client uses fixed rules by default. When a server key is configured, you can opt into Nexus before submitting.
 
 For hot reload, keep `make dev` running on port 8000 and run `npm --prefix apps/web run dev` in another terminal. Vite proxies `/api` to the same local service.
 
