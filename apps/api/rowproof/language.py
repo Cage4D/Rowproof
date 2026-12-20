@@ -189,7 +189,10 @@ def read(claim: str, dataset: Dataset, base: Plan | None = None) -> Reading:
     if m.origin == "bundled" and m.dataset_id in {"airlines", "carriers"}:
         # The airport spans have just been marked. A route is not the union of its endpoints.
         route = t.find(r"\x03+\s*(?:to\b|[-→/])\s*\x03+|\bbetween\s+\x03+\s*(?:and|&)\s*\x03+")
-        destination = t.find(r"\b(?:to|into|bound for|arriv(?:e|ing|als?) (?:at|in)|landing (?:in|at))\s+\x03+|\x03+[- ]bound\b")
+        destination = t.find(
+            r"\b(?:into|bound\s+for|via|through|(?:end(?:s|ing|ed)?|arriv(?:e|ing|als?)|land(?:s|ing|ed)?|connect(?:s|ing|ed)?)\s+(?:at|in))\s+\x03+"
+            r"|\x03+[- ]bound\b|\b(?:flights?|fly|flying|travel(?:ing)?|headed|routes?)\s+to\s+\x03+"
+        )
         # In flight descriptions, leaving an airport is a departure. "Leaving X out" still omits X.
         for departure in re.finditer(r"\bflights?\s+(?:(?:that|which)\s+)?(leav(?:e|es|ing)|left|depart(?:s|ing|ed)?)\s+(?=\x03+(?!\x03)(?!\s+out\b))", t.low):
             t.mask(*departure.span(1))
