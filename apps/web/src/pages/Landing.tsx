@@ -139,6 +139,14 @@ const questions: [string, React.ReactNode][] = [
     </>,
   ],
   [
+    "What does Nexus do?",
+    <>
+      Try the <Link to="/import?example=dispatch">synthetic dispatch log</Link>. Nexus can suggest how unfamiliar
+      headings fit a comparison or interpret a follow-up. You choose when to send data.
+      Rowproof checks the numbers directly from the table. <Link to="/evaluation">Inspect the comparison tests</Link>.
+    </>,
+  ],
+  [
     "Can my editor check the result?",
     <>
       Yes. Send your editor the PDF and evidence ZIP privately. They can <Link to="/verify">verify the ZIP offline</Link> in a browser once the verifier loads.
@@ -293,8 +301,8 @@ export function Landing() {
             </span>
           </h1>
           <p>
-            Rowproof helps editors catch hidden statistical reversals before publication and write a corrected
-            sentence anyone can verify.
+            America West had the lower delay rate overall. Alaska led at all five airports.
+            Check the numbers and take a sourced correction to your editor.
           </p>
           <div className="intro-actions">
             <button onClick={() => investigate()} disabled={busy}>
@@ -360,6 +368,10 @@ export function Landing() {
               </p>
               <Link className="line-link" to="/method">
                 See the method <Arrow />
+              </Link>
+              <p>Working with unfamiliar headings? Ask Nexus to match a dispatch log to the four columns Rowproof needs.</p>
+              <Link className="line-link" to="/import?example=dispatch">
+                Try the dispatch log <Arrow />
               </Link>
             </div>
             <div className="stages reveal">

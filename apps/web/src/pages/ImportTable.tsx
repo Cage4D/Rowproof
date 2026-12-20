@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { base, forgetTable, providerMessage, request, useTask, type Schema, type Snapshot } from "../client";
 import { ColumnMapping, headerKey, roles, skippedRows, SpreadsheetPreview } from "./SpreadsheetPreview";
 import "./import-table.css";
+import dispatch from "./dispatch.csv?raw";
 
 const sample = "group,stratum,events,total\nA,Returning,90,100\nA,New,2,20\nB,Returning,19,20\nB,New,15,100";
 const defaults = {
@@ -14,6 +15,11 @@ const defaults = {
   source_note: "User-supplied table",
   rate_label: "event rate",
   higher_is_better: null as boolean | null,
+};
+const dispatchTemplate = {
+  ...defaults, group_label: "courier", event_label: "late deliveries", total_label: "parcels",
+  stratum_label: "zone", rate_label: "late delivery rate", higher_is_better: false,
+  source_note: "Synthetic dispatch log for practice",
 };
 const passengerTemplate = {
   group_label: "age group",
@@ -85,7 +91,8 @@ export function ImportTable({
 }) {
   const [params] = useSearchParams();
   const edit = params.has("edit") ? snapshot : undefined;
-  const [table, setTable] = useState(() => (edit ? editable(edit) : ""));
+  const example = params.get("example") === "dispatch";
+  const [table, setTable] = useState(() => (edit ? editable(edit) : example ? dispatch.trim() : ""));
   const [beforeAdvice, setBeforeAdvice] = useState<Schema["ColumnChoice"]>();
   const [advice, setAdvice] = useState<Schema["ColumnSuggestion"]>();
   const [dragging, setDragging] = useState(false);
@@ -104,7 +111,7 @@ export function ImportTable({
     total: "",
   });
   const [meta, setMeta] = useState(() => {
-    if (!edit) return defaults;
+    if (!edit) return example ? dispatchTemplate : defaults;
     const d = edit.dataset,
       m = d.metrics.find((x) => x.kind === "rate")!;
     return {
@@ -317,6 +324,10 @@ export function ImportTable({
               Use non-sensitive data. Preview sends the table to this server for 15 minutes.
               Confirmed data stays for up to 24 hours.
             </p>
+            {table === dispatch.trim() && !file && (
+              <p className="review"><b>Synthetic dispatch log</b> · Which courier has fewer late deliveries per parcel?
+                Preview the table, then {live ? "ask Nexus about the four headings or choose the columns yourself" : "match each heading to its role"}.</p>
+            )}
             <div className="actions">
               <button disabled={!file && !table.trim()} onClick={preview}>
                 {busy && (file || table) ? "Reading…" : "Preview table"}
@@ -330,6 +341,11 @@ export function ImportTable({
                   }}>
                     Use synthetic example
                   </button>
+                  <button className="secondary" onClick={() => {
+                    reset();
+                    setTable(dispatch.trim());
+                    setMeta(dispatchTemplate);
+                  }}>Try dispatch log</button>
                   <button className="secondary" onClick={tryPassengers}>
                     {busy ? "Opening workbook…" : "Try passenger workbook"}
                   </button>
