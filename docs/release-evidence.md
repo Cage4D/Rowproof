@@ -2,7 +2,22 @@
 
 [Live service](https://userowproof.xyz/) · [Claim editor](https://userowproof.xyz/check) · [Health](https://userowproof.xyz/api/v1/healthz) · [Study preview](https://userowproof.xyz/study/preview) · [Measurement protocol](evaluation.md)
 
-Runtime [8a71688](https://github.com/Cage4D/Rowproof/commit/8a7168865f132dea0b781808db9381e66fa8b811) runs engine 1.2.1. The compiled workspace JavaScript matched between the local and Ubuntu builds, SHA-256 `f0609970758a861e5c7af08990848caa43c62df23109204f740bec0beede9418`. All four datasets were ready and Nexus was configured. HTTP and www redirected to the requested HTTPS path. The hosted limit is 100 provider attempts per UTC day. A [production follow-up](checks/production-objection.json) recorded a validated Nexus response and a successful four-airport exclusion.
+## Current production release
+
+[Runtime f4d45da](https://github.com/Cage4D/Rowproof/commit/f4d45da64102c48f221b5026ed22a090660880d0) runs engine 1.2.1. All 107 checked service, data and client files matched the Ubuntu stage. An isolated process loaded four datasets with inference disabled. Once switched, the public health check reported four ready datasets and live Nexus available. HTTP and www preserved the requested paths on redirect. The public entry, workspace and evaluation scripts matched the local build byte for byte. Workspace SHA-256 was `eef38e6f0216973ee3df8d32788d8e548bafba17f3d945c512a1a1b7d9591024`.
+
+- **Two live checks.** [Recorded actions](checks/production-reader.json) include an objection the rules could not resolve and an unfamiliar sheet with four empty assignments. The [Phoenix proposal](screenshots/phoenix-followup.png) required a click. After selection, verification reproduced 18.88% versus 13.81%. The [dispatch sheet](screenshots/dispatch-columns.png) had all four roles proposed correctly. The resulting sourced sentence verified, and editing two deliveries removed the across-zone reversal. Both calls validated on the first attempt. The production cap remains 100 provider attempts per UTC day.
+- **Four approaches.** The [report](four-way.md) keeps all original results, unsuccessful requests, timeouts, cost coverage and an alternate grade for Q28. Run `make compare` without a credential to check 120 observations and recompute the two production examples. The [desktop](screenshots/four-way.png) and [phone](screenshots/four-way-phone.png) views expose each task. The later offline regression feeds archived replies through the revised code. It cannot measure fresh model performance.
+- **Independent internal review.** A second automated reviewer found that routes could be treated as departure airports, “leaving Seattle” as an exclusion, a losing group as the winner in a suggestion, and replacement data as the original practice sheet. The [language checks](../tests/unit/test_language.py), [provider checks](../tests/providers/test_nexus.py), [import tests](../apps/web/tests/importer.spec.ts) and [browser regressions](../apps/web/tests/reader.spec.ts) cover the fixes. Reopened count edits preserve the confirmed source. A new guard requires a choice on overlapping count headings. The checks cannot establish that every phrasing is unambiguous.
+- **Clean checkout.** [16147a9](https://github.com/Cage4D/Rowproof/commit/16147a9) installed locked dependencies without a server key. API schema and generated client matched. Lint, production build, data validation, 495 backend tests and both external-process tests passed. The [evidence update](https://github.com/Cage4D/Rowproof/commit/056e9a0) passed 56 evaluation tests with 21 subtests in the refreshed checkout. All 100 reused cases matched the key. There were zero false reassurances in 45 misleading cases. Starlette issued a TestClient deprecation warning.
+- **Browser checks.** The built container passed 53 Chrome tests. WebKit and Firefox passed 21 targeted checks each, including the reader, importer, evidence handoff and study preview. All [53 production checks](checks/f4d45da-browser.json) passed on the HTTPS client. The [Playwright tests](../apps/web/tests) include a real server, scripted edits and explicit simulations of provider failures. Automated accessibility checks found no flagged violations on 17 screens at each of 390, 820 and 1,280 pixels. A clean second browser verified a ZIP offline and rejected an edited copy. Simulated provider responses in browser regression tests are separate from the two live checks above.
+- **Study continuity.** The release retained the prior study database and cohort. No timed study was in progress at the switch. Preview tests used the separate preview route. One older investigation awaiting clarification was interrupted by the restart. Incomplete investigations must be reopened because the original wording is held in memory. No human outcome is claimed here.
+
+The first staging attempt stopped on a changed language file. A new build from the committed release matched. One early Chrome run closed during the tipping-point test. Two complete container runs subsequently passed. The cached Firefox binary did not work with this Playwright version. The matching Firefox distribution passed. [100 warm local investigations](checks/f4d45da-loopback.json) took a median of 22.8 ms to the last check, p95 56.2 ms. These timings exclude provider requests.
+
+## Earlier release
+
+Runtime [8a71688](https://github.com/Cage4D/Rowproof/commit/8a7168865f132dea0b781808db9381e66fa8b811) ran engine 1.2.1. The compiled workspace JavaScript matched between the local and Ubuntu builds, SHA-256 `f0609970758a861e5c7af08990848caa43c62df23109204f740bec0beede9418`. All four datasets were ready and Nexus was configured. HTTP and www redirected to the requested HTTPS path. The hosted limit is 100 provider attempts per UTC day. A [production follow-up](checks/production-objection.json) recorded a validated Nexus response and a successful four-airport exclusion.
 
 ## Editorial handoff
 
@@ -29,16 +44,18 @@ Two new Chrome sessions opened the public homepage with animation enabled. Times
 
 | Viewport | Launch available | Qualification visible | Mix animation ended | Rechecked, sourced wording |
 |---|---:|---:|---:|---:|
-| [1440 × 900](checks/1440-handoff.json) | 1.588 s | 3.007 s | 4.964 s | 6.229 s |
-| [390 × 844](checks/390-handoff.json) | 1.450 s | 2.897 s | 5.183 s | 6.574 s |
+| [1440 × 900](checks/1440-live-release.json) | 1.396 s | 2.828 s | 5.830 s | 7.175 s |
+| [390 × 844](checks/390-live-release.json) | 1.488 s | 2.937 s | 5.056 s | 6.871 s |
 
-[Decision test](../apps/web/tests/decision.spec.ts) checks the 30-second reveal and 90-second sourced wording targets. The longer [desktop](checks/1440-handoff-walk.json) and [phone](checks/390-handoff-walk.json) runs started at the public editor with reduced motion. These scripts cannot tell how quickly people understand a comparison or how often they choose the right wording.
+[Decision test](../apps/web/tests/decision.spec.ts) checks the 30-second reveal and 90-second sourced wording targets. The previous [desktop timing](checks/1440-handoff.json) and [phone timing](checks/390-handoff.json) are retained. The [full walkthroughs](checks/f4d45da-browser.json) started at the public editor with reduced motion. Both verified the airline and campaign bundles offline and rejected altered copies. They reached the final count edit in 17.866 seconds on desktop and 18.475 seconds on mobile. These scripts cannot tell how quickly people understand a comparison or how often they choose the right wording.
 
 ## Reproducing the checks
 
 Start with the [quickstart](../README.md#run-it) from a fresh clone. The application was tested without a local .env or an existing state database. Native development used Python 3.14, Node 24 and installed Chrome. The container used Node 22 for the web build, Python 3.14 for the service and UID 10001 with live access disabled.
 
 ```sh
+make compare
+make audit-readers
 make verify-data
 make openapi
 npm --prefix apps/web run api
@@ -57,6 +74,8 @@ PW_CHANNEL=chrome npm --prefix apps/web test
 ```
 
 Set `HANDOFF_DIR` to save the PDF and ZIP pairs and compare their identifiers with `pdftotext` installed. Set `EVIDENCE_DIR` to an absolute private directory to retain bundles and run the [network-isolated verifier](../scripts/check_demo_bundle.py). Set `REVIEW_DIR` for screenshots and axe findings. To test your own running instance, set `PW_BASE_URL` to its origin. The test suite uses disposable public and synthetic counts and sends study answers to preview only. Provider failure tests label their simulated conditions.
+
+## Earlier checks on 8a71688
 
 | Check | Result |
 |---|---|
