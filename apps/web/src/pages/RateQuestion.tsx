@@ -38,8 +38,9 @@ function Formula({ view, result, previous }: {view: View; result: Match; previou
   </div>;
 }
 
-export default function RateQuestion({ view, live, sample, question, edit, match, result, previous, busy }: {
-  view: View; live: boolean; sample: boolean; question: string; edit: (text: string) => void;
+export default function RateQuestion({ view, live, sample, expanded, question, edit, match, chooseTotal, total, result, previous, busy }: {
+  view: View; live: boolean; sample: boolean; expanded: boolean; question: string; edit: (text: string) => void;
+  chooseTotal: (letter: string) => void; total: string;
   match: (consent: boolean) => void; result?: Match; previous?: Match; busy: boolean;
 }) {
   const ready = question.trim().length >= 3;
@@ -49,7 +50,7 @@ export default function RateQuestion({ view, live, sample, question, edit, match
     (previous.columns.total !== result.columns.total || previous.columns.events !== result.columns.events) ? previous : undefined;
   const changed = before && result && leader(before) && leader(result) && leader(before) !== leader(result);
   return (
-    <details className="rate-question" open={sample || undefined}>
+    <details className="rate-question" open={sample || expanded || undefined}>
       <summary>{sample ? "Same sheet, two different rates" : "Match columns to a question"}</summary>
       {sample && <>
         <p>Try both definitions of a return. Start with all parcels sent, then count only those that reached a customer.</p>
@@ -75,7 +76,7 @@ export default function RateQuestion({ view, live, sample, question, edit, match
         : "Fixed rules work without a model. Try using the exact column names."}</p>
       <div className="actions">
         <button type="button" className={live ? "secondary" : ""} disabled={!ready} onClick={() => match(false)}>Try fixed rules</button>
-        {live && <button type="button" disabled={!ready || !!trace && result.status === "validated" && !!result.preview.length}
+        {live && <button type="button" disabled={!ready || !!result?.eligible_totals?.length || !!trace && result.status === "validated" && !!result.preview.length}
           onClick={() => match(true)}>Ask Nexus if needed</button>}
         {sample && question === receivedQuestion && <button className="secondary" type="button" onClick={() => edit(literalReceived)}>Use exact headings</button>}
       </div>
@@ -85,7 +86,16 @@ export default function RateQuestion({ view, live, sample, question, edit, match
           {trace ? <p><b>Nexus Auto</b> · {trace.returned ?? "Model undisclosed"} · {trace.duration_ms} ms · {trace.status}
             <br />Fixed rules left {roles.filter(r => !result.fixed[r]).map(r => r === "stratum" ? "category" : r).join(", ")} open.</p>
             : <p><b>Fixed rules</b> · No model request</p>}
-          {result.reason && <p className="warn">{result.status === "degraded" ?
+          {!!result.eligible_totals?.length && <div className="base-choice">
+            <b>{heading(view, result.columns.events)} out of what?</b>
+            <p>More than one total fits the counts. Choose the population you meant. Check that each event belongs to it.</p>
+            <div className="actions">
+              {result.eligible_totals.map(letter => <button type="button" key={letter} className="secondary"
+                aria-pressed={total === letter} onClick={() => chooseTotal(letter)}>Use {heading(view, letter)}</button>)}
+            </div>
+            {total && <p>You chose {heading(view, total)}. Review all four columns below.</p>}
+          </div>}
+          {result.reason && !result.eligible_totals?.length && <p className="warn">{result.status === "degraded" ?
             providerMessage(result.reason) + " Choose the columns below or use the exact headings." : reasons[result.reason]}</p>}
           {result.preview.length === 2 && <>
             <div className="formula-grid">

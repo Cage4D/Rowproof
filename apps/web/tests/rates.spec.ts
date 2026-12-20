@@ -92,3 +92,35 @@ test("simulated clarification, model attribution, manual edits and replacement",
   await expect(page.locator(".rate-question")).not.toContainText("Cedar");
   expect(calls).toBe(2);
 });
+
+test("a simulated population conflict keeps confirmation locked until the editor chooses", async ({page}) => {
+  await page.setViewportSize({width:390,height:844});
+  await page.route("**/api/v1/datasets", async route => {
+    const response = await route.fetch();
+    await route.fulfill({response, json:{...await response.json(), live_available:true}});
+  });
+  let calls = 0;
+  await page.route("**/imports/*/match", async route => {
+    calls++;
+    await route.fulfill({json:{status:"validated",reason:"total",sent:[],eligible_totals:["C","D"],
+      fixed:{group:null,stratum:null,events:null,total:null},columns:{group:"A",stratum:"B",events:"E",total:null},
+      trace:{returned:"simulated",duration_ms:713,status:"validated"},preview:[]}});
+  });
+  const button = (name:string) => page.getByRole("button",{name,exact:true});
+  await page.goto("/import?sheet=S13");
+  await button("Preview table").click();
+  await button("Ask Nexus if needed").click();
+  await expect(page.locator(".base-choice")).toContainText("Completed orders out of what?");
+  await expect(button("Confirm and use table")).toBeDisabled();
+  await expect(button("Ask Nexus if needed")).toBeDisabled();
+  await button("Use Visitors").click();
+  await expect(page.getByLabel("Total",{exact:true})).toHaveValue("C");
+  await button("Use Checkout starts").click();
+  await expect(page.getByLabel("Total",{exact:true})).toHaveValue("D");
+  await expect(page.getByLabel("Rate name")).toHaveValue("rate of completed orders among checkout starts");
+  await button("Confirm and use table").click();
+  await button("Investigate").click();
+  await expect(page.locator(".statistics")).toContainText("75.00%");
+  await expect(page.locator(".statistics")).toContainText("63.31%");
+  expect(calls).toBe(1);
+});

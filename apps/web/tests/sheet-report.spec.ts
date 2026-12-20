@@ -1,0 +1,53 @@
+import { expect, test } from "@playwright/test";
+import {join} from "node:path";
+import AxeBuilder from "@axe-core/playwright";
+
+for (const width of [1440,390]) {
+  test("audit individual gains and load both questions without sending data at " + width, async ({page}) => {
+    await page.setViewportSize({width,height:900});
+    const posts: string[] = [];
+    page.on("request", r => { if (r.method() === "POST") posts.push(r.url()); });
+    await page.goto("/evaluation");
+    const button = (name:string) => page.getByRole("button", {name,exact:true});
+    const panel = page.locator(".sheet-report");
+    await page.getByText("Earlier four-way tests", {exact:false}).click();
+    await expect(page.locator(".case-delta")).toContainText("1 extra clear task");
+    await button("Q21").click();
+    await expect(page.locator(".trial-case")).toContainText("Q21");
+    await button("First test · 20 tasks").click();
+    await expect(page.locator(".case-delta")).toContainText("3 extra clear tasks");
+    await button("Q13").click();
+    await expect(page.locator(".trial-case")).toContainText("Subscriber tenure");
+    const select = page.getByLabel("Inspect a spreadsheet question");
+    await expect(select.locator("option")).toHaveCount(24);
+    await expect(panel).toContainText("72/421");
+    await expect(panel).toContainText("69/503");
+    await expect(panel).toContainText("72/325");
+    await expect(panel).toContainText("69/188");
+    await button("Switch to S16").click();
+    await expect(select).toHaveValue("S16");
+    await panel.getByText("Source rows and column letters").click();
+    await expect(panel.locator("pre")).toContainText("210,32,Peak,85,Phone");
+    await panel.getByText("Scoring, timing and limitations").click();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    const issues = await new AxeBuilder({page}).analyze();
+    expect(issues.violations.map(v => [v.id, v.nodes.map(n => n.target)])).toEqual([]);
+    await panel.getByText("Scoring, timing and limitations").click();
+    if (process.env.EVIDENCE_DIR) await panel.screenshot({path:join(process.env.EVIDENCE_DIR,String(width),"paired.png")});
+    await select.selectOption("S02");
+    await expect(panel).toContainText("Stop and clarify");
+    await select.selectOption("S16");
+    await panel.getByRole("link", {name:/Try S16/}).click();
+    await expect(page.getByLabel("CSV or TSV")).toHaveValue(/210,32,Peak/);
+    expect(posts).toHaveLength(0);
+    await button("Preview table").click();
+    await expect(page.getByLabel("Which rate do you want to compare?")).toHaveValue(/started a trial/);
+    await expect(page.getByLabel("Total",{exact:true})).toHaveValue("");
+    expect(posts).toHaveLength(1);
+    await button("Try fixed rules").click();
+    await expect(page.locator(".rate-question")).toContainText("No model request");
+    await expect(button("Confirm and use table")).toBeEnabled();
+    await expect(page.getByLabel("Total",{exact:true})).toHaveValue("D");
+    await expect(page.locator(".formula")).toContainText("36.70%");
+  });
+}

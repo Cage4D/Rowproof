@@ -12,6 +12,7 @@ for (const width of [1440, 390]) {
     await page.goto("/method#testing");
     await page.getByRole("link", { name: "Inspect all 24 reader comparisons" }).click();
     await expect(page.getByRole("heading", { name: "When did Nexus help?" })).toBeVisible();
+    await page.getByText("Earlier four-way tests", { exact: false }).click();
     const task = page.getByLabel("Recorded task");
     await expect(task.locator("option")).toHaveCount(10);
     await expect(page.locator(".trial-grid")).toContainText("Rowproof + Nexus");

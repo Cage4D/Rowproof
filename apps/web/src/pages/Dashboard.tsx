@@ -69,7 +69,8 @@ function ClaimEditor({ catalog, snapshot, overview }: DashboardProps) {
   const [claim, setClaim] = useState<string>(
     () => draftFor(state?.parent) ?? prior?.normalized_claim ?? (data ? example(data) : ""),
   );
-  const [structured, setStructured] = useState(false);
+  // A confirmed rate already determines the metric. Do not parse a generated sentence again.
+  const [structured, setStructured] = useState(() => !!state?.confirmedRate && data.id === "custom");
   const [plan, setPlan] = useState<Schema["Plan"]>(() => prior?.plan ?? startingPlan(data));
   const [preview, setPreview] = useState<Schema["InterpretationOut"]>();
   const [live, setLive] = useState(false);

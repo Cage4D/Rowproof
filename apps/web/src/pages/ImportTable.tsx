@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { base, forgetTable, providerMessage, request, useTask, type Schema, type Snapshot } from "../client";
 import { ColumnMapping, headerKey, roles, skippedRows, SpreadsheetPreview } from "./SpreadsheetPreview";
 import "./import-table.css";
+import tasks from "./sheet-tasks.json";
 import returns from "./returns.csv?raw";
 import RateQuestion, { heading, sentQuestion } from "./RateQuestion";
 import dispatch from "./dispatch.csv?raw";
@@ -107,16 +108,18 @@ export function ImportTable({
   const [params] = useSearchParams();
   const edit = params.has("edit") ? snapshot : undefined;
   const example = params.get("example") === "dispatch";
+  const fixture = edit ? undefined : tasks.find(t => t.id === params.get("sheet"));
   const parcelExample = !edit && params.get("example") === "returns";
   const [question, setQuestion] = useState("");
   const [rate, setRate] = useState<Schema["RateMatch"]>();
   const [priorRate, setPriorRate] = useState<Schema["RateMatch"]>();
   const [matching, setMatching] = useState(false);
-  const [table, setTable] = useState(() => (edit ? editable(edit) : example ? dispatch.trim() : parcelExample ? returns.trim() : ""));
+  const [table, setTable] = useState(() => (edit ? editable(edit) : example ? dispatch.trim() : parcelExample ? returns.trim() : fixture?.csv.trim() ?? ""));
   const [beforeAdvice, setBeforeAdvice] = useState<Schema["ColumnChoice"]>();
   const [advice, setAdvice] = useState<Schema["ColumnSuggestion"]>();
   const [dragging, setDragging] = useState(false);
   const [file, setFile] = useState<File>();
+  const isFixture = !file && fixture && table === fixture.csv.trim();
   const isParcelSheet = !file && table === returns.trim();
   const previewTitle = useRef<HTMLHeadingElement>(null);
   const source = useRef<HTMLTextAreaElement>(null);
@@ -132,6 +135,7 @@ export function ImportTable({
     total: "",
   });
   const [meta, setMeta] = useState(() => {
+    if (fixture) return { ...defaults, source_note: "Synthetic spreadsheet task " + fixture.id };
     if (!edit) return example ? dispatchTemplate : parcelExample ? returnsTemplate : defaults;
     const d = edit.dataset,
       m = d.metrics.find((x) => x.kind === "rate")!;
@@ -202,6 +206,7 @@ export function ImportTable({
   function mapSheet(next: Schema["ImportView"]) {
     clearQuestion();
     if (isParcelSheet) setQuestion(sentQuestion);
+    if (isFixture) setQuestion(fixture.question);
     setAdvice(undefined);
     setBeforeAdvice(undefined);
     setView(next);
@@ -261,6 +266,20 @@ export function ImportTable({
     setColumns({ group: "", stratum: "", events: "", total: "" });
     if (rate) setMeta({ ...defaults, period: meta.period, source_note: meta.source_note });
   }
+  function applyRateLabels(choice: Schema["RateMatch"]["columns"]) {
+    if (!view) return;
+    const label = (r: keyof Schema["ColumnChoice"]) => heading(view, choice[r]).toLowerCase();
+    const name = "rate of " + label("events") + " among " + label("total");
+    setMeta({ ...meta, event_label: label("events"), total_label: label("total"), group_label: label("group"),
+      stratum_label: label("stratum"), rate_label: name.length <= 60 ? name : defaults.rate_label, higher_is_better: null });
+  }
+  function chooseTotal(letter: string) {
+    if (!rate?.eligible_totals.includes(letter)) return;
+    const next = { ...columns, total: letter };
+    setColumns(next);
+    applyRateLabels(next);
+    setError("");
+  }
   function matchRate(consent: boolean) {
     if (!view) return;
     setMatching(true);
@@ -273,12 +292,8 @@ export function ImportTable({
       setBeforeAdvice(undefined);
       setRate(next);
       setColumns(Object.fromEntries(roles.map(r => [r, next.columns[r] ?? ""])) as Schema["ColumnChoice"]);
-      if (next.preview.length) {
-        const label = (r: keyof Schema["ColumnChoice"]) => heading(view, next.columns[r]).toLowerCase();
-        const name = label("events") + " per " + label("total");
-        setMeta({ ...meta, event_label: label("events"), total_label: label("total"), group_label: label("group"),
-          stratum_label: label("stratum"), rate_label: name.length <= 60 ? name : defaults.rate_label, higher_is_better: null });
-      }
+      if (next.preview.length) applyRateLabels(next.columns);
+      else if (rate?.preview.length) setMeta({ ...defaults, period: meta.period, source_note: meta.source_note });
     }).finally(() => setMatching(false));
   }
   function save() {
@@ -299,7 +314,7 @@ export function ImportTable({
       };
       const snapshot = await request<Snapshot>(url + "/snapshot", body, signal);
       onSave(snapshot);
-      navigate("/check?data=custom");
+      navigate("/check?data=custom", { state: { confirmedRate: !!rate } });
     });
   }
   return (
@@ -389,6 +404,7 @@ export function ImportTable({
               Use non-sensitive data. Preview sends the table to this server for 15 minutes.
               Confirmed data stays for up to 24 hours.
             </p>
+            {isFixture && <p className="review"><b>Synthetic task {fixture.id}</b> · {fixture.question}</p>}
             {isParcelSheet && <p className="review"><b>Synthetic returns log</b> · Which courier has the higher return rate? Preview the table to try two definitions.</p>}
             {table === dispatch.trim() && !file && (
               <p className="review"><b>Synthetic dispatch log</b> · Which courier has fewer late deliveries per parcel?
@@ -476,8 +492,8 @@ export function ImportTable({
             {!view.header_row && opened.sheets.length > 1 && (
               <p className="warn">This sheet may contain notes. Choose the sheet with your counts, or enter the header row and update the preview.</p>
             )}
-            {view.header_row && !headerChanged && !skip.trim() && <RateQuestion view={view} live={live} sample={isParcelSheet}
-              question={question} edit={editQuestion} match={matchRate} result={rate} previous={priorRate} busy={matching} />}
+            {view.header_row && !headerChanged && !skip.trim() && <RateQuestion view={view} live={live} sample={isParcelSheet} expanded={!!isFixture}
+              question={question} edit={editQuestion} match={matchRate} chooseTotal={chooseTotal} total={columns.total} result={rate} previous={priorRate} busy={matching} />}
             <SpreadsheetPreview view={view} columns={columns} skip={skip} onSkip={(next) => {
               clearQuestion();
               setSkip(next);
@@ -509,6 +525,7 @@ export function ImportTable({
                         signal,
                       );
                       if (signal.aborted) return;
+                      if (rate) setMeta({ ...defaults, source_note: meta.source_note, period: meta.period });
                       clearQuestion();
                       setBeforeAdvice(columns);
                       setAdvice(result);
@@ -562,7 +579,7 @@ export function ImportTable({
             {view.header_row !== null && (
               <>
                 <ColumnMapping view={view} columns={columns} advice={advice} rate={rate} update={(next) => {
-                  if (rate?.preview.length) setMeta({ ...defaults, source_note: meta.source_note, period: meta.period });
+                  if (rate) setMeta({ ...defaults, source_note: meta.source_note, period: meta.period });
                   clearQuestion();
                   setColumns(next);
                   setError("");

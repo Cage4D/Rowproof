@@ -79,8 +79,9 @@ export function Guide({ page }: { page: string }) {
         <article id="testing">
           <h3>How we tested this</h3>
           <p>
-            <Link to="/evaluation">Inspect all 24 reader comparisons</Link>. See the first suggestion each
-            reader made, review missed questions and recalculate a reference answer without calling Nexus.
+            <Link to="/evaluation">Inspect all 24 reader comparisons</Link>. On six matched pairs the higher rate
+            changed with the question. Rowproof with Nexus and direct Nexus both completed all six pairs.
+            Both guessed an ambiguous denominator on another task. Try the questions on the original synthetic sheets.
           </p>
           <p>
             In a repeat test of 100 frozen examples using fixed rules, 75 comparisons had the correct verdict and

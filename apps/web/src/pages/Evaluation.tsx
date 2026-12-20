@@ -1,5 +1,6 @@
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { request, type Schema, useTask } from "../client";
+import SheetReport from "./SheetReport";
 import Comparison from "./Comparison";
 import report from "./reader-results.json";
 import "./evaluation.css";
@@ -138,7 +139,11 @@ export default function Evaluation() {
     <section className="reader-report">
       <div className="reader-kicker">Four approaches · 20 Dec 2026 · Recorded results</div>
       <h2>When did Nexus help?</h2>
-      <Comparison />
+      <SheetReport />
+      <details className="prior-comparison">
+        <summary>Earlier four-way tests · 20 and 10 tasks</summary>
+        <Comparison />
+      </details>
       <details className="prior-comparison" open={!!params.get("case")}>
         <summary>Earlier reader comparison · {totals.paired} pairs</summary>
       <p>
