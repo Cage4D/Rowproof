@@ -1,5 +1,8 @@
 # Limits
 
+- A plausible denominator can still be wrong. The [spreadsheet evaluation](sheet-evaluation.md) records a case where all three models picked visitors and overlooked checkout starts. Check the formula, filters and population before confirmation. Numerical bounds rule out some mistakes but cannot determine eligibility.
+- Rate questions choose four columns. They do not select rows, infer causal effects or establish the meaning of private business terms. Review the header row and text before sharing them. A header can itself carry personal information. Use non-sensitive data.
+
 - Two groups, one way of splitting them, and counts of events out of totals. Medians and individual measurements are not supported.
 - The airline source holds grouped counts for five airports. No individual flight can be opened, and other airports are not covered.
 - One published transcription of the airline table prints 4,848 on-time America West flights at Phoenix. This project uses 4,840, which agrees with the published total of 7,225.

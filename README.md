@@ -10,7 +10,9 @@ Rowproof checks a draft against the rows, shows why the ranking changes and give
 
 **Try one objection.** Open the airline reversal. Check **Ask Nexus to interpret this follow-up**, ask “What if we benched Phoenix and kept all the other flights together?” and choose **Test objection**. In our [live check](docs/checks/production-reader.json) the rules offered no reading. Nexus proposed excluding Phoenix. After we confirmed, America West’s delay rate was 18.88% against Alaska’s 13.81%. [See the two interpretations](docs/screenshots/phoenix-followup.png).
 
-**Where else does Nexus help?** [Try the dispatch log](https://userowproof.xyz/import?example=dispatch). Preview the table, review the headings Nexus will receive and ask for suggestions. The model proposes column roles. You approve them. Rowproof computes the rates locally. In the first [four-way comparison](https://userowproof.xyz/evaluation), Nexus mapped 3/3 clear sheets versus 1/3 for rules. Direct prompting won more tasks overall. [Reproduce all 120 outcomes](docs/four-way.md) with `make compare`, no key required.
+**One sheet, two answers.** [Try the synthetic returns log](https://userowproof.xyz/import?example=returns). Preview the table and choose **Try fixed rules**. Pine has a higher return rate per parcel sent, 10% against 8%. Choose **Only delivered parcels**, then **Ask Nexus if needed**. Check that the denominator changed to parcels delivered. Now Cedar has the higher rate, 16% against 11.11%. You can also choose **Use exact headings** and run fixed rules. Confirmation is always yours.
+
+**What did the model add?** On [24 frozen spreadsheet questions](https://userowproof.xyz/evaluation), Rowproof with Nexus completed **18/18 clear checks** versus **2/18** for the original conservative rules. Direct Nexus with the same local checks tied Rowproof at **23/24 overall**. All three model approaches guessed the same ambiguous denominator. The app now asks the editor to choose. Stronger rules reached 7/18 on those known cases. [Read the failure and the offline retest](docs/sheet-evaluation.md) or run `make sheets` with no credentials.
 
 ![A change in the airport mix shifts the gap across zero, with the observed and equal weights alongside the result.](docs/screenshots/1440-equal.png)
 
@@ -96,7 +98,7 @@ claim → typed plan → exact calculation → checks → verdict → checked wo
 
 Copy `.env.example` to `.env` and set `FIREWORKS_API_KEY` to a key from [Nexus API Keys](https://nexus.fireworks.ai/settings/api-keys). [Nexus and Fireworks Platform accounts are separate](https://docs.fireworks.ai/nexus/quickstart). A Platform key received HTTP 403 during our [access check](docs/release-evidence.md#nexus-access-retest). A Nexus key successfully interpreted the airline claim. Restart the server after changing the key. The server sends model ID `auto` to `https://api.fireworks.ai/inference/v1` and shows the model that answered when the provider names one.
 
-The [current reader](apps/api/rowproof/nexus/editor.py) interprets opted-in claims and objections, select among checked corrections, and suggest columns with separate consent. Relevant wording, category labels, schema or summaries can leave the server. Original tables stay on the server. Every proposed change is validated. Fixed rules remain available when a call fails. The server computes the numbers with DuckDB and exact fractions. SQLite keeps session-scoped state. No inference runs on page load.
+The [current reader](apps/api/rowproof/nexus/editor.py) interprets opted-in claims and objections, selects among checked corrections and suggests columns with separate consent. [Rate matching](apps/api/rowproof/rate_question.py) tries local rules first. When you ask for model help it shares the question, headings and cell types only if needed. Check the selected header row and keep private details out. Relevant wording, category labels, schema or summaries can leave the server. Original tables stay on the server. Every proposed change is validated. Fixed rules remain available when a call fails. The server computes the numbers with DuckDB and exact fractions. SQLite keeps session-scoped state. No inference runs on page load.
 
 Keep the key server-side. Configure `DAILY_CALL_LIMIT` and set `LIVE_ENABLED=false` to disable inference. The smoke command uses an isolated state directory with a ceiling of three requests including retries. Repeating it creates a new allowance. A pass requires live interpretation, challenge and correction, followed by local clause checks and independent replay. The command stops after an access denial.
 
@@ -118,6 +120,7 @@ In fresh automated sessions the airport exception appeared in [2.83 seconds on d
 
 | Test | Finding |
 |---|---|
+| [Spreadsheet intent](docs/sheet-evaluation.md) · [Raw decisions](evaluation/sheets/observations.json) | 70 actual requests, 31,299 tokens. Rules 8/24 decisions, assisted and direct 23/24, structured 22/24. Correct pauses count separately from completed checks. All 47 subgroup comparisons matched in a subsequent audit. |
 | [Four approaches](docs/four-way.md) · [Browse each task](https://userowproof.xyz/evaluation) | With at most one scripted selection, rules completed 9/20, Rowproof with Nexus 12/20, direct Nexus 15/20 and structured prompting 14/20. Both prompt baselines gave two unsupported answers. On ten different tasks the scores were 7, 8, 8 and 8. Without a local count veto on Q28, the assisted product scores 7. |
 | [Paired reader audit](docs/reader-audit.md) | On an earlier set Nexus improved five of 16 clear requests after one selection. Updating the rules erased that gap on the same questions. |
 | [Live comparison](docs/evaluation.md) · [Raw results](evaluation/results/challenge-live.json) | On 18 new team-authored synthetic cases, direct Nexus Auto and a structured prompt each passed 15. Rowproof with Auto passed 18, including two recoveries and three invalid tables stopped before inference. Fixed rules alone also passed 18. |
@@ -143,6 +146,8 @@ To rescore the saved comparison without spending credits, run `uv run python eva
 | `make eval` | The 100 frozen cases |
 | `uv run pytest -q evaluation` and `uv run python evaluation/audit_copy.py` | Harness tests, citations and replay |
 | `make bench` | Local timings |
+| `make sheets` | Regrade the 96 recorded decisions, both keys and displayed results without a provider key |
+| `make replay-sheets` | Run the revised product on archived replies and check the subgroup evidence without new inference |
 | `make smoke-live` | Up to three real Nexus calls. Requires approved credit |
 | `make build` | Docker image |
 

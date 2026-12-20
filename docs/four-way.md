@@ -1,5 +1,7 @@
 # Where does Nexus earn a call?
 
+The [new spreadsheet experiment](sheet-evaluation.md) holds the calculation engine constant and asks two different questions of the same file. The experiments below use a different task mix and allow one scripted selection. Keep the scores separate.
+
 [Inspect the results](https://userowproof.xyz/evaluation) · [Try a dispatch log](https://userowproof.xyz/import?example=dispatch) · [First run](../evaluation/frontier/live.json) · [Fresh tasks after changes](../evaluation/frontier/reserve/live.json)
 
 **Start with the spreadsheet.** “Subscribers who renewed” is a count of events. “All subscribers up for renewal” is the eligible population. On Q13 the fixed reader left a role open. Nexus mapped the two correctly. The editor still chooses whether to use those columns. All three model approaches matched every clear sheet across the two sets. The advantage here was over fixed rules.

@@ -98,6 +98,7 @@ Two things a client can get wrong:
 |---|---|
 | Open | `POST /imports`, the file itself as the body, `Content-Type: application/octet-stream`, up to 1 MB |
 | Change sheet or header row | `POST /imports/{id}/view` |
+| Match a rate question | `POST /imports/{id}/match` with optional `sheet`, `header_row`, `question` (3–240 characters) and explicit boolean `send_question_to_nexus`. Fixed rules run first. A permitted unresolved question can trigger one Auto request with headings and cell types. Look for `reason`, `fixed`, `columns`, `trace` and the locally pooled `preview`. Multiple entries in `eligible_totals` require an explicit choice. This endpoint cannot confirm or persist a table. |
 | Ask Nexus about headings | `POST /imports/{id}/suggest` with `send_headings_to_nexus: true`, after explicit consent. `sent` lists everything it was shown |
 | Confirm | `POST /imports/{id}/snapshot` with `header_row`, `columns`, `skip_rows`, `metadata` and `confirmed: true`. Add `validate_only: true` to preview |
 | Drop | `DELETE /imports/{id}` |
