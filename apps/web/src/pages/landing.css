@@ -361,3 +361,8 @@ footer .site-links > div:first-child a { margin-bottom: 12px; }
 @media (max-width: 720px) {
   .glass canvas, .glass img { mask-image: linear-gradient(to bottom, transparent 36%, #000 58%); }
 }
+.stable-example {display:flex; align-items:center; flex-wrap:wrap; gap:18px 36px; justify-content:space-between; border-top:1px solid var(--line); margin-top:44px; padding-top:36px;}
+.stable-example > div {flex:1 1 420px;}
+.landing .stable-example p {margin-top:12px; max-width:58ch;}
+.landing .stable-example button {margin-top:0; text-align:left;}
+.landing .stable-example button .arrow {flex:none;}

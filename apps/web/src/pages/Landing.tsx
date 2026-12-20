@@ -141,8 +141,7 @@ const questions: [string, React.ReactNode][] = [
   [
     "Can my editor check the result?",
     <>
-      Yes. The <Link to="/evidence">evidence download</Link> includes the data, the calculation and a verifier that
-      runs offline with Python.
+      Yes. Send your editor the PDF and evidence ZIP privately. They can <Link to="/verify">verify the ZIP offline</Link> in a browser once the verifier loads.
     </>,
   ],
 ];
@@ -246,11 +245,13 @@ function Principles() {
 export function Landing() {
   const navigate = useNavigate();
   const { busy, execute, error } = useTask();
-  function investigate() {
+  const [stableRun, setStableRun] = useState(false);
+  function investigate(stable = false) {
+    setStableRun(stable);
     void execute(async (signal) => {
-      const claim = cases[0][1];
+      const claim = stable ? "Delta had a lower late-arrival rate than Southwest overall." : cases[0][1];
       const run = await request<Schema["RunAccepted"]>("/runs", {
-        dataset_id: "airlines",
+        dataset_id: stable ? "carriers" : "airlines",
         client_request_id: crypto.randomUUID(),
         claim,
         mode: "structured",
@@ -296,13 +297,13 @@ export function Landing() {
             sentence anyone can verify.
           </p>
           <div className="intro-actions">
-            <button onClick={investigate} disabled={busy}>
+            <button onClick={() => investigate()} disabled={busy}>
               {busy ? "Checking flights…" : "See the airline reversal"} <Arrow />
             </button>
             <Link to="/check">Check a claim</Link>
             <Link to="/import">Upload a table</Link>
           </div>
-          {error && <p role="alert">{error} <Link to="/dashboard">Open the dashboard</Link></p>}
+          {error && !stableRun && <p role="alert">{error} <Link to="/dashboard">Open the dashboard</Link></p>}
         </div>
         <Glass motion={motion} />
       </div>
@@ -331,6 +332,16 @@ export function Landing() {
                 <p>{body}</p>
               </Link>
             ))}
+          </div>
+          <div className="stable-example reveal">
+            <div>
+              <h3>What if the headline holds up?</h3>
+              <p>Try a second table with eight airports. Does Delta’s lower late-arrival rate hold at all eight? Check the October 2026 data from the US Bureau of Transportation Statistics.</p>
+            </div>
+            <button className="line-link" disabled={busy} onClick={() => investigate(true)}>
+              {busy ? "Checking flights…" : "Compare Delta and Southwest"} <Arrow />
+            </button>
+            {error && stableRun && <p role="alert">{error} <Link to="/check?data=carriers">Open in editor</Link></p>}
           </div>
         </section>
 

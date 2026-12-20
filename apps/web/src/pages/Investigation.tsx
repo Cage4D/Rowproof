@@ -290,6 +290,10 @@ function Results({
   const navigate = useNavigate();
   const path = "/runs/" + run.run_id;
   const { comparison, verdict } = run.result!;
+  const consistent = run.plan?.scope === "overall" && verdict.claim.status === "supported"
+    && comparison.metric.kind === "rate" && comparison.strata.length > 1
+    && (verdict.observed === "lower" || verdict.observed === "higher")
+    && comparison.strata.every(row => row.direction === verdict.observed);
   const current = scenario?.result ?? run.result!;
   const code = scenario?.scenario_id;
   const show = (cell: Cell | null, original = false) =>
@@ -346,6 +350,11 @@ function Results({
         <p className="claim">“{claim || verdict.normalized_claim}”</p>
         <div className="key-finding">
           {verdict.qualification && <p className="qualification">{verdict.qualification}</p>}
+          {!verdict.qualification && consistent && (
+            <p className="qualification">
+              {comparison.a.label} also had the {verdict.observed} {comparison.metric.label} in all {comparison.strata.length} selected {data?.stratum.noun_plural ?? "categories"}.
+            </p>
+          )}
           {!locked && (
             <div className="next-actions">
               <a href="#wording">Review correction</a>
@@ -445,6 +454,8 @@ function Results({
         {!locked && (
           <>
             <Wording
+              scenario={code}
+              changing={changing}
               run={run}
               mismatch={blocked || current.stress_test.some((r) => r.status === "Does not match")}
               invalidate={() => {
