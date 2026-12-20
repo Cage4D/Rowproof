@@ -264,6 +264,8 @@ def _subjects(r: Reading, t: _Text, groups: list, dataset: Dataset, base: Plan |
     marker = r"(?:than|versus|vs\.?|compared\s+(?:with|to)|relative\s+to|against|over|beats?)\s+(?:(?:that|those)\s+of\s+|for\s+|the\s+|at\s+)*$"
     marked = [bool(re.search(marker, t.low[: g[1]])) for g in groups]
     r.neutral = bool(t.find(r"^\W*(?:who|which|whose)\b")) or bool(t.find(r"\x01\s*,?\s+or\s+(?:the\s+)?\x01"))
+    if len(groups) > len(names):
+        r.ask("repeated_group", "A group is named more than once. Check one comparison at a time.")
     if len(names) > 2:
         r.ask("too_many_groups", f"Compare exactly two {m.group.noun_plural}.")
     elif len(names) == 2:
@@ -275,7 +277,7 @@ def _subjects(r: Reading, t: _Text, groups: list, dataset: Dataset, base: Plan |
         dangling = t.find(r"\b(?:than|versus|vs)\b(?!\s+(?:the\s+other|\d|\x01))")
         if marked[0] and base is None:
             r.ask("missing_subject", f"Name the {m.group.noun} being compared with {m.group.by_value(names[0]).label}.")
-        elif len(others) == 1 and not dangling:
+        elif len(others) == 1 and not dangling and (m.origin != "user_supplied" or base is not None):
             r.subject, r.reference = names[0], others[0]
         else:
             r.ask("missing_reference", f"Name the other {m.group.noun} in the comparison.")
@@ -424,7 +426,7 @@ def _metric(r: Reading, t: _Text, dataset: Dataset, base: Plan | None) -> None:
         _bind(r, t, "metric", match.start(), match.end())
         in_points = r.magnitude is not None and r.magnitude.kind == "percentage_points"
         # "fewer delayed flights" says what is counted. "fewer delays" does not.
-        names_count = concept.count and t.find(rf"\b{re.escape(m.metrics[concept.count].label.lower())}\b")
+        names_count = m.origin != "user_supplied" and concept.count and t.find(rf"\b{re.escape(m.metrics[concept.count].label.lower())}\b")
         if rate_cue and count_cue:
             r.metrics = [x for x in (concept.rate, concept.count) if x]
             r.ask("ambiguous_metric", "Do you mean the number or the rate?")
@@ -462,6 +464,8 @@ def _direction(r: Reading, t: _Text) -> None:
         _bind(r, t, "operator", x.start(), x.end())
     if low and high:
         r.ask("multiple_assertions", "That points in two directions. Check one comparison at a time.")
+    elif len(low) + len(high) > 1:
+        r.ask("multiple_assertions", "Check one comparison at a time.")
     elif low or high:
         r.operator = "lt" if low else "gt"
     # "win rate" names a measure. It is only known when the table says what it is.
@@ -477,7 +481,7 @@ def _direction(r: Reading, t: _Text) -> None:
 
 def _strata(r: Reading, t: _Text, strata: list, dataset: Dataset, base: Plan | None) -> None:
     dimension = dataset.manifest.stratum
-    leaving = r"\b(?:excluding|exclude|excludes|without|except(?:\s+for)?|remov(?:e|ing)|drop(?:ping)?|leav(?:e|ing)(?:\s+out)?|omit(?:ting)?|ignor(?:e|ing)|minus|take\s+out)\b"
+    leaving = r"\b(?:apart\s+from|other\s+than|excluding|exclude|excludes|without|except(?:\s+for)?|remov(?:e|ing)|drop(?:ping)?|leav(?:e|ing)(?:\s+out)?|omit(?:ting)?|ignor(?:e|ing)|minus|take\s+out)\b"
     if not strata:
         return
     values = list(dict.fromkeys(s[0] for s in strata))
@@ -496,6 +500,11 @@ def _strata(r: Reading, t: _Text, strata: list, dataset: Dataset, base: Plan | N
 
 def _blockers(r: Reading, t: _Text, dataset: Dataset, *, challenge: bool) -> None:
     rules = [
+        (r"\b(?:before|after|until|since|outside)\s+\d{4}\b", "unknown_period",
+         f"This dataset covers: {dataset.manifest.source_period}."),
+        (r"(?<!\d)\.\d+", "unbound_number", "Use a leading zero for a decimal size, such as 0.5%."),
+        (rf"\b{re.escape(dataset.manifest.stratum.noun_plural)}\s+[a-z]\b", "unbound_scope",
+         "Select the named levels in the comparison editor."),
         (r"\b(?:because|causes?|caused|causing|due\s+to|why|reasons?|discriminat\w*|bias(?:ed)?|thanks\s+to|led\s+to)\b", "causal",
          "The sample can show a difference, not why it happened. Pick a descriptive comparison."),
         (r"\b(?:not|never|no|none|neither|nor|cannot)\b|n't\b", "negation",
@@ -651,6 +660,10 @@ def read_challenge(text: str, dataset: Dataset, base: Plan) -> tuple[Reading, Ch
         operator = base.operator
     floor = Rational.of(r.floor) if r.floor is not None else None
 
+    if r.magnitude is not None:
+        issues.append(Issue("challenge_magnitude", "A challenge cannot set a size. Edit the claim to check a size separately."))
+    if operator and operator != base.operator and (r.omit is not None or (floor is not None and not r.scopes)):
+        issues.append(Issue("changed_direction", "This change keeps the original direction. Edit the claim to change direction first."))
     changes: list[Change] = []
     if r.omit is not None:
         if r.floor is not None or r.scopes:

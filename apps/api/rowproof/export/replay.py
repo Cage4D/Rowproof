@@ -395,7 +395,7 @@ class Study:
         if signs and self.reversal:
             found.append((0, -max(abs(g - self.gap) for g in self.gaps.values()), "finding.reversal"))
         elif len({s for s in signs if s != "tied"}) == 2:
-            found.append((2, F(0), "finding.mixed"))
+            found.append((0 if self.plan["scope"] == "every_stratum" else 2, F(0), "finding.mixed"))
         for name in ("pooled", "equal"):
             new = self.mix.get("mix." + name)
             if new is not None and sign(new) == flip:

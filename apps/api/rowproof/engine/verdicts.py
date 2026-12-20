@@ -248,7 +248,9 @@ def findings(an: Analysis) -> list[Finding]:
         out.append(Finding("finding.preserved", "direction_preserved",
                            f"The direction held in every completed comparison ({len(compared)} of {len(compared)}).",
                            Fraction(0), ("observed.gap",)))
-    return sorted(out, key=lambda f: (FAMILY[f.kind], -f.change, f.id))
+    # A universal statement is directly refuted by a counterexample in the stated scope.
+    priority = {**FAMILY, "mixed_directions": 0} if plan.scope == "every_stratum" else FAMILY
+    return sorted(out, key=lambda f: (priority[f.kind], -f.change, f.id))
 
 
 def headline(an: Analysis, claim: Claim) -> str:

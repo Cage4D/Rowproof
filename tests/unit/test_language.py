@@ -234,3 +234,27 @@ def test_a_stated_size_is_never_dropped_silently(airlines):
     result, plan = challenge("Could America West still win with the same mix?", airlines, base)
     assert plan is None and "magnitude_would_be_dropped" in codes(result)
     assert result.options[0].drop_magnitude is True
+
+
+@pytest.mark.parametrize("claim", [
+    "America West had a lower delay rate than Alaska overall. Alaska was less delayed.",
+    "America West had a .5% lower delay rate than Alaska.",
+])
+def test_unbound_claim_fragments_need_a_choice(airlines, claim):
+    assert understood(claim, airlines).issues
+
+
+def test_no_silent_scope_changes(airlines, admissions):
+    for scope in ("after 1973", "in departments A and D"):
+        assert understood(f"Men had a higher admission rate than women {scope}.", admissions).issues
+    plan = understood("Alaska had a lower delay rate than America West at airports other than Los Angeles.", airlines).plan
+    assert plan and plan.filters[0].exclusion and "LAX" not in plan.filters[0].values
+
+
+@pytest.mark.parametrize("claim", [
+    "Would America West have a 100 percentage points higher delay rate than Alaska under every shared airport mix?",
+    "Did America West have a higher delay rate than Alaska excluding Phoenix?",
+])
+def test_objections_cannot_drop_direction_or_size(airlines, claim):
+    result = read_challenge(claim, airlines, airline_plan())[1]
+    assert result.issues and not result.change
