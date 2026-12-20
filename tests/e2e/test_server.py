@@ -70,7 +70,8 @@ def test_claim_to_bundle_over_http(server):
     assert "fewer delays" not in log.read_text()
 
 
-ISOLATED = ["unshare", "-rn"]
+ISOLATED = (["/usr/bin/sandbox-exec", "-p", "(version 1)(allow default)(deny network*)"]
+            if sys.platform == "darwin" else ["unshare", "-rn"])
 
 
 def test_messy_spreadsheet_to_offline_proof(server, tmp_path):
@@ -99,7 +100,7 @@ def test_messy_spreadsheet_to_offline_proof(server, tmp_path):
     with zipfile.ZipFile(io.BytesIO(client.get(f"/runs/{run_id}/bundle").content)) as z:
         z.extractall(out)
     folder = next(out.rglob("replay.py")).parent
-    blocked = subprocess.run([*ISOLATED, "true"], capture_output=True).returncode == 0 if shutil.which("unshare") else False
+    blocked = subprocess.run([*ISOLATED, "true"], capture_output=True).returncode == 0 if shutil.which(ISOLATED[0]) else False
     command = [*(ISOLATED if blocked else []), sys.executable, "-I", "replay.py", "--verify"]
     done = subprocess.run(command, cwd=folder, capture_output=True, text=True)
     assert done.returncode == 0 and "VERIFIED" in done.stdout, done.stdout + done.stderr
