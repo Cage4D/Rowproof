@@ -25,10 +25,11 @@ from ..schemas import Change, Filter, Magnitude, Plan, Rational, Strict
 
 
 class Rejected(Exception):
-    """The reply is unusable. The reasons are safe to send back for one retry."""
+    """The reply is unusable. The code is a short label safe to store; reasons are safe to send back for one retry."""
 
-    def __init__(self, reasons: list[str]) -> None:
+    def __init__(self, code: str, reasons: list[str]) -> None:
         super().__init__("; ".join(reasons))
+        self.code = code
         self.reasons = reasons
 
 
@@ -37,13 +38,13 @@ def parse_json(text: str) -> dict:
     text = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL)
     start = text.find("{")
     if start < 0:
-        raise Rejected(["the reply contained no JSON object"])
+        raise Rejected("no_json", ["the reply contained no JSON object"])
     try:
         value, _ = json.JSONDecoder().raw_decode(text[start:])
     except (ValueError, RecursionError) as exc:
-        raise Rejected(["the reply was not valid JSON"]) from exc
+        raise Rejected("invalid_json", ["the reply was not valid JSON"]) from exc
     if not isinstance(value, dict):
-        raise Rejected(["the reply was not a JSON object"])
+        raise Rejected("not_object", ["the reply was not a JSON object"])
     return value
 
 
@@ -60,14 +61,14 @@ def check_columns(raw: dict, known: set[str], counts: set[str]) -> dict[str, str
     try:
         found = _ModelMapping.model_validate(raw).model_dump(exclude={"kind"})
     except ValidationError as exc:
-        raise Rejected([_explain(exc)]) from exc
+        raise Rejected("invalid_mapping", [_explain(exc)]) from exc
     chosen = [v for v in found.values() if v is not None]
     if set(chosen) - known:
-        raise Rejected(["use only the column letters that were listed"])
+        raise Rejected("unknown_columns", ["use only the column letters that were listed"])
     if len(set(chosen)) != len(chosen):
-        raise Rejected(["each column can be used once"])
+        raise Rejected("duplicate_columns", ["each column can be used once"])
     if {found["events"], found["total"]} - {None} - counts:
-        raise Rejected(["events and total must be columns of whole numbers"])
+        raise Rejected("non_count_columns", ["events and total must be columns of whole numbers"])
     return found
 
 
@@ -150,12 +151,12 @@ def _anchored_scope(raw: dict, claim: str, reading: Reading, plan: Plan, extra: 
 def check_interpretation(raw: dict, claim: str, dataset: Dataset, reading: Reading) -> Resolution:
     local = interpret(reading, dataset)
     if needs_rewrite(local.issues):
-        raise Rejected(["the requested measure or interval cannot be checked"])
+        raise Rejected("unsupported_request", ["the requested measure or interval cannot be checked"])
     if raw.get("kind") == "plan":
         try:
             plan = _build_plan(raw.get("plan"), dataset)
         except (ValueError, RowproofError) as exc:
-            raise Rejected([_explain(exc)]) from exc
+            raise Rejected("invalid_plan", [_explain(exc)]) from exc
         found = conflicts(reading, plan, dataset)
         if not found and not local.issues:
             return Resolution(plan, [], [], _bindings(raw.get("bindings"), claim))
@@ -166,7 +167,7 @@ def check_interpretation(raw: dict, claim: str, dataset: Dataset, reading: Readi
                 return Resolution(None, local.issues, local.options, [])
             options = [plan] + [p for p in local.options if p != plan]
             return Resolution(None, local.issues, options[:6], _bindings(raw.get("bindings"), claim))
-        raise Rejected([i.message for i in found])
+        raise Rejected("plan_conflict", [i.message for i in found])
     if raw.get("kind") == "clarify":
         options = []
         for item in raw.get("candidates") or [] if isinstance(raw.get("candidates") or [], list) else []:
@@ -179,7 +180,7 @@ def check_interpretation(raw: dict, claim: str, dataset: Dataset, reading: Readi
         options += [p for p in ([local.plan] if local.plan else local.options) if p not in options]
         issues = local.issues or [Issue("needs_confirmation", "Confirm the comparison you mean.")]
         return Resolution(None, issues, options[:6], [])
-    raise Rejected(["kind must be plan or clarify"])
+    raise Rejected("invalid_kind", ["kind must be plan or clarify"])
 
 
 def check_challenge(raw: dict, dataset: Dataset, base: Plan, revision: int, reading: Reading, local: ChallengeReading) -> ChallengeReading:
@@ -189,9 +190,9 @@ def check_challenge(raw: dict, dataset: Dataset, base: Plan, revision: int, read
         issues = local.issues or [Issue("needs_confirmation", "Confirm the change you mean.")]
         return ChallengeReading(None, issues, local.options or ([local.change] if local.change else []))
     if raw.get("kind") != "challenge" or set(raw) - {"kind", "base_revision", "change"}:
-        raise Rejected(["kind must be challenge or clarify, with no extra fields"])
+        raise Rejected("invalid_kind", ["kind must be challenge or clarify, with no extra fields"])
     if raw.get("base_revision") != revision:
-        raise Rejected([f"base_revision must be {revision}"])
+        raise Rejected("stale_revision", [f"base_revision must be {revision}"])
     try:
         change = Change.model_validate(raw.get("change"))
         if change.drop_magnitude:
@@ -200,7 +201,7 @@ def check_challenge(raw: dict, dataset: Dataset, base: Plan, revision: int, read
     except (ValueError, RowproofError) as exc:
         if isinstance(exc, RowproofError) and exc.code == "magnitude_would_be_dropped" and local.issues:
             return local
-        raise Rejected([_explain(exc)]) from exc
+        raise Rejected("invalid_change", [_explain(exc)]) from exc
     # A model may fill an unresolved slot. It must not replace a known
     # constraint with a different question just because another phrase was unclear.
     blockers = {"changes_metric", "causal", "multiple_omissions", "unsupported_precision", "challenge_magnitude",
@@ -236,17 +237,17 @@ def check_challenge(raw: dict, dataset: Dataset, base: Plan, revision: int, read
         return ChallengeReading(None, local.issues, [change, *remaining][:6])
     problems = challenge_conflicts(local, reading, change, dataset, base)
     if problems:
-        raise Rejected([i.message for i in problems])
+        raise Rejected("change_conflict", [i.message for i in problems])
     return ChallengeReading(change, [], [])
 
 
 def check_repair(raw: dict, candidates: list[dict]) -> str:
     """Return the chosen id, if every binding the model echoed matches that candidate."""
     if raw.get("kind") != "repair" or set(raw) - {"kind", "candidate_id", "template_ids", "changed_fields", "scope_change", "slots"}:
-        raise Rejected(["kind must be repair, with no extra fields"])
+        raise Rejected("invalid_kind", ["kind must be repair, with no extra fields"])
     chosen = next((c for c in candidates if c["id"] == raw.get("candidate_id")), None)
     if chosen is None:
-        raise Rejected(["candidate_id is not in the list"])
+        raise Rejected("unknown_candidate", ["candidate_id is not in the list"])
     expected = {
         "template_ids": [c["template_id"] for c in chosen["clauses"]],
         "changed_fields": sorted({f["field"] for f in chosen["changed_fields"]}),
@@ -262,5 +263,5 @@ def check_repair(raw: dict, candidates: list[dict]) -> str:
     if not ok:
         wrong.append("slots")
     if wrong:
-        raise Rejected([f"{', '.join(wrong)} did not match the chosen candidate"])
+        raise Rejected("candidate_mismatch", [f"{', '.join(wrong)} did not match the chosen candidate"])
     return chosen["id"]

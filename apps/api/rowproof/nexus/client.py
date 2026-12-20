@@ -109,18 +109,18 @@ class NexusClient:
                 raise _Failed("daily_budget_spent", retry=False)
             started = time.monotonic()
             body: dict = {}
-            status, reasons = "failed", []
+            status, reasons, reason_code = "failed", [], None
             try:
                 body = await self._send(messages, MAX_TOKENS[stage], min(self._settings.call_timeout, allowance.seconds))
                 result = check(parse_json(_content(body)))
                 status = "validated"
                 return result
             except Rejected as exc:
-                status, reasons = "rejected", ["reply did not pass validation"]
+                status, reasons, reason_code = "rejected", ["reply did not pass validation"], exc.code
                 if _cut_off(body):
-                    reasons = ["reply was cut off at the token limit"]
+                    reasons, reason_code = ["reply was cut off at the token limit"], "cut_off"
                     exc.reasons.insert(0, "the reply was cut off, so answer with the JSON object only")
-                log.info("nexus %s reply rejected: %d reason(s)", stage, len(exc.reasons))
+                log.info("nexus %s reply rejected: %s (%d reason(s))", stage, reason_code, len(exc.reasons))
                 raise
             except _Failed as exc:
                 status = exc.status
@@ -128,7 +128,8 @@ class NexusClient:
             finally:
                 spent = time.monotonic() - started
                 allowance.seconds -= spent
-                trace(record(stage, attempt, round(spent * 1000), status, returned=body.get("model"), raw_usage=body.get("usage"), reasons=reasons))
+                trace(record(stage, attempt, round(spent * 1000), status, returned=body.get("model"), raw_usage=body.get("usage"),
+                            reasons=reasons, reason_code=reason_code))
 
     async def _send(self, messages: list[dict], max_tokens: int, timeout: float) -> dict:
         request = {"model": MODEL, "messages": messages, "max_tokens": max_tokens, "temperature": 0}
@@ -152,7 +153,7 @@ class NexusClient:
         if response.status_code != 200:
             raise _Failed("provider_refused_request", retry=False)
         if len(response.content) > MAX_REPLY_BYTES:
-            raise Rejected(["the reply was too long"])
+            raise Rejected("reply_too_long", ["the reply was too long"])
         try:
             body = response.json()
         except ValueError as exc:
@@ -178,7 +179,7 @@ def _content(body: dict) -> str:
     try:
         content = body["choices"][0]["message"]["content"]
     except (KeyError, IndexError, TypeError) as exc:
-        raise Rejected(["the reply had no message"]) from exc
+        raise Rejected("no_message", ["the reply had no message"]) from exc
     if not isinstance(content, str):
-        raise Rejected(["the reply had no text"])
+        raise Rejected("no_text", ["the reply had no text"])
     return content

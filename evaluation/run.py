@@ -96,6 +96,14 @@ def product_answer(state: dict, live: bool) -> dict:
             "gap_pp": float(points) if points is not None else None, **extra}
 
 
+class _ReplyRejected(ValueError):
+    """A reply we could not use. The code is a fixed label and never carries the reply itself."""
+
+    def __init__(self, code: str) -> None:
+        super().__init__(code)
+        self.code = code
+
+
 async def ask(client: httpx.AsyncClient, settings: Settings, system: str, case: dict, *, citations: bool = False) -> dict:
     """One direct question, with the same single retry the product gets. Tokens of failed attempts count."""
     inputs = {k: case[k] for k in ("claim", "table", "metadata")}
@@ -103,39 +111,41 @@ async def ask(client: httpx.AsyncClient, settings: Settings, system: str, case: 
         {"role": "system", "content": system}, {"role": "user", "content": json.dumps(inputs)}]}
     trace, why = [], None
     for attempt in (1, 2):
-        started, body = time.perf_counter(), {}
+        started, body, code = time.perf_counter(), {}, None
         try:
             async with asyncio.timeout(settings.call_timeout):
                 reply = await client.post(f"{settings.base_url}/chat/completions", json=request)
             reply.raise_for_status()
             data = reply.json()
             if not isinstance(data, dict):
-                raise ValueError("invalid response")
+                raise _ReplyRejected("not_object")
             body = data
             text = body["choices"][0]["message"]["content"]
             if not isinstance(text, str):
-                raise ValueError("no answer")
+                raise _ReplyRejected("no_text")
+            if "{" not in text or "}" not in text:
+                raise _ReplyRejected("no_json")
             answer = json.loads(text[text.index("{"): text.rindex("}") + 1])
             keys = ("verdict", "warning", "gap_pp", "citations") if citations else ("verdict", "warning", "gap_pp")
             answer = {k: answer[k] for k in keys}
             if answer["verdict"] not in ("supported", "contradicted", "abstain"):
-                raise ValueError("no verdict")
+                raise _ReplyRejected("invalid_verdict")
             if answer["warning"] not in ("none", "complete_reversal", "mixed", "mix_sensitive"):
-                raise ValueError("invalid warning")
+                raise _ReplyRejected("invalid_warning")
             gap = answer["gap_pp"]
             if gap is not None and (type(gap) not in (int, float) or not math.isfinite(gap)):
-                raise ValueError("invalid gap")
+                raise _ReplyRejected("invalid_gap")
             if citations:
                 # Preserve wrong numbers and lines for scoring. Never save free-form provider text.
                 allowed = {line.split(",")[0] for line in case["table"].splitlines()[1:]}
                 if not isinstance(answer["citations"], list):
-                    raise ValueError("missing citation array")
+                    raise _ReplyRejected("invalid_citations")
                 clean = []
                 for c in answer["citations"]:
                     if (not isinstance(c, dict) or type(c.get("group")) is not str or type(c.get("events")) is not int
                             or type(c.get("total")) is not int or not isinstance(c.get("lines"), list)
                             or any(type(line) is not int for line in c["lines"])):
-                        raise ValueError("malformed citation")
+                        raise _ReplyRejected("invalid_citations")
                     clean.append({"group": c["group"] if c["group"] in allowed else "[unknown group]",
                                   "events": c["events"], "total": c["total"], "lines": c["lines"]})
                 answer["citations"] = clean
@@ -144,17 +154,23 @@ async def ask(client: httpx.AsyncClient, settings: Settings, system: str, case: 
             why = "timeout"
         except httpx.HTTPStatusError as exc:
             why = f"http_{exc.response.status_code}"
-        except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError, OverflowError) as exc:
+        except httpx.HTTPError as exc:
             why = type(exc).__name__
-        trace.append(_call(body, started, attempt, why))
+        except _ReplyRejected as exc:
+            why, code = "ValueError", exc.code
+        except json.JSONDecodeError:
+            why, code = "JSONDecodeError", "invalid_json"
+        except (ValueError, KeyError, IndexError, TypeError, OverflowError) as exc:
+            why, code = type(exc).__name__, "malformed_reply"
+        trace.append(_call(body, started, attempt, why, code))
         if why in ("http_401", "http_403"):
             break
     return {"verdict": None, "why": why, "trace": trace}
 
 
-def _call(body: dict, started: float, attempt: int, status: str) -> dict:
+def _call(body: dict, started: float, attempt: int, status: str, reason_code: str | None = None) -> dict:
     return record("answer", attempt, round((time.perf_counter() - started) * 1000), status,
-                  returned=body.get("model"), raw_usage=body.get("usage"))
+                  returned=body.get("model"), raw_usage=body.get("usage"), reason_code=reason_code)
 
 
 def score(case: dict, got: dict) -> dict:
@@ -182,6 +198,7 @@ def summarise(rows: list[dict]) -> dict:
     answerable = [r for r in rows if r["expected"]["verdict"] != "abstain"]
     calls = [t for r in rows for t in r["got"].get("trace", [])]
     statuses = Counter(c["status"] for c in calls)
+    codes = Counter(c["detail"]["reason_code"] for c in calls if (c.get("detail") or {}).get("reason_code"))
     used = [c["usage"]["total_tokens"] for c in calls if (c.get("usage") or {}).get("total_tokens") is not None]
     accepted = {"ok", "validated"}
     with_calls = sum(bool(r["got"].get("trace")) for r in rows)
@@ -204,7 +221,7 @@ def summarise(rows: list[dict]) -> dict:
         "cases_with_calls": with_calls, "cases_without_calls": n - with_calls, "cases_with_validated_reply": validated,
         "cases_with_only_failed_calls": with_calls - validated,
         "degraded_cases": sum(r["got"].get("provider") == "degraded" for r in rows),
-        "model_calls": len(calls), "attempts_by_status": dict(statuses),
+        "model_calls": len(calls), "attempts_by_status": dict(statuses), **({"rejection_reasons": dict(codes)} if codes else {}),  # older records have none
         "failed_calls": sum(count for status, count in statuses.items() if status not in accepted),
         "timeout_calls": sum(count for status, count in statuses.items() if "timeout" in status.lower()),
         "tokens": sum(used) if used else None, "calls_with_token_usage": len(used),

@@ -472,6 +472,7 @@ class TraceDetail(Out):
     label: str
     model_anomaly: Literal["missing", "echoed"] | None
     reasons: list[str]
+    reason_code: str | None
 
 
 class TraceOut(Out):

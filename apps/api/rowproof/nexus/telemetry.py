@@ -21,10 +21,11 @@ def usage(raw: object) -> dict | None:
 
 
 def record(stage: str, attempt: int, duration_ms: int, status: str, *, returned: object = None, raw_usage: object = None,
-           reasons: list[str] | None = None) -> dict:
+           reasons: list[str] | None = None, reason_code: str | None = None) -> dict:
     model, anomaly = served_model(MODEL, returned)
     return {
         "stage": stage, "attempt": attempt, "duration_ms": duration_ms, "requested": MODEL, "returned": model, "status": status,
         "usage": usage(raw_usage),
-        "detail": {"label": f"Auto \u00b7 {model or 'model undisclosed'}", "model_anomaly": anomaly, "reasons": reasons or []},
+        "detail": {"label": f"Auto \u00b7 {model or 'model undisclosed'}", "model_anomaly": anomaly, "reasons": reasons or [],
+                   "reason_code": reason_code},
     }

@@ -7,6 +7,7 @@ from pathlib import Path
 from runpy import run_path
 
 import httpx
+import pytest
 from app_helpers import HEADLINE, MIX, STUB_MODEL, TABLE, Stub, code, say, serve
 from rowproof import main
 
@@ -99,6 +100,7 @@ def test_a_cut_off_reply_says_so_and_is_retried(tmp_path):
         trace = api.run(claim=HEADLINE)["trace"]
         assert [t["status"] for t in trace] == ["rejected", "validated"]
         assert trace[0]["detail"]["reasons"] == ["reply was cut off at the token limit"]
+        assert trace[0]["detail"]["reason_code"] == "cut_off" and trace[1]["detail"]["reason_code"] is None
         assert "cut off" in stub.requests[1]["messages"][-1]["content"]
 
 
@@ -132,6 +134,7 @@ def test_model_cannot_reach_another_revision(tmp_path):
     with serve(tmp_path, Stub(plan(), change(7, **good), change(1, **good))) as api:
         child = api.challenge(api.run(claim=HEADLINE), objection=MIX)
         assert [t["status"] for t in child["trace"]] == ["rejected", "validated"]
+        assert child["trace"][0]["detail"]["reason_code"] == "stale_revision"
 
 
 def test_g17_failures_degrade_visibly_and_work_continues(tmp_path):
@@ -175,7 +178,8 @@ def test_missing_or_echoed_model_is_shown_as_undisclosed(tmp_path):
     for i, (name, anomaly) in enumerate(((None, "missing"), ("auto", "echoed"))):
         with serve(tmp_path / str(i), Stub(say(plan(), model=name))) as api:
             trace = api.run(claim=HEADLINE)["trace"][0]
-            assert trace["returned"] is None and trace["detail"] == {"label": "Auto \u00b7 model undisclosed", "model_anomaly": anomaly, "reasons": []}
+            assert trace["returned"] is None and trace["detail"] == {
+                "label": "Auto \u00b7 model undisclosed", "model_anomaly": anomaly, "reasons": [], "reason_code": None}
 
 
 def test_g37_custom_tables_stay_private_unless_opted_in(tmp_path):
@@ -376,3 +380,56 @@ def test_no_substituted_route_or_inverted_direction_even_with_model_enabled(tmp_
         objection = api.challenge(parent, objection="How about flights from Atlanta to Denver?", mode="live")
         assert objection["state"] == "awaiting_choice" and not objection["choices"]
         assert not stub.requests
+
+
+@pytest.mark.parametrize(("bad", "reason_code"), [
+    ("not json at all", "no_json"),
+    ("{not valid json", "invalid_json"),
+    ({"kind": "plan", "plan": {**PLAN, "sql": "DROP"}}, "invalid_plan"),
+    (plan(operator="gt"), "plan_conflict"),
+    ({"kind": "fact", "value": 9}, "invalid_kind"),
+])
+def test_rejected_replies_record_a_short_reason_code(tmp_path, bad, reason_code):
+    stub = Stub(bad, plan())
+    with serve(tmp_path / uuid.uuid4().hex, stub) as api:
+        trace = api.run(claim=HEADLINE)["trace"]
+        assert [t["status"] for t in trace] == ["rejected", "validated"]
+        assert trace[0]["detail"]["reason_code"] == reason_code and trace[1]["detail"]["reason_code"] is None
+
+
+def test_challenge_and_repair_rejections_record_reason_codes(tmp_path):
+    good = {"scope": "exists_shared", "operator": "lt", "minimum_share": None}
+    with serve(tmp_path / "challenge", Stub(plan(), change(1, drop_magnitude=True), change(1, **good))) as api:
+        child = api.challenge(api.run(claim=HEADLINE), objection=MIX)
+        assert [t["status"] for t in child["trace"]] == ["rejected", "validated"]
+        assert child["trace"][0]["detail"]["reason_code"] == "invalid_change"
+
+    def wrong_repair(request):
+        options = json.loads(request["messages"][1]["content"])["candidates"]
+        c = options[0]
+        return {"kind": "repair", "candidate_id": c["candidate_id"], "template_ids": ["wrong"],
+                "changed_fields": c["changed_fields"], "scope_change": c["scope_change"],
+                "slots": [{"clause": i, "fact_ids": x["fact_ids"]} for i, x in enumerate(c["clauses"])]}
+
+    with serve(tmp_path / "repair", Stub(plan(), wrong_repair, {"kind": "repair", "candidate_id": "not-a-candidate"})) as api:
+        run = api.run(claim=HEADLINE)
+        fix = api.post(f"/runs/{run['run_id']}/repairs", {"expected_revision": 1}).json()
+        assert fix["selection"]["status"] == "degraded"
+        assert [t["detail"]["reason_code"] for t in api.get(f"/runs/{run['run_id']}").json()["trace"][1:]] == [
+            "candidate_mismatch", "unknown_candidate"]
+
+
+def test_challenge_conflict_records_a_reason_code(tmp_path):
+    with serve(tmp_path, Stub(plan(), change(1, scope="overall", operator="lt"), change(1, scope="exists_shared", operator="lt"))) as api:
+        child = api.challenge(api.run(claim=HEADLINE), objection=MIX)
+        assert child["trace"][0]["detail"]["reason_code"] == "change_conflict"
+
+
+def test_rejected_trace_stores_neither_raw_reply_nor_claim(tmp_path):
+    raw, claim = "SECRET_RAW_REPLY_8842 not json", "America West had a lower delay rate than Alaska overall."
+    stub = Stub(raw, plan())
+    with serve(tmp_path, stub) as api:
+        run = api.run(claim=claim)
+        stored = json.dumps(run["trace"])
+        assert run["trace"][0]["detail"]["reason_code"] == "no_json"
+        assert raw not in stored and "SECRET_RAW_REPLY_8842" not in stored and claim not in stored

@@ -4925,6 +4925,17 @@
       ],
       "title": "Model Anomaly"
      },
+     "reason_code": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason Code"
+     },
      "reasons": {
       "items": {
        "type": "string"
@@ -4936,7 +4947,8 @@
     "required": [
      "label",
      "model_anomaly",
-     "reasons"
+     "reasons",
+     "reason_code"
     ],
     "title": "TraceDetail",
     "type": "object"

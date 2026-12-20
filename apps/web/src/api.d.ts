@@ -2139,6 +2139,8 @@ export interface components {
             label: string;
             /** Model Anomaly */
             model_anomaly: ("missing" | "echoed") | null;
+            /** Reason Code */
+            reason_code: string | null;
             /** Reasons */
             reasons: string[];
         };

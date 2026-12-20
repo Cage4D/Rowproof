@@ -215,7 +215,7 @@ def validate(raw, cols):
         return dict.fromkeys(imports.ROLES), raw["reason"]
     found = check_columns(raw, {c.letter for c in safe}, count_columns(safe))
     if not all(found.values()) or any(c.kinds != ("text",) for c in safe if c.letter in (found["group"], found["stratum"])):
-        raise Rejected(["choose four complete roles with two text labels or clarify"])
+        raise Rejected("incomplete_roles", ["choose four complete roles with two text labels or clarify"])
     return found, None
 
 
