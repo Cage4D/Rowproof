@@ -116,6 +116,8 @@ The October 2026 airports were picked by a rule committed before the file was op
 
 ## What we measured
 
+**Can the checker catch a bad claim without blocking a good one?** On [18 frozen examples](docs/evidence-brief.md), all four workflows accepted all six supported claims. Among the other 12, direct Nexus approved three, a structured prompt approved two and Rowproof approved none, with or without Nexus. The three differences involved a percentage, an ambiguous measure and a missing comparison group.
+
 In fresh automated sessions the airport exception appeared in [3.76 seconds on desktop](docs/checks/93fba7c-1440.json) and [3.05 seconds at phone width](docs/checks/93fba7c-390.json). Those timings include loading the site and exclude reading or deliberation.
 
 | Test | Finding |
@@ -127,19 +129,13 @@ In fresh automated sessions the airport exception appeared in [3.76 seconds on d
 | [Reused regression cases](evaluation/README.md) | 100/100 after fixing two warning-priority misses. All 75 checked corrections replayed. Zero false reassurances among 45 misleading claims. |
 | [Wording and objections](docs/reader-comparison.md) | On eight clear prompts both readers answered 1/8 correctly on the first turn. With one answer-key selection, fixed rules reached 3/8 and Nexus Auto reached 6/8. Both withheld answers on 4/4 other prompts. After fixes, the fixed reader reached 5/8 on those known examples. Only the earlier run was paired. |
 | [Timing and routing](docs/benchmarks.md) | In [100 warm local HTTP runs](docs/checks/93fba7c-loopback.json) the median to the last check was 31.5 ms and p95 was 61.4 ms. The earlier 18-case live workflow median was 1.24 seconds. Actual billing is unknown. |
-| [Human editor study](docs/study/README.md) | [Participant results](https://userowproof.xyz/study/results) are reported separately by enrollment build. The automated sessions below contribute zero observations. |
+| [Balanced browser comparison](evaluation/paired_study/README.md) | Both workflows correctly approved 30/30 supported drafts and rejected 30/30 misleading ones. The scripted calculator reached a correct sentence faster in 58/60 pairs. The updated Rowproof warning caught 12/12 separately tested conflicts. |
+| [Automated browser retest](evaluation/study_preview/README.md) | All nine browser and screen combinations flagged 21 events out of 20 at C3 and dropped the outdated conclusion after repair. On the airline example, median time to a rechecked, copyable correction was 1.098 s locally. The [first attempt](evaluation/study_preview/first-attempt.txt) hit a server rate limit. The retest isolated each configuration. |
+| [Editor study](docs/study/README.md) | Among seven sessions across three builds on 20 December, only [one build](https://userowproof.xyz/study/results?build=da04ba9621e20e5a) met the reporting threshold. Rowproof had 1/5 fully correct, sourced answers versus 0/5 with the usual tool. More Rowproof answers identified every category leader (4/5 vs 2/5). Fewer had the right publication decision (4/5 vs 5/5). No pair qualified for a time comparison. |
 
 In the 18-case test both prompting approaches accepted a comparison missing a named group. Rowproof asked which group the writer meant. That safeguard also works offline. Nexus can map an editor’s phrasing to an explicit plan without making the editor fill out each field, then interpret a follow-up or select a validated correction. [An actual three-step trace](docs/checks/nexus-live-sequence.json) shows the returned models. A proposed plan never decides the arithmetic.
 
 To rescore the saved comparison without spending credits, run `uv run python evaluation/challenge.py --rescore evaluation/results/challenge-live.json`. The [evaluation instructions](evaluation/README.md#dispatch-comparison) separate the offline checks from a new paid run.
-
-### Study workflow simulation · 15 automated sessions, zero human participants
-
-Chrome completed **15/15** [preview sessions](https://userowproof.xyz/study/preview) on a local build. Each session used the same two synthetic exercises as the editor study. The script calculated one answer from the visible counts and read the other from Rowproof’s results table. It submitted both sourced sentences through the timed forms, skipped optional feedback and cleared the preview.
-
-All **30 submissions matched the scoring key**. The run covered all four task and tool orders. At each of three viewport widths (390, 820 and 1440 px), it tested direct CSV insertion, file download and re-entry, reload and resume, recovery from a truncated CSV, and decimal commas. The participant database remained empty, the grouped report stayed unchanged and no Nexus calls were made.
-
-[Inspect the recorded checks](evaluation/study_preview/simulation.json) or [review the browser script](evaluation/study_preview/sessions.cjs). These checks exercise the interface and calculations on two repeated tables. They give no estimate of human accuracy, time saved or willingness to use Rowproof again.
 
 ## Test it
 
@@ -149,7 +145,8 @@ All **30 submissions matched the scoring key**. The run covered all four task an
 | `make test` | Python lint and backend tests, offline |
 | `npm --prefix apps/web run lint` and `npm --prefix apps/web run typecheck` | Client static checks |
 | `npm --prefix apps/web test` | Browser checks against a separate local API process with live calls disabled. Build the client first and run `cd apps/web && npx playwright install chromium` once, or set `PW_CHANNEL=chrome` for installed Chrome |
-| `PW_CHANNEL=chrome uv run --frozen python evaluation/study_preview/run.py` | Repeat the 15-session simulation on a disposable local server after building the client. Use installed Chrome or omit `PW_CHANNEL=chrome` for Playwright Chromium. Results print as JSON. |
+| `PW_CHANNEL=chrome uv run --frozen python evaluation/study_preview/run.py` | Run [browser checks](evaluation/study_preview/browser-checks.json) on the study preview after building the client. Five workflows run at three screen widths on an isolated local server. |
+| `python3 evaluation/study_preview/audit_matrix.py` | Recompute [63 automated checks](evaluation/study_preview/matrix.json) offline. [Generate an interactive report or repeat the run](evaluation/study_preview/README.md#inspect-the-saved-measurements). |
 | `make verify-data` | Checks the bundled data against its sources and fingerprints |
 | `make e2e` | Starts the real server, checks a claim and a messy spreadsheet, and verifies the bundle with networking off |
 | `make eval` | The 100 frozen cases |
