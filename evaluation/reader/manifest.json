@@ -1,0 +1,19 @@
+{
+  "created_utc": "2026-12-20T12:05:42Z",
+  "revision": "af3c1e382e7d54a4c4bf81e78693bb5315d3ed3d",
+  "origin": "New project-authored prompts on existing public and synthetic examples. Frozen before testing either reader. No independent human labeling.",
+  "protocol": "One new session per prompt per reader. Alternate which reader starts. Typed parent on follow-ups. No correction calls. At most one retry per live prompt and 24 sends in total.",
+  "scoring": "First answer needs correct group pair, direction, measure, scope, filter, threshold, magnitude and verdict. Equivalent swapped group order and complementary rate with reversed direction count for unqualified or point-gap rate comparisons. A clarification must stop with an issue and no answer. On answerable prompts only, try one offered exact option and record if it actually completes correctly. Select using the key, with no credit toward first-turn coverage.",
+  "sha256": {
+    "evaluation/reader/prompts.json": "8a794f832a758072140dfe90d8b66d28f60452c7caf1494f88938fbc73ea88da",
+    "apps/api/rowproof/nexus/prompts.py": "dbcc21ff9c5b033a330b019b2c928c5cffb900f269c4c50c911ba38860a36591",
+    "data/airlines/data.csv": "a9285d2e1c1f8870cb7989363bbcb9351168fa824311e39a106a85e72f3deefa",
+    "data/airlines/manifest.json": "9162bbcb327ae5da2da7e778e892a23a75d4a658e3a87a5691eb85b0a7ba5226",
+    "data/admissions/data.csv": "687397dfa56c372a1c2f771a1f962b32f9abd7859d762b969a223a1bc67df1da",
+    "data/admissions/manifest.json": "73f6ee16fba3917b4a65dbffdfa5c294692c5bfa6970d65ed7523d79012e99e9",
+    "data/carriers/data.csv": "ee684f9bc40181886ab667ed5c717e438a36126bb1213af8b5165726a4ae2e29",
+    "data/carriers/manifest.json": "b2cda905272ae8108bc33e2ac37123b796923f56d9179fc1fb672d4cf8d4c8b7",
+    "data/campaign/data.csv": "6bfb4276e7498fd7eb144d1359e237d4e25fbb7108de5ca9bee2fde289b5f735",
+    "data/campaign/manifest.json": "9df0e78007b3df6c63f8196653f4a52e15bad27d68a877d992a69e4ede4fceb7"
+  }
+}

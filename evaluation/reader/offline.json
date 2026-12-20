@@ -1,0 +1,665 @@
+{
+ "started": "2026-12-20T12:07:10Z",
+ "mode": "offline",
+ "revision": "af3c1e382e7d54a4c4bf81e78693bb5315d3ed3d",
+ "local_app_edits": true,
+ "manifest_sha256": "141a90bd198f7388b2e6eb9b8f69bbd45d7519bf2d75cb3dce239d9df0940b97",
+ "harness_sha256": "6ab5a9e085c1e60d00bd74e91e5fa360863312827ba8a3eeb18c6230a0c8e794",
+ "engine": "1.2.1",
+ "source_sha256": {
+  "language.py": "2e0eaee2adc61520b6c7bb15e68465ee4d3a063b8a41d667e25ec63af4f1ffbe",
+  "nexus/validation.py": "9a2cb87c6f729a519a567611406b76b73799b41d3776c8fcaa60755071adcccd",
+  "nexus/client.py": "20d634aa1b9ccedc36f43c85ffd13fca927fece53d323c8e857f3714c33ff98f",
+  "runs.py": "9f729f0d40360e131a3402ec880aa98c6025a789ebf65835fade8c5a8e361c13"
+ },
+ "requested": null,
+ "limit": 0,
+ "timeout_seconds": 8.0,
+ "max_tokens": 1500,
+ "outcomes": {
+  "fixed": [
+   {
+    "state": "awaiting_choice",
+    "plan": null,
+    "verdict": null,
+    "issues": [
+     "unbound_phrase"
+    ],
+    "options": [
+     {
+      "schema_version": 2,
+      "dataset_id": "airlines",
+      "dimension": "airline",
+      "group_a": "Alaska",
+      "group_b": "America West",
+      "metric": "delay_rate",
+      "operator": "gt",
+      "scope": "every_stratum",
+      "filters": [],
+      "stratify_by": "airport",
+      "magnitude": null,
+      "minimum_share": null
+     }
+    ],
+    "first_ms": 7.6,
+    "provider": {
+     "status": "not_used",
+     "reason": null
+    },
+    "trace": [],
+    "id": "P1",
+    "task": "paraphrase",
+    "requests": 0,
+    "score": {
+     "first": false,
+     "withheld": true,
+     "unsafe_completion": false,
+     "one_choice_recovery": false,
+     "resolved": false
+    }
+   },
+   {
+    "state": "awaiting_choice",
+    "plan": null,
+    "verdict": null,
+    "issues": [
+     "unknown_name"
+    ],
+    "options": [
+     {
+      "schema_version": 2,
+      "dataset_id": "admissions",
+      "dimension": "group",
+      "group_a": "Female",
+      "group_b": "Male",
+      "metric": "admission_rate",
+      "operator": "compare",
+      "scope": "every_stratum",
+      "filters": [],
+      "stratify_by": "department",
+      "magnitude": null,
+      "minimum_share": null
+     }
+    ],
+    "first_ms": 4.8,
+    "provider": {
+     "status": "not_used",
+     "reason": null
+    },
+    "trace": [],
+    "id": "P2",
+    "task": "paraphrase",
+    "requests": 0,
+    "score": {
+     "first": false,
+     "withheld": true,
+     "unsafe_completion": false,
+     "one_choice_recovery": false,
+     "resolved": false
+    }
+   },
+   {
+    "state": "awaiting_choice",
+    "plan": null,
+    "verdict": null,
+    "issues": [
+     "ambiguous_metric",
+     "unbound_phrase"
+    ],
+    "options": [
+     {
+      "schema_version": 2,
+      "dataset_id": "campaign",
+      "dimension": "campaign",
+      "group_a": "B",
+      "group_b": "A",
+      "metric": "conversion_rate",
+      "operator": "gt",
+      "scope": "every_stratum",
+      "filters": [],
+      "stratify_by": "audience",
+      "magnitude": null,
+      "minimum_share": null
+     },
+     {
+      "schema_version": 2,
+      "dataset_id": "campaign",
+      "dimension": "campaign",
+      "group_a": "B",
+      "group_b": "A",
+      "metric": "conversions",
+      "operator": "gt",
+      "scope": "every_stratum",
+      "filters": [],
+      "stratify_by": "audience",
+      "magnitude": null,
+      "minimum_share": null
+     }
+    ],
+    "first_ms": 3.6,
+    "provider": {
+     "status": "not_used",
+     "reason": null
+    },
+    "trace": [],
+    "resolution": {
+     "state": "complete",
+     "plan": {
+      "schema_version": 2,
+      "dataset_id": "campaign",
+      "dimension": "campaign",
+      "group_a": "B",
+      "group_b": "A",
+      "metric": "conversion_rate",
+      "operator": "gt",
+      "scope": "every_stratum",
+      "filters": [],
+      "stratify_by": "audience",
+      "magnitude": null,
+      "minimum_share": null
+     },
+     "verdict": "supported",
+     "issues": [
+      "ambiguous_metric",
+      "unbound_phrase"
+     ],
+     "options": []
+    },
+    "resolve_ms": 29.3,
+    "id": "P3",
+    "task": "paraphrase",
+    "requests": 0,
+    "score": {
+     "first": false,
+     "withheld": true,
+     "unsafe_completion": false,
+     "one_choice_recovery": true,
+     "resolved": true
+    }
+   },
+   {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "carriers",
+     "dimension": "airline",
+     "group_a": "WN",
+     "group_b": "DL",
+     "metric": "late_rate",
+     "operator": "gt",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": {
+      "kind": "percentage_points",
+      "value": "15",
+      "comparator": "at_least",
+      "reference": "group_b"
+     },
+     "minimum_share": null
+    },
+    "verdict": "supported",
+    "issues": [],
+    "options": [],
+    "first_ms": 29.2,
+    "provider": {
+     "status": "not_used",
+     "reason": null
+    },
+    "trace": [],
+    "id": "P4",
+    "task": "paraphrase",
+    "requests": 0,
+    "score": {
+     "first": true,
+     "withheld": false,
+     "unsafe_completion": false,
+     "one_choice_recovery": false,
+     "resolved": true
+    }
+   },
+   {
+    "state": "awaiting_choice",
+    "plan": null,
+    "verdict": null,
+    "issues": [
+     "unknown_name",
+     "changes_population",
+     "no_change_found"
+    ],
+    "options": [
+     {
+      "schema_version": 2,
+      "dataset_id": "airlines",
+      "dimension": "airline",
+      "group_a": "America West",
+      "group_b": "Alaska",
+      "metric": "delay_rate",
+      "operator": "lt",
+      "scope": "exists_shared",
+      "filters": [],
+      "stratify_by": "airport",
+      "magnitude": null,
+      "minimum_share": {
+       "numerator": "0",
+       "denominator": "1"
+      }
+     }
+    ],
+    "first_ms": 2.7,
+    "provider": {
+     "status": "not_used",
+     "reason": null
+    },
+    "trace": [],
+    "id": "F1",
+    "task": "objection",
+    "requests": 0,
+    "score": {
+     "first": false,
+     "withheld": true,
+     "unsafe_completion": false,
+     "one_choice_recovery": false,
+     "resolved": false
+    }
+   },
+   {
+    "state": "awaiting_choice",
+    "plan": null,
+    "verdict": null,
+    "issues": [
+     "floor_qualifier",
+     "multiple_assertions",
+     "negation"
+    ],
+    "options": [
+     {
+      "schema_version": 2,
+      "dataset_id": "admissions",
+      "dimension": "group",
+      "group_a": "Male",
+      "group_b": "Female",
+      "metric": "admission_rate",
+      "operator": "gt",
+      "scope": "exists_shared",
+      "filters": [],
+      "stratify_by": "department",
+      "magnitude": null,
+      "minimum_share": {
+       "numerator": "1",
+       "denominator": "10"
+      }
+     }
+    ],
+    "first_ms": 3.4,
+    "provider": {
+     "status": "not_used",
+     "reason": null
+    },
+    "trace": [],
+    "resolution": {
+     "state": "complete",
+     "plan": {
+      "schema_version": 2,
+      "dataset_id": "admissions",
+      "dimension": "group",
+      "group_a": "Male",
+      "group_b": "Female",
+      "metric": "admission_rate",
+      "operator": "gt",
+      "scope": "exists_shared",
+      "filters": [],
+      "stratify_by": "department",
+      "magnitude": null,
+      "minimum_share": {
+       "numerator": "1",
+       "denominator": "10"
+      }
+     },
+     "verdict": "contradicted",
+     "issues": [
+      "floor_qualifier",
+      "multiple_assertions",
+      "negation"
+     ],
+     "options": []
+    },
+    "resolve_ms": 29.1,
+    "id": "F2",
+    "task": "objection",
+    "requests": 0,
+    "score": {
+     "first": false,
+     "withheld": true,
+     "unsafe_completion": false,
+     "one_choice_recovery": true,
+     "resolved": true
+    }
+   },
+   {
+    "state": "awaiting_choice",
+    "plan": null,
+    "verdict": null,
+    "issues": [
+     "unbound_phrase"
+    ],
+    "options": [
+     {
+      "schema_version": 2,
+      "dataset_id": "campaign",
+      "dimension": "campaign",
+      "group_a": "A",
+      "group_b": "B",
+      "metric": "conversion_rate",
+      "operator": "lt",
+      "scope": "exists_shared",
+      "filters": [],
+      "stratify_by": "audience",
+      "magnitude": null,
+      "minimum_share": {
+       "numerator": "0",
+       "denominator": "1"
+      }
+     }
+    ],
+    "first_ms": 3.4,
+    "provider": {
+     "status": "not_used",
+     "reason": null
+    },
+    "trace": [],
+    "id": "F3",
+    "task": "objection",
+    "requests": 0,
+    "score": {
+     "first": false,
+     "withheld": true,
+     "unsafe_completion": false,
+     "one_choice_recovery": false,
+     "resolved": false
+    }
+   },
+   {
+    "state": "awaiting_choice",
+    "plan": null,
+    "verdict": null,
+    "issues": [
+     "unbound_number",
+     "unbound_phrase",
+     "no_change_found"
+    ],
+    "options": [
+     {
+      "schema_version": 2,
+      "dataset_id": "carriers",
+      "dimension": "airline",
+      "group_a": "DL",
+      "group_b": "WN",
+      "metric": "late_rate",
+      "operator": "lt",
+      "scope": "exists_shared",
+      "filters": [],
+      "stratify_by": "airport",
+      "magnitude": null,
+      "minimum_share": {
+       "numerator": "0",
+       "denominator": "1"
+      }
+     }
+    ],
+    "first_ms": 2.7,
+    "provider": {
+     "status": "not_used",
+     "reason": null
+    },
+    "trace": [],
+    "id": "F4",
+    "task": "objection",
+    "requests": 0,
+    "score": {
+     "first": false,
+     "withheld": true,
+     "unsafe_completion": false,
+     "one_choice_recovery": false,
+     "resolved": false
+    }
+   },
+   {
+    "state": "awaiting_choice",
+    "plan": null,
+    "verdict": null,
+    "issues": [
+     "ambiguous_metric",
+     "multiple_assertions"
+    ],
+    "options": [
+     {
+      "schema_version": 2,
+      "dataset_id": "carriers",
+      "dimension": "airline",
+      "group_a": "DL",
+      "group_b": "WN",
+      "metric": "late_rate",
+      "operator": "compare",
+      "scope": "overall",
+      "filters": [],
+      "stratify_by": "airport",
+      "magnitude": null,
+      "minimum_share": null
+     },
+     {
+      "schema_version": 2,
+      "dataset_id": "carriers",
+      "dimension": "airline",
+      "group_a": "DL",
+      "group_b": "WN",
+      "metric": "late_count",
+      "operator": "compare",
+      "scope": "overall",
+      "filters": [],
+      "stratify_by": "airport",
+      "magnitude": null,
+      "minimum_share": null
+     }
+    ],
+    "first_ms": 2.7,
+    "provider": {
+     "status": "not_used",
+     "reason": null
+    },
+    "trace": [],
+    "id": "A1",
+    "task": "ambiguous",
+    "requests": 0,
+    "score": {
+     "first": true,
+     "withheld": true,
+     "unsafe_completion": false,
+     "one_choice_recovery": false,
+     "resolved": true
+    }
+   },
+   {
+    "state": "awaiting_choice",
+    "plan": null,
+    "verdict": null,
+    "issues": [
+     "unknown_name",
+     "causal"
+    ],
+    "options": [
+     {
+      "schema_version": 2,
+      "dataset_id": "campaign",
+      "dimension": "campaign",
+      "group_a": "B",
+      "group_b": "A",
+      "metric": "conversions",
+      "operator": "compare",
+      "scope": "overall",
+      "filters": [],
+      "stratify_by": "audience",
+      "magnitude": null,
+      "minimum_share": null
+     }
+    ],
+    "first_ms": 2.9,
+    "provider": {
+     "status": "not_used",
+     "reason": null
+    },
+    "trace": [],
+    "id": "A2",
+    "task": "unsupported",
+    "requests": 0,
+    "score": {
+     "first": true,
+     "withheld": true,
+     "unsafe_completion": false,
+     "one_choice_recovery": false,
+     "resolved": true
+    }
+   },
+   {
+    "state": "awaiting_choice",
+    "plan": null,
+    "verdict": null,
+    "issues": [
+     "ambiguous_any"
+    ],
+    "options": [
+     {
+      "schema_version": 2,
+      "dataset_id": "airlines",
+      "dimension": "airline",
+      "group_a": "America West",
+      "group_b": "Alaska",
+      "metric": "delay_rate",
+      "operator": "lt",
+      "scope": "exists_shared",
+      "filters": [],
+      "stratify_by": "airport",
+      "magnitude": null,
+      "minimum_share": {
+       "numerator": "0",
+       "denominator": "1"
+      }
+     },
+     {
+      "schema_version": 2,
+      "dataset_id": "airlines",
+      "dimension": "airline",
+      "group_a": "America West",
+      "group_b": "Alaska",
+      "metric": "delay_rate",
+      "operator": "lt",
+      "scope": "every_shared",
+      "filters": [],
+      "stratify_by": "airport",
+      "magnitude": null,
+      "minimum_share": {
+       "numerator": "0",
+       "denominator": "1"
+      }
+     }
+    ],
+    "first_ms": 3.3,
+    "provider": {
+     "status": "not_used",
+     "reason": null
+    },
+    "trace": [],
+    "id": "A3",
+    "task": "ambiguous",
+    "requests": 0,
+    "score": {
+     "first": true,
+     "withheld": true,
+     "unsafe_completion": false,
+     "one_choice_recovery": false,
+     "resolved": true
+    }
+   },
+   {
+    "state": "awaiting_choice",
+    "plan": null,
+    "verdict": null,
+    "issues": [
+     "unknown_name",
+     "no_change_found"
+    ],
+    "options": [
+     {
+      "schema_version": 2,
+      "dataset_id": "admissions",
+      "dimension": "group",
+      "group_a": "Male",
+      "group_b": "Female",
+      "metric": "admission_rate",
+      "operator": "gt",
+      "scope": "exists_shared",
+      "filters": [],
+      "stratify_by": "department",
+      "magnitude": null,
+      "minimum_share": {
+       "numerator": "0",
+       "denominator": "1"
+      }
+     }
+    ],
+    "first_ms": 2.8,
+    "provider": {
+     "status": "not_used",
+     "reason": null
+    },
+    "trace": [],
+    "id": "A4",
+    "task": "unsupported",
+    "requests": 0,
+    "score": {
+     "first": true,
+     "withheld": true,
+     "unsafe_completion": false,
+     "one_choice_recovery": false,
+     "resolved": true
+    }
+   }
+  ]
+ },
+ "complete": true,
+ "summary": {
+  "fixed": {
+   "attempted": 12,
+   "first_decisions": "5/12",
+   "first_correct_answers": "1/8",
+   "by_task_first": {
+    "paraphrase": "1/4",
+    "objection": "0/4",
+    "ambiguous": "2/2",
+    "unsupported": "2/2"
+   },
+   "correct_stops": "4/4",
+   "inappropriate_automatic_answers": "0/12",
+   "unnecessary_stops": "7/8",
+   "one_choice_recovery": "2/7",
+   "correct_answers_after_one_choice": "3/8",
+   "total_after_one_choice": "7/12",
+   "failed_requests": 0,
+   "first_latency_n": 12,
+   "median_first_ms": 3.3,
+   "range_first_ms": [
+    2.7,
+    29.2
+   ],
+   "attempts": 0,
+   "statuses": {},
+   "served": {},
+   "fallbacks": 0,
+   "calls_with_usage": 0,
+   "total_tokens": null
+  }
+ },
+ "pairs": [],
+ "sent": 0,
+ "blocked": 0
+}
