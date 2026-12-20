@@ -1,0 +1,14 @@
+VERIFIED: 148 facts and 2 checked clause(s) rebuilt from data.csv
+Analysis digest: dd1d43e246479e5f6a1aefa85e86fa26b797841eda4578ebef57cbcc81f0a918
+This shows the numbers follow from the included data. It cannot show who supplied the data.
+Temporary copy only, first count 497 -> 496
+MISMATCH
+ - checksum differs: data.csv
+ - data.csv does not match the dataset fingerprint
+ - first differing fact: bounds.lower.b.rate (numerator: recomputed 556125226, bundle says 69066305247)
+ - bounds.json differs at bounds.lower.b.denominator
+ - the analysis digest differs
+ - the computation digest differs
+ - clause 1: supporting fact observed.b.rate differs
+ - clause 2: supporting fact by_airport.LAX.gap differs
+PASS. Original verified offline, edited count rejected using /usr/bin/sandbox-exec.

@@ -1,0 +1,4 @@
+HTTPS proxy: secure HttpOnly session, cross-site rejection, duplicate submission and resumed stream passed.
+['run.accepted', 'plan.ready', 'baseline.ready', 'check.completed', 'check.completed', 'check.completed', 'check.completed', 'check.completed', 'check.completed', 'narrative.ready', 'run.finished']
+Reconnected after event 3 and matched 8 events.
+API verification and ZIP download succeeded.

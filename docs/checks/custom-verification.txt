@@ -1,0 +1,15 @@
+VERIFIED: 90 facts and 2 checked clause(s) rebuilt from data.csv
+Analysis digest: 5d2a6674e0057f180124985e4891cc94830b1665a3cb5700e99d6c021c417fe8
+This shows the numbers follow from the included data. It cannot show who supplied the data.
+Temporary copy only, first count 2 -> 1
+MISMATCH
+ - checksum differs: data.csv
+ - data.csv does not match the dataset fingerprint
+ - first differing fact: bounds.lower.a.rate (denominator: recomputed 20, bundle says 10)
+ - bounds.json differs at bounds.lower.a.denominator
+ - checks.json differs at verdict.findings[4]
+ - the analysis digest differs
+ - the computation digest differs
+ - clause 1: supporting fact observed.a.rate differs
+ - clause 2: supporting fact by_stratum.s01.gap differs
+PASS. Original verified offline, edited count rejected using /usr/bin/sandbox-exec.

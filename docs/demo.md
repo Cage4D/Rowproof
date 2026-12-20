@@ -1,48 +1,37 @@
-# Four-minute demo
+# Four-minute human walkthrough
 
-A person on the team must record this in their own voice. The official guide allows five minutes at most and rules out AI voices. Screen names below depend on the web client.
+Open [the editor](http://127.0.0.1:8000/) in a fresh browser session after the [quickstart](../README.md#run-it). Keep a terminal at the repository root. Download the two local evidence ZIPs once before recording. Use the original files for replay. The [submission guide](https://ultra-fast-buildathon.fireworks.ai/what-to-submit) requires the builder's own voice and a maximum of five minutes.
 
-| Time | Do | Say |
+| Elapsed | Screen and action | Narration cue |
 |---|---|---|
-| 0:00 | Show the claim, nothing else | "You are about to publish this: America West had a lower delay rate than Alaska overall. Would you?" |
-| 0:20 | **Investigate** on the airline sample | "It is true. 10.89% against 13.27%. And Alaska had the lower rate at all five airports." |
-| 0:45 | Switch to the same airport mix, then open Phoenix | "America West flew mostly from Phoenix, where few flights were late. Give both airlines the same mix and the gap turns to 6.58 points the other way." |
-| 1:20 | Leave Phoenix out, then require 10% for each airport | "I can argue with it. Here are the smallest and largest gaps any allowed mix can give, and the mixes that give them." |
-| 1:55 | Open `examples/synthetic-messy.xlsx`, sheet **Results**. Confirm columns, leave out row 9, save | "My own file, with a title, a blank row and a formula. It names the cell it will not read. This data is invented." |
-| 2:15 | Ask how much would have to change | "Move both campaigns toward an equal mix and they tie 90.625% of the way there. That is the first tie on this path, not the smallest change possible." |
-| 2:35 | Copy the corrected sentence, download the evidence | "One sentence with both findings, the figures and the source." |
-| 2:50 | In a terminal, verify the bundle. Change one count in a copy and verify again | "No network, no Rowproof code. It matches. Change one number and it fails." |
-| 3:10 | Show the evaluation and one miss | "On 100 frozen cases it first got 33 right, because it kept asking questions. We fixed that and reran the same cases, so 96 is not a blind score. With live Nexus on 20 of them we got 18, a structured prompt 15 and a plain question 13. Both beat us on one case." |
-| 3:35 | Add measured user results here, or say there are none | "My favorite feature about Fireworks Nexus is…" (the guide asks for this line, in your own words) |
-| 3:45 | Back to the claim | "So this is what I would publish." Read the corrected sentence |
+| 0:00–0:20 | Show the editable airline sentence. | “You’re editing a headline. Would you publish that America West had the lower delay rate?” |
+| 0:20–0:45 | Open Source and limitations. Select Investigate. Open 10.89% and show the Phoenix counts, then Escape. | The airline totals are 787/7,225 and 501/3,775. America West was lower overall. Alaska was lower at each of the five airports. The records are aggregates. |
+| 0:45–1:20 | Choose Equal mix and point to the two markers and zero line. Explore why opens the counts and observed shares. | The gap changes from −2.38 to +6.58 percentage points. America West had a larger share of flights at Phoenix. Equal weights give each airport a fifth of each airline's comparison. |
+| 1:20–1:55 | Exclude Phoenix. Show +5.08 pp. Reset, expand All shared mixes and choose 10% minimum. | Reset explicitly restores all five airports. Even the smallest possible gap is +4.66 pp. Assign the remaining half to Phoenix. For a separate four-airport analysis, choose Continue without Phoenix before setting a minimum. |
+| 1:55–2:35 | Paste a table → Use synthetic example → Preview table → confirm the four roles → Investigate. Show the first tie, then Edit table and change A/New from 2 to 4 out of 20. Preview, confirm and investigate again. | A leads overall. B led by exactly five points under every shared mix before the edit. The tie at 29/32 concerns the path from two different observed mixes to the equal target. The changed count removes the constant gap. These data are invented. |
+| 2:35–3:10 | Reopen the airline result from Investigations. Review wording → Apply and recheck → Copy sourced sentence. Verify evidence and download. Run the offline command below. | The revised wording names both findings. The standalone check confirms the calculations. Changing a count breaks the proof. The source still needs editorial review. |
+| 3:10–3:45 | Show Calculation and model details and [evaluation](evaluation.md). | Explain the actual mode on screen. An archived live test scored 18/20 versus 15/20 and 13/20. Both baselines beat us on a mixed subgroup warning. Fixed rules now score 98/100 on reused cases. There are no participant outcomes. Describe a real personal Nexus development task and a favorite feature in your own words. |
+| 3:45–4:00 | Return to the opening decision. Read the checked text. | “America West had a lower delay rate overall in this sample. Alaska had the lower rate at each of the five airports.” |
 
-Commands for 2:50, run in the unzipped bundle:
+## Offline proof and recovery
+
+On macOS or Linux with network namespaces, replace the last argument with the downloaded file path.
 
 ```bash
-unshare -rn python3 -I replay.py --verify
-```
-```bash
-sed -i 's/,90,100/,91,100/' data.csv && python3 -I replay.py --verify
+uv run python scripts/check_demo_bundle.py path/to/rowproof-airlines.zip
 ```
 
-`unshare -rn` switches networking off for that one command on Linux. On other systems, turn off Wi-Fi.
+The script checks this build's verifier, isolates networking, verifies the original and rejects a changed count in a temporary directory. See [airline output](checks/airlines-verification.txt) and [synthetic output](checks/custom-verification.txt). For a manual check, inspect the code, extract the ZIP and run `python3 -I replay.py --verify` from its folder.
 
-## If something fails
+If the network fails, keep using fixed rules with the bundled data. The optional spreadsheet example is [synthetic-messy.xlsx](../examples/synthetic-messy.xlsx), sheet Results, header row 3. Exclude row 9 explicitly because it contains a formula. If the service is unavailable, show the [saved result](screenshots/1440-equal.png), name it as a saved run and replay the local ZIP. Never call a saved or structured result live.
 
-| Problem | Do |
-|---|---|
-| Nexus is slow or down | Carry on. The run says it used fixed rules. Say so too |
-| No network | Everything above except live reading works on `localhost` |
-| The app will not start | Open a bundle saved beforehand, read `report.md` and verify it. Say it was saved earlier |
-| A file will not import | Paste `examples/synthetic-reordered.csv`, or use the synthetic campaign sample |
+## Automated rehearsals
 
-Never present a saved result as a live one.
+These timings include screenshots, clipboard checks, two downloads, offline verification, rejection of edited copies and a fresh count edit. The automation uses no narration or thinking pauses. It checks the airline proof before importing the synthetic table. Reproduce with `PW_CHANNEL=chrome EVIDENCE_DIR="$PWD/var/walkthrough" npm --prefix apps/web test -- walkthrough` after the client build.
 
-## Rehearsal log
+| Clean Chrome session on 20 December | Reversal visible | Both proofs and edit complete | Observed issues |
+|---|---:|---:|---|
+| [1440 × 900](checks/1440-timing.json) | 1.159 s | 3.332 s | No browser errors or scripted pauses |
+| [390 × 844](checks/390-timing.json) | 1.179 s | 3.492 s | No browser errors or scripted pauses |
 
-`tests/e2e/test_server.py` walks the import, verify and tamper steps against the real server. That is not a rehearsal. Two timed run-throughs by the presenter are still needed.
-
-| Date | Presenter | Commit | Total time | Pauses and failures | Fixed |
-|---|---|---|---|---|---|
-| | | | | | |
-| | | | | | |
+An earlier run exposed an out-of-date verification click, and the narrow screen initially hid the changed result. The final build waits for the selected view and shows both results together. Two timed presenter rehearsals, a ten-second comprehension check and a human recording remain outstanding. Log the real pauses, misunderstandings and final duration separately.
