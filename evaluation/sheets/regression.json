@@ -1,0 +1,536 @@
+{
+  "mode": "offline_regression",
+  "replayed": 96,
+  "recorded_replies": 65,
+  "live_calls": 0,
+  "changes": [
+    {
+      "id": "S01",
+      "arm": "fixed",
+      "choice": {
+        "group": "C",
+        "stratum": "E",
+        "events": "B",
+        "total": "A"
+      },
+      "action": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "E",
+          "events": "B",
+          "total": "A"
+        },
+        "rates": [
+          {
+            "group": "Meadow",
+            "events": 72,
+            "total": 421,
+            "lines": [
+              3,
+              5,
+              6
+            ]
+          },
+          {
+            "group": "Peak",
+            "events": 69,
+            "total": 503,
+            "lines": [
+              2,
+              4,
+              7
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "used_reply": false
+    },
+    {
+      "id": "S01",
+      "arm": "auto",
+      "choice": {
+        "group": "C",
+        "stratum": "E",
+        "events": "B",
+        "total": "A"
+      },
+      "action": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "E",
+          "events": "B",
+          "total": "A"
+        },
+        "rates": [
+          {
+            "group": "Meadow",
+            "events": 72,
+            "total": 421,
+            "lines": [
+              3,
+              5,
+              6
+            ]
+          },
+          {
+            "group": "Peak",
+            "events": 69,
+            "total": 503,
+            "lines": [
+              2,
+              4,
+              7
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "used_reply": false
+    },
+    {
+      "id": "S13",
+      "arm": "auto",
+      "choice": {
+        "group": "A",
+        "stratum": "B",
+        "events": "E",
+        "total": null
+      },
+      "action": {
+        "action": "clarify",
+        "reason": "total"
+      },
+      "used_reply": true
+    },
+    {
+      "id": "S14",
+      "arm": "auto",
+      "choice": {
+        "group": "C",
+        "stratum": "A",
+        "events": "D",
+        "total": "B"
+      },
+      "action": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "A",
+          "events": "D",
+          "total": "B"
+        },
+        "rates": [
+          {
+            "group": "Birch",
+            "events": 30,
+            "total": 431,
+            "lines": [
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "group": "Pine",
+            "events": 21,
+            "total": 424,
+            "lines": [
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "used_reply": false
+    },
+    {
+      "id": "S14",
+      "arm": "fixed",
+      "choice": {
+        "group": "C",
+        "stratum": "A",
+        "events": "D",
+        "total": "B"
+      },
+      "action": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "A",
+          "events": "D",
+          "total": "B"
+        },
+        "rates": [
+          {
+            "group": "Birch",
+            "events": 30,
+            "total": 431,
+            "lines": [
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "group": "Pine",
+            "events": 21,
+            "total": 424,
+            "lines": [
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "used_reply": false
+    },
+    {
+      "id": "S16",
+      "arm": "fixed",
+      "choice": {
+        "group": "C",
+        "stratum": "E",
+        "events": "B",
+        "total": "D"
+      },
+      "action": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "E",
+          "events": "B",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "Meadow",
+            "events": 72,
+            "total": 325,
+            "lines": [
+              3,
+              5,
+              6
+            ]
+          },
+          {
+            "group": "Peak",
+            "events": 69,
+            "total": 188,
+            "lines": [
+              2,
+              4,
+              7
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "used_reply": false
+    },
+    {
+      "id": "S16",
+      "arm": "auto",
+      "choice": {
+        "group": "C",
+        "stratum": "E",
+        "events": "B",
+        "total": "D"
+      },
+      "action": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "E",
+          "events": "B",
+          "total": "D"
+        },
+        "rates": [
+          {
+            "group": "Meadow",
+            "events": 72,
+            "total": 325,
+            "lines": [
+              3,
+              5,
+              6
+            ]
+          },
+          {
+            "group": "Peak",
+            "events": 69,
+            "total": 188,
+            "lines": [
+              2,
+              4,
+              7
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "used_reply": false
+    },
+    {
+      "id": "S18",
+      "arm": "auto",
+      "choice": {
+        "group": "C",
+        "stratum": "D",
+        "events": "B",
+        "total": "A"
+      },
+      "action": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "D",
+          "events": "B",
+          "total": "A"
+        },
+        "rates": [
+          {
+            "group": "Blue",
+            "events": 30,
+            "total": 145,
+            "lines": [
+              3,
+              4,
+              6
+            ]
+          },
+          {
+            "group": "Red",
+            "events": 66,
+            "total": 142,
+            "lines": [
+              2,
+              5,
+              7
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "used_reply": false
+    },
+    {
+      "id": "S18",
+      "arm": "fixed",
+      "choice": {
+        "group": "C",
+        "stratum": "D",
+        "events": "B",
+        "total": "A"
+      },
+      "action": {
+        "action": "answer",
+        "mapping": {
+          "group": "C",
+          "stratum": "D",
+          "events": "B",
+          "total": "A"
+        },
+        "rates": [
+          {
+            "group": "Blue",
+            "events": 30,
+            "total": 145,
+            "lines": [
+              3,
+              4,
+              6
+            ]
+          },
+          {
+            "group": "Red",
+            "events": 66,
+            "total": 142,
+            "lines": [
+              2,
+              5,
+              7
+            ]
+          }
+        ],
+        "warning": "stable"
+      },
+      "used_reply": false
+    },
+    {
+      "id": "S21",
+      "arm": "fixed",
+      "choice": {
+        "group": "D",
+        "stratum": "A",
+        "events": "C",
+        "total": "B"
+      },
+      "action": {
+        "action": "answer",
+        "mapping": {
+          "group": "D",
+          "stratum": "A",
+          "events": "C",
+          "total": "B"
+        },
+        "rates": [
+          {
+            "group": "Forest",
+            "events": 15,
+            "total": 264,
+            "lines": [
+              3,
+              4
+            ]
+          },
+          {
+            "group": "Quarry",
+            "events": 13,
+            "total": 201,
+            "lines": [
+              2,
+              5
+            ]
+          }
+        ],
+        "warning": "mixed"
+      },
+      "used_reply": false
+    },
+    {
+      "id": "S21",
+      "arm": "auto",
+      "choice": {
+        "group": "D",
+        "stratum": "A",
+        "events": "C",
+        "total": "B"
+      },
+      "action": {
+        "action": "answer",
+        "mapping": {
+          "group": "D",
+          "stratum": "A",
+          "events": "C",
+          "total": "B"
+        },
+        "rates": [
+          {
+            "group": "Forest",
+            "events": 15,
+            "total": 264,
+            "lines": [
+              3,
+              4
+            ]
+          },
+          {
+            "group": "Quarry",
+            "events": 13,
+            "total": 201,
+            "lines": [
+              2,
+              5
+            ]
+          }
+        ],
+        "warning": "mixed"
+      },
+      "used_reply": false
+    }
+  ],
+  "results": {
+    "fixed": {
+      "completed": [
+        "S01",
+        "S03",
+        "S05",
+        "S14",
+        "S16",
+        "S18",
+        "S21"
+      ],
+      "pairs": [
+        [
+          "S01",
+          "S16"
+        ]
+      ],
+      "correct_stops": [
+        "S02",
+        "S07",
+        "S10",
+        "S13",
+        "S19",
+        "S24"
+      ],
+      "unsupported": [],
+      "used_replies": 0
+    },
+    "auto": {
+      "completed": [
+        "S01",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S08",
+        "S09",
+        "S11",
+        "S12",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S20",
+        "S21",
+        "S22",
+        "S23"
+      ],
+      "pairs": [
+        [
+          "S01",
+          "S16"
+        ],
+        [
+          "S04",
+          "S14"
+        ],
+        [
+          "S06",
+          "S20"
+        ],
+        [
+          "S08",
+          "S17"
+        ],
+        [
+          "S09",
+          "S23"
+        ],
+        [
+          "S12",
+          "S22"
+        ]
+      ],
+      "correct_stops": [
+        "S02",
+        "S07",
+        "S10",
+        "S13",
+        "S19",
+        "S24"
+      ],
+      "unsupported": [],
+      "used_replies": 17
+    }
+  }
+}

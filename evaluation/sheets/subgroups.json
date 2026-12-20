@@ -1,0 +1,1001 @@
+{
+  "scope": "Post-hoc offline audit of the recorded hybrid's clear mappings. No new inference or scoring.",
+  "ledger_sha256": "5dd13ba8d513ed3dd0eae56ca84d1ceaf423452b5f43a6b19a0e16f5dd691cde",
+  "engine": "1.2.1",
+  "recorded_proposals_replayed": 19,
+  "excluded_stops": [
+    "S02",
+    "S07",
+    "S10",
+    "S13",
+    "S19",
+    "S24"
+  ],
+  "clear_questions": 18,
+  "distinct_clear_tables": 12,
+  "subgroup_comparisons": 47,
+  "group_rates": 94,
+  "counts": 188,
+  "physical_lines_checked": 94,
+  "distinct_source_rows": 62,
+  "provider_calls": 0,
+  "gap_definition": "First rate minus second rate as an exact fraction. Direction is relative to the first group.",
+  "checks": {
+    "S01": [
+      {
+        "level": "Desktop",
+        "rates": [
+          {
+            "group": "Meadow",
+            "events": 28,
+            "total": 135,
+            "line": 5
+          },
+          {
+            "group": "Peak",
+            "events": 21,
+            "total": 145,
+            "line": 4
+          }
+        ],
+        "gap": "49/783",
+        "direction": "higher",
+        "higher_group": "Meadow"
+      },
+      {
+        "level": "Phone",
+        "rates": [
+          {
+            "group": "Meadow",
+            "events": 30,
+            "total": 173,
+            "line": 3
+          },
+          {
+            "group": "Peak",
+            "events": 32,
+            "total": 210,
+            "line": 2
+          }
+        ],
+        "gap": "382/18165",
+        "direction": "higher",
+        "higher_group": "Meadow"
+      },
+      {
+        "level": "Tablet",
+        "rates": [
+          {
+            "group": "Meadow",
+            "events": 14,
+            "total": 113,
+            "line": 6
+          },
+          {
+            "group": "Peak",
+            "events": 16,
+            "total": 148,
+            "line": 7
+          }
+        ],
+        "gap": "66/4181",
+        "direction": "higher",
+        "higher_group": "Meadow"
+      }
+    ],
+    "S03": [
+      {
+        "level": "Elm",
+        "rates": [
+          {
+            "group": "Ridge",
+            "events": 43,
+            "total": 75,
+            "line": 4
+          },
+          {
+            "group": "Valley",
+            "events": 76,
+            "total": 96,
+            "line": 5
+          }
+        ],
+        "gap": "-131/600",
+        "direction": "lower",
+        "higher_group": "Valley"
+      },
+      {
+        "level": "Oak",
+        "rates": [
+          {
+            "group": "Ridge",
+            "events": 87,
+            "total": 110,
+            "line": 2
+          },
+          {
+            "group": "Valley",
+            "events": 64,
+            "total": 95,
+            "line": 3
+          }
+        ],
+        "gap": "49/418",
+        "direction": "higher",
+        "higher_group": "Ridge"
+      }
+    ],
+    "S04": [
+      {
+        "level": "Evening",
+        "rates": [
+          {
+            "group": "Birch",
+            "events": 7,
+            "total": 148,
+            "line": 6
+          },
+          {
+            "group": "Pine",
+            "events": 13,
+            "total": 145,
+            "line": 3
+          }
+        ],
+        "gap": "-909/21460",
+        "direction": "lower",
+        "higher_group": "Pine"
+      },
+      {
+        "level": "Morning",
+        "rates": [
+          {
+            "group": "Birch",
+            "events": 8,
+            "total": 167,
+            "line": 5
+          },
+          {
+            "group": "Pine",
+            "events": 17,
+            "total": 171,
+            "line": 2
+          }
+        ],
+        "gap": "-1471/28557",
+        "direction": "lower",
+        "higher_group": "Pine"
+      },
+      {
+        "level": "Night",
+        "rates": [
+          {
+            "group": "Birch",
+            "events": 9,
+            "total": 116,
+            "line": 7
+          },
+          {
+            "group": "Pine",
+            "events": 12,
+            "total": 108,
+            "line": 4
+          }
+        ],
+        "gap": "-35/1044",
+        "direction": "lower",
+        "higher_group": "Pine"
+      }
+    ],
+    "S05": [
+      {
+        "level": "Summer",
+        "rates": [
+          {
+            "group": "East",
+            "events": 14,
+            "total": 48,
+            "line": 4
+          },
+          {
+            "group": "West",
+            "events": 22,
+            "total": 70,
+            "line": 5
+          }
+        ],
+        "gap": "-19/840",
+        "direction": "lower",
+        "higher_group": "West"
+      },
+      {
+        "level": "Winter",
+        "rates": [
+          {
+            "group": "East",
+            "events": 18,
+            "total": 90,
+            "line": 2
+          },
+          {
+            "group": "West",
+            "events": 12,
+            "total": 75,
+            "line": 3
+          }
+        ],
+        "gap": "1/25",
+        "direction": "higher",
+        "higher_group": "East"
+      }
+    ],
+    "S06": [
+      {
+        "level": "Coastal",
+        "rates": [
+          {
+            "group": "Lake",
+            "events": 9,
+            "total": 98,
+            "line": 7
+          },
+          {
+            "group": "Sky",
+            "events": 12,
+            "total": 92,
+            "line": 6
+          }
+        ],
+        "gap": "-87/2254",
+        "direction": "lower",
+        "higher_group": "Sky"
+      },
+      {
+        "level": "Rural",
+        "rates": [
+          {
+            "group": "Lake",
+            "events": 6,
+            "total": 84,
+            "line": 4
+          },
+          {
+            "group": "Sky",
+            "events": 9,
+            "total": 75,
+            "line": 5
+          }
+        ],
+        "gap": "-17/350",
+        "direction": "lower",
+        "higher_group": "Sky"
+      },
+      {
+        "level": "Urban",
+        "rates": [
+          {
+            "group": "Lake",
+            "events": 10,
+            "total": 110,
+            "line": 3
+          },
+          {
+            "group": "Sky",
+            "events": 15,
+            "total": 108,
+            "line": 2
+          }
+        ],
+        "gap": "-19/396",
+        "direction": "lower",
+        "higher_group": "Sky"
+      }
+    ],
+    "S08": [
+      {
+        "level": "Billing",
+        "rates": [
+          {
+            "group": "Amber",
+            "events": 9,
+            "total": 70,
+            "line": 3
+          },
+          {
+            "group": "Coral",
+            "events": 7,
+            "total": 82,
+            "line": 2
+          }
+        ],
+        "gap": "62/1435",
+        "direction": "higher",
+        "higher_group": "Amber"
+      },
+      {
+        "level": "Setup",
+        "rates": [
+          {
+            "group": "Amber",
+            "events": 7,
+            "total": 54,
+            "line": 5
+          },
+          {
+            "group": "Coral",
+            "events": 4,
+            "total": 68,
+            "line": 4
+          }
+        ],
+        "gap": "65/918",
+        "direction": "higher",
+        "higher_group": "Amber"
+      }
+    ],
+    "S09": [
+      {
+        "level": "Drama",
+        "rates": [
+          {
+            "group": "Bloom",
+            "events": 24,
+            "total": 40,
+            "line": 6
+          },
+          {
+            "group": "Dawn",
+            "events": 43,
+            "total": 56,
+            "line": 7
+          }
+        ],
+        "gap": "-47/280",
+        "direction": "lower",
+        "higher_group": "Dawn"
+      },
+      {
+        "level": "Math",
+        "rates": [
+          {
+            "group": "Bloom",
+            "events": 50,
+            "total": 88,
+            "line": 5
+          },
+          {
+            "group": "Dawn",
+            "events": 81,
+            "total": 93,
+            "line": 4
+          }
+        ],
+        "gap": "-413/1364",
+        "direction": "lower",
+        "higher_group": "Dawn"
+      },
+      {
+        "level": "Music",
+        "rates": [
+          {
+            "group": "Bloom",
+            "events": 38,
+            "total": 64,
+            "line": 3
+          },
+          {
+            "group": "Dawn",
+            "events": 65,
+            "total": 78,
+            "line": 2
+          }
+        ],
+        "gap": "-23/96",
+        "direction": "lower",
+        "higher_group": "Dawn"
+      }
+    ],
+    "S11": [
+      {
+        "level": "Cat",
+        "rates": [
+          {
+            "group": "Harbor",
+            "events": 65,
+            "total": 88,
+            "line": 2
+          },
+          {
+            "group": "Haven",
+            "events": 72,
+            "total": 94,
+            "line": 5
+          }
+        ],
+        "gap": "-113/4136",
+        "direction": "lower",
+        "higher_group": "Haven"
+      },
+      {
+        "level": "Dog",
+        "rates": [
+          {
+            "group": "Harbor",
+            "events": 47,
+            "total": 66,
+            "line": 3
+          },
+          {
+            "group": "Haven",
+            "events": 52,
+            "total": 80,
+            "line": 6
+          }
+        ],
+        "gap": "41/660",
+        "direction": "higher",
+        "higher_group": "Harbor"
+      },
+      {
+        "level": "Rabbit",
+        "rates": [
+          {
+            "group": "Harbor",
+            "events": 17,
+            "total": 23,
+            "line": 4
+          },
+          {
+            "group": "Haven",
+            "events": 18,
+            "total": 29,
+            "line": 7
+          }
+        ],
+        "gap": "79/667",
+        "direction": "higher",
+        "higher_group": "Harbor"
+      }
+    ],
+    "S12": [
+      {
+        "level": "Autumn",
+        "rates": [
+          {
+            "group": "Cedar",
+            "events": 50,
+            "total": 128,
+            "line": 5
+          },
+          {
+            "group": "Maple",
+            "events": 65,
+            "total": 110,
+            "line": 4
+          }
+        ],
+        "gap": "-141/704",
+        "direction": "lower",
+        "higher_group": "Maple"
+      },
+      {
+        "level": "Spring",
+        "rates": [
+          {
+            "group": "Cedar",
+            "events": 57,
+            "total": 140,
+            "line": 3
+          },
+          {
+            "group": "Maple",
+            "events": 76,
+            "total": 120,
+            "line": 2
+          }
+        ],
+        "gap": "-19/84",
+        "direction": "lower",
+        "higher_group": "Maple"
+      }
+    ],
+    "S14": [
+      {
+        "level": "Evening",
+        "rates": [
+          {
+            "group": "Birch",
+            "events": 9,
+            "total": 148,
+            "line": 6
+          },
+          {
+            "group": "Pine",
+            "events": 7,
+            "total": 145,
+            "line": 3
+          }
+        ],
+        "gap": "269/21460",
+        "direction": "higher",
+        "higher_group": "Birch"
+      },
+      {
+        "level": "Morning",
+        "rates": [
+          {
+            "group": "Birch",
+            "events": 11,
+            "total": 167,
+            "line": 5
+          },
+          {
+            "group": "Pine",
+            "events": 8,
+            "total": 171,
+            "line": 2
+          }
+        ],
+        "gap": "545/28557",
+        "direction": "higher",
+        "higher_group": "Birch"
+      },
+      {
+        "level": "Night",
+        "rates": [
+          {
+            "group": "Birch",
+            "events": 10,
+            "total": 116,
+            "line": 7
+          },
+          {
+            "group": "Pine",
+            "events": 6,
+            "total": 108,
+            "line": 4
+          }
+        ],
+        "gap": "8/261",
+        "direction": "higher",
+        "higher_group": "Birch"
+      }
+    ],
+    "S15": [
+      {
+        "level": "Friday",
+        "rates": [
+          {
+            "group": "Grove",
+            "events": 8,
+            "total": 64,
+            "line": 2
+          },
+          {
+            "group": "Hill",
+            "events": 11,
+            "total": 59,
+            "line": 3
+          }
+        ],
+        "gap": "-29/472",
+        "direction": "lower",
+        "higher_group": "Hill"
+      },
+      {
+        "level": "Saturday",
+        "rates": [
+          {
+            "group": "Grove",
+            "events": 7,
+            "total": 88,
+            "line": 5
+          },
+          {
+            "group": "Hill",
+            "events": 9,
+            "total": 72,
+            "line": 4
+          }
+        ],
+        "gap": "-1/22",
+        "direction": "lower",
+        "higher_group": "Hill"
+      },
+      {
+        "level": "Sunday",
+        "rates": [
+          {
+            "group": "Grove",
+            "events": 6,
+            "total": 45,
+            "line": 6
+          },
+          {
+            "group": "Hill",
+            "events": 12,
+            "total": 56,
+            "line": 7
+          }
+        ],
+        "gap": "-17/210",
+        "direction": "lower",
+        "higher_group": "Hill"
+      }
+    ],
+    "S16": [
+      {
+        "level": "Desktop",
+        "rates": [
+          {
+            "group": "Meadow",
+            "events": 28,
+            "total": 120,
+            "line": 5
+          },
+          {
+            "group": "Peak",
+            "events": 21,
+            "total": 56,
+            "line": 4
+          }
+        ],
+        "gap": "-17/120",
+        "direction": "lower",
+        "higher_group": "Peak"
+      },
+      {
+        "level": "Phone",
+        "rates": [
+          {
+            "group": "Meadow",
+            "events": 30,
+            "total": 130,
+            "line": 3
+          },
+          {
+            "group": "Peak",
+            "events": 32,
+            "total": 85,
+            "line": 2
+          }
+        ],
+        "gap": "-161/1105",
+        "direction": "lower",
+        "higher_group": "Peak"
+      },
+      {
+        "level": "Tablet",
+        "rates": [
+          {
+            "group": "Meadow",
+            "events": 14,
+            "total": 75,
+            "line": 6
+          },
+          {
+            "group": "Peak",
+            "events": 16,
+            "total": 47,
+            "line": 7
+          }
+        ],
+        "gap": "-542/3525",
+        "direction": "lower",
+        "higher_group": "Peak"
+      }
+    ],
+    "S17": [
+      {
+        "level": "Billing",
+        "rates": [
+          {
+            "group": "Amber",
+            "events": 5,
+            "total": 70,
+            "line": 3
+          },
+          {
+            "group": "Coral",
+            "events": 11,
+            "total": 82,
+            "line": 2
+          }
+        ],
+        "gap": "-18/287",
+        "direction": "lower",
+        "higher_group": "Coral"
+      },
+      {
+        "level": "Setup",
+        "rates": [
+          {
+            "group": "Amber",
+            "events": 4,
+            "total": 54,
+            "line": 5
+          },
+          {
+            "group": "Coral",
+            "events": 6,
+            "total": 68,
+            "line": 4
+          }
+        ],
+        "gap": "-13/918",
+        "direction": "lower",
+        "higher_group": "Coral"
+      }
+    ],
+    "S18": [
+      {
+        "level": "Local",
+        "rates": [
+          {
+            "group": "Blue",
+            "events": 12,
+            "total": 82,
+            "line": 3
+          },
+          {
+            "group": "Red",
+            "events": 31,
+            "total": 65,
+            "line": 2
+          }
+        ],
+        "gap": "-881/2665",
+        "direction": "lower",
+        "higher_group": "Red"
+      },
+      {
+        "level": "National",
+        "rates": [
+          {
+            "group": "Blue",
+            "events": 5,
+            "total": 26,
+            "line": 6
+          },
+          {
+            "group": "Red",
+            "events": 16,
+            "total": 35,
+            "line": 7
+          }
+        ],
+        "gap": "-241/910",
+        "direction": "lower",
+        "higher_group": "Red"
+      },
+      {
+        "level": "Regional",
+        "rates": [
+          {
+            "group": "Blue",
+            "events": 13,
+            "total": 37,
+            "line": 4
+          },
+          {
+            "group": "Red",
+            "events": 19,
+            "total": 42,
+            "line": 5
+          }
+        ],
+        "gap": "-157/1554",
+        "direction": "lower",
+        "higher_group": "Red"
+      }
+    ],
+    "S20": [
+      {
+        "level": "Coastal",
+        "rates": [
+          {
+            "group": "Lake",
+            "events": 4,
+            "total": 98,
+            "line": 7
+          },
+          {
+            "group": "Sky",
+            "events": 1,
+            "total": 92,
+            "line": 6
+          }
+        ],
+        "gap": "135/4508",
+        "direction": "higher",
+        "higher_group": "Lake"
+      },
+      {
+        "level": "Rural",
+        "rates": [
+          {
+            "group": "Lake",
+            "events": 4,
+            "total": 84,
+            "line": 4
+          },
+          {
+            "group": "Sky",
+            "events": 3,
+            "total": 75,
+            "line": 5
+          }
+        ],
+        "gap": "4/525",
+        "direction": "higher",
+        "higher_group": "Lake"
+      },
+      {
+        "level": "Urban",
+        "rates": [
+          {
+            "group": "Lake",
+            "events": 5,
+            "total": 110,
+            "line": 3
+          },
+          {
+            "group": "Sky",
+            "events": 2,
+            "total": 108,
+            "line": 2
+          }
+        ],
+        "gap": "8/297",
+        "direction": "higher",
+        "higher_group": "Lake"
+      }
+    ],
+    "S21": [
+      {
+        "level": "Glass",
+        "rates": [
+          {
+            "group": "Forest",
+            "events": 7,
+            "total": 126,
+            "line": 4
+          },
+          {
+            "group": "Quarry",
+            "events": 4,
+            "total": 98,
+            "line": 5
+          }
+        ],
+        "gap": "13/882",
+        "direction": "higher",
+        "higher_group": "Forest"
+      },
+      {
+        "level": "Paper",
+        "rates": [
+          {
+            "group": "Forest",
+            "events": 8,
+            "total": 138,
+            "line": 3
+          },
+          {
+            "group": "Quarry",
+            "events": 9,
+            "total": 103,
+            "line": 2
+          }
+        ],
+        "gap": "-209/7107",
+        "direction": "lower",
+        "higher_group": "Quarry"
+      }
+    ],
+    "S22": [
+      {
+        "level": "Autumn",
+        "rates": [
+          {
+            "group": "Cedar",
+            "events": 50,
+            "total": 56,
+            "line": 5
+          },
+          {
+            "group": "Maple",
+            "events": 65,
+            "total": 97,
+            "line": 4
+          }
+        ],
+        "gap": "605/2716",
+        "direction": "higher",
+        "higher_group": "Cedar"
+      },
+      {
+        "level": "Spring",
+        "rates": [
+          {
+            "group": "Cedar",
+            "events": 57,
+            "total": 68,
+            "line": 3
+          },
+          {
+            "group": "Maple",
+            "events": 76,
+            "total": 107,
+            "line": 2
+          }
+        ],
+        "gap": "931/7276",
+        "direction": "higher",
+        "higher_group": "Cedar"
+      }
+    ],
+    "S23": [
+      {
+        "level": "Drama",
+        "rates": [
+          {
+            "group": "Bloom",
+            "events": 21,
+            "total": 24,
+            "line": 6
+          },
+          {
+            "group": "Dawn",
+            "events": 20,
+            "total": 43,
+            "line": 7
+          }
+        ],
+        "gap": "141/344",
+        "direction": "higher",
+        "higher_group": "Bloom"
+      },
+      {
+        "level": "Math",
+        "rates": [
+          {
+            "group": "Bloom",
+            "events": 38,
+            "total": 50,
+            "line": 5
+          },
+          {
+            "group": "Dawn",
+            "events": 42,
+            "total": 81,
+            "line": 4
+          }
+        ],
+        "gap": "163/675",
+        "direction": "higher",
+        "higher_group": "Bloom"
+      },
+      {
+        "level": "Music",
+        "rates": [
+          {
+            "group": "Bloom",
+            "events": 27,
+            "total": 38,
+            "line": 3
+          },
+          {
+            "group": "Dawn",
+            "events": 23,
+            "total": 65,
+            "line": 2
+          }
+        ],
+        "gap": "881/2470",
+        "direction": "higher",
+        "higher_group": "Bloom"
+      }
+    ]
+  }
+}

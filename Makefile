@@ -61,3 +61,4 @@ sheets:
 .PHONY: replay-sheets
 replay-sheets:
 	@uv run --frozen python evaluation/sheets/replay_sheets.py
+	@uv run --frozen python evaluation/sheets/subgroups.py
