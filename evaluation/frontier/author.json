@@ -61,7 +61,7 @@
     "group_b": "A",
     "metric": "conversion_rate",
     "operator": "gt",
-    "scope": "overall",
+    "scope": "every_stratum",
     "verdict": "supported",
     "rationale": "B had 15 conversions out of 100 new visitors versus 2 out of 20 for A. On returning visitors, B had 19/20 versus 90/100 for A. B leads in each audience."
   },
