@@ -1,0 +1,104 @@
+[
+  {
+    "id": "Q21",
+    "dataset": "airlines",
+    "prompt": "If we count all five airports together, did Alaska delay a smaller fraction of its flights than America West did?"
+  },
+  {
+    "id": "Q22",
+    "dataset": "campaign",
+    "prompt": "Neither audience can get less than 20%. Would B keep the higher conversion rate however we divided the rest up, using one split for both?",
+    "base": {
+      "group_a": "B",
+      "group_b": "A",
+      "metric": "conversion_rate",
+      "operator": "gt",
+      "scope": "overall"
+    }
+  },
+  {
+    "id": "Q23",
+    "headers": [
+      "All trials started",
+      "Signup page being tested",
+      "Notes for production",
+      "Customer age bracket",
+      "Trials that became paid subscriptions"
+    ],
+    "kinds": [
+      "integer",
+      "text",
+      "text",
+      "text",
+      "integer"
+    ]
+  },
+  {
+    "id": "Q24",
+    "dataset": "admissions",
+    "prompt": "Does rolling the six departments into one figure put women ahead of men on admission rate?"
+  },
+  {
+    "id": "Q25",
+    "dataset": "carriers",
+    "prompt": "One airport might be skewing things. Leave Las Vegas out and give me the same check on the rest of the flights combined.",
+    "base": {
+      "group_a": "DL",
+      "group_b": "WN",
+      "metric": "late_rate",
+      "operator": "lt",
+      "scope": "overall"
+    }
+  },
+  {
+    "id": "Q26",
+    "dataset": "carriers",
+    "prompt": "Can we still say Southwest had the higher late-arrival rate if we count only flights at least half an hour late?",
+    "base": {
+      "group_a": "WN",
+      "group_b": "DL",
+      "metric": "late_rate",
+      "operator": "gt",
+      "scope": "overall"
+    }
+  },
+  {
+    "id": "Q27",
+    "dataset": "campaign",
+    "prompt": "The campaign wrap-up puts B’s overall conversion rate at least 48 percentage points below A’s. Is that figure defensible?"
+  },
+  {
+    "id": "Q28",
+    "headers": [
+      "Supplier under review",
+      "Parcels shipped",
+      "Parcels delivered",
+      "Destination zone",
+      "Parcels reported damaged"
+    ],
+    "kinds": [
+      "text",
+      "integer",
+      "integer",
+      "text",
+      "integer"
+    ]
+  },
+  {
+    "id": "Q29",
+    "dataset": "admissions",
+    "prompt": "Give men and women identical department weights, with every department getting at least 8.6%. Is there a way to keep men ahead?",
+    "base": {
+      "group_a": "Male",
+      "group_b": "Female",
+      "metric": "admission_rate",
+      "operator": "gt",
+      "scope": "overall"
+    }
+  },
+  {
+    "id": "Q30",
+    "dataset": "airlines",
+    "prompt": "What was America West’s delay rate compared with Alaska’s on weekends alone?"
+  }
+]

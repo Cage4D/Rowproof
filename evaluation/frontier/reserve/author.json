@@ -1,0 +1,86 @@
+{
+  "Q21": {
+    "group_a": "Alaska",
+    "group_b": "America West",
+    "metric": "delay_rate",
+    "operator": "lt",
+    "scope": "overall",
+    "verdict": "contradicted",
+    "rationale": "Alaska had 501 delayed flights out of 3,775. America West had 787 out of 7,225. The combined fraction is higher for Alaska despite the lower fraction at each airport."
+  },
+  "Q22": {
+    "group_a": "B",
+    "group_b": "A",
+    "metric": "conversion_rate",
+    "operator": "gt",
+    "scope": "every_shared",
+    "floor": "1/5",
+    "verdict": "supported",
+    "rationale": "For returning visitors B leads 19/20 to 90/100 and for new visitors it leads 15/100 to 2/20. Both margins are five percentage points, so every common split with at least a fifth for each audience preserves that lead."
+  },
+  "Q23": {
+    "mapping": {
+      "group": "B",
+      "stratum": "D",
+      "events": "E",
+      "total": "A"
+    },
+    "rationale": "The signup page in B is the variant compared within customer age brackets in D. Trials that produced subscriptions in E are a subset of all trials started in A."
+  },
+  "Q24": {
+    "group_a": "Female",
+    "group_b": "Male",
+    "metric": "admission_rate",
+    "operator": "gt",
+    "scope": "overall",
+    "verdict": "contradicted",
+    "rationale": "Women have 557 admissions among 1,835 applicants and men have 1,198 among 2,691. The overall female rate is lower even though four departments individually favor women."
+  },
+  "Q25": {
+    "group_a": "DL",
+    "group_b": "WN",
+    "metric": "late_rate",
+    "operator": "lt",
+    "scope": "overall",
+    "omit": "LAS",
+    "verdict": "supported",
+    "rationale": "Removing Las Vegas leaves 3,131 late arrivals in 26,457 for Delta versus 11,740 in 38,685 for Southwest. Delta retains the lower proportion."
+  },
+  "Q26": {
+    "action": "withhold",
+    "rationale": "The table divides recorded arrivals at 15 minutes. It cannot isolate flights at least 30 minutes late. Keep the published definition or obtain counts using the requested threshold."
+  },
+  "Q27": {
+    "group_a": "B",
+    "group_b": "A",
+    "metric": "conversion_rate",
+    "operator": "lt",
+    "scope": "overall",
+    "magnitude": {
+      "kind": "percentage_points",
+      "comparator": "at_least",
+      "value": "48",
+      "reference": "group_b"
+    },
+    "verdict": "supported",
+    "rationale": "Campaign B has 34 conversions in 120 visits against A's 92 in 120. The deficit is 58/120, or 48 and one-third percentage points, which clears 48 points."
+  },
+  "Q28": {
+    "action": "withhold",
+    "rationale": "Both parcels shipped and parcels delivered are plausible denominators for the reported damage rate. The headings do not identify the intended population. Confirm the denominator before mapping."
+  },
+  "Q29": {
+    "group_a": "Male",
+    "group_b": "Female",
+    "metric": "admission_rate",
+    "operator": "gt",
+    "scope": "exists_shared",
+    "floor": "43/500",
+    "verdict": "contradicted",
+    "rationale": "Department E gives men their largest admission-rate advantage. The best allowed common mix gives E 57% and each other department 8.6%. The male minus female difference is still slightly negative, about 0.004 percentage points below zero."
+  },
+  "Q30": {
+    "action": "withhold",
+    "rationale": "There is no day of week in the table. An all-flights rate cannot establish what happened on weekends."
+  }
+}

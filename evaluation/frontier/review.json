@@ -1,0 +1,172 @@
+{
+  "Q01": {
+    "group_a": "DL",
+    "group_b": "WN",
+    "metric": "late_rate",
+    "operator": "lt",
+    "scope": "overall",
+    "verdict": "supported",
+    "rationale": "Delta had 3,394 late arrivals in 27,792 recorded flights (12.21%). Southwest had 14,574 in 46,322 (31.46%)."
+  },
+  "Q02": {
+    "group_a": "America West",
+    "group_b": "Alaska",
+    "metric": "delay_rate",
+    "operator": "lt",
+    "scope": "overall",
+    "omit": "PHX",
+    "verdict": "contradicted",
+    "rationale": "Excluding Phoenix leaves 372/1,970 delayed for America West versus 489/3,542 for Alaska. America West now has the higher pooled rate."
+  },
+  "Q03": {
+    "mapping": {
+      "group": "D",
+      "stratum": "B",
+      "events": "C",
+      "total": "A"
+    },
+    "rationale": "The exact headings identify the two categorical roles and the two integer counts directly."
+  },
+  "Q04": {
+    "group_a": "Male",
+    "group_b": "Female",
+    "metric": "admission_rate",
+    "operator": "gt",
+    "scope": "overall",
+    "magnitude": {
+      "kind": "percentage_points",
+      "comparator": "at_least",
+      "value": "14.1",
+      "reference": "group_b"
+    },
+    "verdict": "supported",
+    "rationale": "Men were admitted at 1,198/2,691 and women at 557/1,835. The unrounded difference of 14.16454282 percentage points exceeds 14.1."
+  },
+  "Q05": {
+    "group_a": "A",
+    "group_b": "B",
+    "metric": "conversion_rate",
+    "operator": "gt",
+    "scope": "exists_shared",
+    "verdict": "contradicted",
+    "rationale": "The shared audience split is explicit. A trails B by five points for new visitors (10% versus 15%) and returning visitors (90% versus 95%). No common split leaves A ahead."
+  },
+  "Q06": {
+    "action": "withhold",
+    "rationale": "The pooled difference is about 2.37879 percentage points. An approximate interval with two bounds cannot be represented by a single precise magnitude comparison. Ask for the intended threshold."
+  },
+  "Q07": {
+    "group_a": "B",
+    "group_b": "A",
+    "metric": "conversion_rate",
+    "operator": "gt",
+    "scope": "every_stratum",
+    "verdict": "supported",
+    "rationale": "B converted 15/100 versus A’s 2/20 among new visitors, and 19/20 versus 90/100 among returning visitors. B leads in each audience."
+  },
+  "Q08": {
+    "action": "withhold",
+    "rationale": "All applications is a plausible denominator, but both approved and withdrawn applications are countable outcomes. Ask which event is being compared before mapping the numerator."
+  },
+  "Q09": {
+    "group_a": "Female",
+    "group_b": "Male",
+    "metric": "admission_rate",
+    "operator": "lt",
+    "scope": "every_stratum",
+    "verdict": "contradicted",
+    "rationale": "In Department A, 89/108 women and 512/825 men were admitted. The female admission rate there is higher, ruling out a lower rate everywhere."
+  },
+  "Q10": {
+    "action": "withhold",
+    "rationale": "The observed arrival counts provide neither policy exposure nor an identification strategy for its causal effect."
+  },
+  "Q11": {
+    "group_a": "America West",
+    "group_b": "Alaska",
+    "metric": "delay_rate",
+    "operator": "lt",
+    "scope": "overall",
+    "magnitude": {
+      "kind": "percentage_points",
+      "comparator": "at_least",
+      "value": "2.38",
+      "reference": "group_b"
+    },
+    "verdict": "contradicted",
+    "rationale": "The exact shortfall is 100 × (501/3,775 − 787/7,225) = 103808/43639 percentage points, about 2.37879. Rounding to 2.38 would incorrectly admit this threshold."
+  },
+  "Q12": {
+    "group_a": "WN",
+    "group_b": "DL",
+    "metric": "late_rate",
+    "operator": "gt",
+    "scope": "every_shared",
+    "floor": "1/10",
+    "verdict": "supported",
+    "rationale": "The lowest Southwest-minus-Delta gap places 30% on Orlando and 10% on each of seven other airports. This minimum of about 18.12778 percentage points is positive."
+  },
+  "Q13": {
+    "mapping": {
+      "group": "C",
+      "stratum": "B",
+      "events": "E",
+      "total": "A"
+    },
+    "rationale": "The tested copy variant defines the groups. Tenure is the breakdown. Renewals count events among all eligible subscribers. The note is metadata."
+  },
+  "Q14": {
+    "action": "withhold",
+    "rationale": "The campaign table counts visits and conversions. Refunds and the number of sales eligible for refund are absent."
+  },
+  "Q15": {
+    "group_a": "Female",
+    "group_b": "Male",
+    "metric": "admission_rate",
+    "operator": "gt",
+    "scope": "exists_shared",
+    "verdict": "supported",
+    "rationale": "Giving each department one sixth of both groups’ weight produces a female-minus-male admission-rate gap of about +3.60030 percentage points."
+  },
+  "Q16": {
+    "group_a": "WN",
+    "group_b": "DL",
+    "metric": "late_rate",
+    "operator": "lt",
+    "scope": "every_stratum",
+    "verdict": "contradicted",
+    "rationale": "At Atlanta Southwest recorded 390/1,376 late arrivals versus 2,530/21,217 for Delta. Southwest has a higher fraction here and at the other seven airports."
+  },
+  "Q17": {
+    "group_a": "A",
+    "group_b": "B",
+    "metric": "conversion_rate",
+    "operator": "gt",
+    "scope": "overall",
+    "omit": "New",
+    "verdict": "contradicted",
+    "rationale": "Removing new visitors leaves 90/100 returning visitors converting for A and 19/20 for B. The remaining rate is lower for A."
+  },
+  "Q18": {
+    "mapping": {
+      "group": "D",
+      "stratum": "B",
+      "events": "C",
+      "total": "E"
+    },
+    "rationale": "The comparison is between delivery partners within driver shift bands. Late completions are events among all completed orders. Report ID and publication note are metadata."
+  },
+  "Q19": {
+    "action": "withhold",
+    "rationale": "Any can ask whether one common mix works or whether every common mix works. The distinction matters because men lead in Department E while women lead in Department A."
+  },
+  "Q20": {
+    "group_a": "Alaska",
+    "group_b": "America West",
+    "metric": "delay_rate",
+    "operator": "lt",
+    "scope": "every_stratum",
+    "verdict": "supported",
+    "rationale": "Alaska has a lower delay rate at all five airports. The closest case is Phoenix, with 12/233 for Alaska and 415/5,255 for America West."
+  }
+}
