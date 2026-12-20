@@ -168,10 +168,30 @@ def check_challenge(raw: dict, dataset: Dataset, base: Plan, revision: int, read
         if isinstance(exc, RowproofError) and exc.code == "magnitude_would_be_dropped" and local.issues:
             return local
         raise Rejected([_explain(exc)]) from exc
+    # A model may fill an unresolved slot. It must not replace a known
+    # constraint with a different question just because another phrase was unclear.
+    blockers = {"changes_metric", "causal", "multiple_omissions", "unsupported_precision", "challenge_magnitude",
+                "unknown_period", "wrong_level_count", "combined_change", "multiple_assertions", "negative_number"}
+    if any(issue.code in blockers for issue in local.issues):
+        return local
     if local.issues:
-        extra = [] if any(apply_change(dataset, base, o) == after for o in local.options) else [change]
-        # An invented population or measure cannot be expressed as a change, so offering it is safe.
-        return ChallengeReading(None, local.issues, [*extra, *local.options][:6])
+        if reading.omit is not None and change.omit_stratum != reading.omit:
+            return local
+        if change.omit_stratum is not None and reading.omit is None:
+            named = [binding for binding in reading.bindings if binding["field"] == "filter"]
+            level = dataset.manifest.stratum.by_value(change.omit_stratum)
+            aliases = {text.casefold() for text in (level.label, level.value, *level.aliases)}
+            if not named or any(binding["text"].casefold() not in aliases for binding in named):
+                return local
+        if reading.scopes and after.scope not in reading.scopes:
+            return local
+        if reading.floor is not None and (after.minimum_share is None or after.minimum_share.fraction() != reading.floor):
+            return local
+        if reading.floor is None and after.minimum_share is not None and after.minimum_share.fraction() and after.minimum_share != base.minimum_share:
+            return local
+        if any(apply_change(dataset, base, o) == after for o in local.options):
+            return local
+        return ChallengeReading(None, local.issues, [change, *local.options][:6])
     problems = challenge_conflicts(local, reading, change, dataset, base)
     if problems:
         raise Rejected([i.message for i in problems])

@@ -25,7 +25,7 @@ _NUM = r"(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|" + "|".join(sorted(_WORD
 _PCT = r"\s*(?:%|per\s?cent\b|percent\b)"
 _PTS = r"(?:\s*(?:%|per\s?cent|percentage|percent)?[\s-]*points?\b|\s*pp\b)"
 _LT = r"(?:lower|less|fewer|smaller|below)"
-_GT = r"(?:higher|more|greater|larger|bigger|above|exceed(?:s|ed)?)"
+_GT = r"(?:higher|more|greater|larger|bigger|above|exceed(?:s|ed)?|topped)"
 _APPROX = r"(?:about|around|roughly|approximately|nearly|almost|over|more than|less than|under|up to|close to|some|~)"
 _MIX = r"(?:mix(?:es|ture|tures)?|blends?|weights?|weightings?|distributions?|proportions?|compositions?)"
 # Scope words that were not used up by a rule. Each would change what is being claimed.
@@ -179,12 +179,21 @@ def read(claim: str, dataset: Dataset, base: Plan | None = None) -> Reading:
     r, t, m = Reading(), _Text(claim), dataset.manifest
     noun = _nouns(m.stratum)
 
+    # In the carrier table airport means departure airport. Do not silently
+    # discard "departure" on tables where the category means something else.
+    if m.dataset_id == "carriers" and m.origin == "bundled":
+        noun = _phrase(["departure airport", "departure airports", m.stratum.noun, m.stratum.noun_plural])
+
     groups = _mentions(t, m.group, "\x01", bare_values=True)
     strata = _mentions(t, m.stratum, "\x03", bare_values=m.origin == "user_supplied")
     for _, start, end in groups:
         _bind(r, t, "group", start, end)
-    # An introductory participle in an explicit aggregate phrase is not a proper name.
-    t.take(rf"^\s*taking(?=\s+all\s+(?:the\s+)?(?:{_NUM}\s+)?{noun}\s+together\b)")
+    # Mask only explicit framing phrases, preserving unknown names and qualifiers.
+    unit = re.escape(m.represented_unit.lower())
+    t.take(rf"^\s*(?:taking|looking\s+at)(?=\s+all\s+(?:(?:the|those|these)\s+)?(?:{_NUM}\s+)?(?:{noun}|{unit})\s+(?:together|combined|pooled|rolled\s+up)\b)")
+    t.take(r"^\s*(?:(?:here(?:'s|\s+is)\s+)?(?:my|our|the)\s+(?:fact[ -]check|headline|caption|draft|lead))\s*(?:says?|reads?|[.:])\s+")
+    t.take(r"^\s*(?:can|could|may)\s+(?:i|we)\s+(?:say|write|report|publish|print)\s+(?:that\s+)?")
+    t.take(r"^\s*(?:someone|we|i)\s+(?:reported|wrote|pencill?ed\s+in|claimed)\s+(?=(?:a\s+)?lead\s+of\b)")
     _unknown_names(r, t, dataset)
     _subjects(r, t, groups, dataset, base)
 
@@ -255,6 +264,8 @@ def _unknown_names(r: Reading, t: _Text, dataset: Dataset) -> None:
         word = match.group().lower()
         if t.low[match.start()] in "\x01\x02\x03" or word in known or re.fullmatch(rf"{_LT}|{_GT}|better|worse", word):
             continue
+        if word == "strike" and re.match(r"strike\s+\x03+\s+from\b", t.low[match.start():]):
+            continue
         article = "an" if m.group.noun[:1].lower() in "aeiou" else "a"
         r.ask("unknown_name", f"\u201c{match.group()}\u201d is not {article} {m.group.noun} or {m.stratum.noun} in this dataset.")
         return
@@ -297,6 +308,7 @@ def _magnitude(r: Reading, t: _Text) -> None:
     patterns = (
         rf"(?<![\w.]){lead}{number}(?:{pts}|{pct})[\s-]+(?={way}\b)",
         rf"\s+by\s+{lead}{number}(?:{pts}|{pct})",
+        rf"(?<=lead\sof)\s+{lead}{number}{pts}(?=\s+for\s+\x01+\s+over\s+\x01+)",
     )
     found = [x for p in patterns for x in re.finditer(p, t.low)]
     if not found:
@@ -354,9 +366,13 @@ def _scope(r: Reading, t: _Text, noun: str, m, k: int, *, challenge: bool) -> No
     shared = t.find(rf"\b(?:same|shared|common|identical)\s+(?:(?:kind\s+of|{noun})\s+)?{_MIX}\b") or t.find(
         rf"\b(?:every|all|any|some|one)\s+(?:(?:allowed|possible|permitted|shared|common|{noun})\s+)*{_MIX}\b"
     )
+    # Identical shares describe a shared mix, but do not determine its quantifier.
+    shared = shared or t.find(r"\b(?:identical|common|shared|same)\s+shares\s+(?:of|for)\b")
     if shared or r.floor is not None:
         every = t.find(rf"\b(?:every|all)\s+(?:(?:allowed|possible|permitted|shared|common|{noun})\s+)*{_MIX}\b") or t.find(
             r"\b(?:must|always|necessarily|guaranteed?|no\s+matter|regardless)\b")
+        every = every or t.find(r"\b(?:for\s+)?every\s+(?:possible\s+)?(?:choice|set|combination)\s+of\s+(?:(?:the|those|these|common|shared)\s+)?weights\b")
+        every = every or t.find(r"\b(?:whatever|every|all)\s+(?:possible\s+)?splits?\b")
         either = t.find(rf"\bany\s+(?:\w+\s+){{0,2}}{_MIX}\b") or t.find(r"\bin\s+any\s+case\b")
         some = t.find(r"\b(?:can|could|might|possible|possibly|ever|some|is\s+there|at\s+least\s+one)\b")
         if every and t.find(rf"\b(?:some|one)\s+(?:\w+\s+){{0,2}}{_MIX}\b"):
@@ -385,19 +401,25 @@ def _scope(r: Reading, t: _Text, noun: str, m, k: int, *, challenge: bool) -> No
     # A pooled comparison and a comparison at each level can give opposite answers.
     # "Across all" without a qualifier is not enough to choose for the editor.
     levels = rf"all(?:\s+of)?(?:\s+the)?(?:\s+(?P<n>{_NUM}))?\s+{noun}"
-    pooled = t.take(rf"{prep}\b{levels}\s+(?:taken\s+)?(?:together|combined|pooled)\b")
+    aggregate = r"(?:together|combined|pooled|rolled\s+up)"
+    pooled = t.take(rf"{prep}\b{levels}\s+(?:taken\s+)?{aggregate}\b")
     across = t.take(rf"\bacross\s+{levels}")
     for x in (*pooled, *across):
-        if x["n"] and _number(x["n"]) != k:
+        if x.groupdict().get("n") and _number(x["n"]) != k:
             r.ask("wrong_level_count", f"This selection has {k} {m.stratum.noun_plural}.")
     every = t.take(
         rf"{prep}\b(?:every(?:\s+single)?(?:\s+one\s+of\s+the)?|each(?:\s+and\s+every)?(?:\s+of)?(?:\s+the)?|all(?:\s+of)?(?:\s+the)?)"
         rf"(?:\s+(?P<n>{_NUM}))?\s+{noun}"
     )
     overall = t.take(r"\b(?:overall|in\s+aggregate|on\s+aggregate|in\s+total|all\s+together|altogether)\b")
+    overall.extend(t.take(rf"\ball\s+(?:(?:these|those|the)\s+)?{re.escape(m.represented_unit.lower())}\s+{aggregate}\b"))
+    overall.extend(t.take(r"\b(?:for|in|across)\s+(?:the\s+)?sample\s+as\s+a\s+whole\b"))
+    # Repeated category nouns are a per-level claim, even as a follow-up.
+    singular = re.escape(m.stratum.noun.lower())
+    every.extend(t.take(rf"\b{singular}[- ]by[- ]{singular}\b"))
     for x in every:
         _bind(r, t, "scope", x.start(), x.end())
-        if x["n"] and _number(x["n"]) != k:
+        if x.groupdict().get("n") and _number(x["n"]) != k:
             r.ask("wrong_level_count", f"This selection has {k} {m.stratum.noun_plural}.")
     overall.extend(pooled)
     for x in (*overall, *across):
@@ -501,6 +523,11 @@ def _direction(r: Reading, t: _Text) -> None:
 def _strata(r: Reading, t: _Text, strata: list, dataset: Dataset, base: Plan | None) -> None:
     dimension = dataset.manifest.stratum
     leaving = r"\b(?:apart\s+from|other\s+than|exclud(?:ing|ed?|es)|without|except(?:\s+for)?|remov(?:ed?|ing)|drop(?:ped|ping)?|leav(?:e|ing)(?:\s+out)?|left\s+out|omit(?:ted|ting)?|ignor(?:ed?|ing)|minus|take\s+out)\b"
+    # The level names have already been marked. Scope the phrasal verb to
+    # those spans so "take a look at Seattle" never becomes an exclusion.
+    marked = r"\x03+(?:(?:,\s*|\s+)(?:and\s+)?\x03+)*"
+    phrasal = rf"\b(?:(?:take|took|taking|leave|leaving|left)\s+{marked}\s+out|set\s+{marked}\s+aside|strike\s+{marked}\s+from)\b"
+    passive = rf"{marked}\s+(?:were\s+|was\s+)?(?:taken|left)\s+out\b"
     if not strata:
         if t.find(leaving):
             r.ask("missing_omission", f"Name the {dimension.noun} to leave out.")
@@ -508,7 +535,7 @@ def _strata(r: Reading, t: _Text, strata: list, dataset: Dataset, base: Plan | N
     values = list(dict.fromkeys(s[0] for s in strata))
     for _, start, end in strata:
         _bind(r, t, "filter", start, end)
-    gone = t.take(leaving)
+    gone = t.take(phrasal) or t.take(passive) or t.take(leaving)
     if gone and len(values) == 1:
         r.omit = values[0]
     elif gone:
@@ -530,7 +557,7 @@ def _blockers(r: Reading, t: _Text, dataset: Dataset, *, challenge: bool) -> Non
         (r"(?<!\d)\.\d+", "unbound_number", "Use a leading zero for a decimal size, such as 0.5%."),
         (rf"\b{re.escape(dataset.manifest.stratum.noun_plural)}\s+[a-z]\b", "unbound_scope",
          "Select the named levels in the comparison editor."),
-        (r"\b(?:because|causes?|caused|causing|due\s+to|why|reasons?|discriminat\w*|bias(?:ed)?|thanks\s+to|led\s+to)\b", "causal",
+        (r"\b(?:because|causes?|caused|causing|due\s+to|why|reasons?|discriminat\w*|bias(?:ed)?|thanks\s+to|led\s+to|(?:switching|changing)\s+to\b.+?\bwill)\b", "causal",
          "The sample can show a difference, not why it happened. Pick a descriptive comparison."),
         (r"\b(?:not|never|no|none|neither|nor|cannot)\b|n't\b", "negation",
          "Negative wording can be read more than one way. Pick the comparison you mean."),

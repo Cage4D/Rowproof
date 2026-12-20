@@ -279,3 +279,55 @@ def test_explicit_aggregation_is_distinct_from_each(airlines):
 def test_unknown_change_does_not_suggest_a_different_question(airlines):
     objection = read_challenge("Use ticket prices instead", airlines, airline_plan())[1]
     assert objection.change is None and objection.issues and not objection.options
+
+
+@pytest.mark.parametrize("phrase", ["Took Phoenix out", "Set Phoenix aside", "Strike Phoenix from the totals",
+                                    "Keep this comparison with Phoenix taken out"])
+def test_nonadjacent_exclusion_verbs(airlines, phrase):
+    result, plan = challenge(phrase, airlines, airline_plan())
+    assert (result.change or result.options[0]).omit_stratum == "PHX"
+    assert plan is None or "PHX" not in plan.filters[0].values
+
+
+def test_multiple_exclusions_and_qualifiers_still_stop(airlines):
+    for phrase in ["Set Seattle and Phoenix aside", "Take a look at Seattle", "Take the morning flights out of Seattle"]:
+        result, plan = challenge(phrase, airlines, airline_plan())
+        assert plan is None and not result.options
+
+
+def test_full_scope_phrases(airlines, admissions):
+    assert understood("Looking at all flights together, was America West's delay rate below Alaska's?", airlines).plan.scope == "overall"
+    assert understood("All six departments rolled up, men had a higher admission rate than women.", admissions).plan.scope == "overall"
+    assert understood("Can we say Alaska's delay rate topped America West's airport by airport?", airlines).plan.scope == "every_stratum"
+    assert understood("Alaska had a higher delay rate than America West in every departure airport", airlines).plan is None
+    assert understood("Looking at all morning flights together, Alaska had a higher delay rate than America West.", airlines).plan is None
+
+
+def test_every_choice_of_weights_cannot_be_replaced_with_one(airlines):
+    result, plan = challenge("With a shared mix, would it hold for every possible choice of weights?", airlines, airline_plan())
+    assert (result.change or result.options[0]).scope == "every_shared"
+    assert plan is None or plan.scope == "every_shared"
+
+
+def test_provider_cannot_swap_an_omission_or_overwrite_a_floor(airlines):
+    from rowproof.nexus.validation import check_challenge
+
+    base = airline_plan()
+    for text, proposed in [("Please take Phoenix out of the story", {"omit_stratum": "SEA"}),
+                           ("What about the on-time rate?", {"omit_stratum": "SEA"}),
+                           ("Does it hold with any common mix, at least 9% per airport?",
+                            {"scope": "exists_shared", "operator": "lt", "minimum_share": {"numerator": "1", "denominator": "10"}})]:
+        reading, local = read_challenge(text, airlines, base)
+        assert local.issues
+        reply = {"kind": "challenge", "base_revision": 1, "change": proposed}
+        assert check_challenge(reply, airlines, base, 1, reading, local) == local
+
+
+def test_cannot_introduce_an_unnamed_airport_during_clarification(airlines):
+    from rowproof.nexus.validation import check_challenge
+
+    original = airline_plan()
+    reading, local = read_challenge("What if we restricted the comparison to weekends?", airlines, original)
+    assert local.issues and not local.options
+    proposal = {"kind": "challenge", "base_revision": 1, "change": {"omit_stratum": "LAX"}}
+    assert check_challenge(proposal, airlines, original, 1, reading, local) == local
