@@ -1,0 +1,188 @@
+{
+  "fixed_all": {
+    "clear": {
+      "n": 16,
+      "first": 1,
+      "after_first_option": 6,
+      "wrong_automatic": 0,
+      "unhelpful_first": 6,
+      "options_on_stop": 0
+    },
+    "initial": {
+      "n": 8,
+      "first": 0,
+      "after_first_option": 3,
+      "wrong_automatic": 0,
+      "unhelpful_first": 5,
+      "options_on_stop": 0
+    },
+    "follow_up": {
+      "n": 8,
+      "first": 1,
+      "after_first_option": 3,
+      "wrong_automatic": 0,
+      "unhelpful_first": 1,
+      "options_on_stop": 0
+    },
+    "stop": {
+      "n": 8,
+      "first": 8,
+      "after_first_option": 8,
+      "wrong_automatic": 0,
+      "unhelpful_first": 0,
+      "options_on_stop": 5
+    },
+    "n": 24,
+    "timed": 24,
+    "median_ms": 2.5,
+    "range_ms": [
+      2.0,
+      22.3
+    ],
+    "calls": 0,
+    "failures": 0,
+    "fallbacks": 0,
+    "calls_with_usage": 0,
+    "reported_tokens": null,
+    "responses": {},
+    "models": {}
+  },
+  "fixed_paired": {
+    "clear": {
+      "n": 8,
+      "first": 0,
+      "after_first_option": 3,
+      "wrong_automatic": 0,
+      "unhelpful_first": 3,
+      "options_on_stop": 0
+    },
+    "initial": {
+      "n": 4,
+      "first": 0,
+      "after_first_option": 2,
+      "wrong_automatic": 0,
+      "unhelpful_first": 2,
+      "options_on_stop": 0
+    },
+    "follow_up": {
+      "n": 4,
+      "first": 0,
+      "after_first_option": 1,
+      "wrong_automatic": 0,
+      "unhelpful_first": 1,
+      "options_on_stop": 0
+    },
+    "stop": {
+      "n": 2,
+      "first": 2,
+      "after_first_option": 2,
+      "wrong_automatic": 0,
+      "unhelpful_first": 0,
+      "options_on_stop": 1
+    },
+    "n": 10,
+    "timed": 10,
+    "median_ms": 3.4,
+    "range_ms": [
+      2.6,
+      7.2
+    ],
+    "calls": 0,
+    "failures": 0,
+    "fallbacks": 0,
+    "calls_with_usage": 0,
+    "reported_tokens": null,
+    "responses": {},
+    "models": {}
+  },
+  "auto": {
+    "clear": {
+      "n": 8,
+      "first": 0,
+      "after_first_option": 6,
+      "wrong_automatic": 0,
+      "unhelpful_first": 2,
+      "options_on_stop": 0
+    },
+    "initial": {
+      "n": 4,
+      "first": 0,
+      "after_first_option": 2,
+      "wrong_automatic": 0,
+      "unhelpful_first": 2,
+      "options_on_stop": 0
+    },
+    "follow_up": {
+      "n": 4,
+      "first": 0,
+      "after_first_option": 4,
+      "wrong_automatic": 0,
+      "unhelpful_first": 0,
+      "options_on_stop": 0
+    },
+    "stop": {
+      "n": 2,
+      "first": 2,
+      "after_first_option": 2,
+      "wrong_automatic": 0,
+      "unhelpful_first": 0,
+      "options_on_stop": 1
+    },
+    "n": 10,
+    "timed": 10,
+    "median_ms": 1315.4,
+    "range_ms": [
+      930.5,
+      6928.8
+    ],
+    "calls": 10,
+    "failures": 0,
+    "fallbacks": 0,
+    "calls_with_usage": 10,
+    "reported_tokens": 10499,
+    "responses": {
+      "validated": 10
+    },
+    "models": {
+      "deepseek-v4p1-flash-1214-ultrafast": 7,
+      "glm-5p3": 3
+    }
+  },
+  "paired": 10,
+  "not_run_live": 14,
+  "nexus_changes": {
+    "first": {
+      "wins": [],
+      "losses": [],
+      "ties": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10"
+      ]
+    },
+    "after_first_option": {
+      "wins": [
+        "R06",
+        "R08",
+        "R10"
+      ],
+      "losses": [],
+      "ties": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R07",
+        "R09"
+      ]
+    }
+  }
+}
