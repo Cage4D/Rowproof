@@ -1,0 +1,162 @@
+"""Disposable study sessions only. Never create or mutate a real participant's observations."""
+
+import json
+import sqlite3
+from pathlib import Path
+
+import pytest
+from app_helpers import Stub, serve
+from rowproof import study, study_reports
+from rowproof.study import database
+
+ENROLL = {"consent": True, "role": "undisclosed", "usual": "calculator"}
+GRADED = {
+    "A": dict(first=5887, second=4944, leaders=["b", "b", "b"], decision="revise", source="table"),
+    "B": dict(first=6987, second=6000, leaders=["b", "a", "b"], decision="revise", source="table"),
+}
+STUDY = Path(__file__).resolve().parents[2] / "docs" / "study"
+
+
+def saved(tmp_path):
+    with sqlite3.connect(database(tmp_path / "state")) as db:
+        return [json.loads(row[0]) for row in db.execute("SELECT record FROM study")]
+
+
+def test_permissions_and_order(tmp_path):
+    with serve(tmp_path) as api:
+        assert api.get("/study").json() == {"stage": "consent"}
+        assert api.post("/study/enroll", {**ENROLL, "consent": False}).status_code == 422
+        assert api.post("/study/enroll", ENROLL, headers={"origin": "https://other.invalid"}).status_code == 403
+        assert api.post("/study/start", {"order": 1}).status_code == 409
+        assert saved(tmp_path) == []
+        starts = []
+        for _ in range(4):
+            other = api.other_session()
+            ready = other.post("/study/enroll", ENROLL).raise_for_status().json()
+            assert "task" not in ready
+            assert other.post("/study/start", {"order": 2}).status_code == 409
+            task = other.post("/study/start", {"order": 1}).raise_for_status().json()
+            starts.append((task["tool"], task["task"]["title"]))
+            assert other.post("/study/start", {"order": 1}).status_code == 409
+            assert other.post("/study/enroll", ENROLL).json()["stage"] == "task"
+            assert api.get("/study").json() == {"stage": "consent"}
+        assert len(set(starts)) == 4
+        report = api.get("/study/results").json()
+        assert report["participants"] == 4 and report["usual"] == report["rowproof"] == {"attempts": 2}
+
+
+@pytest.mark.parametrize("slot", [0, 2])
+def test_real_engine_and_private_grades(tmp_path, monkeypatch, slot):
+    monkeypatch.setattr(study, "_slot", lambda _: slot)
+    nexus = Stub()
+    with serve(tmp_path, nexus) as api:
+        original = api.snapshot()
+        assert api.post("/study/enroll", ENROLL).json()["stage"] == "ready"
+        for step in (1, 2):
+            body = {"order": step}
+            current = api.post("/study/start", body).json()
+            assert current["stage"] == "task"
+            assert 0 < api.get("/study").json()["remaining_ms"] <= current["remaining_ms"] <= 300000
+            task = current["task"]
+            filename = task["source"].split()[1]
+            assert task["csv"] == (STUDY / filename).read_text()
+            code = filename[-5].upper()
+            answer = {**body, **GRADED[code]}
+            assert api.post("/study/submit", {**answer, "seconds": 1}).status_code == 422
+            assert api.post("/study/submit", {**answer, "first": 10001}).status_code == 422
+            if step == 1:
+                assert api.post("/study/assist", body).status_code == 403
+                assert api.post("/study/submit", {**answer, "source": "draft"}).json()["stage"] == "reflect"
+            else:
+                assert api.post("/study/submit", answer).status_code == 409
+                checked = api.post("/study/assist", body).raise_for_status().json()
+                assert task["source"] in checked["wording"]
+                assert all(f"{answer[k] / 100:.2f}%" in checked["wording"] for k in ("first", "second"))
+                assert api.post("/study/submit", answer).json()["stage"] == "reflect"
+            # Resending cannot change the original grade.
+            assert api.post("/study/submit", {**answer, "first": 1}).json()["stage"] == "reflect"
+            api.post("/study/reflect", {**body, "confidence": 4, "assisted": False}).raise_for_status()
+        assert api.post("/study/finish", {"difficulty": "time", "explanation": "weights"}).json()["stage"] == "done"
+        assert api.post("/study/start", {"order": 1}).status_code == 409
+        assert not nexus.requests
+        assert api.get("/snapshots/" + original["snapshot_id"]).json()["active"]
+        person, = saved(tmp_path)
+        first, second = person["trials"]
+        assert first["error_code"] == "source_error" and second["correct"]
+        assert person["comprehension"]
+        assert not set(first).intersection({"first", "second", "leaders", "started", "ip", "source"})
+        assert "trials" not in api.get("/study/results").text
+        api.other_session().post("/study/withdraw", {}).raise_for_status()
+        assert saved(tmp_path)
+        assert api.post("/study/withdraw", {}).json() == {"stage": "consent"}
+        assert saved(tmp_path) == []
+
+
+def test_timeout_and_preview_isolation(tmp_path, monkeypatch):
+    with serve(tmp_path) as api:
+        api.post("/study/enroll?preview=true", ENROLL).raise_for_status()
+        api.post("/study/start?preview=true", {"order": 1}).raise_for_status()
+        assert not database(tmp_path / "state").exists()
+        assert api.get("/study").json()["stage"] == "consent"
+        assert api.get("/study/results").json()["participants"] == 0
+        api.post("/study/enroll", ENROLL).raise_for_status()
+        api.post("/study/start", {"order": 1}).raise_for_status()
+        instant = study.time.time()
+        monkeypatch.setattr(study.time, "time", lambda: instant + 301)
+        state = api.post("/study/submit", {"order": 1, **GRADED["A"]}).json()
+        assert state["stage"] == "reflect" and state["timeout"]
+        trial = saved(tmp_path)[0]["trials"][0]
+        assert trial["seconds"] == 300 and trial["error_code"] == "timeout"
+        assert api.get("/study?preview=true").json()["timeout"]
+
+
+def test_report_only_paired_correct_times_and_disclosure_floor():
+    def pair(seconds, correct):
+        return {"stage": "done", "trials": [
+            dict(tool="usual", seconds=seconds, correct=correct, completed=True),
+            dict(tool="rowproof", seconds=60, correct=True, completed=True),
+        ]}
+
+    observations = [pair(30, False), pair(50, True), pair(55, True), pair(80, True), pair(60, True)]
+    report = study_reports.public_report(observations, "test", 0)
+    assert report["usual"]["correct"] == 4 and report["correct_both"] == 4
+    assert report["paired_usual_minus_rowproof_seconds"] is None
+    assert report["usual"]["median_correct_seconds"] is None
+    observations += [pair(40, True), {"stage": "task", "trials": [dict(tool="usual", started=0)]}]
+    report = study_reports.public_report(observations, "test", 301)
+    assert report["paired_usual_minus_rowproof_seconds"] == -5
+    assert report["usual"]["attempts"] == 7 and report["usual"]["timeouts"] == 1
+    assert report["correct_both"] == 5
+
+
+def test_local_export_excludes_owners_and_handles_declined_answers(tmp_path):
+    from runpy import run_path
+
+    export = run_path(str(STUDY / "export.py"))["export"]
+    read = run_path(str(STUDY / "report.py"))["read_attempts"]
+    folder, output = tmp_path / "state", tmp_path / "test.csv"
+    with serve(tmp_path) as api:
+        build = api.get("/study/results").json()["build"]
+        with pytest.raises(ValueError, match="no unexpired"):
+            export(folder, build, output)
+        api.post("/study/enroll", ENROLL).raise_for_status()
+        api.post("/study/start", {"order": 1}).raise_for_status()
+        with pytest.raises(ValueError, match="still open"):
+            export(folder, build, output)
+        api.post("/study/submit", {"order": 1, "reason": "tool_failure"}).raise_for_status()
+        assert export(folder, build, output) == 1
+        data = read(output)
+        trial, = data[1].values()
+        assert trial["confidence"] == trial["assisted"] == ""
+        assert trial["error_code"] == "tool_failure" and trial["correct"] == "no"
+        with pytest.raises(FileExistsError):
+            export(folder, build, output)
+
+
+def test_single_browser_cannot_repeat_for_extra_scores_or_overload(tmp_path):
+    with serve(tmp_path) as api:
+        for _ in range(60):
+            api.post("/study/enroll", ENROLL).raise_for_status()
+        assert api.post("/study/enroll", ENROLL).status_code == 429
+        assert len(saved(tmp_path)) == 1
+        assert api.other_session().get("/study/results").json()["participants"] == 0

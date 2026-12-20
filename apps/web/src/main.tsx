@@ -6,6 +6,7 @@ import "./styles.css";
 import { Opening } from "./components/Opening";
 import { Landing } from "./pages/Landing";
 
+const Study = lazy(() => import("./study/Study"));
 const Workspace = lazy(() => import("./Workspace"));
 
 function Pages() {
@@ -15,7 +16,9 @@ function Pages() {
     if (anchor) anchor.scrollIntoView({ behavior: "instant" });
     else window.scrollTo({ top: 0, behavior: "instant" });
     document.title =
-      pathname === "/" || pathname === "/about" ? "Rowproof — Check the headline" : "Rowproof — Workspace";
+      pathname === "/" || pathname === "/about"
+        ? "Rowproof — Catch misleading headlines before publication"
+        : pathname.startsWith("/study") ? "Rowproof — Editorial study" : "Rowproof — Workspace";
   }, [pathname, hash]);
   return (
     <Suspense
@@ -29,6 +32,7 @@ function Pages() {
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/about" element={<Landing />} />
+        <Route path="/study/*" element={<Study />} />
         <Route path="*" element={<Workspace />} />
       </Routes>
     </Suspense>

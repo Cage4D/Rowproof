@@ -1,6 +1,90 @@
 {
  "components": {
   "schemas": {
+   "Answer": {
+    "additionalProperties": false,
+    "properties": {
+     "decision": {
+      "enum": [
+       "publish",
+       "revise"
+      ],
+      "title": "Decision",
+      "type": "string"
+     },
+     "first": {
+      "description": "Hundredths of one percent",
+      "maximum": 10000.0,
+      "minimum": 0.0,
+      "title": "First",
+      "type": "integer"
+     },
+     "leaders": {
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+       {
+        "enum": [
+         "a",
+         "b",
+         "tie"
+        ],
+        "type": "string"
+       },
+       {
+        "enum": [
+         "a",
+         "b",
+         "tie"
+        ],
+        "type": "string"
+       },
+       {
+        "enum": [
+         "a",
+         "b",
+         "tie"
+        ],
+        "type": "string"
+       }
+      ],
+      "title": "Leaders",
+      "type": "array"
+     },
+     "order": {
+      "maximum": 2.0,
+      "minimum": 1.0,
+      "title": "Order",
+      "type": "integer"
+     },
+     "second": {
+      "description": "Hundredths of one percent",
+      "maximum": 10000.0,
+      "minimum": 0.0,
+      "title": "Second",
+      "type": "integer"
+     },
+     "source": {
+      "enum": [
+       "table",
+       "draft",
+       "none"
+      ],
+      "title": "Source",
+      "type": "string"
+     }
+    },
+    "required": [
+     "order",
+     "decision",
+     "first",
+     "second",
+     "leaders",
+     "source"
+    ],
+    "title": "Answer",
+    "type": "object"
+   },
    "Binding": {
     "additionalProperties": false,
     "properties": {
@@ -1268,6 +1352,41 @@
     "title": "EndpointOut",
     "type": "object"
    },
+   "Enroll": {
+    "additionalProperties": false,
+    "properties": {
+     "consent": {
+      "title": "Consent",
+      "type": "boolean"
+     },
+     "role": {
+      "enum": [
+       "editor",
+       "journalist",
+       "analyst",
+       "other",
+       "undisclosed"
+      ],
+      "title": "Role",
+      "type": "string"
+     },
+     "usual": {
+      "enum": [
+       "calculator",
+       "spreadsheet"
+      ],
+      "title": "Usual",
+      "type": "string"
+     }
+    },
+    "required": [
+     "consent",
+     "role",
+     "usual"
+    ],
+    "title": "Enroll",
+    "type": "object"
+   },
    "ErrorBody": {
     "additionalProperties": false,
     "properties": {
@@ -1544,6 +1663,52 @@
     "title": "FactDiff",
     "type": "object"
    },
+   "Feedback": {
+    "additionalProperties": false,
+    "properties": {
+     "difficulty": {
+      "anyOf": [
+       {
+        "enum": [
+         "counts",
+         "categories",
+         "wording",
+         "source",
+         "time",
+         "none"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Difficulty"
+     },
+     "explanation": {
+      "anyOf": [
+       {
+        "enum": [
+         "weights",
+         "equal",
+         "impossible"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Explanation"
+     }
+    },
+    "required": [
+     "explanation",
+     "difficulty"
+    ],
+    "title": "Feedback",
+    "type": "object"
+   },
    "FieldChange": {
     "additionalProperties": false,
     "properties": {
@@ -1650,6 +1815,19 @@
      "fact_ids"
     ],
     "title": "FindingOut",
+    "type": "object"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "title": "Detail",
+      "type": "array"
+     }
+    },
+    "title": "HTTPValidationError",
     "type": "object"
    },
    "Health": {
@@ -2678,6 +2856,48 @@
      "candidate_id"
     ],
     "title": "RecheckRequest",
+    "type": "object"
+   },
+   "Reflection": {
+    "additionalProperties": false,
+    "properties": {
+     "assisted": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Assisted"
+     },
+     "confidence": {
+      "anyOf": [
+       {
+        "maximum": 5.0,
+        "minimum": 1.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Confidence"
+     },
+     "order": {
+      "maximum": 2.0,
+      "minimum": 1.0,
+      "title": "Order",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "order",
+     "confidence",
+     "assisted"
+    ],
+    "title": "Reflection",
     "type": "object"
    },
    "RepairRequest": {
@@ -3990,6 +4210,47 @@
     "title": "SourceOut",
     "type": "object"
    },
+   "Step": {
+    "additionalProperties": false,
+    "properties": {
+     "order": {
+      "maximum": 2.0,
+      "minimum": 1.0,
+      "title": "Order",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "order"
+    ],
+    "title": "Step",
+    "type": "object"
+   },
+   "Stop": {
+    "additionalProperties": false,
+    "properties": {
+     "order": {
+      "maximum": 2.0,
+      "minimum": 1.0,
+      "title": "Order",
+      "type": "integer"
+     },
+     "reason": {
+      "enum": [
+       "stopped",
+       "tool_failure"
+      ],
+      "title": "Reason",
+      "type": "string"
+     }
+    },
+    "required": [
+     "order",
+     "reason"
+    ],
+    "title": "Stop",
+    "type": "object"
+   },
    "StoredFact": {
     "additionalProperties": false,
     "description": "A fact inside a checked clause, without the plotting value.",
@@ -4526,6 +4787,46 @@
     "title": "UnavailableDataset",
     "type": "object"
    },
+   "ValidationError": {
+    "properties": {
+     "ctx": {
+      "title": "Context",
+      "type": "object"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "title": "Location",
+      "type": "array"
+     },
+     "msg": {
+      "title": "Message",
+      "type": "string"
+     },
+     "type": {
+      "title": "Error Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError",
+    "type": "object"
+   },
    "VerdictOut": {
     "additionalProperties": false,
     "properties": {
@@ -4735,7 +5036,7 @@
  },
  "info": {
   "title": "Rowproof API",
-  "version": "1.2.0"
+  "version": "1.2.1"
  },
  "openapi": "3.1.0",
  "paths": {
@@ -7736,6 +8037,457 @@
      }
     },
     "summary": "Get Snapshot"
+   }
+  },
+  "/api/v1/study": {
+   "get": {
+    "operationId": "study_state_api_v1_study_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "preview",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Preview",
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Study State Api V1 Study Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Study State",
+    "tags": [
+     "Study"
+    ]
+   }
+  },
+  "/api/v1/study/assist": {
+   "post": {
+    "operationId": "study_assist_api_v1_study_assist_post",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "preview",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Preview",
+       "type": "boolean"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Step"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Study Assist Api V1 Study Assist Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Study Assist",
+    "tags": [
+     "Study"
+    ]
+   }
+  },
+  "/api/v1/study/enroll": {
+   "post": {
+    "operationId": "study_enroll_api_v1_study_enroll_post",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "preview",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Preview",
+       "type": "boolean"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Enroll"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Study Enroll Api V1 Study Enroll Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Study Enroll",
+    "tags": [
+     "Study"
+    ]
+   }
+  },
+  "/api/v1/study/finish": {
+   "post": {
+    "operationId": "study_finish_api_v1_study_finish_post",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "preview",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Preview",
+       "type": "boolean"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Feedback"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Study Finish Api V1 Study Finish Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Study Finish",
+    "tags": [
+     "Study"
+    ]
+   }
+  },
+  "/api/v1/study/reflect": {
+   "post": {
+    "operationId": "study_reflect_api_v1_study_reflect_post",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "preview",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Preview",
+       "type": "boolean"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Reflection"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Study Reflect Api V1 Study Reflect Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Study Reflect",
+    "tags": [
+     "Study"
+    ]
+   }
+  },
+  "/api/v1/study/results": {
+   "get": {
+    "operationId": "study_results_api_v1_study_results_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Study Results Api V1 Study Results Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Study Results",
+    "tags": [
+     "Study"
+    ]
+   }
+  },
+  "/api/v1/study/start": {
+   "post": {
+    "operationId": "study_start_api_v1_study_start_post",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "preview",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Preview",
+       "type": "boolean"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Step"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Study Start Api V1 Study Start Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Study Start",
+    "tags": [
+     "Study"
+    ]
+   }
+  },
+  "/api/v1/study/submit": {
+   "post": {
+    "operationId": "study_submit_api_v1_study_submit_post",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "preview",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Preview",
+       "type": "boolean"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/Answer"
+         },
+         {
+          "$ref": "#/components/schemas/Stop"
+         }
+        ],
+        "title": "Body"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Study Submit Api V1 Study Submit Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Study Submit",
+    "tags": [
+     "Study"
+    ]
+   }
+  },
+  "/api/v1/study/withdraw": {
+   "post": {
+    "operationId": "study_withdraw_api_v1_study_withdraw_post",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "preview",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Preview",
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Study Withdraw Api V1 Study Withdraw Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Study Withdraw",
+    "tags": [
+     "Study"
+    ]
    }
   }
  }

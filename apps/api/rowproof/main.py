@@ -21,7 +21,7 @@ from pydantic import Field, StringConstraints, model_validator
 from starlette.exceptions import HTTPException
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
-from . import present
+from . import present, study
 from . import responses as out
 from .config import Settings
 from .engine import ENGINE_VERSION
@@ -461,6 +461,7 @@ def create_app(settings: Settings | None = None, *, transport: httpx.AsyncBaseTr
         return _error(RowproofError(500, "internal_error", "Something went wrong on our side.", retryable=True))
 
     app.include_router(api)
+    app.include_router(study.router(reader, writer))
 
     @app.get("/{path:path}", include_in_schema=False)
     async def web(path: str) -> Response:

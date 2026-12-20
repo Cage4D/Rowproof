@@ -125,3 +125,7 @@ Saving a changed table makes older runs read-only. `DELETE /snapshots/{id}` remo
 | 422 | Not supported. Show the message |
 | 429 | Wait for `Retry-After`. `investigation_active` includes the active `run_id` in `details` |
 | 503 | That dataset failed its integrity check |
+
+## Editorial study
+
+The [study router](../apps/api/rowproof/study.py) uses the same session and origin checks. The [OpenAPI contract](openapi.json) lists the state, enrollment, task, reflection, withdrawal and reporting operations under `/api/v1/study`. Rehearse only through [preview](https://userowproof.xyz/study/preview). Preview submissions carry `preview=true` and use an isolated memory store. The [protocol](study/README.md) explains the 30-day study retention, build fingerprint, reporting thresholds and separate anonymous export.

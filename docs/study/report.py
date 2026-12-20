@@ -44,7 +44,7 @@ def read_attempts(path):
             attempts = people[person]
             if tool in attempts or any(r["task"] == row["task"] or r["order"] == row["order"] for r in attempts.values()):
                 raise ValueError(f"Line {line} repeats a tool, task or order for one person")
-            if any(row[k] not in ("yes", "no") for k in ("completed", "correct", "source_resolves", "assisted")):
+            if row["assisted"] not in ("yes", "no", "") or any(row[k] not in ("yes", "no") for k in ("completed", "correct", "source_resolves")):
                 raise ValueError(f"Line {line} needs yes/no flags")
             if row["confidence"] not in ("", "1", "2", "3", "4", "5"):
                 raise ValueError(f"Line {line} needs confidence 1–5 or a blank")
@@ -70,9 +70,10 @@ def report(people):
         completed = sum(r["completed"] == "yes" for r in rows)
         correct = [r for r in rows if r["correct"] == "yes"]
         helped = sum(r["assisted"] == "yes" for r in rows)
+        unknown = sum(r["assisted"] == "" for r in rows)
         independent = sum(r["assisted"] == "no" for r in correct)
         print(f"{tool}: {completed}/{len(rows)} submitted, {len(correct)}/{len(rows)} correct and sourced, "
-              f"{independent}/{len(rows)} correct without help, {helped} assisted.")
+              f"{independent}/{len(rows)} correct without help, {helped} assisted, {unknown} undisclosed.")
         if correct:
             print(f"  Median correct time: {median(r['seconds'] for r in correct):g} s (n={len(correct)}).")
         failures = Counter(r["error_code"] for r in rows if r["error_code"])

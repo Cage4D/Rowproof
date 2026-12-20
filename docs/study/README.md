@@ -1,10 +1,60 @@
 # Time to a correct, sourced sentence
 
-**No participant results yet.** Zero participants and zero attempts. Recruitment is incomplete. Accuracy, time saved and ten-second comprehension are unmeasured. A builder walkthrough only checks whether the tasks work.
+[Participant link](https://userowproof.xyz/study) · [Preview without enrollment](https://userowproof.xyz/study/preview) · [Grouped results and JSON](https://userowproof.xyz/study/results)
 
-Recruit 10–15 editors, journalists or analysts who publish comparisons and have never seen Rowproof or these exercises. Keep the [key](scoring-key.md) private. Both tables are synthetic, with six counts for two groups across three categories. Neither is a product preset or a model benchmark.
+**At release, zero verified participants.** Check the live dashboard for current session counts. A builder walkthrough only checks whether the tasks work. A facilitator must verify actual participation separately.
 
-## Before the session
+Recruit 10–15 editors, journalists or analysts who publish comparisons and have never seen Rowproof or these exercises. Do not send participants the [scoring key](scoring-key.md) or show them the exercises in advance. The repository is public. Screen out people who have seen the solutions. Both drafts require revision, so decision accuracy alone can reward guessing. Both tables are synthetic, with six counts for two groups across three categories. Neither is a product preset or a model benchmark.
+
+## Browser pilot
+
+Build the production web client following the [quickstart](../../README.md#run-it). Start one server process with an isolated, persistent study directory and access logging disabled. From the repository root on the test machine run
+
+```sh
+mkdir -p var/study/pilot
+STATE_DIR="$PWD/var/study/pilot" COOKIE_SECURE=false LIVE_ENABLED=false \
+  uv run uvicorn rowproof.main:create_app --factory --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+| Address | When to use it |
+|---|---|
+| [Participant link](http://127.0.0.1:8000/study) | Give this page to each new tester. Use a fresh private window per person on a shared machine. |
+| [Preview](http://127.0.0.1:8000/study/preview) | Rehearse both tasks without entering the results. The preview uses separate, temporary memory. |
+| [Results](http://127.0.0.1:8000/study/results) | Copy the participant link, inspect grouped results and download an aggregate JSON report. |
+
+A loopback address works on the same device only. For remote participants, use the equivalent paths on an authorized, accessible HTTPS deployment. Keep secure cookies enabled there. Review hosting logs, retention and the state volume before collecting data. The server uses IP addresses in memory to limit traffic. Hosting platforms may log requests. Participation never requires email, a name or account credentials.
+
+**Participant invitation**
+
+> Do you edit headlines or publish data comparisons? Help us check two short drafts against invented tables. Set aside about 12 minutes, have your usual spreadsheet or calculator available and work alone. Take part once, only if these exercises are new to you. You can decline or withdraw in the same browser session.
+
+### What the browser measures
+
+- The server randomly chooses one of the least-used assignments in the four-way rotation below. Both the table and the tool change on the second attempt. The first attempt reveals no answer to the second. Participants see the draft and source only after starting.
+- Each clock runs from the server issuing the task to receiving the final submission. It includes reading, transferring counts, checking, revisions and network delay. Refreshing never resets a clock. It clears unsent edits. A timed-out or abandoned task counts as unsuccessful at 300 seconds. A deliberate stop or tool failure counts immediately.
+- For the assisted task, paste the supplied CSV or insert it with one click. The browser compares it to the assigned fixture locally. The server runs that fixed table through Rowproof's structured snapshot, investigation, correction and recheck workflow. It deletes the isolated investigation and never calls Nexus. The other task permits the participant's chosen calculator or spreadsheet.
+- Both tasks use the same sentence template, with the sample week and measure fixed. The participant chooses whether to revise, supplies both percentages to two decimals, identifies the leader in all three categories and picks the source. A submission must meet **all** criteria to count. The server scores against the independent key and discards the submitted answers. It stores only grades, timings, assignment and fixed-choice feedback. The final mix question measures comprehension separately from the fresh-viewer ten-second check.
+- The public summary counts started sessions and all started attempts, including incomplete pairs. It shows tool-level outcomes from five observations per tool and medians from five correct times per tool. The paired median needs five participants correct both ways. Difficulty categories with fewer than five reports stay private. These thresholds also apply to the downloaded JSON.
+- This is a structured decision task. It cannot establish unaided writing quality. Self-enrollment cannot confirm unique humans or prohibit outside assistance. Confirm actual participation with the facilitator, disclose recruitment and any assistance, and use the separate moderated procedure below for free-form writing. Keep the two studies separate.
+
+### Operator checks and private CSV
+
+The study database lives under `STATE_DIR` as `study.sqlite3`. The server uses a study-specific digest of the browser session to resume, prevent repeated scoring and honor **Withdraw and delete**. The browser cookie lasts up to 24 hours by default. Once that cookie is lost there is no identifying information to recover a session. Observations expire after 30 days and are purged at the next non-preview study request. Withdrawal removes all study records for that session from the server. Keep any exported files private and replace them after withdrawals. Expiry and withdrawal cannot recall copies already downloaded.
+
+Record the Git revision and build fingerprint displayed on the results page. The fingerprint includes the production client entry, engine version, task and grading code. Restart the server after building, use a new study directory for each pilot or retest and never change the client during a study.
+
+For a local analysis of small samples and failure reasons, set the BUILD variable to the 16-character fingerprint displayed on the dashboard. Export after all timers have stopped. The read-only exporter requires actual observations, writes only a new file and omits cookie digests and timestamps. IDs are numeric within one export only. Never publish the rows.
+
+```sh
+uv run python docs/study/export.py --state-dir var/study/pilot --build "$BUILD" --out var/study/attempts.csv
+python3 docs/study/report.py var/study/attempts.csv
+```
+
+To verify the browser workflow without creating results, run `uv run pytest -q tests/unit/test_study*.py` and `(cd apps/web && npm test -- study.spec.ts)` after building the web client. Set `PW_CHANNEL=chrome` if using installed Chrome. The database tests use temporary directories. Browser tests submit exclusively to the preview. The [zero-participant dashboard](dashboard.png) was captured from an isolated local server after the browser checks.
+
+## Moderated writing study
+
+### Before the session
 
 1. Record the build revision and date. For an uncommitted client, append the fingerprint of the built client bundle to the revision. Keep each build's observations separate.
 2. Follow the [quickstart](../../README.md#run-it) with `LIVE_ENABLED=false make dev`. Check that [the import page](http://127.0.0.1:8000/import) works in a fresh, private browser. Prepare a blank spreadsheet or calculator and a separate answer area. Use the same device, screen and connection for both tasks.
@@ -18,7 +68,7 @@ Recruit 10–15 editors, journalists or analysts who publish comparisons and hav
 | 3, 7, 11, 15 | B with Rowproof | A with usual tool |
 | 4, 8, 12 | B with usual tool | A with Rowproof |
 
-## Run both attempts
+### Run both attempts
 
 Give only the assigned handout and matching CSV at each turn. The two handouts contain the same prompt and the labels needed to identify the data. Keep the other task and answers out of sight.
 
@@ -36,11 +86,11 @@ Read this first.
 3. Record the answer verbatim, elapsed seconds, confidence (1–5), errors and any assistance. Ask the same confidence question after both successes and failures. If someone withdraws consent, honor the deletion request.
 4. After both attempts, ask the two closing questions on the sheet. Give graders the task identifier, answer and source without tool, times or participant details. Use the [key](scoring-key.md) and lock grades before examining times.
 
-## Separate ten-second check
+### Separate ten-second check
 
 Use fresh viewers who have never seen the airline result. Obtain consent for this check only. For each viewer, use one device and prepare the default airline result with **Equal mix** selected. Show one screen without scrolling or narration for exactly 10 seconds, then hide it. Ask “Which airline had the lower delay rate overall? What changed?” Record their exact answer before giving any hint. Score with the key and report correct answers over everyone shown the result, separately for desktop and phone. Keep these viewers out of the paired timing analysis.
 
-## Record and report
+### Record and report
 
 Run from the project root. The supplied CSV contains only a header. The private copy below goes in the ignored `var/` directory. Use a fresh file for each build.
 
@@ -51,6 +101,6 @@ cp -n docs/study/user-study.csv var/study/pilot.csv
 python3 docs/study/report.py var/study/pilot.csv
 ```
 
-Enter one row per consented attempt. Use a numeric anonymous ID, broad role, build ID, task `A` or `B`, tool `rowproof` or `usual`, order `1` or `2`, and elapsed seconds. Use `yes` or `no` for completed, correct, source_resolves and assisted. Leave error_code empty only for correct answers. Leave confidence blank only if declined. The first eleven columns match the study export. Keep free text and individual consent on private sheets.
+Enter one row per consented attempt. Use a numeric anonymous ID, broad role, build ID, task `A` or `B`, tool `rowproof` or `usual`, order `1` or `2`, and elapsed seconds. Use `yes` or `no` for completed, correct, source_resolves and assisted. Leave error_code empty only for correct answers. Leave confidence or assistance blank when undisclosed. The first eleven columns match the study export. Keep free text and individual consent on private sheets.
 
 Report recruitment method, roles, actual sample size, submitted and correct answers over all attempts by tool, assistance, failures and median correct times. Show the paired time difference only for people correct both ways. A positive value favors Rowproof. Include failed trials and incomplete pairs. Share anonymous individual times only with consent. Treat this convenience sample as exploratory. Report losses or lower accuracy even if the tool was faster. Log one observed issue, change and retest with a fresh person on a separately labeled build. Never combine pilot and retest data.
