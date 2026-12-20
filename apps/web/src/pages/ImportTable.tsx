@@ -1,18 +1,39 @@
-import { useState } from "react";
-import { Link, useSearchParams, useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { base, forgetTable, providerMessage, request, useTask, type Schema, type Snapshot } from "../client";
+import { ColumnMapping, headerKey, roles, skippedRows, SpreadsheetPreview } from "./SpreadsheetPreview";
+import "./import-table.css";
 
-const roles = ["group", "stratum", "events", "total"] as const;
-const labels = ["Group", "Category", "Events", "Total"];
 const sample = "group,stratum,events,total\nA,Returning,90,100\nA,New,2,20\nB,Returning,19,20\nB,New,15,100";
 const defaults = {
+  group_label: "group",
   event_label: "events",
   total_label: "records",
   stratum_label: "category",
   period: "Unspecified",
   source_note: "User-supplied table",
   rate_label: "event rate",
+  higher_is_better: null as boolean | null,
 };
+const passengerTemplate = {
+  group_label: "age group",
+  event_label: "survivors",
+  total_label: "passengers",
+  stratum_label: "ticket class",
+  period: "1912",
+  source_note: "R datasets, Titanic. Passengers only, excluding crew",
+  rate_label: "survival rate",
+  higher_is_better: true,
+};
+
+// A count correction keeps the editor's labels. A replacement table must not
+// inherit the source or column choices of a previous example.
+function sharesDataRow(current: string, next: string) {
+  if (!current || !next) return false;
+  const dataLines = (value: string) => value.split("\n").filter((line) => line.trim()).slice(1);
+  const original = new Set(dataLines(current));
+  return dataLines(next).some((line) => original.has(line));
+}
 
 function editable(snapshot: Snapshot) {
   const csv = (s: string) => '"' + s.replaceAll('"', '""') + '"';
@@ -68,6 +89,10 @@ export function ImportTable({
   const [advice, setAdvice] = useState<Schema["ColumnSuggestion"]>();
   const [dragging, setDragging] = useState(false);
   const [file, setFile] = useState<File>();
+  const previewTitle = useRef<HTMLHeadingElement>(null);
+  const source = useRef<HTMLTextAreaElement>(null);
+  const alert = useRef<HTMLDivElement>(null);
+  const previous = useRef<{ header: string; mapping: Schema["ColumnChoice"] } | undefined>(undefined);
   const [opened, setOpened] = useState<Schema["ImportOut"]>();
   const [view, setView] = useState<Schema["ImportView"]>();
   const [header, setHeader] = useState(1);
@@ -82,46 +107,71 @@ export function ImportTable({
     const d = edit.dataset,
       m = d.metrics.find((x) => x.kind === "rate")!;
     return {
+      group_label: d.group.noun,
       event_label: m.numerator,
       total_label: d.represented_unit,
       stratum_label: d.stratum.noun,
       period: d.source_period,
       source_note: d.sources[0]?.label || defaults.source_note,
       rate_label: m.label,
+      higher_is_better: m.desirable === null ? null : m.desirable === "higher",
     };
   });
   const [skip, setSkip] = useState("");
   const { execute, busy, error, setError } = useTask();
   const navigate = useNavigate();
   const url = "/imports/" + opened?.import_id;
+  const headerChanged = !!view && header !== view.header_row;
+  const errorLine = Number(error.match(/(?:\b[A-Z]+|Line )(\d+) —/)?.[1]);
 
-  function reset() {
+  useEffect(() => {
+    if (opened) {
+      previewTitle.current?.focus({ preventScroll: true });
+      previewTitle.current?.scrollIntoView({ block: "start" });
+    }
+  }, [opened]);
+
+  useEffect(() => {
+    if (error) alert.current?.focus();
+  }, [error]);
+
+  function reset(keepMapping = false) {
+    if (!keepMapping) previous.current = undefined;
+    else if (view?.header_row) previous.current = { header: headerKey(view), mapping: columns };
     if (opened) void fetch(base + url, { method: "DELETE" }).catch(() => {});
     setView(undefined);
     setOpened(undefined);
     setError("");
     setSkip("");
   }
-  function selectFile(selected: File) {
-    reset();
-    setTable("");
-    setFile(undefined);
-    setMeta(defaults);
+  function selectFile(selected: File, metadata = defaults) {
     if (!/\.(csv|tsv|xlsx)$/i.test(selected.name) || !selected.size || selected.size > 1024 * 1024) {
-      setError("Choose a nonempty CSV, TSV or XLSX file up to 1 MB.");
+      setError("Choose a nonempty CSV, TSV or XLSX file up to 1 MB." + (table || file ? " Your current draft is unchanged." : ""));
       return;
     }
+    reset();
+    setTable("");
+    setMeta(metadata);
     setFile(selected);
+  }
+  function tryPassengers() {
+    void execute(async (signal) => {
+      const res = await fetch("/examples/passengers.xlsx", { signal });
+      if (!res.ok) throw new Error("Could not open the passenger workbook. Try again or use the download link.");
+      const workbook = await res.blob();
+      if (!signal.aborted) selectFile(new File([workbook], "passengers.xlsx"), passengerTemplate);
+    });
   }
   function mapSheet(next: Schema["ImportView"]) {
     setAdvice(undefined);
     setView(next);
     setHeader(next.header_row || 1);
     setColumns(
-      Object.fromEntries(
+      previous.current?.header === headerKey(next) ? previous.current.mapping : Object.fromEntries(
         roles.map((role) => [role, next.suggestion.roles[role].column ?? ""]),
       ) as Schema["ColumnChoice"],
     );
+    previous.current = undefined;
     setSkip("");
   }
   function preview() {
@@ -129,8 +179,18 @@ export function ImportTable({
       const content = file ?? new Blob([table]);
       if (content.size > 1024 * 1024) throw new Error("Choose a file under 1 MB.");
       const next = await request<Schema["ImportOut"]>("/imports", content, signal);
+      // Refresh an expired preview without changing the editor's chosen sheet,
+      // header, mapping or exclusions. Reuse choices only on the same file.
+      let nextView = next.view;
+      const retry = view && opened?.file_sha256 === next.file_sha256;
+      if (retry && (view.sheet !== next.view.sheet || view.header_row !== next.view.header_row)) {
+        nextView = await request<Schema["ImportView"]>("/imports/" + next.import_id + "/view",
+          { sheet: view.sheet, header_row: view.header_row }, signal);
+      }
+      if (retry) previous.current = { header: headerKey(view), mapping: columns };
       setOpened(next);
-      mapSheet(next.view);
+      mapSheet(nextView);
+      if (retry) setSkip(skip);
     });
   }
   function changeView(sheet: string, row?: number) {
@@ -138,21 +198,31 @@ export function ImportTable({
       mapSheet(await request<Schema["ImportView"]>(url + "/view", { sheet, header_row: row }, signal)),
     );
   }
+  function correctPaste() {
+    const area = source.current;
+    if (!area) return;
+    area.focus();
+    if (errorLine) {
+      const lines = table.split("\n");
+      const start = lines.slice(0, errorLine - 1).reduce((total, line) => total + line.length + 1, 0);
+      area.setSelectionRange(start, start + (lines[errorLine - 1]?.length ?? 0));
+    }
+    area.scrollIntoView({ block: "center" });
+  }
   function save() {
     void execute(async (signal) => {
       if (new Set(Object.values(columns)).size !== 4) throw new Error("Choose a different column for each role.");
+      const skipRows = skippedRows(skip);
+      if (skipRows.some((n) => !Number.isSafeInteger(n) || n <= header)) {
+        throw new Error("Skip rows by entering row numbers below the header, separated by commas.");
+      }
       const body: Schema["ConfirmRequest"] = {
         columns,
         sheet: view?.sheet,
         header_row: header,
-        metadata: { ...meta, group_label: "group" },
+        metadata: meta,
         confirmed: true,
-        skip_rows: skip.trim()
-          ? skip
-              .trim()
-              .split(/[,\s]+/)
-              .map(Number)
-          : [],
+        skip_rows: [...new Set(skipRows)],
         validate_only: false,
       };
       const snapshot = await request<Snapshot>(url + "/snapshot", body, signal);
@@ -161,12 +231,11 @@ export function ImportTable({
     });
   }
   return (
-    <section>
+    <section className="table-upload">
       <h2>Paste a table</h2>
       <p>
-        Use one row per group and category. Enter counts, such as delayed flights and all flights, instead of
-        percentages. Leave out subtotals. Preview sends the file to this server for 15 minutes. Confirmed tables
-        stay up to 24 hours. Use non-sensitive data only.
+        Compare two groups across 2–12 shared categories. Use one row per group and category,
+        with whole counts for events and totals. For example, enter 8 delays out of 100 flights.
       </p>
       {snapshot?.snapshot_id && (
         <div className="actions">
@@ -182,77 +251,107 @@ export function ImportTable({
         </div>
       )}
       <fieldset disabled={busy} className="importer">
-        <div className={"drop-zone" + (dragging ? " dropping" : "")}
-          onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
-          onDragLeave={() => setDragging(false)}
+        <div
+          className={"drop-zone" + (dragging ? " dropping" : "")}
+          onDragOver={(e) => {
+            e.preventDefault();
+            if (!busy) setDragging(true);
+          }}
+          onDragLeave={(e) => {
+            if (!(e.relatedTarget instanceof Node && e.currentTarget.contains(e.relatedTarget))) setDragging(false);
+          }}
           onDrop={(e) => {
             e.preventDefault();
             setDragging(false);
             if (busy) return;
             if (e.dataTransfer.files.length !== 1) return setError("Drop one spreadsheet at a time.");
             selectFile(e.dataTransfer.files[0]);
-          }}>
+          }}
+        >
           <label className="file-input">
             Open file
-            <input type="file" accept=".csv,.tsv,.xlsx" onChange={(e) => {
-              const selected = e.target.files?.[0];
-              if (selected) selectFile(selected);
-              e.target.value = "";
-            }} />
+            <input
+              type="file"
+              accept=".csv,.tsv,.xlsx"
+              onChange={(e) => {
+                const selected = e.target.files?.[0];
+                if (selected) selectFile(selected);
+                e.target.value = "";
+              }}
+            />
           </label>
           <span role="status">{file?.name ?? "or drop a CSV, TSV or XLSX here · up to 1 MB"}</span>
-        </div>
-        {file && <button type="button" className="secondary" onClick={() => {
-          reset(); setFile(undefined); setMeta(defaults);
-        }}>Remove file</button>}
-        {!file && !view && (
-          <details>
-            <summary>Need a template? Try a real passenger table</summary>
-            <p>
-              <a download href="/examples/passengers.xlsx">Download the Excel workbook</a>, then open it above.
-              Group is age, category is ticket class, events are survivors and total is passengers.
-              Name the rate “survival rate” and credit “R datasets, Titanic, 1912”.
-              The table excludes crew. <a target="_blank" rel="noreferrer"
-              href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Titanic.html">View source</a>
-            </p>
-          </details>
-        )}
-        <label hidden={!!file}>
-          CSV or TSV
-          <textarea
-            rows={6}
-            placeholder={sample}
-            value={table}
-            onChange={(e) => {
-              reset();
-              setTable(e.target.value);
-              if (file || !edit) setMeta(defaults);
-              setFile(undefined);
-            }}
-          />
-        </label>
-        <div className="actions">
-          <button
-            className="secondary"
-            onClick={() => {
+          {file && (
+            <button type="button" className="secondary" onClick={() => {
               reset();
               setFile(undefined);
-              setTable(sample);
-              setMeta({ ...defaults, source_note: "Synthetic practice data" });
-            }}
-          >
-            Use synthetic example
-          </button>
-          {!view && (
-            <button disabled={!file && !table.trim()} onClick={preview}>
-              {busy ? "Reading…" : "Preview table"}
-            </button>
+              setMeta(defaults);
+            }}>Remove file</button>
           )}
         </div>
+        {!file && (
+          <label>
+            CSV or TSV
+            <textarea
+              ref={source}
+              aria-label="CSV or TSV"
+              rows={5}
+              placeholder={sample}
+              spellCheck={false}
+              value={table}
+              onChange={(e) => {
+                const text = e.target.value;
+                const correcting = sharesDataRow(table, text);
+                reset(correcting);
+                setTable(text);
+                if (!correcting) setMeta(defaults);
+              }}
+            />
+          </label>
+        )}
+        {!view && (
+          <>
+            <p className="muted import-privacy">
+              Use non-sensitive data. Preview sends the table to this server for 15 minutes.
+              Confirmed data stays for up to 24 hours.
+            </p>
+            <div className="actions">
+              <button disabled={!file && !table.trim()} onClick={preview}>
+                {busy && (file || table) ? "Reading…" : "Preview table"}
+              </button>
+              {!file && !table.trim() && (
+                <>
+                  <button className="secondary" onClick={() => {
+                    reset();
+                    setTable(sample);
+                    setMeta({ ...defaults, source_note: "Synthetic practice data" });
+                  }}>
+                    Use synthetic example
+                  </button>
+                  <button className="secondary" onClick={tryPassengers}>
+                    {busy ? "Opening workbook…" : "Try passenger workbook"}
+                  </button>
+                </>
+              )}
+            </div>
+            {!file && !table.trim() && (
+              <details>
+                <summary>Need a template? Try a real passenger table</summary>
+                <p>
+                  <a download href="/examples/passengers.xlsx">Download the Excel workbook</a> or select
+                  “Try passenger workbook” above. The R datasets Titanic table compares adult and child
+                  survival by ticket class in 1912. The workbook excludes crew.
+                  {" "}<a target="_blank" rel="noreferrer"
+                    href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Titanic.html">View source</a>
+                </p>
+              </details>
+            )}
+          </>
+        )}
         {view && opened && (
           <>
-            <h3>Check the columns</h3>
-            <p>{opened.disclosure}</p>
+            <h3 tabIndex={-1} ref={previewTitle}>Check the columns</h3>
+            <p className="muted import-privacy">{opened.disclosure}</p>
             <details><summary>File fingerprint</summary>
               <p className="muted">SHA-256 <code>{opened.file_sha256}</code></p>
             </details>
@@ -274,45 +373,30 @@ export function ImportTable({
                 <input
                   type="number"
                   min="1"
-                  max={view.row_count}
                   value={header || ""}
                   onChange={(e) => setHeader(Number(e.target.value))}
                 />
               </label>
-              <button className="secondary" disabled={!header} onClick={() => changeView(view.sheet, header)}>
+              <button className="secondary" disabled={!headerChanged || !Number.isSafeInteger(header) || header < 1} onClick={() => changeView(view.sheet, header)}>
                 Update preview
               </button>
             </div>
-            <div className="scroll-table">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Row</th>
-                    {view.columns.map((col) => (
-                      <th key={col.column}>{col.column}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {view.preview.map((row) => (
-                    <tr key={row.row}>
-                      <th>{row.row}</th>
-                      {row.cells.map((cell) => (
-                        <td key={cell.cell} title={cell.cell}>
-                          {cell.text}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            {view.header_row && headerChanged && (
+              <p role="status" className="warn">Update the preview to use row {header || "…"} as the column headings.</p>
+            )}
+            {!view.header_row && opened.sheets.length > 1 && (
+              <p className="warn">This sheet may contain notes. Choose the sheet with your counts, or enter the header row and update the preview.</p>
+            )}
+            <SpreadsheetPreview view={view} columns={columns} skip={skip} onSkip={(next) => {
+              setSkip(next);
+              setError("");
+            }} />
             {view.suggestion.notes.map((n) => (
               <p key={n.code + n.message} className="muted">
                 {n.message}
               </p>
             ))}
-            {live && (
+            {live && view.header_row !== null && (
               <details>
                 <summary>Ask Nexus about unfamiliar headings</summary>
                 <p>Only the headings and cell types are sent. Check the suggestion before confirming.</p>
@@ -351,63 +435,79 @@ export function ImportTable({
                 )}
               </details>
             )}
-            <h3>Match the four columns</h3>
-            <p>Review the suggestions. Each event count must be part of the total in the same row.</p>
-            <div className="grid mapping">
-              {roles.map((r, i) => (
-                <label key={r}>
-                  {labels[i]} · {view.suggestion.roles[r].confidence}
-                  <select
-                    aria-label={labels[i]}
-                    value={columns[r]}
-                    onChange={(e) => setColumns({ ...columns, [r]: e.target.value })}
-                  >
-                    <option value="">Choose column</option>
-                    {view.columns.map((c) => (
-                      <option value={c.column} key={c.column}>
-                        {c.column} · {c.heading}
-                      </option>
+            {view.header_row !== null && (
+              <>
+                <ColumnMapping view={view} columns={columns} advice={advice} update={(next) => {
+                  setColumns(next);
+                  setError("");
+                }} />
+                <h3>Label the comparison</h3>
+                <p className="muted">These names and the source note appear in the evidence. Uploaded data is marked unverified.</p>
+                <div className="grid">
+                  {(["rate_label", "stratum_label", "source_note"] as const).map((k, i) => (
+                    <label key={k}>
+                      {["Rate name", "Category name", "Source note"][i]}
+                      <input maxLength={k === "source_note" ? 300 : 60}
+                        value={meta[k]} onChange={(e) => setMeta({ ...meta, [k]: e.target.value })} />
+                    </label>
+                  ))}
+                </div>
+                <details>
+                  <summary>Labels, source and rows to skip</summary>
+                  <div className="grid">
+                    {(["event_label", "total_label", "group_label", "period"] as const).map((key, i) => (
+                      <label key={key}>
+                        {["Event name", "Total name", "Group name", "Period"][i]}
+                        <input maxLength={60} value={meta[key]} onChange={(e) => setMeta({ ...meta, [key]: e.target.value })} />
+                      </label>
                     ))}
-                  </select>
-                </label>
-              ))}
-            </div>
-            <div className="grid">
-              {(["rate_label", "stratum_label", "source_note"] as const).map((k, i) => (
-                <label key={k}>
-                  {["Rate name", "Category name", "Source note"][i]}
-                  <input value={meta[k]} onChange={(e) => setMeta({ ...meta, [k]: e.target.value })} />
-                </label>
-              ))}
-            </div>
-            <details>
-              <summary>Labels, source and rows to skip</summary>
-              <div className="grid">
-                {(["event_label", "total_label", "period"] as const).map((key, i) => (
-                  <label key={key}>
-                    {["Event name", "Total name", "Period"][i]}
-                    <input value={meta[key]} onChange={(e) => setMeta({ ...meta, [key]: e.target.value })} />
-                  </label>
-                ))}
-                <label>
-                  Skip rows
-                  <input placeholder="For example, 7, 8" value={skip} onChange={(e) => setSkip(e.target.value)} />
-                </label>
-              </div>
-            </details>
-            <p className="muted">
-              Confirming replaces any previous table in this session. Its earlier checks become read-only.
-            </p>
-            <button onClick={save} disabled={header !== view.header_row || !Object.values(columns).every(Boolean)}>
-              {busy ? "Checking…" : "Confirm and use table"}
-            </button>
+                    <label>
+                      Preferred direction
+                      <select
+                        aria-label="Preferred direction"
+                        value={meta.higher_is_better === null ? "" : meta.higher_is_better ? "higher" : "lower"}
+                        onChange={(e) => setMeta({ ...meta, higher_is_better: e.target.value ? e.target.value === "higher" : null })}
+                      >
+                        <option value="">No preference</option>
+                        <option value="higher">Higher rates are better</option>
+                        <option value="lower">Lower rates are better</option>
+                      </select>
+                    </label>
+                    <label>
+                      Skip rows
+                      <input placeholder="For example, 7, 8" value={skip} onChange={(e) => {
+                        setSkip(e.target.value);
+                        setError("");
+                      }} />
+                    </label>
+                  </div>
+                </details>
+                {skip.trim() && <p className="warn">Rows to leave out · {skip}</p>}
+                {snapshot?.snapshot_id && (
+                  <p className="muted">
+                    Confirming replaces the previous table. Its earlier checks become read-only.
+                  </p>
+                )}
+                <button onClick={save} disabled={headerChanged || !Object.values(columns).every(Boolean)}>
+                  {busy ? "Checking…" : "Confirm and use table"}
+                </button>
+              </>
+            )}
           </>
         )}
       </fieldset>
       {error && (
-        <p role="alert" className="error">
-          {error}
-        </p>
+        <div ref={alert} role="alert" tabIndex={-1} className="error import-error">
+          <p>{error.replace(/^([A-Z]+\d+) — \1 /gm, "$1 ")}</p>
+          {view && (
+            <div className="actions">
+              {!file && <button className="secondary" disabled={busy} onClick={correctPaste}>
+                {errorLine ? "Edit line " + errorLine : "Edit pasted table"}
+              </button>}
+              <button className="secondary" disabled={busy} onClick={preview}>Preview again</button>
+            </div>
+          )}
+        </div>
       )}
     </section>
   );

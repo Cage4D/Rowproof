@@ -1,0 +1,101 @@
+.workspace .table-upload > h2 + p {
+  max-width: 78ch;
+  margin-bottom: 8px;
+}
+.workspace .table-upload .importer {
+  grid-template-columns: minmax(0, 1fr);
+}
+.workspace .table-upload .drop-zone button {
+  margin-left: auto;
+}
+.workspace .table-upload textarea {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  line-height: 1.45;
+  font-size: 15px;
+}
+.workspace .table-upload h3 {
+  margin-top: 16px;
+  scroll-margin-top: calc(var(--bar) + 22px);
+}
+.workspace .table-upload h3:focus {
+  outline: none;
+}
+.workspace .table-upload .import-privacy {
+  font-size: 14px;
+  max-width: 86ch;
+}
+.workspace .table-upload .import-preview {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.workspace .import-preview table {
+  margin: 0;
+}
+.workspace .import-preview th,
+.workspace .import-preview td {
+  padding: 10px 12px;
+}
+.workspace .import-preview tr:last-child :is(td, th) {
+  border-bottom: none;
+}
+.workspace .import-preview tbody th {
+  width: 1%;
+}
+.workspace .import-preview th:first-child {
+  position: sticky;
+  left: 0;
+}
+.workspace .table-upload .preview-hint {
+  display: none;
+}
+.workspace .import-preview .column-names td {
+  font-weight: 575;
+  background: var(--accent-soft);
+}
+.workspace .import-preview .skipped td {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.workspace .import-preview .review-count {
+  background: var(--warning-soft);
+  color: var(--warning);
+  font-weight: 575;
+}
+.workspace .table-upload .import-subtotal {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 14px;
+}
+.workspace .table-upload .mapping small {
+  font-size: 13px;
+  font-weight: 425;
+}
+.workspace .table-upload .mapping {
+  align-items: start;
+}
+.workspace .table-upload .rate-definition {
+  max-width: none;
+  padding: 15px 18px;
+  border-radius: 10px;
+  background: var(--paper);
+}
+.workspace .table-upload .import-error {
+  scroll-margin-top: calc(var(--bar) + 24px);
+}
+.workspace .table-upload .import-error p {
+  white-space: pre-line;
+}
+.workspace .table-upload .import-error .actions {
+  color: var(--ink);
+}
+.workspace .table-upload details .grid {
+  margin-top: 8px;
+}
+@media (max-width: 550px) {
+  .workspace .table-upload .preview-hint { display: block; color: var(--muted); }
+  .workspace .table-upload textarea { font-size: 16px; }
+  .workspace .table-upload .import-preview :is(td, th) { padding: 9px 8px; }
+  .workspace .table-upload .drop-zone button { margin-left: 0; }
+}
