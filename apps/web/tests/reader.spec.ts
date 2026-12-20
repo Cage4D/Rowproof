@@ -8,7 +8,7 @@ async function enableControls(page: Page) {
   });
 }
 
-test("a simulated heading proposal is visible and reversible before a real calculation", async ({ page }) => {
+test("a mock heading proposal is visible and reversible before a real calculation", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await enableControls(page);
   let calls = 0;

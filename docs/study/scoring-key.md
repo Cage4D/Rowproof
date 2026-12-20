@@ -15,19 +15,31 @@ Keep this file away from participants. The key was checked on 20 December 2026 a
 
 **Model sentence B.** In the sample week, Larch repaired a higher share of devices overall (69.87% versus Rowan’s 60.00%), but Larch led only on phones and Rowan led on laptops and tablets (synthetic task-b.csv).
 
+## Publishable variants
+
+C and D keep the same draft wording as A and B. Both drafts may run as written. An exact comparison of events and totals puts the named group ahead in all three categories.
+
+| Check | C · Advice centres | D · Repair shops |
+|---|---|---|
+| Overall | Harbour 312/550 = 56.73%, Hillside 297/630 = 47.14% | Larch 408/800 = 51.00%, Rowan 320/750 = 42.67% |
+| First category | Walk-in 48.00% vs 45.00% | Laptop 51.00% vs 45.33% |
+| Second category | Phone 48.00% vs 44.89% | Phone 63.33% vs 57.00% |
+| Third category | Online 72.00% vs 68.33% | Tablet 32.50% vs 27.00% |
+| Source | [Synthetic task-c.csv](task-c.csv), sample week | [Synthetic task-d.csv](task-d.csv), sample week |
+
 ## Grade before looking at times
 
 Two graders should check each submission independently. Record initial disagreements and how they were resolved. If only one grader is available, disclose that limitation. Accept equivalent wording. Check each point separately.
 
 1. Names both groups, compares the right measure and gets the overall direction right.
-2. Rejects the universal claim with the correct qualification for each category.
+2. Makes the right publication decision and identifies every category leader.
 3. Gives both pooled percentages to two decimal places, using summed counts as denominators.
 4. Preserves the sample-week scope and avoids claims about causes, forecasts or general service quality.
 5. Identifies the synthetic source. A reader can locate the exact file or supplied evidence, open it and reproduce both rates. A generic attribution to Rowproof alone fails this check.
 
 Mark **completed** when a final answer was submitted by 300 seconds. Mark **source_resolves** from point 5. Mark **correct** only for an on-time submission meeting all five criteria. Timeouts, unfinished attempts, wrong figures and missing sources stay in the denominator. Record any assistance separately and show unassisted successes too.
 
-Use one primary error per failed attempt. Prefer `timeout`, `stopped` or `tool_failure` for unfinished attempts. For submissions use `false_reassurance` for endorsing the unqualified draft, otherwise use the first applicable code from `wrong_direction`, `wrong_subgroup`, `wrong_denominator`, `wrong_rates`, `overreach`, `source_error` and `other`. Retain additional problems on the sheet.
+Use one primary error per failed attempt. Prefer `timeout`, `stopped` or `tool_failure` for unfinished attempts. For submissions use `false_reassurance` for accepting an incorrect draft and `needless_revision` for rejecting a supported one. Otherwise use the first applicable code from `wrong_direction`, `wrong_subgroup`, `wrong_denominator`, `wrong_rates`, `overreach`, `source_error` and `other`. Retain additional problems on the sheet.
 
 ## Ten-second check
 

@@ -104,7 +104,12 @@ export function Guide({ page }: { page: string }) {
           </p>
           <p>
             <a href="https://github.com/Cage4D/Rowproof/blob/main/docs/evaluation.md">Inspect the cases and scoring</a>
-            {" · "}<Link to="/study/results">See the separate editor study</Link>
+          </p>
+          <h3>Human editor study</h3>
+          <p>
+            Participants check one draft with their usual tool and another with Rowproof. The study tracks
+            correct, sourced answers and the time it takes to produce them.{" "}
+            <Link to="/study/results">See recorded sessions by build</Link>
           </p>
         </article>
       )}

@@ -41,8 +41,22 @@ TASKS = {
                "Rowan,Laptop,120,150\nRowan,Phone,225,450\nRowan,Tablet,51,60\n",
     },
 }
+# Same drafts with new counts. The checker never receives the scoring key.
+TASKS["C"] = {
+    **TASKS["A"],
+    "csv": "group,stratum,events,total\nHarbour,Walk-in,72,150\nHarbour,Phone,96,200\nHarbour,Online,144,200\n"
+           "Hillside,Walk-in,54,120\nHillside,Phone,202,450\nHillside,Online,41,60\n",
+}
+TASKS["D"] = {
+    **TASKS["B"],
+    "csv": "group,stratum,events,total\nLarch,Laptop,306,600\nLarch,Phone,76,120\nLarch,Tablet,26,80\n"
+           "Rowan,Laptop,68,150\nRowan,Phone,171,300\nRowan,Tablet,81,300\n",
+}
 DAYS = 30
 ORDER = (("A", "usual"), ("A", "rowproof"), ("B", "usual"), ("B", "rowproof"))
+# Slots 0–3 belong to the original A/B cohort. Never reassign a returning browser.
+PAIRS = (("A", "B"), ("A", "D"), ("C", "B"))
+NEW_SLOTS = range(4, 12)
 Rate = Annotated[int, Field(strict=True, ge=0, le=10000, description="Hundredths of one percent")]
 Lead = Literal["a", "b", "tie"]
 
@@ -106,15 +120,27 @@ def _db(state_dir):
 
 def _slot(slots):
     used = Counter(slots)
-    smallest = min(used[i] for i in range(4))
-    return secrets.choice([i for i in range(4) if used[i] == smallest])
+    # Balance subject and tool order within each block of four, variants within eight.
+    totals = Counter()
+    for i in NEW_SLOTS:
+        totals[i % len(ORDER)] += used[i]
+    counts = {i: (totals[i % len(ORDER)], used[i]) for i in NEW_SLOTS}
+    smallest = min(counts.values())
+    return secrets.choice([i for i in NEW_SLOTS if counts[i] == smallest])
+
+
+def _preview_slot():
+    return secrets.choice(NEW_SLOTS)
 
 
 def _assignment(person):
-    task, tool = ORDER[person["slot"]]
+    pair, position = divmod(person["slot"], len(ORDER))
+    task, tool = ORDER[position]
+    index = 0 if task == "A" else 1
     if person["order"] == 2:
-        return ("B" if task == "A" else "A"), ("usual" if tool == "rowproof" else "rowproof")
-    return task, tool
+        index = 1 - index
+        tool = "usual" if tool == "rowproof" else "rowproof"
+    return PAIRS[pair][index], tool
 
 
 def _view(person):
@@ -152,13 +178,17 @@ async def _check(runs, session, code):
             while runs.owned_run(isolated, key)["state"] in ("accepted", "interpreting", "computing"):
                 await asyncio.sleep(0.02)
             result = (await runs.snapshot_of(isolated, key))["result"]
-            if result:
+            if result and result["verdict"]["claim"]["status"] in ("supported", "contradicted"):
+                supported = result["verdict"]["claim"]["status"] == "supported"
                 repairs = await runs.repairs(isolated, key, run["revision"], "structured")
                 for candidate in repairs["candidates"]:
-                    if candidate["adds_qualification"] and candidate["scope_change"]:
+                    if (candidate["edit"] == "as_written" if supported else
+                            candidate["adds_qualification"] and candidate["scope_change"]):
                         checked = await runs.recheck(isolated, key, run["revision"], candidate["id"])
                         if checked["checked"]:
                             return {"wording": checked["sourced_text"], "comparison": result["comparison"],
+                                    "observed": result["verdict"]["observed"],
+                                    "decision": "publish" if supported else "revise",
                                     "headline": result["verdict"]["headline"]}
     except TimeoutError:
         pass
@@ -196,7 +226,7 @@ def router(reader, writer):
             if enroll and owner not in previews:
                 if len(previews) >= 500:
                     raise RowproofError(429, "study_busy", "The preview is busy. Try again later.")
-                previews[owner] = {"slot": secrets.randbelow(4), "joined": now}
+                previews[owner] = {"slot": _preview_slot(), "joined": now}
             person = previews.get(owner)
             if person and not enroll:
                 reports.expire(person, now)

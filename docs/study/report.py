@@ -10,7 +10,7 @@ TEMPLATE = Path(__file__).with_name("user-study.csv")
 FIELDS = TEMPLATE.read_text(encoding="utf-8").strip().split(",")
 TOOLS = ("usual", "rowproof")
 ERRORS = {
-    "timeout", "stopped", "tool_failure", "false_reassurance", "wrong_direction",
+    "timeout", "stopped", "tool_failure", "false_reassurance", "needless_revision", "wrong_direction",
     "wrong_subgroup", "wrong_denominator", "wrong_rates", "overreach", "source_error", "other",
 }
 
@@ -39,7 +39,7 @@ def read_attempts(path):
             if len(builds) > 1:
                 raise ValueError("Report each build separately")
             tool = row["tool"]
-            if tool not in TOOLS or row["task"] not in ("A", "B") or row["order"] not in ("1", "2"):
+            if tool not in TOOLS or row["task"] not in ("A", "B", "C", "D") or row["order"] not in ("1", "2"):
                 raise ValueError(f"Line {line} needs a valid tool, task and order")
             attempts = people[person]
             if tool in attempts or any(r["task"] == row["task"] or r["order"] == row["order"] for r in attempts.values()):

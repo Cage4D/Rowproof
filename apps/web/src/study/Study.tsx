@@ -127,7 +127,16 @@ function Participant({ preview }: { preview: boolean }) {
   }, [error]);
   return (
     <main className={stage === "task" ? "study-wide" : ""}>
-      {preview && <p className="study-note">Preview only · Excluded from results · Temporary session</p>}
+      {preview && (
+        <div className="study-note">
+          <strong>Practice only. This preview saves no study results.</strong>
+          {stage === "consent" && !withdrawn && (
+            <span>
+              If you’re taking part for the first time, <Link to="/study">join the recorded study</Link> before viewing the tasks.
+            </span>
+          )}
+        </div>
+      )}
       {state && !withdrawn && (
         <div className="study-meta">
           <span>
@@ -244,12 +253,12 @@ function Participant({ preview }: { preview: boolean }) {
         <>
           <p className="study-lede">
             {assisted
-              ? "Use only the Rowproof check below the table. You’ll review its result and build your own sentence."
+              ? "Use Rowproof to check the draft. You can apply the rates and source, then choose your decision and the leader in each category."
               : `Have your ${state.usual} ready. You can copy the counts or download the CSV. Use only your ${state.usual} for this task.`}
           </p>
           <p>
-            Check the draft, give both overall rates to two decimal places and name the leader in each
-            category. Submit one sentence with a source a reader can check.
+            Decide whether the draft holds in every category. Enter both overall percentages to two decimal places,
+            choose each category’s leader and cite the file containing the counts.
           </p>
           <p>
             Starting reveals the table and starts the five-minute timer. Refreshing keeps the timer running
@@ -270,6 +279,7 @@ function Participant({ preview }: { preview: boolean }) {
         />
       ) : stage === "reflect" ? (
         <form onSubmit={form}>
+          {!preview && <p>Task {state.order} saved. We keep the score and time, then discard the answer fields.</p>}
           <p>These questions are optional. Your timer has stopped.</p>
           <label>
             How confident did you feel?

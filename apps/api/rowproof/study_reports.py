@@ -6,18 +6,23 @@ from statistics import median
 LIMIT = 300
 THRESHOLD = 5
 # Independent, pre-checked key from docs/study/scoring-key.md, in hundredths of a percent.
-KEY = {"A": ((5887, 4944), ("b", "b", "b")), "B": ((6987, 6000), ("b", "a", "b"))}
+KEY = {
+    "A": ((5887, 4944), ("b", "b", "b"), "revise"),
+    "B": ((6987, 6000), ("b", "a", "b"), "revise"),
+    "C": ((5673, 4714), ("a", "a", "a"), "publish"),
+    "D": ((5100, 4267), ("a", "a", "a"), "publish"),
+}
 
 
 def score(task, response):
     """The sentence template fixes population, period and measure. Never retain answer fields."""
-    (first, second), leaders = KEY[task]
-    decision = response.decision == "revise"
+    (first, second), leaders, expected = KEY[task]
+    decision = response.decision == expected
     scope = response.leaders == leaders
     rates = (response.first, response.second) == (first, second)
     sourced = response.source == "table"
     if not decision:
-        error = "false_reassurance"
+        error = "false_reassurance" if expected == "revise" else "needless_revision"
     elif not scope:
         error = "wrong_subgroup"
     elif not rates:
@@ -98,7 +103,7 @@ def public_report(records, build, now):
         "feedback": {key: n for key, n in feedback.items() if n >= THRESHOLD},
         "use_again_answered": intentions.total() if intentions.total() >= THRESHOLD else None,
         "use_again": {key: n for key, n in intentions.items() if n >= THRESHOLD},
-        "scope": "Browser sessions are self-selected. Unique participants require independent confirmation. Includes all started tasks. "
+        "scope": "Counts cover all started tasks in self-selected browser sessions. A person may use more than one session. "
                  "Structured sentence builder, timed from server issue to receipt, including network delay and table transfer. "
                  "Paired difference uses only participants correct with both tools. Small samples are exploratory."
                  + (" Some sessions in this enrollment group continued after a deployment."

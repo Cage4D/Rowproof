@@ -60,7 +60,7 @@ test("direct editor, no inference on load, keyboard, scope recovery and source r
   await expect(page.locator(".success")).toContainText("Verified");
 });
 
-test("simulated Nexus access denial explains the fallback and preserves evidence", async ({ page }) => {
+test("mock Nexus access denial explains the fallback and preserves evidence", async ({ page }) => {
   await page.route(/\/api\/v1\/runs\/[^/?]+$/, async (route) => {
     const response = await route.fetch();
     const run = await response.json();
@@ -309,7 +309,7 @@ test("cancel an unresolved claim, edit, and recover from clipboard denial", asyn
   await expect(page.locator("textarea[readonly]")).toHaveValue(/Alaska/);
 });
 
-test("simulated expiration message allows a fresh check", async ({ page }) => {
+test("mock expiration message allows a fresh check", async ({ page }) => {
   await page.route("**/api/v1/runs/expired", (route) =>
     route.fulfill({ status: 410, json: { error: { code: "expired", message: "This investigation expired." } } }),
   );

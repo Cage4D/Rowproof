@@ -1,4 +1,4 @@
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { request, type Schema, useTask } from "../client";
 import SheetReport from "./SheetReport";
 import Comparison from "./Comparison";
@@ -167,7 +167,8 @@ export default function Evaluation() {
         <p>
           Two internal automated reviewers labeled 24 requests separately. A separate calculator checked exact differences
           and source rows from four familiar tables. The sample was small and deliberately challenging.
-          No human behavior or external validation was measured.
+          This benchmark measures reader software. The <Link to="/study/results">human editor study</Link>{" "}
+          reports participant results separately. The benchmark has no external validation.
         </p>
         <p>
           Nexus had {delta.wins.length} wins, {delta.losses.length} losses and {delta.ties.length} ties.

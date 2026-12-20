@@ -2,9 +2,17 @@
 
 [Participant link](https://userowproof.xyz/study) · [Preview without enrollment](https://userowproof.xyz/study/preview) · [Grouped results and JSON](https://userowproof.xyz/study/results)
 
-**At release, zero verified participants.** Check the live dashboard for current session counts. A builder walkthrough only checks whether the tasks work. A facilitator must verify actual participation separately.
+**Human editor study.** At 14:53 UTC on 20 December 2026, the [public report](https://userowproof.xyz/api/v1/study/results) showed seven sessions across three enrollment builds. All seven attempted both tasks. Sessions count browser enrollments and may include repeat visitors.
 
-Recruit 10–15 editors, journalists or analysts who publish comparisons and have never seen Rowproof or these exercises. Do not send participants the [scoring key](scoring-key.md) or show them the exercises in advance. The repository is public. Screen out people who have seen the solutions. Both drafts require revision, so decision accuracy alone can reward guessing. Both tables are synthetic, with six counts for two groups across three categories. Neither is a product preset or a model benchmark.
+The [five-session build](https://userowproof.xyz/study/results?build=da04ba9621e20e5a) was the only one with enough attempts to show outcomes. All five submitted with each tool. The usual tool had 5/5 correct decisions, 2/5 correct subgroup comparisons and 0/5 fully correct, sourced answers. Rowproof had 4/5, 4/5 and 1/5 respectively. Neither tool reached the five correct answers needed to report a median.
+
+The [side-by-side comparison](../evidence-brief.md#did-editors-do-better-with-rowproof) shows both the gain in category accuracy and the missed publication decision. The primary outcome was a fully correct, sourced sentence. With zero pairs correct both ways, the pilot gives no estimate of time saved.
+
+The [public dashboard](https://userowproof.xyz/study/results) opens on the latest build with scores for both tools. If none qualifies, it prefers a build with scores for one tool, then a build with attempts. Choose **Enrollment build** to see any other group. The address and JSON download follow your selection. Small groups show attempt counts until scores can be published. No grades or times are pooled across releases.
+
+## Recruitment protocol
+
+For a new round, recruit 10–15 editors, journalists or analysts who publish comparisons and have never seen Rowproof or these exercises. Do not send participants the [scoring key](scoring-key.md) or show them the exercises in advance. The repository is public. Screen out people who have seen the solutions. The original drafts both required revision. New assignments include publishable and misleading drafts. Keep the balance and answer key private during testing. Each of the four synthetic tables has six rows for two groups across three categories.
 
 ## Browser pilot
 
@@ -30,9 +38,10 @@ A loopback address works on the same device only. For remote participants, use t
 
 ### What the browser measures
 
-- The server randomly chooses one of the least-used assignments in the four-way rotation below. Both the table and the tool change on the second attempt. The first attempt reveals no answer to the second. Participants see the draft and source only after starting.
+- New enrollments draw from eight assignments. The server balances task subject and tool order, then the two table variants within each order. Each person gets a different subject and tool on the second task. Versions A and D form one pair, C and B the other. The original four assignments remain available to returning browsers. Keep the results of each build separate.
 - Each clock runs from the server issuing the task to receiving the final submission. It includes reading, transferring counts, checking, revisions and network delay. Refreshing never resets a clock. It clears unsent edits. A timed-out or abandoned task counts as unsuccessful at 300 seconds. A deliberate stop or tool failure counts immediately.
-- For the assisted task, paste the supplied CSV or insert it with one click. The browser compares it to the assigned fixture locally. The server runs that fixed table through Rowproof's structured snapshot, investigation, correction and recheck workflow. It deletes the isolated investigation and never calls Nexus. The other task permits the participant's chosen calculator or spreadsheet.
+- For the assisted task, paste the supplied CSV or insert it with one click. The browser compares it to the assigned fixture locally. The server runs that fixed table through Rowproof's structured snapshot, investigation, correction and recheck workflow. It deletes the isolated investigation and never calls Nexus. The result compares the original with checked wording and highlights categories that contradict it. The editor may apply the overall rates and CSV source in one step. The editor still chooses each leader and the final publication decision. A conflicting choice requires acknowledgment and is graded as submitted. The other task permits the participant's chosen calculator or spreadsheet.
+- Both tasks ask about the original draft and explain which file contains the counts. If the editor cites the draft or omits the source, both offer the same one-click citation repair. Only Rowproof shows percentages beside each category and flags differences from its calculated rates, category leaders and publication recommendation. The editor can correct the fields or confirm a disagreement. The server grades the submitted values using the same key as before. This measures final decisions with review available. The study does not retain initial choices or count corrections.
 - Both tasks use the same sentence template, with the sample week and measure fixed. The participant chooses whether to revise, supplies both percentages to two decimals, identifies the leader in all three categories and picks the source. A submission must meet **all** criteria to count. The server scores against the independent key and discards the submitted answers. It stores only grades, timings, assignment and fixed-choice feedback. The final mix question measures comprehension separately from the fresh-viewer ten-second check.
 - The public summary counts started sessions and all started attempts, including incomplete pairs. It shows tool-level outcomes from five observations per tool and medians from five correct times per tool. The paired median needs five participants correct both ways. Difficulty categories with fewer than five reports stay private. These thresholds also apply to the downloaded JSON.
 - After both tasks, participants can say whether they would use Rowproof again to check a headline. The dashboard and JSON show the number answering once five people respond in that enrollment build. Yes, no and unsure each need five responses to appear. Skips and older clients that omit the question stay outside this denominator. This measures stated intent. Actual repeat use remains unmeasured.
@@ -58,7 +67,15 @@ uv run python docs/study/export.py --state-dir var/study/pilot --build "$BUILD" 
 python3 docs/study/report.py var/study/attempts.csv
 ```
 
-To verify the browser workflow without creating results, run `uv run pytest -q tests/unit/test_study*.py` and `(cd apps/web && npm test -- study.spec.ts)` after building the web client. Set `PW_CHANNEL=chrome` if using installed Chrome. The database tests use temporary directories. Browser tests submit exclusively to the preview. The [zero-participant dashboard](dashboard.png) was captured from an isolated local server after the browser checks.
+### Browser checks
+
+The [balanced browser comparison](../../evaluation/paired_study/README.md) covers the new version. Each tool handled 30 supported and 30 misleading drafts. All 120 automated submissions were correct. The programmatic calculator was faster. These measurements do not estimate editor performance.
+
+To verify the browser workflow without creating results, run `uv run pytest -q tests/unit/test_study*.py` and `(cd apps/web && npm test -- study.spec.ts)` after building the web client. Set `PW_CHANNEL=chrome` if using installed Chrome. The database tests use temporary directories. Browser tests submit exclusively to the preview. The [local dashboard](dashboard.png) shows the 60 browser sessions in the comparison table with zero editor enrollments. Changing the enrollment build affects only the editor rows and their download.
+
+The [Playwright script](../../evaluation/study_preview/sessions.cjs) checks CSV insertion, download and re-entry, reload, recovery from a truncated CSV and decimal commas at 390, 820 and 1440 pixels. In the [recorded run](../../evaluation/study_preview/browser-checks.json), all 30 scripted submissions matched the key. The test created no participant records and made no model calls.
+
+The [separate browser retest](../../evaluation/study_preview/README.md) adds Firefox and WebKit, per-step timings, error recovery and two checks of the editor outside the study. Its 45 previews repeat the same two tasks and contribute zero participants. The first attempt hit a rate limit on one address. Check the network before a group session.
 
 ## Moderated writing study
 
@@ -67,23 +84,29 @@ To verify the browser workflow without creating results, run `uv run pytest -q t
 1. Record the build revision and date. For an uncommitted client, append the fingerprint of the built client bundle to the revision. Keep each build's observations separate.
 2. Follow the [quickstart](../../README.md#run-it) with `LIVE_ENABLED=false make dev`. Check that [the import page](http://127.0.0.1:8000/import) works in a fresh, private browser. Prepare a blank spreadsheet or calculator and a separate answer area. Use the same device, screen and connection for both tasks.
 3. Copy the [observation sheet](observation-sheet.md) for each person. Keep all filled files outside Git. Read the consent request aloud, start only on consent and give each person an anonymous number. Do not collect names, contact details, private tables or recordings.
-4. Rotate the following four assignments in order. "Usual" means the person's normal spreadsheet or calculator. Record which they use. No other tools or coaching.
+4. Rotate these eight assignments in order. "Usual" means the person's normal spreadsheet or calculator. Record which they use. No other tools or coaching.
 
 | Person | First attempt | Second attempt |
 |---|---|---|
-| 1, 5, 9, 13 | A with Rowproof | B with usual tool |
-| 2, 6, 10, 14 | A with usual tool | B with Rowproof |
-| 3, 7, 11, 15 | B with Rowproof | A with usual tool |
-| 4, 8, 12 | B with usual tool | A with Rowproof |
+| 1, 9 | A with Rowproof | D with usual tool |
+| 2, 10 | C with usual tool | B with Rowproof |
+| 3, 11 | D with Rowproof | A with usual tool |
+| 4, 12 | B with usual tool | C with Rowproof |
+| 5, 13 | C with Rowproof | B with usual tool |
+| 6, 14 | A with usual tool | D with Rowproof |
+| 7, 15 | B with Rowproof | C with usual tool |
+| 8, 16 | D with usual tool | A with Rowproof |
 
 ### Run both attempts
 
-Give only the assigned handout and matching CSV at each turn. The two handouts contain the same prompt and the labels needed to identify the data. Keep the other task and answers out of sight.
+Give only the assigned handout and matching CSV at each turn. The handouts contain the same prompt and the labels needed to identify the data. Keep the other task and answers out of sight.
 
 | Task | Handout | Data |
 |---|---|---|
 | A | [Advice centres](task-a.md) | [task-a.csv](task-a.csv) |
 | B | [Repair shops](task-b.md) | [task-b.csv](task-b.csv) |
+| C | [Advice centres](task-c.md) | [task-c.csv](task-c.csv) |
+| D | [Repair shops](task-d.md) | [task-d.csv](task-d.csv) |
 
 Read this first.
 

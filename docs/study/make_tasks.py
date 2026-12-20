@@ -1,4 +1,4 @@
-"""Build the two matched study tables and work out the answers without using Rowproof.
+"""Build the matched study tables and work out the answers without using Rowproof.
 
     python3 docs/study/make_tasks.py            check the committed files
     python3 docs/study/make_tasks.py --write    write them again
@@ -14,20 +14,22 @@ TASKS = {
     "a": {"seed": 11, "groups": ("Harbour", "Hillside"), "strata": ("Walk-in", "Phone", "Online")},
     "b": {"seed": 27, "groups": ("Larch", "Rowan"), "strata": ("Laptop", "Phone", "Tablet"), "exception": "Phone"},
 }
+TASKS["c"] = {**TASKS["a"], "seed": 65, "publishable": True}
+TASKS["d"] = {**TASKS["b"], "seed": 86, "publishable": True}
 
 
 def pct(x):
     return f"{float(100 * x):.2f}%"
 
 
-def build(seed, groups, strata, exception=None):
+def build(seed, groups, strata, exception=None, publishable=False):
     """Match the overall gaps while varying which rows contradict the draft."""
     rng = random.Random(seed)
     while True:
         cells = {}
         for s in strata:
             base = rng.randint(30, 88)
-            delta = rng.randint(3, 6) * (-1 if s == exception else 1)
+            delta = rng.randint(3, 6) * (-1 if publishable or s == exception else 1)
             for g, lift in zip(groups, (0, delta), strict=True):
                 total = rng.choice((60, 80, 120, 150, 200, 300, 450, 600))
                 cells[g, s] = (round(Fraction(total * (base + lift), 100)), total)

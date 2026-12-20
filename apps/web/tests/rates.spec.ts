@@ -49,7 +49,7 @@ for (const width of [1440, 390]) {
   });
 }
 
-test("simulated clarification, model attribution, manual edits and replacement", async ({page}) => {
+test("mock provider clarification, model attribution, manual edits and replacement", async ({page}) => {
   await page.route("**/api/v1/datasets", async route => {
     const response = await route.fetch();
     await route.fulfill({response, json:{...await response.json(), live_available:true}});
@@ -61,7 +61,7 @@ test("simulated clarification, model attribution, manual edits and replacement",
     if (!input.send_question_to_nexus) return route.continue();
     const fixed = {group:null, stratum:null, events:null, total:null};
     calls++;
-    await route.fulfill({json:{status:"validated", fixed, sent:[], trace:{returned:"simulated",duration_ms:511,status:"validated"},
+    await route.fulfill({json:{status:"validated", fixed, sent:[], trace:{returned:"test-only",duration_ms:511,status:"validated"},
       ...calls === 1 ? {columns:fixed,preview:[],reason:"total"} : {columns:{group:"A",stratum:"B",events:"E",total:"D"},reason:null,
         preview:[{group:"Cedar",events:16,total:100},{group:"Pine",events:20,total:180}]}}});
   });
@@ -79,7 +79,7 @@ test("simulated clarification, model attribution, manual edits and replacement",
   await expect(button("Confirm and use table")).toBeDisabled();
   await page.getByLabel("Which rate do you want to compare?").fill("Which courier has the most returns per parcel received, by area?");
   await ask.click();
-  await expect(page.locator(".rate-question")).toContainText("simulated · 511 ms");
+  await expect(page.locator(".rate-question")).toContainText("test-only · 511 ms");
   await expect(ask).toBeDisabled();
   await page.getByLabel("Total",{exact:true}).selectOption("C");
   await expect(page.locator(".formula")).toHaveCount(0);
@@ -93,7 +93,7 @@ test("simulated clarification, model attribution, manual edits and replacement",
   expect(calls).toBe(2);
 });
 
-test("a simulated population conflict keeps confirmation locked until the editor chooses", async ({page}) => {
+test("a mock population conflict keeps confirmation locked until the editor chooses", async ({page}) => {
   await page.setViewportSize({width:390,height:844});
   await page.route("**/api/v1/datasets", async route => {
     const response = await route.fetch();
@@ -104,7 +104,7 @@ test("a simulated population conflict keeps confirmation locked until the editor
     calls++;
     await route.fulfill({json:{status:"validated",reason:"total",sent:[],eligible_totals:["C","D"],
       fixed:{group:null,stratum:null,events:null,total:null},columns:{group:"A",stratum:"B",events:"E",total:null},
-      trace:{returned:"simulated",duration_ms:713,status:"validated"},preview:[]}});
+      trace:{returned:"test-only",duration_ms:713,status:"validated"},preview:[]}});
   });
   const button = (name:string) => page.getByRole("button",{name,exact:true});
   await page.goto("/import?sheet=S13");

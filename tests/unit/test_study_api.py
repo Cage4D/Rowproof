@@ -114,6 +114,27 @@ def test_timeout_and_preview_isolation(tmp_path, monkeypatch):
         assert api.get("/study?preview=true").json()["timeout"]
 
 
+def test_submitted_grade_survives_restart_before_optional_feedback(tmp_path, monkeypatch):
+    monkeypatch.setattr(study, "_slot", lambda _: 0)
+    with serve(tmp_path, live_enabled=False) as api:
+        api.post("/study/enroll", ENROLL).raise_for_status()
+        api.post("/study/start", {"order": 1}).raise_for_status()
+        api.post("/study/submit", {"order": 1, **GRADED["A"]}).raise_for_status()
+        cookies = api.client.cookies
+    with serve(tmp_path, live_enabled=False) as api:
+        api.client.cookies.update(cookies)
+        assert api.get("/study").json()["stage"] == "reflect"
+        person, = saved(tmp_path)
+        trial, = person["trials"]
+        assert trial["completed"] and trial["correct"] and trial["seconds"] >= 0
+        assert not {"first", "second", "leaders", "source"}.intersection(trial)
+        report = api.other_session().get("/study/results").json()
+        assert report["participants"] == 1 and report["attempted_both"] == 0
+        assert report["usual"] == {"attempts": 1} and report["rowproof"] == {"attempts": 0}
+        api.post("/study/withdraw", {}).raise_for_status()
+        assert saved(tmp_path) == []
+
+
 def test_report_only_paired_correct_times_and_disclosure_floor():
     def pair(seconds, correct):
         return {"stage": "done", "trials": [
@@ -253,3 +274,49 @@ def test_use_again_is_optional_and_suppressed_by_choice_and_build(tmp_path):
         assert report["use_again_answered"] == 7 and report["use_again"] == {"yes": 5}
         older, = report["previous_builds"]
         assert older["use_again_answered"] is None and older["use_again"] == {}
+
+
+def test_balanced_pairs_and_legacy_assignments():
+    from collections import Counter
+
+    used = []
+    for _ in range(8):
+        used.append(study._slot(used))
+    assert set(used) == set(range(4, 12))
+    assert len({s % 4 for s in used[:4]}) == 4
+    first = Counter()
+    by_tool = Counter()
+    for slot in used:
+        pair = [study._assignment({"slot": slot, "order": step}) for step in (1, 2)]
+        first[pair[0][1]] += 1
+        assert {t for _, t in pair} == {"usual", "rowproof"}
+        assert {study_reports.KEY[task][2] for task, _ in pair} == {"publish", "revise"}
+        assert len({study.TASKS[task]["title"] for task, _ in pair}) == 2
+        by_tool.update(pair)
+    assert first == {"usual": 4, "rowproof": 4}
+    assert all(by_tool[task, tool] == 2 for task in "ABCD" for tool in first)
+    for slot in range(4):
+        assert {study._assignment({"slot": slot, "order": i})[0] for i in (1, 2)} == {"A", "B"}
+
+
+@pytest.mark.parametrize(("slot", "code"), [(5, "A"), (11, "B"), (9, "C"), (7, "D")])
+def test_check_recommends_from_evidence_and_grades_disagreement(tmp_path, monkeypatch, slot, code):
+    monkeypatch.setattr(study, "_slot", lambda _: slot)
+    with serve(tmp_path, live_enabled=False) as api:
+        api.post("/study/enroll", ENROLL).raise_for_status()
+        task = api.post("/study/start", {"order": 1}).raise_for_status().json()["task"]
+        assert task["csv"] == (STUDY / f"task-{code.lower()}.csv").read_text()
+        assert "decision" not in task
+        result = api.post("/study/assist", {"order": 1}).raise_for_status().json()
+        (a, b), leaders, decision = study_reports.KEY[code]
+        assert result["decision"] == decision and task["source"] in result["wording"]
+        assert result["observed"] == "higher"
+        assert result["comparison"]["a"]["value"]["display"] == f"{a / 100:.2f}%"
+        assert result["comparison"]["b"]["value"]["display"] == f"{b / 100:.2f}%"
+        reply = dict(order=1, first=a, second=b, leaders=leaders, source="table", decision=decision)
+        assert study_reports.score(code, study.Answer(**reply))["correct"]
+        reply["decision"] = "publish" if decision == "revise" else "revise"
+        api.post("/study/submit", reply).raise_for_status()
+        trial = saved(tmp_path)[0]["trials"][0]
+        assert not trial["correct"] and not trial["decision"]
+        assert trial["error_code"] == ("false_reassurance" if decision == "revise" else "needless_revision")

@@ -1,0 +1,1125 @@
+{
+  "automated": true,
+  "method": "Playwright, local API, scripted calculation versus Rowproof UI",
+  "build": "994e11d3994c952e",
+  "date": "2026-12-20",
+  "summary": {
+    "sessions": 60,
+    "workflow_failures": 0,
+    "usual": {
+      "attempts": 60,
+      "submitted": 60,
+      "correct_decisions": 60,
+      "publishable": 30,
+      "unnecessary_revisions": 0,
+      "misleading": 30,
+      "wrong_approvals": 0,
+      "correct_and_sourced": 60,
+      "median_sentence_ms": 130.5,
+      "median_submitted_ms": 181.5,
+      "all_categories_correct": 60,
+      "both_rates_correct": 60
+    },
+    "rowproof": {
+      "attempts": 60,
+      "submitted": 60,
+      "correct_decisions": 60,
+      "publishable": 30,
+      "unnecessary_revisions": 0,
+      "misleading": 30,
+      "wrong_approvals": 0,
+      "correct_and_sourced": 60,
+      "median_sentence_ms": 388.5,
+      "median_submitted_ms": 435.5,
+      "all_categories_correct": 60,
+      "both_rates_correct": 60
+    },
+    "correct_pairs": 60,
+    "usual_minus_rowproof_median_ms": -254.5,
+    "rowproof_faster": 2,
+    "tied": 0,
+    "usual_faster": 58
+  },
+  "runs": [
+    {
+      "run": 1,
+      "engine": "chromium",
+      "version": "159.0.8154.112",
+      "width": 1440,
+      "height": 900,
+      "path": "insert",
+      "usual": {
+        "correct": true,
+        "sentence_ms": 162,
+        "end_ms": 223
+      },
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 359,
+        "end_ms": 408
+      }
+    },
+    {
+      "run": 2,
+      "engine": "chromium",
+      "version": "159.0.8154.112",
+      "width": 1280,
+      "height": 720,
+      "path": "insert",
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 382,
+        "end_ms": 436
+      },
+      "usual": {
+        "correct": true,
+        "sentence_ms": 90,
+        "end_ms": 143
+      }
+    },
+    {
+      "run": 3,
+      "engine": "chromium",
+      "version": "159.0.8154.112",
+      "width": 820,
+      "height": 1180,
+      "path": "insert",
+      "usual": {
+        "correct": true,
+        "sentence_ms": 95,
+        "end_ms": 157
+      },
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 371,
+        "end_ms": 426
+      }
+    },
+    {
+      "run": 4,
+      "engine": "chromium",
+      "version": "159.0.8154.112",
+      "width": 390,
+      "height": 844,
+      "path": "insert",
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 384,
+        "end_ms": 438
+      },
+      "usual": {
+        "correct": true,
+        "sentence_ms": 89,
+        "end_ms": 140
+      }
+    },
+    {
+      "run": 5,
+      "engine": "chromium",
+      "version": "159.0.8154.112",
+      "width": 1440,
+      "height": 900,
+      "path": "csv-download",
+      "usual": {
+        "correct": true,
+        "sentence_ms": 249,
+        "end_ms": 305
+      },
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 355,
+        "end_ms": 409
+      }
+    },
+    {
+      "run": 6,
+      "engine": "chromium",
+      "version": "159.0.8154.112",
+      "width": 1280,
+      "height": 720,
+      "path": "csv-download",
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 388,
+        "end_ms": 440
+      },
+      "usual": {
+        "correct": true,
+        "sentence_ms": 120,
+        "end_ms": 174
+      }
+    },
+    {
+      "run": 7,
+      "engine": "chromium",
+      "version": "159.0.8154.112",
+      "width": 820,
+      "height": 1180,
+      "path": "csv-download",
+      "usual": {
+        "correct": true,
+        "sentence_ms": 154,
+        "end_ms": 210
+      },
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 372,
+        "end_ms": 424
+      }
+    },
+    {
+      "run": 8,
+      "engine": "chromium",
+      "version": "159.0.8154.112",
+      "width": 390,
+      "height": 844,
+      "path": "csv-download",
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 402,
+        "end_ms": 458
+      },
+      "usual": {
+        "correct": true,
+        "sentence_ms": 216,
+        "end_ms": 277
+      }
+    },
+    {
+      "run": 9,
+      "engine": "chromium",
+      "version": "159.0.8154.112",
+      "width": 1440,
+      "height": 900,
+      "path": "reload",
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 1202,
+        "end_ms": 1259
+      },
+      "usual": {
+        "correct": true,
+        "sentence_ms": 926,
+        "end_ms": 977
+      }
+    },
+    {
+      "run": 10,
+      "engine": "chromium",
+      "version": "159.0.8154.112",
+      "width": 1280,
+      "height": 720,
+      "path": "reload",
+      "usual": {
+        "correct": true,
+        "sentence_ms": 928,
+        "end_ms": 991
+      },
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 1157,
+        "end_ms": 1212
+      }
+    },
+    {
+      "run": 11,
+      "engine": "chromium",
+      "version": "159.0.8154.112",
+      "width": 820,
+      "height": 1180,
+      "path": "reload",
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 1223,
+        "end_ms": 1276
+      },
+      "usual": {
+        "correct": true,
+        "sentence_ms": 927,
+        "end_ms": 978
+      }
+    },
+    {
+      "run": 12,
+      "engine": "chromium",
+      "version": "159.0.8154.112",
+      "width": 390,
+      "height": 844,
+      "path": "reload",
+      "usual": {
+        "correct": true,
+        "sentence_ms": 929,
+        "end_ms": 988
+      },
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 1156,
+        "end_ms": 1209
+      }
+    },
+    {
+      "run": 13,
+      "engine": "chromium",
+      "version": "159.0.8154.112",
+      "width": 1440,
+      "height": 900,
+      "path": "repair-paste",
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 436,
+        "end_ms": 490
+      },
+      "usual": {
+        "correct": true,
+        "sentence_ms": 121,
+        "end_ms": 176
+      }
+    },
+    {
+      "run": 14,
+      "engine": "chromium",
+      "version": "159.0.8154.112",
+      "width": 1280,
+      "height": 720,
+      "path": "repair-paste",
+      "usual": {
+        "correct": true,
+        "sentence_ms": 135,
+        "end_ms": 187
+      },
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 356,
+        "end_ms": 409
+      }
+    },
+    {
+      "run": 15,
+      "engine": "chromium",
+      "version": "159.0.8154.112",
+      "width": 820,
+      "height": 1180,
+      "path": "repair-paste",
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 401,
+        "end_ms": 454
+      },
+      "usual": {
+        "correct": true,
+        "sentence_ms": 118,
+        "end_ms": 176
+      }
+    },
+    {
+      "run": 16,
+      "engine": "chromium",
+      "version": "159.0.8154.112",
+      "width": 390,
+      "height": 844,
+      "path": "repair-paste",
+      "usual": {
+        "correct": true,
+        "sentence_ms": 151,
+        "end_ms": 201
+      },
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 372,
+        "end_ms": 426
+      }
+    },
+    {
+      "run": 17,
+      "engine": "chromium",
+      "version": "159.0.8154.112",
+      "width": 1440,
+      "height": 900,
+      "path": "decimal-comma",
+      "usual": {
+        "correct": true,
+        "sentence_ms": 152,
+        "end_ms": 208
+      },
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 356,
+        "end_ms": 407
+      }
+    },
+    {
+      "run": 18,
+      "engine": "chromium",
+      "version": "159.0.8154.112",
+      "width": 1280,
+      "height": 720,
+      "path": "decimal-comma",
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 372,
+        "end_ms": 425
+      },
+      "usual": {
+        "correct": true,
+        "sentence_ms": 93,
+        "end_ms": 143
+      }
+    },
+    {
+      "run": 19,
+      "engine": "chromium",
+      "version": "159.0.8154.112",
+      "width": 820,
+      "height": 1180,
+      "path": "decimal-comma",
+      "usual": {
+        "correct": true,
+        "sentence_ms": 103,
+        "end_ms": 158
+      },
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 369,
+        "end_ms": 424
+      }
+    },
+    {
+      "run": 20,
+      "engine": "chromium",
+      "version": "159.0.8154.112",
+      "width": 390,
+      "height": 844,
+      "path": "decimal-comma",
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 385,
+        "end_ms": 438
+      },
+      "usual": {
+        "correct": true,
+        "sentence_ms": 98,
+        "end_ms": 168
+      }
+    },
+    {
+      "run": 21,
+      "engine": "firefox",
+      "version": "162.0.1",
+      "width": 1440,
+      "height": 900,
+      "path": "insert",
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 275,
+        "end_ms": 317
+      },
+      "usual": {
+        "correct": true,
+        "sentence_ms": 92,
+        "end_ms": 127
+      }
+    },
+    {
+      "run": 22,
+      "engine": "firefox",
+      "version": "162.0.1",
+      "width": 1280,
+      "height": 720,
+      "path": "insert",
+      "usual": {
+        "correct": true,
+        "sentence_ms": 113,
+        "end_ms": 192
+      },
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 390,
+        "end_ms": 430
+      }
+    },
+    {
+      "run": 23,
+      "engine": "firefox",
+      "version": "162.0.1",
+      "width": 820,
+      "height": 1180,
+      "path": "insert",
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 261,
+        "end_ms": 303
+      },
+      "usual": {
+        "correct": true,
+        "sentence_ms": 82,
+        "end_ms": 150
+      }
+    },
+    {
+      "run": 24,
+      "engine": "firefox",
+      "version": "162.0.1",
+      "width": 390,
+      "height": 844,
+      "path": "insert",
+      "usual": {
+        "correct": true,
+        "sentence_ms": 102,
+        "end_ms": 141
+      },
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 253,
+        "end_ms": 329
+      }
+    },
+    {
+      "run": 25,
+      "engine": "firefox",
+      "version": "162.0.1",
+      "width": 1440,
+      "height": 900,
+      "path": "csv-download",
+      "usual": {
+        "correct": true,
+        "sentence_ms": 171,
+        "end_ms": 238
+      },
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 279,
+        "end_ms": 320
+      }
+    },
+    {
+      "run": 26,
+      "engine": "firefox",
+      "version": "162.0.1",
+      "width": 1280,
+      "height": 720,
+      "path": "csv-download",
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 396,
+        "end_ms": 438
+      },
+      "usual": {
+        "correct": true,
+        "sentence_ms": 160,
+        "end_ms": 221
+      }
+    },
+    {
+      "run": 27,
+      "engine": "firefox",
+      "version": "162.0.1",
+      "width": 820,
+      "height": 1180,
+      "path": "csv-download",
+      "usual": {
+        "correct": true,
+        "sentence_ms": 151,
+        "end_ms": 222
+      },
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 361,
+        "end_ms": 396
+      }
+    },
+    {
+      "run": 28,
+      "engine": "firefox",
+      "version": "162.0.1",
+      "width": 390,
+      "height": 844,
+      "path": "csv-download",
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 313,
+        "end_ms": 347
+      },
+      "usual": {
+        "correct": true,
+        "sentence_ms": 110,
+        "end_ms": 145
+      }
+    },
+    {
+      "run": 29,
+      "engine": "firefox",
+      "version": "162.0.1",
+      "width": 1440,
+      "height": 900,
+      "path": "reload",
+      "usual": {
+        "correct": true,
+        "sentence_ms": 990,
+        "end_ms": 1067
+      },
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 794,
+        "end_ms": 879
+      }
+    },
+    {
+      "run": 30,
+      "engine": "firefox",
+      "version": "162.0.1",
+      "width": 1280,
+      "height": 720,
+      "path": "reload",
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 706,
+        "end_ms": 754
+      },
+      "usual": {
+        "correct": true,
+        "sentence_ms": 456,
+        "end_ms": 496
+      }
+    },
+    {
+      "run": 31,
+      "engine": "firefox",
+      "version": "162.0.1",
+      "width": 820,
+      "height": 1180,
+      "path": "reload",
+      "usual": {
+        "correct": true,
+        "sentence_ms": 505,
+        "end_ms": 579
+      },
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 874,
+        "end_ms": 917
+      }
+    },
+    {
+      "run": 32,
+      "engine": "firefox",
+      "version": "162.0.1",
+      "width": 390,
+      "height": 844,
+      "path": "reload",
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 939,
+        "end_ms": 1017
+      },
+      "usual": {
+        "correct": true,
+        "sentence_ms": 479,
+        "end_ms": 553
+      }
+    },
+    {
+      "run": 33,
+      "engine": "firefox",
+      "version": "162.0.1",
+      "width": 1440,
+      "height": 900,
+      "path": "repair-paste",
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 554,
+        "end_ms": 595
+      },
+      "usual": {
+        "correct": true,
+        "sentence_ms": 125,
+        "end_ms": 161
+      }
+    },
+    {
+      "run": 34,
+      "engine": "firefox",
+      "version": "162.0.1",
+      "width": 1280,
+      "height": 720,
+      "path": "repair-paste",
+      "usual": {
+        "correct": true,
+        "sentence_ms": 150,
+        "end_ms": 197
+      },
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 404,
+        "end_ms": 446
+      }
+    },
+    {
+      "run": 35,
+      "engine": "firefox",
+      "version": "162.0.1",
+      "width": 820,
+      "height": 1180,
+      "path": "repair-paste",
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 483,
+        "end_ms": 521
+      },
+      "usual": {
+        "correct": true,
+        "sentence_ms": 1851,
+        "end_ms": 1966
+      }
+    },
+    {
+      "run": 36,
+      "engine": "firefox",
+      "version": "162.0.1",
+      "width": 390,
+      "height": 844,
+      "path": "repair-paste",
+      "usual": {
+        "correct": true,
+        "sentence_ms": 171,
+        "end_ms": 241
+      },
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 607,
+        "end_ms": 752
+      }
+    },
+    {
+      "run": 37,
+      "engine": "firefox",
+      "version": "162.0.1",
+      "width": 1440,
+      "height": 900,
+      "path": "decimal-comma",
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 806,
+        "end_ms": 851
+      },
+      "usual": {
+        "correct": true,
+        "sentence_ms": 123,
+        "end_ms": 211
+      }
+    },
+    {
+      "run": 38,
+      "engine": "firefox",
+      "version": "162.0.1",
+      "width": 1280,
+      "height": 720,
+      "path": "decimal-comma",
+      "usual": {
+        "correct": true,
+        "sentence_ms": 124,
+        "end_ms": 163
+      },
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 403,
+        "end_ms": 444
+      }
+    },
+    {
+      "run": 39,
+      "engine": "firefox",
+      "version": "162.0.1",
+      "width": 820,
+      "height": 1180,
+      "path": "decimal-comma",
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 499,
+        "end_ms": 542
+      },
+      "usual": {
+        "correct": true,
+        "sentence_ms": 72,
+        "end_ms": 113
+      }
+    },
+    {
+      "run": 40,
+      "engine": "firefox",
+      "version": "162.0.1",
+      "width": 390,
+      "height": 844,
+      "path": "decimal-comma",
+      "usual": {
+        "correct": true,
+        "sentence_ms": 97,
+        "end_ms": 137
+      },
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 440,
+        "end_ms": 476
+      }
+    },
+    {
+      "run": 41,
+      "engine": "webkit",
+      "version": "27.2",
+      "width": 1440,
+      "height": 900,
+      "path": "insert",
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 386,
+        "end_ms": 416
+      },
+      "usual": {
+        "correct": true,
+        "sentence_ms": 177,
+        "end_ms": 207
+      }
+    },
+    {
+      "run": 42,
+      "engine": "webkit",
+      "version": "27.2",
+      "width": 1280,
+      "height": 720,
+      "path": "insert",
+      "usual": {
+        "correct": true,
+        "sentence_ms": 109,
+        "end_ms": 141
+      },
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 378,
+        "end_ms": 465
+      }
+    },
+    {
+      "run": 43,
+      "engine": "webkit",
+      "version": "27.2",
+      "width": 820,
+      "height": 1180,
+      "path": "insert",
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 356,
+        "end_ms": 387
+      },
+      "usual": {
+        "correct": true,
+        "sentence_ms": 101,
+        "end_ms": 140
+      }
+    },
+    {
+      "run": 44,
+      "engine": "webkit",
+      "version": "27.2",
+      "width": 390,
+      "height": 844,
+      "path": "insert",
+      "usual": {
+        "correct": true,
+        "sentence_ms": 101,
+        "end_ms": 141
+      },
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 389,
+        "end_ms": 421
+      }
+    },
+    {
+      "run": 45,
+      "engine": "webkit",
+      "version": "27.2",
+      "width": 1440,
+      "height": 900,
+      "path": "csv-download",
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 406,
+        "end_ms": 435
+      },
+      "usual": {
+        "correct": true,
+        "sentence_ms": 142,
+        "end_ms": 173
+      }
+    },
+    {
+      "run": 46,
+      "engine": "webkit",
+      "version": "27.2",
+      "width": 1280,
+      "height": 720,
+      "path": "csv-download",
+      "usual": {
+        "correct": true,
+        "sentence_ms": 125,
+        "end_ms": 158
+      },
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 385,
+        "end_ms": 427
+      }
+    },
+    {
+      "run": 47,
+      "engine": "webkit",
+      "version": "27.2",
+      "width": 820,
+      "height": 1180,
+      "path": "csv-download",
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 362,
+        "end_ms": 413
+      },
+      "usual": {
+        "correct": true,
+        "sentence_ms": 132,
+        "end_ms": 174
+      }
+    },
+    {
+      "run": 48,
+      "engine": "webkit",
+      "version": "27.2",
+      "width": 390,
+      "height": 844,
+      "path": "csv-download",
+      "usual": {
+        "correct": true,
+        "sentence_ms": 122,
+        "end_ms": 156
+      },
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 359,
+        "end_ms": 390
+      }
+    },
+    {
+      "run": 49,
+      "engine": "webkit",
+      "version": "27.2",
+      "width": 1440,
+      "height": 900,
+      "path": "reload",
+      "usual": {
+        "correct": true,
+        "sentence_ms": 947,
+        "end_ms": 982
+      },
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 1176,
+        "end_ms": 1207
+      }
+    },
+    {
+      "run": 50,
+      "engine": "webkit",
+      "version": "27.2",
+      "width": 1280,
+      "height": 720,
+      "path": "reload",
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 1165,
+        "end_ms": 1195
+      },
+      "usual": {
+        "correct": true,
+        "sentence_ms": 945,
+        "end_ms": 992
+      }
+    },
+    {
+      "run": 51,
+      "engine": "webkit",
+      "version": "27.2",
+      "width": 820,
+      "height": 1180,
+      "path": "reload",
+      "usual": {
+        "correct": true,
+        "sentence_ms": 965,
+        "end_ms": 1031
+      },
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 1192,
+        "end_ms": 1224
+      }
+    },
+    {
+      "run": 52,
+      "engine": "webkit",
+      "version": "27.2",
+      "width": 390,
+      "height": 844,
+      "path": "reload",
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 1162,
+        "end_ms": 1261
+      },
+      "usual": {
+        "correct": true,
+        "sentence_ms": 943,
+        "end_ms": 975
+      }
+    },
+    {
+      "run": 53,
+      "engine": "webkit",
+      "version": "27.2",
+      "width": 1440,
+      "height": 900,
+      "path": "repair-paste",
+      "usual": {
+        "correct": true,
+        "sentence_ms": 194,
+        "end_ms": 233
+      },
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 391,
+        "end_ms": 424
+      }
+    },
+    {
+      "run": 54,
+      "engine": "webkit",
+      "version": "27.2",
+      "width": 1280,
+      "height": 720,
+      "path": "repair-paste",
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 436,
+        "end_ms": 467
+      },
+      "usual": {
+        "correct": true,
+        "sentence_ms": 125,
+        "end_ms": 156
+      }
+    },
+    {
+      "run": 55,
+      "engine": "webkit",
+      "version": "27.2",
+      "width": 820,
+      "height": 1180,
+      "path": "repair-paste",
+      "usual": {
+        "correct": true,
+        "sentence_ms": 168,
+        "end_ms": 202
+      },
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 374,
+        "end_ms": 406
+      }
+    },
+    {
+      "run": 56,
+      "engine": "webkit",
+      "version": "27.2",
+      "width": 390,
+      "height": 844,
+      "path": "repair-paste",
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 368,
+        "end_ms": 399
+      },
+      "usual": {
+        "correct": true,
+        "sentence_ms": 129,
+        "end_ms": 159
+      }
+    },
+    {
+      "run": 57,
+      "engine": "webkit",
+      "version": "27.2",
+      "width": 1440,
+      "height": 900,
+      "path": "decimal-comma",
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 401,
+        "end_ms": 432
+      },
+      "usual": {
+        "correct": true,
+        "sentence_ms": 119,
+        "end_ms": 154
+      }
+    },
+    {
+      "run": 58,
+      "engine": "webkit",
+      "version": "27.2",
+      "width": 1280,
+      "height": 720,
+      "path": "decimal-comma",
+      "usual": {
+        "correct": true,
+        "sentence_ms": 99,
+        "end_ms": 137
+      },
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 357,
+        "end_ms": 389
+      }
+    },
+    {
+      "run": 59,
+      "engine": "webkit",
+      "version": "27.2",
+      "width": 820,
+      "height": 1180,
+      "path": "decimal-comma",
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 373,
+        "end_ms": 403
+      },
+      "usual": {
+        "correct": true,
+        "sentence_ms": 103,
+        "end_ms": 138
+      }
+    },
+    {
+      "run": 60,
+      "engine": "webkit",
+      "version": "27.2",
+      "width": 390,
+      "height": 844,
+      "path": "decimal-comma",
+      "usual": {
+        "correct": true,
+        "sentence_ms": 102,
+        "end_ms": 139
+      },
+      "rowproof": {
+        "correct": true,
+        "sentence_ms": 358,
+        "end_ms": 388
+      }
+    }
+  ]
+}
