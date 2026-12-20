@@ -69,6 +69,10 @@ test("Study preview uses the structured engine, resumes and keeps test answers o
     await page.getByLabel("How confident").selectOption("3");
     await button(page, "Continue").click();
   }
+  const again = page.getByLabel("Would you use Rowproof again to check a headline?");
+  await expect(again).toHaveValue("");
+  await again.selectOption("unsure");
+  await inspect(page, "closing-feedback");
   await button(page, "Finish study").click();
   await expect(page.getByRole("heading", { name: "Thank you for taking part" })).toBeVisible();
   await button(page, "Withdraw and delete").click();

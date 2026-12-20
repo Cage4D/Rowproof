@@ -22,6 +22,8 @@ type Report = {
   comprehension_answered: number;
   comprehension_correct: number | null;
   feedback: Record<string, number>;
+  use_again_answered?: number | null;
+  use_again?: Record<string, number>;
   rowproof: Condition;
   usual: Condition;
   scope: string;
@@ -41,15 +43,16 @@ const metrics: [string, (condition: Condition) => string][] = [
 ];
 
 export function Results() {
-  const [report, setReport] = useState<Report>();
+  const [reports, setReports] = useState<Report[]>([]);
+  const [selectedBuild, setSelectedBuild] = useState("");
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const url = location.origin + "/study";
   useEffect(() => {
     const controller = new AbortController();
-    request<Report>("/study/results", undefined, controller.signal)
-      .then((r) => {
-        if (!controller.signal.aborted) setReport(r);
+    request<Report & { previous_builds?: Report[] }>("/study/results", undefined, controller.signal)
+      .then(({ previous_builds = [], ...current }) => {
+        if (!controller.signal.aborted) setReports([current, ...previous_builds]);
       })
       .catch((e) => {
         if (!controller.signal.aborted) setError(e.message);
@@ -72,7 +75,8 @@ export function Results() {
         </div>
       </main>
     );
-  if (!report) return <main role="status">Loading grouped results…</main>;
+  if (!reports.length) return <main role="status">Loading grouped results…</main>;
+  const report = reports.find((item) => item.build === selectedBuild) ?? reports[0];
   const delta = report.paired_usual_minus_rowproof_seconds;
   return (
     <main>
@@ -83,9 +87,24 @@ export function Results() {
         </button>
       </div>
       <h1>Time to a correct, sourced sentence</h1>
+      {reports.length > 1 && (
+        <label>
+          Enrollment build
+          <select value={report.build} onChange={(e) => setSelectedBuild(e.target.value)}>
+            {reports.map((item, index) => (
+              <option key={item.build} value={item.build}>
+                {index ? "Earlier" : "Current"} · {item.build} · {item.participants} started
+              </option>
+            ))}
+          </select>
+          Earlier results are available here. Each download covers only the selected build.
+        </label>
+      )}
       <p className="study-lede">
         {report.participants === 0
-          ? "No participants yet. Accuracy and timing are unmeasured."
+          ? reports.length > 1
+            ? "No participants have started on this build yet."
+            : "No participants yet. Accuracy and timing are unmeasured."
           : `${report.participants} sessions started. ${report.attempted_both} attempted both tasks.`}
       </p>
       <p>
@@ -146,6 +165,15 @@ export function Results() {
                     .map(([k, v]) => k + " (" + v + ")")
                     .join(", ")
                 : "No feedback category has five responses yet."}
+            </p>
+            <h2>Would people use Rowproof again?</h2>
+            <p>
+              {report.use_again_answered == null
+                ? "Fewer than five answers are available for this build."
+                : `${report.use_again_answered} answered. Only choices with five or more responses appear. ` +
+                  Object.entries(report.use_again ?? {})
+                    .map(([choice, count]) => choice[0].toUpperCase() + choice.slice(1) + " (" + count + ")")
+                    .join(", ")}
             </p>
           </section>
           <p>{report.scope}</p>

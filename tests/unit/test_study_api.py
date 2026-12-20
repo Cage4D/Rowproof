@@ -76,7 +76,9 @@ def test_real_engine_and_private_grades(tmp_path, monkeypatch, slot):
             # Resending cannot change the original grade.
             assert api.post("/study/submit", {**answer, "first": 1}).json()["stage"] == "reflect"
             api.post("/study/reflect", {**body, "confidence": 4, "assisted": False}).raise_for_status()
-        assert api.post("/study/finish", {"difficulty": "time", "explanation": "weights"}).json()["stage"] == "done"
+        feedback = {"difficulty": "time", "explanation": "weights"}
+        assert api.post("/study/finish", {**feedback, "use_again": "free text"}).status_code == 422
+        assert api.post("/study/finish", {**feedback, "use_again": "unsure"}).json()["stage"] == "done"
         assert api.post("/study/start", {"order": 1}).status_code == 409
         assert not nexus.requests
         assert api.get("/snapshots/" + original["snapshot_id"]).json()["active"]
@@ -84,6 +86,8 @@ def test_real_engine_and_private_grades(tmp_path, monkeypatch, slot):
         first, second = person["trials"]
         assert first["error_code"] == "source_error" and second["correct"]
         assert person["comprehension"]
+        assert person["use_again"] == "unsure"
+        assert api.get("/study/results").json()["use_again"] == {}
         assert not set(first).intersection({"first", "second", "leaders", "started", "ip", "source"})
         assert "trials" not in api.get("/study/results").text
         api.other_session().post("/study/withdraw", {}).raise_for_status()
@@ -160,3 +164,92 @@ def test_single_browser_cannot_repeat_for_extra_scores_or_overload(tmp_path):
         assert api.post("/study/enroll", ENROLL).status_code == 429
         assert len(saved(tmp_path)) == 1
         assert api.other_session().get("/study/results").json()["participants"] == 0
+
+
+def test_client_upgrade_preserves_cookie_timer_and_independent_reports(tmp_path, monkeypatch):
+    """Restart on the same volume with an in-flight cookie from the prior client."""
+    previous = "e1a84fcb050dc7e6"
+    with monkeypatch.context() as old:
+        old.setattr(study, "build_id", lambda _: previous)
+        old.setattr(study, "_slot", lambda _: 0)
+        with serve(tmp_path, live_enabled=False) as api:
+            api.post("/study/enroll", ENROLL).raise_for_status()
+            task = api.post("/study/start", {"order": 1}).raise_for_status().json()
+            cookies = api.client.cookies
+            assert api.get("/study/results").json()["participants"] == 1
+    before, = saved(tmp_path)
+    with serve(tmp_path, live_enabled=False) as api:
+        api.client.cookies.update(cookies)
+        resumed = api.get("/study").raise_for_status().json()
+        assert resumed["stage"] == "task"
+        assert resumed["task"] == task["task"] and resumed["remaining_ms"] <= task["remaining_ms"]
+        assert saved(tmp_path) == [before]
+        assert api.post("/study/enroll", ENROLL).json()["stage"] == "task"
+        assert api.post("/study/start", {"order": 1}).status_code == 409
+        assert api.post("/study/submit", {"order": 1, **GRADED["A"]}).json()["stage"] == "reflect"
+        api.post("/study/reflect", {"order": 1, "confidence": None, "assisted": None}).raise_for_status()
+        assert api.post("/study/start", {"order": 2}).json()["tool"] == "rowproof"
+        api.post("/study/assist", {"order": 2}).raise_for_status()
+        api.post("/study/submit", {"order": 2, **GRADED["B"]}).raise_for_status()
+        api.post("/study/reflect", {"order": 2, "confidence": None, "assisted": None}).raise_for_status()
+        assert api.post("/study/finish", {"difficulty": None, "explanation": None}).json()["stage"] == "done"
+        report = api.get("/study/results").raise_for_status().json()
+        assert report["build"] != previous and report["participants"] == 0
+        archived, = report["previous_builds"]
+        assert archived["build"] == previous and archived["attempted_both"] == archived["participants"] == 1
+        assert archived["usual"] == archived["rowproof"] == {"attempts": 1}
+        assert "trials" not in json.dumps(report) and "owner" not in json.dumps(report)
+        other = api.other_session()
+        assert other.get("/study").json()["stage"] == "consent"
+        other.post("/study/enroll", ENROLL).raise_for_status()
+        other.post("/study/start", {"order": 1}).raise_for_status()
+        fresh = other.get("/study/results").json()
+        assert fresh["participants"] == 1 and fresh["attempted_both"] == 0
+        assert fresh["previous_builds"] == [archived]
+        assert len(saved(tmp_path)) == 2
+        assert api.post("/study/withdraw", {}).json()["stage"] == "consent"
+        final = other.get("/study/results").json()
+        assert final["participants"] == 1 and final["previous_builds"] == []
+
+
+def test_upgrade_does_not_restart_expired_timers_or_extend_retention(tmp_path, monkeypatch):
+    web_dir = tmp_path / "web"
+    web_dir.mkdir()
+    entry = web_dir / "index.html"
+    entry.write_text('<script src="assets/old.js"></script>')
+    with serve(tmp_path, live_enabled=False) as api:
+        api.post("/study/enroll", ENROLL).raise_for_status()
+        api.post("/study/start", {"order": 1}).raise_for_status()
+        cookies = api.client.cookies
+        build = api.get("/study/results").json()["build"]
+        instant = study.time.time()
+    entry.write_text('<script src="assets/new.js"></script>')
+    with serve(tmp_path, live_enabled=False) as api:
+        api.client.cookies.update(cookies)
+        monkeypatch.setattr(study.time, "time", lambda: instant + 302)
+        response = api.get("/study").raise_for_status().json()
+        assert response["stage"] == "reflect" and response["timeout"]
+        report = api.get("/study/results").json()
+        assert report["build"] != build and report["previous_builds"][0]["build"] == build
+        monkeypatch.setattr(study.time, "time", lambda: instant + study.DAYS * 86400 + 1)
+        assert api.get("/study/results").json()["previous_builds"] == []
+        assert saved(tmp_path) == []
+
+
+def test_use_again_is_optional_and_suppressed_by_choice_and_build(tmp_path):
+    assert study.Feedback(explanation=None, difficulty=None).use_again is None
+    assert study.Feedback(explanation=None, difficulty=None, use_again=None).use_again is None
+    with serve(tmp_path, live_enabled=False) as api:
+        current = api.get("/study/results").json()["build"]
+        with sqlite3.connect(database(tmp_path / "state")) as db:
+            for build, choices in [(current, ["yes"] * 5 + ["no", "unsure", None]), ("old", ["no"] * 4)]:
+                for index, choice in enumerate(choices + ["legacy"]):
+                    record = {"stage": "done", "trials": [{"tool": "usual", "completed": False}]}
+                    if choice != "legacy":
+                        record["use_again"] = choice
+                    db.execute("INSERT INTO study VALUES (?, ?, ?, ?)",
+                               (str(index), build, study.time.time(), json.dumps(record)))
+        report = api.get("/study/results").json()
+        assert report["use_again_answered"] == 7 and report["use_again"] == {"yes": 5}
+        older, = report["previous_builds"]
+        assert older["use_again_answered"] is None and older["use_again"] == {}

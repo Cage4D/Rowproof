@@ -100,7 +100,7 @@ function Participant({ preview }: { preview: boolean }) {
               ? "Time’s up"
               : "Task ended"
             : stage === "feedback"
-              ? "Two closing questions"
+              ? "Optional closing questions"
               : stage === "done"
                 ? "Thank you for taking part"
                 : "Opening study…";
@@ -118,6 +118,7 @@ function Participant({ preview }: { preview: boolean }) {
       change("finish", {
         explanation: entries.explanation || null,
         difficulty: entries.difficulty || null,
+        use_again: entries.use_again || null,
       });
   }
   useEffect(() => {
@@ -315,6 +316,15 @@ function Participant({ preview }: { preview: boolean }) {
               <option value="source">Citing the source</option>
               <option value="time">Finishing on time</option>
               <option value="none">Nothing was hard</option>
+            </select>
+          </label>
+          <label>
+            Would you use Rowproof again to check a headline?
+            <select name="use_again">
+              <option value="">Skip</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+              <option value="unsure">Unsure</option>
             </select>
           </label>
           <div>

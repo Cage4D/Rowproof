@@ -82,6 +82,7 @@ def public_report(records, build, now):
             deltas.append(times["usual"] - times["rowproof"])
     answers = [p["comprehension"] for p in people if p.get("comprehension") is not None]
     feedback = Counter(p["difficulty"] for p in people if p.get("difficulty"))
+    intentions = Counter(p["use_again"] for p in people if p.get("use_again"))
     return {
         "build": build,
         "seconds_per_task": LIMIT,
@@ -95,7 +96,11 @@ def public_report(records, build, now):
         "comprehension_answered": len(answers),
         "comprehension_correct": sum(answers) if len(answers) >= THRESHOLD else None,
         "feedback": {key: n for key, n in feedback.items() if n >= THRESHOLD},
+        "use_again_answered": intentions.total() if intentions.total() >= THRESHOLD else None,
+        "use_again": {key: n for key, n in intentions.items() if n >= THRESHOLD},
         "scope": "Browser sessions are self-selected. Unique participants require independent confirmation. Includes all started tasks. "
                  "Structured sentence builder, timed from server issue to receipt, including network delay and table transfer. "
-                 "Paired difference uses only participants correct with both tools. Small samples are exploratory.",
+                 "Paired difference uses only participants correct with both tools. Small samples are exploratory."
+                 + (" Some sessions in this enrollment group continued after a deployment."
+                    if any(p.get("continued_after_upgrade") for p in people) else ""),
     }

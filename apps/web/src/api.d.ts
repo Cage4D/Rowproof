@@ -1095,6 +1095,8 @@ export interface components {
             difficulty: ("counts" | "categories" | "wording" | "source" | "time" | "none") | null;
             /** Explanation */
             explanation: ("weights" | "equal" | "impossible") | null;
+            /** Use Again */
+            use_again?: ("yes" | "no" | "unsure") | null;
         };
         /** FieldChange */
         FieldChange: {

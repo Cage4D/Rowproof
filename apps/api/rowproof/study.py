@@ -6,7 +6,7 @@ import json
 import secrets
 import sqlite3
 import time
-from collections import Counter
+from collections import Counter, defaultdict
 from contextlib import closing, contextmanager
 from pathlib import Path
 from typing import Annotated, Literal
@@ -77,6 +77,7 @@ class Reflection(Step):
 class Feedback(Strict):
     explanation: Literal["weights", "equal", "impossible"] | None
     difficulty: Literal["counts", "categories", "wording", "source", "time", "none"] | None
+    use_again: Literal["yes", "no", "unsure"] | None = None
 
 
 def build_id(web_dir):
@@ -204,17 +205,24 @@ def router(reader, writer):
         with _db(root) as db:
             if withdraw:
                 db.execute("DELETE FROM study WHERE owner=?", (owner,))
-            row = db.execute("SELECT record FROM study WHERE owner=? AND build=?", (owner, build)).fetchone()
-            person = json.loads(row[0]) if row else None
+            # The cookie follows the enrollment across compatible releases. Older
+            # deployments allowed repeat enrollment, so resume only the latest one.
+            row = db.execute("SELECT build, record FROM study WHERE owner=? "
+                             "ORDER BY joined DESC, rowid DESC LIMIT 1", (owner,)).fetchone()
+            cohort = row[0] if row else build
+            person = json.loads(row[1]) if row else None
             if person:
                 reports.expire(person, now)
             elif enroll:
                 slots = db.execute("SELECT json_extract(record, '$.slot') FROM study WHERE build=?", (build,))
                 person = {"slot": _slot(item[0] for item in slots)}
             yield person
-            if person and (row is None or json.dumps(person) != row[0]):
-                db.execute("INSERT INTO study VALUES (?, ?, ?, ?) ON CONFLICT(owner, build) DO UPDATE "
-                           "SET record=excluded.record", (owner, build, int(now), json.dumps(person)))
+            if person and not row:
+                db.execute("INSERT INTO study VALUES (?, ?, ?, ?)", (owner, cohort, int(now), json.dumps(person)))
+            elif person and json.dumps(person) != row[1]:
+                if cohort != build and request.method == "POST":
+                    person["continued_after_upgrade"] = True
+                db.execute("UPDATE study SET record=? WHERE owner=? AND build=?", (json.dumps(person), owner, cohort))
 
     @api.get("")
     async def study_state(request: Request, session: Session = read, preview: bool = False) -> dict:
@@ -283,7 +291,7 @@ def router(reader, writer):
     async def study_finish(request: Request, body: Feedback, session: Session = write, preview: bool = False) -> dict:
         with record(request, session, preview) as p:
             _require(p, "feedback")
-            p.update(stage="done", difficulty=body.difficulty,
+            p.update(stage="done", difficulty=body.difficulty, use_again=body.use_again,
                      comprehension=None if body.explanation is None else body.explanation == "weights")
             return _view(p)
 
@@ -295,8 +303,18 @@ def router(reader, writer):
     @api.get("/results")
     async def study_results(request: Request, session: Session = read) -> dict:
         root, _ = access(request, session)
+        cohorts = defaultdict(list)
         with _db(root) as db:
-            rows = db.execute("SELECT record FROM study WHERE build=?", (build,))
-            return reports.public_report((json.loads(row[0]) for row in rows), build, time.time())
+            for cohort, record in db.execute("SELECT build, record FROM study ORDER BY joined DESC, rowid DESC"):
+                person = json.loads(record)
+                if person["trials"]:
+                    cohorts[cohort].append(person)
+        now = time.time()
+        current = reports.public_report(cohorts.pop(build, []), build, now)
+        # Apply the same disclosure thresholds separately to each enrollment build.
+        current["previous_builds"] = [
+            reports.public_report(people, cohort, now) for cohort, people in cohorts.items()
+        ]
+        return current
 
     return api

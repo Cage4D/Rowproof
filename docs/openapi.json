@@ -1700,6 +1700,22 @@
        }
       ],
       "title": "Explanation"
+     },
+     "use_again": {
+      "anyOf": [
+       {
+        "enum": [
+         "yes",
+         "no",
+         "unsure"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Use Again"
      }
     },
     "required": [
