@@ -136,3 +136,21 @@ def test_offline_audit_exposes_misses_by_table():
         assert correct == result[arm]["clear"]["after_first_option"]
         assert len(result["missed_clear_requests"][arm]) == 16 - correct
         assert result["first_response_p95_ms"][arm] >= result[arm]["median_ms"]
+
+
+def test_revised_reader_single_attempt_no_retry(tmp_path):
+    from revised import repeat
+
+    sent = []
+
+    def fail(request):
+        sent.append(request.url)
+        return httpx.Response(500)
+
+    config = Settings(api_key="dummy-public-test-key", live_enabled=True, daily_call_limit=24)
+    out = tmp_path / "once.json"
+    report = repeat(config, out, httpx.MockTransport(fail))
+    assert len(sent) == report["sent"] == 24
+    assert all(r["calls"] == (r["arm"] == "auto") for r in report["records"])
+    assert rescore(report)["auto"]["fallbacks"] == 24
+    assert report["blocked"] == 0
