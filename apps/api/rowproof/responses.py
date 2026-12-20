@@ -495,6 +495,22 @@ class ColumnSuggestion(Out):
     trace: TraceOut | None
 
 
+class PooledCount(Out):
+    group: str
+    events: int
+    total: int
+
+
+class RateMatch(Out):
+    status: Literal["rules", "validated", "degraded"]
+    reason: str | None
+    fixed: dict[str, str | None]
+    columns: dict[str, str | None]
+    preview: list[PooledCount]
+    sent: list[dict[str, Any]]
+    trace: TraceOut | None
+
+
 class RunAccepted(Out):
     run_id: str
     parent_id: str | None

@@ -72,6 +72,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/imports/{import_id}/match": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Match Rate */
+        post: operations["match_rate_api_v1_imports__import_id__match_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/imports/{import_id}/snapshot": {
         parameters: {
             query?: never;
@@ -1349,6 +1366,20 @@ export interface components {
                 [key: string]: unknown;
             };
         };
+        /** MatchRequest */
+        MatchRequest: {
+            /** Header Row */
+            header_row: number;
+            /** Question */
+            question: string;
+            /**
+             * Send Question To Nexus
+             * @description If needed, send question, headings and types only
+             */
+            send_question_to_nexus: boolean;
+            /** Sheet */
+            sheet?: string | null;
+        };
         /** MetricOut */
         MetricOut: {
             /** Denominator */
@@ -1424,6 +1455,15 @@ export interface components {
             /** Stratify By */
             stratify_by: string;
         };
+        /** PooledCount */
+        PooledCount: {
+            /** Events */
+            events: number;
+            /** Group */
+            group: string;
+            /** Total */
+            total: number;
+        };
         /** PreviewRequest */
         PreviewRequest: {
             /** Claim */
@@ -1469,6 +1509,31 @@ export interface components {
         RangeOut: {
             lower: components["schemas"]["Cell"] | null;
             upper: components["schemas"]["Cell"] | null;
+        };
+        /** RateMatch */
+        RateMatch: {
+            /** Columns */
+            columns: {
+                [key: string]: string | null;
+            };
+            /** Fixed */
+            fixed: {
+                [key: string]: string | null;
+            };
+            /** Preview */
+            preview: components["schemas"]["PooledCount"][];
+            /** Reason */
+            reason: string | null;
+            /** Sent */
+            sent: {
+                [key: string]: unknown;
+            }[];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "rules" | "validated" | "degraded";
+            trace: components["schemas"]["TraceOut"] | null;
         };
         /**
          * Rational
@@ -2513,6 +2578,113 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Gone */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Content Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    match_rate_api_v1_imports__import_id__match_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                import_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MatchRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RateMatch"];
+                };
             };
             /** @description Bad Request */
             400: {

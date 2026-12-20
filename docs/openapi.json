@@ -2396,6 +2396,46 @@
     "title": "MagnitudeResult",
     "type": "object"
    },
+   "MatchRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "header_row": {
+      "minimum": 1.0,
+      "title": "Header Row",
+      "type": "integer"
+     },
+     "question": {
+      "maxLength": 240,
+      "minLength": 3,
+      "title": "Question",
+      "type": "string"
+     },
+     "send_question_to_nexus": {
+      "description": "If needed, send question, headings and types only",
+      "title": "Send Question To Nexus",
+      "type": "boolean"
+     },
+     "sheet": {
+      "anyOf": [
+       {
+        "maxLength": 100,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sheet"
+     }
+    },
+    "required": [
+     "header_row",
+     "question",
+     "send_question_to_nexus"
+    ],
+    "title": "MatchRequest",
+    "type": "object"
+   },
    "MetricOut": {
     "additionalProperties": false,
     "properties": {
@@ -2625,6 +2665,30 @@
     "title": "Plan",
     "type": "object"
    },
+   "PooledCount": {
+    "additionalProperties": false,
+    "properties": {
+     "events": {
+      "title": "Events",
+      "type": "integer"
+     },
+     "group": {
+      "title": "Group",
+      "type": "string"
+     },
+     "total": {
+      "title": "Total",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "group",
+     "events",
+     "total"
+    ],
+    "title": "PooledCount",
+    "type": "object"
+   },
    "PreviewRequest": {
     "additionalProperties": false,
     "properties": {
@@ -2786,6 +2850,95 @@
      "upper"
     ],
     "title": "RangeOut",
+    "type": "object"
+   },
+   "RateMatch": {
+    "additionalProperties": false,
+    "properties": {
+     "columns": {
+      "additionalProperties": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "title": "Columns",
+      "type": "object"
+     },
+     "fixed": {
+      "additionalProperties": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "title": "Fixed",
+      "type": "object"
+     },
+     "preview": {
+      "items": {
+       "$ref": "#/components/schemas/PooledCount"
+      },
+      "title": "Preview",
+      "type": "array"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "sent": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Sent",
+      "type": "array"
+     },
+     "status": {
+      "enum": [
+       "rules",
+       "validated",
+       "degraded"
+      ],
+      "title": "Status",
+      "type": "string"
+     },
+     "trace": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/TraceOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "status",
+     "reason",
+     "fixed",
+     "columns",
+     "preview",
+     "sent",
+     "trace"
+    ],
+    "title": "RateMatch",
     "type": "object"
    },
    "Rational": {
@@ -5601,6 +5754,135 @@
      }
     },
     "summary": "Close Import"
+   }
+  },
+  "/api/v1/imports/{import_id}/match": {
+   "post": {
+    "operationId": "match_rate_api_v1_imports__import_id__match_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "import_id",
+      "required": true,
+      "schema": {
+       "title": "Import Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MatchRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RateMatch"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Forbidden"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Not Found"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Conflict"
+     },
+     "410": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Gone"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Content Too Large"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Unprocessable Content"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Too Many Requests"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorOut"
+        }
+       }
+      },
+      "description": "Service Unavailable"
+     }
+    },
+    "summary": "Match Rate"
    }
   },
   "/api/v1/imports/{import_id}/snapshot": {

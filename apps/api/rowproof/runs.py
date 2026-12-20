@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 from functools import partial
 from typing import Any
 
-from . import imports, present
+from . import imports, present, rate_question
 from .canonical import digest
 from .config import Settings
 from .engine import ENGINE_VERSION, corrections
@@ -276,7 +276,7 @@ class Coordinator:
                 "sheets": [{"name": s.name, "hidden": s.hidden, "row_count": len(s.rows), "column_count": s.width} for s in book.sheets],
                 "view": imports.describe(book, book.sheet(None), None),
                 "disclosure": "The file stays in server memory for 15 minutes and is then dropped. Only the four columns you confirm are saved, "
-                              "for up to 24 hours. Nothing is sent to a model unless you ask for a suggestion, and then only the headings."}
+                              "for up to 24 hours. Nothing is sent to a model unless you ask for a suggestion, and then only headings, cell types and any question you explicitly share."}
 
     def _drop_old_imports(self) -> None:
         now = time.time()
@@ -304,6 +304,8 @@ class Coordinator:
         self.throttle(session)
         book = self._import(session, import_id)
         cols = imports.columns(book.sheet(sheet), header_row)
+        if not rate_question.is_header(book.sheet(sheet), header_row):
+            raise unsupported("Select a text header before sharing headings.", "bad_header_row")
         sent, traces = imports.headings(cols), []
         found: dict[str, str | None] = dict.fromkeys(imports.ROLES)
         status, reason = "validated", None
@@ -323,6 +325,44 @@ class Coordinator:
         except Degraded as exc:
             status, reason = "degraded", exc.reason
         return {"status": status, "reason": reason, "columns": found, "sent": sent, "trace": traces[-1] if traces else None}
+
+    async def match_rate(self, session: Session, import_id: str, sheet: str | None, header_row: int,
+                         question: str, consent: bool) -> dict:
+        self.throttle(session)
+        book = self._import(session, import_id)
+        table = book.sheet(sheet)
+        cols = imports.columns(table, header_row)
+        fixed = rate_question.fixed(cols, question)
+        if imports.inconsistent_counts(table, header_row, fixed):
+            fixed.update(events=None, total=None)
+        found = fixed.copy()
+        reason = next((r for r in imports.ROLES if not found[r]), None)
+        status, sent, traces = "rules", [], []
+        if not rate_question.is_header(table, header_row) or rate_question.LIMIT.search(question):
+            reason = "unavailable"
+        elif len(rate_question.count_columns(rate_question.eligible(cols))) < 2:
+            reason = "unavailable"
+        elif reason and consent:
+            headings = imports.headings(cols)
+            try:
+                if self.nexus.available:
+                    self._limit_repairs(session)
+                found, reason = await self.nexus.ask(
+                    "mapping", rate_question.PROMPT, {"question": question, "columns": headings},
+                    lambda raw: rate_question.validate(raw, cols), Allowance(retries=0), traces.append)
+                status = "validated"
+                if imports.inconsistent_counts(table, header_row, found):
+                    found.update(events=None, total=None)
+                    reason = "inconsistent_counts"
+            except Degraded as exc:
+                status, reason = "degraded", exc.reason
+            if traces:
+                sent = headings
+        preview = rate_question.preview(book, table, header_row, found) if all(found.values()) else []
+        if not preview and all(found.values()):
+            reason = "invalid_table"
+        return {"status": status, "reason": reason, "columns": found, "fixed": fixed, "preview": preview,
+                "sent": sent, "trace": traces[-1] if traces else None}
 
     def confirm_import(self, session: Session, import_id: str, *, sheet: str | None, header_row: int, columns: dict[str, str], skip_rows: list[int],
                        metadata: SnapshotMetadata, validate_only: bool) -> dict:

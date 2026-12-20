@@ -59,6 +59,13 @@ class SuggestRequest(Strict):
     send_headings_to_nexus: Annotated[Literal[True], Field(description="Consent. Headings and cell kinds are sent, never cell contents")]
 
 
+class MatchRequest(Strict):
+    sheet: Annotated[str, Field(max_length=100)] | None = None
+    header_row: Annotated[int, Field(ge=1)]
+    question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=3, max_length=240)]
+    send_question_to_nexus: Annotated[bool, Field(strict=True, description="If needed, send question, headings and types only")]
+
+
 Letter = Annotated[str, Field(pattern=r"^[A-Z]{1,3}$")]
 
 
@@ -287,6 +294,11 @@ async def view_import(import_id: str, body: ImportViewRequest, session: Writer, 
 @api.post("/imports/{import_id}/suggest", response_model=out.ColumnSuggestion)
 async def suggest_columns(import_id: str, body: SuggestRequest, session: Writer, runs: Runs) -> dict:
     return await runs.suggest_columns(session, import_id, body.sheet, body.header_row)
+
+
+@api.post("/imports/{import_id}/match", response_model=out.RateMatch)
+async def match_rate(import_id: str, body: MatchRequest, session: Writer, runs: Runs) -> dict:
+    return await runs.match_rate(session, import_id, body.sheet, body.header_row, body.question, body.send_question_to_nexus)
 
 
 @api.post("/imports/{import_id}/snapshot", response_model=out.SnapshotOut, response_model_by_alias=True, status_code=201)
