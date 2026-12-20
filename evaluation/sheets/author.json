@@ -1,0 +1,188 @@
+{
+  "S01": {
+    "mapping": {
+      "group": "C",
+      "stratum": "E",
+      "events": "B",
+      "total": "A"
+    },
+    "why": "Use trial upgrades out of the full signup pool within each edition and device."
+  },
+  "S02": {
+    "stop": true,
+    "why": "Missed calls and dropped calls are distinct failures. Clarify which outcome is intended and whether both should count."
+  },
+  "S03": {
+    "mapping": {
+      "group": "C",
+      "stratum": "B",
+      "events": "A",
+      "total": "D"
+    },
+    "why": "Sprouted seeds out of seeds sown is the germination rate. The nurseries are compared separately by species."
+  },
+  "S04": {
+    "mapping": {
+      "group": "C",
+      "stratum": "A",
+      "events": "E",
+      "total": "B"
+    },
+    "why": "Divide reworked units by inspected units. Compare production lines within shifts."
+  },
+  "S05": {
+    "mapping": {
+      "group": "A",
+      "stratum": "B",
+      "events": "C",
+      "total": "D"
+    },
+    "why": "The four headings explicitly name the two dimensions, event count and total."
+  },
+  "S06": {
+    "mapping": {
+      "group": "C",
+      "stratum": "A",
+      "events": "D",
+      "total": "B"
+    },
+    "why": "Compare carriers within zones. Divide late parcels by all parcels delivered."
+  },
+  "S07": {
+    "stop": true,
+    "why": "Shift is the only recorded breakdown. It cannot determine the day of the week."
+  },
+  "S08": {
+    "mapping": {
+      "group": "A",
+      "stratum": "C",
+      "events": "E",
+      "total": "D"
+    },
+    "why": "Use escalated tickets over closed tickets. Team is the comparison and queue is the breakdown."
+  },
+  "S09": {
+    "mapping": {
+      "group": "D",
+      "stratum": "B",
+      "events": "E",
+      "total": "C"
+    },
+    "why": "Exam takers are the applicants who sat the exam. Compare providers separately for each course."
+  },
+  "S10": {
+    "stop": true,
+    "why": "No heading counts late check-ins. Refunds and cancellations describe other outcomes."
+  },
+  "S11": {
+    "mapping": {
+      "group": "C",
+      "stratum": "A",
+      "events": "B",
+      "total": "D"
+    },
+    "why": "Adoptions count animals placed in homes. Divide by intake per shelter within animal type."
+  },
+  "S12": {
+    "mapping": {
+      "group": "A",
+      "stratum": "C",
+      "events": "E",
+      "total": "B"
+    },
+    "why": "Use attendance relative to offered seats, including those never booked. Compare branch within season."
+  },
+  "S13": {
+    "stop": true,
+    "why": "Visits and checkout starts offer different bases for conversion to orders. The question leaves the funnel step unspecified."
+  },
+  "S14": {
+    "mapping": {
+      "group": "C",
+      "stratum": "A",
+      "events": "D",
+      "total": "B"
+    },
+    "why": "Rejected units divided by inspected units give the requested rate per line and shift."
+  },
+  "S15": {
+    "mapping": {
+      "group": "A",
+      "stratum": "C",
+      "events": "D",
+      "total": "B"
+    },
+    "why": "Overdue rentals are the late returns. Compare them with all rentals at each station on each day."
+  },
+  "S16": {
+    "mapping": {
+      "group": "C",
+      "stratum": "E",
+      "events": "B",
+      "total": "D"
+    },
+    "why": "Only trial starters enter this denominator. Divide trial upgrades by trial starts within edition and device."
+  },
+  "S17": {
+    "mapping": {
+      "group": "A",
+      "stratum": "C",
+      "events": "B",
+      "total": "D"
+    },
+    "why": "Reopened tickets are counted out of all closed tickets for each team and queue."
+  },
+  "S18": {
+    "mapping": {
+      "group": "C",
+      "stratum": "D",
+      "events": "B",
+      "total": "A"
+    },
+    "why": "Use events from B over the total in A. The group and stratum identifiers are C and D."
+  },
+  "S19": {
+    "stop": true,
+    "why": "No promoter is identified. A venue can host different promoters and cannot be substituted for the requested group."
+  },
+  "S20": {
+    "mapping": {
+      "group": "C",
+      "stratum": "A",
+      "events": "E",
+      "total": "B"
+    },
+    "why": "Damaged parcels are the numerator. Delivered parcels supply the denominator for each carrier and zone."
+  },
+  "S21": {
+    "mapping": {
+      "group": "D",
+      "stratum": "A",
+      "events": "C",
+      "total": "B"
+    },
+    "why": "Use rejected loads over all loads within each material. Compare the depots."
+  },
+  "S22": {
+    "mapping": {
+      "group": "A",
+      "stratum": "C",
+      "events": "E",
+      "total": "D"
+    },
+    "why": "Use attendance relative to bookings for each branch and season. Seats offered include unbooked places."
+  },
+  "S23": {
+    "mapping": {
+      "group": "D",
+      "stratum": "B",
+      "events": "A",
+      "total": "E"
+    },
+    "why": "Divide passes by actual exam takers for each provider and course. Applicants include people who never sat the exam."
+  },
+  "S24": {
+    "stop": true,
+    "why": "Lost parcels are present, but total parcels shipped are missing. The other issue counts cannot supply the full denominator."
+  }
+}
