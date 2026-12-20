@@ -8,7 +8,9 @@ America West had **10.89%** of flights delayed, Alaska **13.27%**. Yet Alaska ha
 
 Rowproof checks a draft against the rows, shows why the ranking changes and gives the editor a sourced sentence. A colleague can verify the evidence ZIP offline.
 
-**Where does Nexus help?** [Try the dispatch log](https://userowproof.xyz/import?example=dispatch). Preview the table, review the headings Nexus will receive and ask for suggestions. The model proposes column roles. You approve them. Rowproof computes the rates locally. In the first [four-way comparison](https://userowproof.xyz/evaluation), Nexus mapped 3/3 clear sheets versus 1/3 for rules. Direct prompting won more tasks overall. [Reproduce all 120 outcomes](docs/four-way.md) with `make compare`, no key required.
+**Try one objection.** Open the airline reversal. Check **Ask Nexus to interpret this follow-up**, ask “What if we benched Phoenix and kept all the other flights together?” and choose **Test objection**. In our [live check](docs/checks/production-reader.json) the rules offered no reading. Nexus proposed excluding Phoenix. After we confirmed, America West’s delay rate was 18.88% against Alaska’s 13.81%. [See the two interpretations](docs/screenshots/phoenix-followup.png).
+
+**Where else does Nexus help?** [Try the dispatch log](https://userowproof.xyz/import?example=dispatch). Preview the table, review the headings Nexus will receive and ask for suggestions. The model proposes column roles. You approve them. Rowproof computes the rates locally. In the first [four-way comparison](https://userowproof.xyz/evaluation), Nexus mapped 3/3 clear sheets versus 1/3 for rules. Direct prompting won more tasks overall. [Reproduce all 120 outcomes](docs/four-way.md) with `make compare`, no key required.
 
 ![A change in the airport mix shifts the gap across zero, with the observed and equal weights alongside the result.](docs/screenshots/1440-equal.png)
 
@@ -112,7 +114,7 @@ The October 2026 airports were picked by a rule committed before the file was op
 
 ## What we measured
 
-In [two automated public sessions](docs/release-evidence.md#automated-browser-timings) the airport exception appeared in 2.60 seconds on desktop and 2.93 seconds at phone width. Those timings include loading the site and exclude reading or deliberation.
+In fresh automated sessions the airport exception appeared in [2.83 seconds on desktop](docs/checks/1440-live-release.json) and [2.94 seconds at phone width](docs/checks/390-live-release.json). Those timings include loading the site and exclude reading or deliberation.
 
 | Test | Finding |
 |---|---|
@@ -121,7 +123,7 @@ In [two automated public sessions](docs/release-evidence.md#automated-browser-ti
 | [Live comparison](docs/evaluation.md) · [Raw results](evaluation/results/challenge-live.json) | On 18 new team-authored synthetic cases, direct Nexus Auto and a structured prompt each passed 15. Rowproof with Auto passed 18, including two recoveries and three invalid tables stopped before inference. Fixed rules alone also passed 18. |
 | [Reused regression cases](evaluation/README.md) | 100/100 after fixing two warning-priority misses. All 75 checked corrections replayed. Zero false reassurances among 45 misleading claims. |
 | [Wording and objections](docs/reader-comparison.md) | On eight clear prompts both readers answered 1/8 correctly on the first turn. With one answer-key selection, fixed rules reached 3/8 and Nexus Auto reached 6/8. Both withheld answers on 4/4 other prompts. After fixes, the fixed reader reached 5/8 on those known examples. Only the earlier run was paired. |
-| [Timing and routing](docs/benchmarks.md) | In 100 warm local HTTP runs the median to the last check was 17.6 ms and p95 was 28.8 ms. The 18-case live workflow median was 1.24 seconds. Prices were unavailable. |
+| [Timing and routing](docs/benchmarks.md) | In [100 warm local HTTP runs](docs/checks/f4d45da-loopback.json) the median to the last check was 22.8 ms and p95 was 56.2 ms. The 18-case live workflow median was 1.24 seconds. Prices were unavailable. |
 | [Editor study](docs/study/README.md) | No verified human outcomes at release. [Preview the paired exercises](https://userowproof.xyz/study/preview) or [inspect the results](https://userowproof.xyz/study/results). Browser automation cannot measure human time saved. |
 
 In the 18-case test both prompting approaches accepted a comparison missing a named group. Rowproof asked which group the writer meant. That safeguard also works offline. Nexus can map an editor’s phrasing to an explicit plan without making the editor fill out each field, then interpret a follow-up or select a validated correction. [An actual three-step trace](docs/checks/nexus-live-sequence.json) shows the returned models. A proposed plan never decides the arithmetic.
