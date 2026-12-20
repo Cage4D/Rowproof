@@ -99,3 +99,7 @@
   .workspace .table-upload .import-preview :is(td, th) { padding: 9px 8px; }
   .workspace .table-upload .drop-zone button { margin-left: 0; }
 }
+.mapping-diff { padding: 16px; border-radius: 12px; background: var(--paper); margin-bottom: 12px; }
+.mapping-diff div { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 8px 0; }
+.mapping-diff div span:first-child { text-transform: capitalize; }
+.mapping-diff button { margin-top: 16px; }

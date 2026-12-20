@@ -558,3 +558,10 @@
   .workspace .results .scenario-controls { display:grid; grid-template-columns:1fr 1fr; }
   .workspace .results .scenario-controls button { width:100%; padding-inline:4px; }
 }
+.workspace .reader-impact { margin: 16px 0; padding: 14px 18px; background: var(--tint); border-radius: 12px; overflow-wrap: anywhere; }
+.reader-impact small, .consult-reader small { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); font-weight: 450; }
+.workspace .reader-impact details { margin: 10px 0 0; padding: 0; border: none; }
+.workspace .reader-impact summary { color: var(--accent); font-size: 14px; }
+.workspace .reader-impact p { margin: 12px 0; }
+.workspace label.consult-reader { display: flex; align-items: flex-start; gap: 10px; margin: 12px 0; cursor: pointer; }
+.workspace .consult-reader input { flex: none; margin: 3px 0 0; width: 17px; height: 17px; }

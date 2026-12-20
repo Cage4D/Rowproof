@@ -229,8 +229,10 @@ export function Investigation({
             {run.choices.length > 0 && (
               <p>Check the groups, filters and direction before choosing. Selecting a reading starts the calculation.</p>
             )}
+            {run.parent_claim && <p>Previous comparison · {run.parent_claim}</p>}
+            <ReaderImpact run={run} />
             <details>
-              <summary>{run.provider.status === "live" ? "Nexus assisted" : "Fixed rules"} · Reading details</summary>
+              <summary>Reading details · {run.provider.status === "live" ? "Nexus assisted" : "Fixed rules"}</summary>
               {run.trace.length ? <ReaderTrace run={run} /> : <p>No model call for this reading.</p>}
               <Link to="/evaluation">Compare the readers</Link>
             </details>
@@ -271,7 +273,7 @@ export function Investigation({
           {warning}
         </p>
       )}
-      <Results run={run} data={data} edit={edit} claim={claim} draft={draft} saved={saved} onDelete={onDelete} />
+      <Results live={catalog.live_available} run={run} data={data} edit={edit} claim={claim} draft={draft} saved={saved} onDelete={onDelete} />
     </>
   );
 }
@@ -279,6 +281,7 @@ export function Investigation({
 type Cell = Schema["Cell"];
 type Inspect = { id: string; scenario?: string };
 function Results({
+  live,
   run,
   data,
   edit,
@@ -287,6 +290,7 @@ function Results({
   saved,
   onDelete,
 }: {
+  live: boolean;
   run: Run;
   data?: Dataset;
   edit: React.ReactNode;
@@ -301,6 +305,7 @@ function Results({
   const locked = !!run.superseded_by || !run.table_current;
   const [blocked, setBlocked] = useState(run.result!.stress_test.some((r) => r.status === "Does not match"));
   const [fact, setFact] = useState<Inspect>();
+  const [consult, setConsult] = useState(run.mode === "live" && live);
   const [objection, setObjection] = useState(data?.suggested_objection ?? "");
   const [replay, setReplay] = useState<Schema["ReplayOut"]>();
   const { execute, busy, error } = useTask();
@@ -334,7 +339,7 @@ function Results({
         {
           expected_revision: run.revision,
           ...(omit ? { change: { omit_stratum: omit } } : { objection }),
-          mode: run.mode,
+          mode: !omit && consult ? "live" : "structured",
           client_request_id: crypto.randomUUID(),
         },
         signal,
@@ -419,6 +424,7 @@ function Results({
           {comparison.metric.label} · {comparison.a.label} minus {comparison.b.label}
           {comparison.metric.kind === "rate" && " · pp means percentage points"}
         </p>
+        <ReaderImpact run={run} />
         {draft && draft !== claim && (
           <details className="draft">
             <summary>Original wording · only the comparison above was checked</summary>
@@ -502,6 +508,15 @@ function Results({
                   onChange={(e) => setObjection(e.target.value)}
                 />
               </label>
+              {live && (!run.snapshot_id || run.mode === "live") && (
+                <label className="opt-in consult-reader">
+                  <input type="checkbox" checked={consult} onChange={(e) => setConsult(e.target.checked)} />
+                  <span><b>Ask Nexus to interpret this follow-up</b>
+                    <small>Send the question, comparison and labels. Rowproof calculates the answer from the table.
+                      A later wording review on this result can send correction options.</small>
+                  </span>
+                </label>
+              )}
               <div className="actions">
                 <button disabled={busy || !objection.trim()}>{busy ? "Testing…" : "Test objection"}</button>
               </div>
@@ -623,4 +638,33 @@ function ReaderTrace({ run }: { run: Run }) {
       {trace.usage?.total_tokens != null && ` · ${trace.usage.total_tokens} tokens`}
     </p>
   ));
+}
+
+const evidenceLabel = {
+  same: "Both readers put the same interpretation first.",
+  added_option: "Nexus added an interpretation the fixed rules missed.",
+  reordered: "Nexus moved another interpretation to the top.",
+  confirmation: "Nexus asked you to confirm a reading the fixed rules accepted.",
+  withheld: "Neither reader produced a usable interpretation.",
+};
+
+function ReaderImpact({ run }: { run: Run }) {
+  const comparison = run.reader_comparison;
+  const calls = run.trace.filter((t) => t.stage === "interpret" || t.stage === "challenge");
+  const served = calls.find((t) => t.status === "validated");
+  if (!comparison || !served) return null;
+  const time = calls.reduce((total, t) => total + t.duration_ms, 0);
+  return (
+    <div className="reader-impact">
+      <b>{evidenceLabel[comparison.effect]}</b>
+      <small>Nexus Auto · {served.returned ?? "Model undisclosed"} · {time} ms{calls.length > 1 && ` across ${calls.length} attempts`}</small>
+      <details>
+        <summary>Compare interpretations</summary>
+        <p><b>Fixed rules</b> · {comparison.fixed_first ?? "No suggestion"}</p>
+        <p><b>With Nexus</b> · {comparison.assisted_first ?? "No suggestion"}</p>
+        <p>These are the first readings of the same words. Only your selected comparison determines the calculation.</p>
+        <Link to="/evaluation">See the reader evaluation</Link>
+      </details>
+    </div>
+  );
 }

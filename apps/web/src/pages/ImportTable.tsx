@@ -86,6 +86,7 @@ export function ImportTable({
   const [params] = useSearchParams();
   const edit = params.has("edit") ? snapshot : undefined;
   const [table, setTable] = useState(() => (edit ? editable(edit) : ""));
+  const [beforeAdvice, setBeforeAdvice] = useState<Schema["ColumnChoice"]>();
   const [advice, setAdvice] = useState<Schema["ColumnSuggestion"]>();
   const [dragging, setDragging] = useState(false);
   const [file, setFile] = useState<File>();
@@ -164,6 +165,7 @@ export function ImportTable({
   }
   function mapSheet(next: Schema["ImportView"]) {
     setAdvice(undefined);
+    setBeforeAdvice(undefined);
     setView(next);
     setHeader(next.header_row || 1);
     setColumns(
@@ -399,7 +401,13 @@ export function ImportTable({
             {live && view.header_row !== null && (
               <details>
                 <summary>Ask Nexus about unfamiliar headings</summary>
-                <p>Only the headings and cell types are sent. Check the suggestion before confirming.</p>
+                <p>Only the headings and cell types go to Nexus. Review every suggestion before confirming.</p>
+                <details>
+                  <summary>Preview the headings to send</summary>
+                  {view.columns.filter((c) => c.heading).map((c) => (
+                    <p key={c.column}>{c.column} · {c.heading.slice(0, 60)} · {c.kinds.join(", ")}</p>
+                  ))}
+                </details>
                 <button
                   className="secondary"
                   disabled={header !== view.header_row}
@@ -410,6 +418,8 @@ export function ImportTable({
                         { sheet: view.sheet, header_row: header, send_headings_to_nexus: true },
                         signal,
                       );
+                      if (signal.aborted) return;
+                      setBeforeAdvice(columns);
                       setAdvice(result);
                       if (result.status === "validated")
                         setColumns(
@@ -428,9 +438,28 @@ export function ImportTable({
                       {advice.status === "validated"
                         ? "Nexus suggested a mapping. Review every column."
                         : providerMessage(advice.reason) + " Choose the columns manually."}{" "}
-                      {advice.trace && advice.trace.duration_ms + " ms"}
+                      {advice.trace && <>Nexus Auto · {advice.trace.returned ?? "Model undisclosed"} · {advice.trace.duration_ms} ms</>}
                     </p>
-                    <pre>{JSON.stringify(advice.sent, null, 2)}</pre>
+                    {advice.reason === "inconsistent_counts" && (
+                      <p className="warn">We cleared the two count columns. At least one row has a negative count,
+                        a nonpositive total or more events than eligible records. Check the counts before continuing.</p>
+                    )}
+                    {advice.status === "validated" && beforeAdvice && (
+                      <div className="mapping-diff">
+                        <b>Column suggestions</b>
+                        {roles.map((r) => <div key={r}>
+                          <span>{r === "stratum" ? "category" : r}</span>
+                          <span>{beforeAdvice[r] || "Unassigned"} → {advice.columns[r] ?? "Choose manually"}</span>
+                        </div>)}
+                        <button className="secondary" type="button" onClick={() => {
+                          setColumns(beforeAdvice);
+                          setAdvice(undefined);
+                          setBeforeAdvice(undefined);
+                          setError("");
+                        }}>Restore my choices</button>
+                      </div>
+                    )}
+                    <details><summary>What Nexus received</summary><pre>{JSON.stringify(advice.sent, null, 2)}</pre></details>
                   </>
                 )}
               </details>
