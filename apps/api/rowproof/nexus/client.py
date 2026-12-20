@@ -140,8 +140,11 @@ class NexusClient:
             raise _Failed("timeout", retry=True) from exc
         except httpx.HTTPError as exc:
             raise _Failed("timeout" if isinstance(exc, httpx.TimeoutException) else "unreachable", retry=True) from exc
-        if response.status_code in (401, 403):
+        if response.status_code == 401:
             raise _Failed("credentials_rejected", retry=False)
+        if response.status_code == 403:
+            # A valid Platform key may lack Nexus Auto access. Never echo the provider body.
+            raise _Failed("provider_access_denied", retry=False)
         if response.status_code == 429:
             raise _Failed("provider_rate_limited", retry=True, wait=_retry_after(response))
         if response.status_code >= 500:

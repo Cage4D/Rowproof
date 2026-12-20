@@ -3,9 +3,12 @@
 import asyncio
 import json
 import uuid
+from pathlib import Path
+from runpy import run_path
 
 import httpx
 from app_helpers import HEADLINE, MIX, STUB_MODEL, TABLE, Stub, code, say, serve
+from rowproof import main
 
 PLAN = {"group_a": "America West", "group_b": "Alaska", "metric": "delay_rate", "operator": "lt", "scope": "overall",
         "include": None, "exclude": None, "magnitude": None, "minimum_share": None}
@@ -19,14 +22,43 @@ def change(revision, **fields):
     return {"kind": "challenge", "base_revision": revision, "change": fields}
 
 
-def test_live_investigation_challenge_and_repair(tmp_path):
-    def choose(request):
-        options = json.loads(request["messages"][1]["content"])["candidates"]
-        c = next(x for x in options if x["scope_change"])
-        return {"kind": "repair", "candidate_id": c["candidate_id"], "template_ids": [x["template_id"] for x in c["clauses"]],
-                "changed_fields": c["changed_fields"], "scope_change": True,
-                "slots": [{"clause": i, "fact_ids": x["fact_ids"]} for i, x in enumerate(c["clauses"])]}
+def choose(request):
+    options = json.loads(request["messages"][1]["content"])["candidates"]
+    c = next((x for x in options if x["scope_change"]), options[0])
+    return {"kind": "repair", "candidate_id": c["candidate_id"], "template_ids": [x["template_id"] for x in c["clauses"]],
+            "changed_fields": c["changed_fields"], "scope_change": c["scope_change"],
+            "slots": [{"clause": i, "fact_ids": x["fact_ids"]} for i, x in enumerate(c["clauses"])]}
 
+
+def run_smoke(monkeypatch, stub):
+    create = main.create_app
+    monkeypatch.setattr(main, "create_app", lambda settings: create(settings, transport=httpx.MockTransport(stub)))
+    monkeypatch.setenv("FIREWORKS_API_KEY", "test-key-not-real")
+    monkeypatch.setenv("LIVE_ENABLED", "true")
+    monkeypatch.setenv("DAILY_CALL_LIMIT", "500")
+    return run_path(str(Path(__file__).resolve().parents[2] / "scripts" / "smoke_live.py"))["main"]()
+
+
+def test_smoke_checks_clauses_and_replays_without_extra_requests(monkeypatch, capsys):
+    stub = Stub(plan(), change(1, scope="exists_shared", operator="lt", minimum_share=None), choose)
+    assert run_smoke(monkeypatch, stub) == 0
+    output = capsys.readouterr().out
+    assert '"independent": true' in output and '"sourced": true' in output
+    assert "test-key-not-real" not in output and len(stub.requests) == 3
+
+
+def test_smoke_does_not_count_budget_fallback_as_live(monkeypatch, capsys):
+    stub = Stub("bad", plan(), change(1, scope="exists_shared", operator="lt", minimum_share=None), choose)
+    assert run_smoke(monkeypatch, stub) == 1
+    assert "daily_budget_spent" in capsys.readouterr().out and len(stub.requests) == 3
+
+
+def test_smoke_stops_after_credentials_are_rejected(monkeypatch):
+    stub = Stub(httpx.Response(401))
+    assert run_smoke(monkeypatch, stub) == 1 and len(stub.requests) == 1
+
+
+def test_live_investigation_challenge_and_repair(tmp_path):
     stub = Stub(plan(scope="every_stratum"), change(1, scope="exists_shared", operator="lt", minimum_share={"numerator": "1", "denominator": "20"}), choose)
     with serve(tmp_path, stub) as api:
         run = api.run(claim="America West had a lower delay rate than Alaska at every airport.")
@@ -105,7 +137,7 @@ def test_model_cannot_reach_another_revision(tmp_path):
 def test_g17_failures_degrade_visibly_and_work_continues(tmp_path):
     cases = [
         ([httpx.Response(401)], "credentials_rejected", 1),
-        ([httpx.Response(403)], "credentials_rejected", 1),
+        ([httpx.Response(403)], "provider_access_denied", 1),
         ([httpx.Response(400)], "provider_refused_request", 1),
         ([httpx.Response(503, headers={"retry-after": "0"})] * 2, "provider_error", 2),
         ([httpx.Response(429, headers={"retry-after": "0"})] * 2, "provider_rate_limited", 2),
