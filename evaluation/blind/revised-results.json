@@ -1,0 +1,4283 @@
+{
+ "mode": "live",
+ "started_utc": "2026-12-20T12:56:33Z",
+ "commit": "083a430e0c9dcad4e3b6cf96e03222b81c8f695e",
+ "manifest": "8a42ba48ea18e07f08a9aa5361601611a736737393ccc37064dcca6b8aedb892",
+ "limit": 24,
+ "timeout_seconds": 8.0,
+ "records": [
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "modal_wording",
+    "unbound_phrase"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "carriers",
+     "dimension": "airline",
+     "group_a": "WN",
+     "group_b": "DL",
+     "metric": "late_rate",
+     "operator": "gt",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": {
+      "kind": "percentage_points",
+      "value": "19.25",
+      "comparator": "at_least",
+      "reference": "group_b"
+     },
+     "minimum_share": null
+    },
+    {
+     "schema_version": 2,
+     "dataset_id": "carriers",
+     "dimension": "airline",
+     "group_a": "WN",
+     "group_b": "DL",
+     "metric": "late_rate",
+     "operator": "gt",
+     "scope": "exists_shared",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": {
+      "numerator": "0",
+      "denominator": "1"
+     }
+    }
+   ],
+   "labels": [
+    "Southwest had a late-arrival rate at least 19.25 percentage points higher than Delta overall (compares rates)",
+    "Southwest could have a higher late-arrival rate than Delta under at least one shared airport mix (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 10.1,
+   "provider": {
+    "status": "not_used",
+    "reason": null
+   },
+   "trace": [],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "carriers",
+     "dimension": "airline",
+     "group_a": "WN",
+     "group_b": "DL",
+     "metric": "late_rate",
+     "operator": "gt",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": {
+      "kind": "percentage_points",
+      "value": "19.25",
+      "comparator": "at_least",
+      "reference": "group_b"
+     },
+     "minimum_share": null
+    },
+    "verdict": "supported",
+    "issues": [
+     "modal_wording",
+     "unbound_phrase"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "Southwest had a late-arrival rate at least 19.25 percentage points higher than Delta overall.",
+    "gap": "61955935/321845256",
+    "row_ids": [
+     "DL-ATL",
+     "DL-BNA",
+     "DL-BWI",
+     "DL-DEN",
+     "DL-LAS",
+     "DL-MCO",
+     "DL-MDW",
+     "DL-PHX",
+     "WN-ATL",
+     "WN-BNA",
+     "WN-BWI",
+     "WN-DEN",
+     "WN-LAS",
+     "WN-MCO",
+     "WN-MDW",
+     "WN-PHX"
+    ]
+   },
+   "selection_ms": 40.4,
+   "id": "R01",
+   "arm": "fixed",
+   "calls": 0
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "modal_wording",
+    "unbound_phrase"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "carriers",
+     "dimension": "airline",
+     "group_a": "WN",
+     "group_b": "DL",
+     "metric": "late_rate",
+     "operator": "gt",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": {
+      "kind": "percentage_points",
+      "value": "19.25",
+      "comparator": "at_least",
+      "reference": "group_b"
+     },
+     "minimum_share": null
+    },
+    {
+     "schema_version": 2,
+     "dataset_id": "carriers",
+     "dimension": "airline",
+     "group_a": "WN",
+     "group_b": "DL",
+     "metric": "late_rate",
+     "operator": "gt",
+     "scope": "exists_shared",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": {
+      "numerator": "0",
+      "denominator": "1"
+     }
+    }
+   ],
+   "labels": [
+    "Southwest had a late-arrival rate at least 19.25 percentage points higher than Delta overall (compares rates)",
+    "Southwest could have a higher late-arrival rate than Delta under at least one shared airport mix (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 1486.2,
+   "provider": {
+    "status": "live",
+    "reason": null
+   },
+   "trace": [
+    {
+     "stage": "interpret",
+     "attempt": 1,
+     "duration_ms": 1483,
+     "requested": "auto",
+     "returned": "deepseek-v4p1-flash-1214-ultrafast",
+     "status": "validated",
+     "usage": {
+      "prompt_tokens": 931,
+      "completion_tokens": 301,
+      "total_tokens": 1232
+     },
+     "detail": {
+      "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+      "model_anomaly": null,
+      "reasons": []
+     }
+    }
+   ],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "carriers",
+     "dimension": "airline",
+     "group_a": "WN",
+     "group_b": "DL",
+     "metric": "late_rate",
+     "operator": "gt",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": {
+      "kind": "percentage_points",
+      "value": "19.25",
+      "comparator": "at_least",
+      "reference": "group_b"
+     },
+     "minimum_share": null
+    },
+    "verdict": "supported",
+    "issues": [
+     "modal_wording",
+     "unbound_phrase"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "Southwest had a late-arrival rate at least 19.25 percentage points higher than Delta overall.",
+    "gap": "61955935/321845256",
+    "row_ids": [
+     "DL-ATL",
+     "DL-BNA",
+     "DL-BWI",
+     "DL-DEN",
+     "DL-LAS",
+     "DL-MCO",
+     "DL-MDW",
+     "DL-PHX",
+     "WN-ATL",
+     "WN-BNA",
+     "WN-BWI",
+     "WN-DEN",
+     "WN-LAS",
+     "WN-MCO",
+     "WN-MDW",
+     "WN-PHX"
+    ]
+   },
+   "selection_ms": 30.2,
+   "id": "R01",
+   "arm": "auto",
+   "calls": 1
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "unbound_phrase"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "admissions",
+     "dimension": "group",
+     "group_a": "Male",
+     "group_b": "Female",
+     "metric": "admission_rate",
+     "operator": "gt",
+     "scope": "exists_shared",
+     "filters": [],
+     "stratify_by": "department",
+     "magnitude": null,
+     "minimum_share": {
+      "numerator": "9",
+      "denominator": "100"
+     }
+    }
+   ],
+   "labels": [
+    "Male applicants could have a higher admission rate than Female applicants under at least one shared department mix with at least 9% for each department (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 2007.6,
+   "provider": {
+    "status": "live",
+    "reason": null
+   },
+   "trace": [
+    {
+     "stage": "challenge",
+     "attempt": 1,
+     "duration_ms": 2001,
+     "requested": "auto",
+     "returned": "deepseek-v4p1-flash-1214-ultrafast",
+     "status": "validated",
+     "usage": {
+      "prompt_tokens": 815,
+      "completion_tokens": 1378,
+      "total_tokens": 2193
+     },
+     "detail": {
+      "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+      "model_anomaly": null,
+      "reasons": []
+     }
+    }
+   ],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "admissions",
+     "dimension": "group",
+     "group_a": "Male",
+     "group_b": "Female",
+     "metric": "admission_rate",
+     "operator": "gt",
+     "scope": "exists_shared",
+     "filters": [],
+     "stratify_by": "department",
+     "magnitude": null,
+     "minimum_share": {
+      "numerator": "9",
+      "denominator": "100"
+     }
+    },
+    "verdict": "contradicted",
+    "issues": [
+     "unbound_phrase"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "Male applicants could have a higher admission rate than Female applicants under at least one shared department mix with at least 9% for each department.",
+    "gap": "699443/4937985",
+    "row_ids": [
+     "A-F",
+     "A-M",
+     "B-F",
+     "B-M",
+     "C-F",
+     "C-M",
+     "D-F",
+     "D-M",
+     "E-F",
+     "E-M",
+     "F-F",
+     "F-M"
+    ]
+   },
+   "selection_ms": 33.7,
+   "id": "R02",
+   "arm": "auto",
+   "calls": 1
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "unbound_phrase"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "admissions",
+     "dimension": "group",
+     "group_a": "Male",
+     "group_b": "Female",
+     "metric": "admission_rate",
+     "operator": "gt",
+     "scope": "exists_shared",
+     "filters": [],
+     "stratify_by": "department",
+     "magnitude": null,
+     "minimum_share": {
+      "numerator": "9",
+      "denominator": "100"
+     }
+    }
+   ],
+   "labels": [
+    "Male applicants could have a higher admission rate than Female applicants under at least one shared department mix with at least 9% for each department (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 3.8,
+   "provider": {
+    "status": "not_used",
+    "reason": null
+   },
+   "trace": [],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "admissions",
+     "dimension": "group",
+     "group_a": "Male",
+     "group_b": "Female",
+     "metric": "admission_rate",
+     "operator": "gt",
+     "scope": "exists_shared",
+     "filters": [],
+     "stratify_by": "department",
+     "magnitude": null,
+     "minimum_share": {
+      "numerator": "9",
+      "denominator": "100"
+     }
+    },
+    "verdict": "contradicted",
+    "issues": [
+     "unbound_phrase"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "Male applicants could have a higher admission rate than Female applicants under at least one shared department mix with at least 9% for each department.",
+    "gap": "699443/4937985",
+    "row_ids": [
+     "A-F",
+     "A-M",
+     "B-F",
+     "B-M",
+     "C-F",
+     "C-M",
+     "D-F",
+     "D-M",
+     "E-F",
+     "E-M",
+     "F-F",
+     "F-M"
+    ]
+   },
+   "selection_ms": 30.0,
+   "id": "R02",
+   "arm": "fixed",
+   "calls": 0
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "unsupported_magnitude",
+    "modal_wording",
+    "unknown_period"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "B",
+     "group_b": "A",
+     "metric": "conversion_rate",
+     "operator": "compare",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "B",
+     "group_b": "A",
+     "metric": "conversion_rate",
+     "operator": "lt",
+     "scope": "exists_shared",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": null,
+     "minimum_share": {
+      "numerator": "0",
+      "denominator": "1"
+     }
+    },
+    {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "B",
+     "group_b": "A",
+     "metric": "conversion_rate",
+     "operator": "gt",
+     "scope": "exists_shared",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": null,
+     "minimum_share": {
+      "numerator": "0",
+      "denominator": "1"
+     }
+    }
+   ],
+   "labels": [
+    "How Campaign B and Campaign A compare on conversion rate overall (compares rates)",
+    "Campaign B could have a lower conversion rate than Campaign A under at least one shared audience mix (compares rates)",
+    "Campaign B could have a higher conversion rate than Campaign A under at least one shared audience mix (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 8.1,
+   "provider": {
+    "status": "not_used",
+    "reason": null
+   },
+   "trace": [],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "B",
+     "group_b": "A",
+     "metric": "conversion_rate",
+     "operator": "compare",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    "verdict": "descriptive_only",
+    "issues": [
+     "unsupported_magnitude",
+     "modal_wording",
+     "unknown_period"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "How Campaign B and Campaign A compare on conversion rate overall?",
+    "gap": "-29/60",
+    "row_ids": [
+     "A-New",
+     "A-Returning",
+     "B-New",
+     "B-Returning"
+    ]
+   },
+   "selection_ms": 23.3,
+   "id": "R03",
+   "arm": "fixed",
+   "calls": 0
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "unsupported_magnitude",
+    "modal_wording",
+    "unknown_period"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "B",
+     "group_b": "A",
+     "metric": "conversion_rate",
+     "operator": "gt",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "B",
+     "group_b": "A",
+     "metric": "conversion_rate",
+     "operator": "compare",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "B",
+     "group_b": "A",
+     "metric": "conversion_rate",
+     "operator": "lt",
+     "scope": "exists_shared",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": null,
+     "minimum_share": {
+      "numerator": "0",
+      "denominator": "1"
+     }
+    },
+    {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "B",
+     "group_b": "A",
+     "metric": "conversion_rate",
+     "operator": "gt",
+     "scope": "exists_shared",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": null,
+     "minimum_share": {
+      "numerator": "0",
+      "denominator": "1"
+     }
+    }
+   ],
+   "labels": [
+    "Campaign B had a higher conversion rate than Campaign A overall (compares rates)",
+    "How Campaign B and Campaign A compare on conversion rate overall (compares rates)",
+    "Campaign B could have a lower conversion rate than Campaign A under at least one shared audience mix (compares rates)",
+    "Campaign B could have a higher conversion rate than Campaign A under at least one shared audience mix (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 1501.9,
+   "provider": {
+    "status": "live",
+    "reason": null
+   },
+   "trace": [
+    {
+     "stage": "interpret",
+     "attempt": 1,
+     "duration_ms": 1495,
+     "requested": "auto",
+     "returned": "deepseek-v4p1-flash-1214-ultrafast",
+     "status": "validated",
+     "usage": {
+      "prompt_tokens": 697,
+      "completion_tokens": 585,
+      "total_tokens": 1282
+     },
+     "detail": {
+      "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+      "model_anomaly": null,
+      "reasons": []
+     }
+    }
+   ],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "B",
+     "group_b": "A",
+     "metric": "conversion_rate",
+     "operator": "gt",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    "verdict": "contradicted",
+    "issues": [
+     "unsupported_magnitude",
+     "modal_wording",
+     "unknown_period"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "Campaign B had a higher conversion rate than Campaign A overall.",
+    "gap": "-29/60",
+    "row_ids": [
+     "A-New",
+     "A-Returning",
+     "B-New",
+     "B-Returning"
+    ]
+   },
+   "selection_ms": 34.8,
+   "id": "R03",
+   "arm": "auto",
+   "calls": 1
+  },
+  {
+   "state": "complete",
+   "plan": {
+    "schema_version": 2,
+    "dataset_id": "airlines",
+    "dimension": "airline",
+    "group_a": "Alaska",
+    "group_b": "America West",
+    "metric": "delay_rate",
+    "operator": "gt",
+    "scope": "overall",
+    "filters": [],
+    "stratify_by": "airport",
+    "magnitude": null,
+    "minimum_share": null
+   },
+   "verdict": "supported",
+   "issues": [],
+   "options": [],
+   "labels": [],
+   "normalized": "Alaska had a higher delay rate than America West overall.",
+   "gap": "25952/1090975",
+   "row_ids": [
+    "AK-LAX",
+    "AK-PHX",
+    "AK-SAN",
+    "AK-SEA",
+    "AK-SFO",
+    "AW-LAX",
+    "AW-PHX",
+    "AW-SAN",
+    "AW-SEA",
+    "AW-SFO"
+   ],
+   "first_ms": 1128.7,
+   "provider": {
+    "status": "live",
+    "reason": null
+   },
+   "trace": [
+    {
+     "stage": "interpret",
+     "attempt": 1,
+     "duration_ms": 1095,
+     "requested": "auto",
+     "returned": "deepseek-v4p1-flash-1214-ultrafast",
+     "status": "validated",
+     "usage": {
+      "prompt_tokens": 866,
+      "completion_tokens": 241,
+      "total_tokens": 1107
+     },
+     "detail": {
+      "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+      "model_anomaly": null,
+      "reasons": []
+     }
+    }
+   ],
+   "id": "R04",
+   "arm": "auto",
+   "calls": 1
+  },
+  {
+   "state": "complete",
+   "plan": {
+    "schema_version": 2,
+    "dataset_id": "airlines",
+    "dimension": "airline",
+    "group_a": "Alaska",
+    "group_b": "America West",
+    "metric": "delay_rate",
+    "operator": "gt",
+    "scope": "overall",
+    "filters": [],
+    "stratify_by": "airport",
+    "magnitude": null,
+    "minimum_share": null
+   },
+   "verdict": "supported",
+   "issues": [],
+   "options": [],
+   "labels": [],
+   "normalized": "Alaska had a higher delay rate than America West overall.",
+   "gap": "25952/1090975",
+   "row_ids": [
+    "AK-LAX",
+    "AK-PHX",
+    "AK-SAN",
+    "AK-SEA",
+    "AK-SFO",
+    "AW-LAX",
+    "AW-PHX",
+    "AW-SAN",
+    "AW-SEA",
+    "AW-SFO"
+   ],
+   "first_ms": 30.4,
+   "provider": {
+    "status": "not_used",
+    "reason": null
+   },
+   "trace": [],
+   "id": "R04",
+   "arm": "fixed",
+   "calls": 0
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "changes_metric",
+    "unsupported_qualifier",
+    "no_change_found"
+   ],
+   "options": [],
+   "labels": [],
+   "normalized": null,
+   "first_ms": 5.1,
+   "provider": {
+    "status": "not_used",
+    "reason": null
+   },
+   "trace": [],
+   "id": "R05",
+   "arm": "fixed",
+   "calls": 0
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "changes_metric",
+    "unsupported_qualifier",
+    "no_change_found"
+   ],
+   "options": [],
+   "labels": [],
+   "normalized": null,
+   "first_ms": 1027.8,
+   "provider": {
+    "status": "live",
+    "reason": null
+   },
+   "trace": [
+    {
+     "stage": "challenge",
+     "attempt": 1,
+     "duration_ms": 1024,
+     "requested": "auto",
+     "returned": "deepseek-v4p1-flash-1214-ultrafast",
+     "status": "validated",
+     "usage": {
+      "prompt_tokens": 841,
+      "completion_tokens": 149,
+      "total_tokens": 990
+     },
+     "detail": {
+      "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+      "model_anomaly": null,
+      "reasons": []
+     }
+    }
+   ],
+   "id": "R05",
+   "arm": "auto",
+   "calls": 1
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "changes_population",
+    "unbound_phrase"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "A",
+     "group_b": "B",
+     "metric": "conversion_rate",
+     "operator": "gt",
+     "scope": "every_stratum",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": null,
+     "minimum_share": null
+    }
+   ],
+   "labels": [
+    "Campaign A had a higher conversion rate than Campaign B in every audience (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 1089.0,
+   "provider": {
+    "status": "live",
+    "reason": null
+   },
+   "trace": [
+    {
+     "stage": "challenge",
+     "attempt": 1,
+     "duration_ms": 1084,
+     "requested": "auto",
+     "returned": "glm-5p3",
+     "status": "validated",
+     "usage": {
+      "prompt_tokens": 572,
+      "completion_tokens": 29,
+      "total_tokens": 601
+     },
+     "detail": {
+      "label": "Auto \u00b7 glm-5p3",
+      "model_anomaly": null,
+      "reasons": []
+     }
+    }
+   ],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "A",
+     "group_b": "B",
+     "metric": "conversion_rate",
+     "operator": "gt",
+     "scope": "every_stratum",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    "verdict": "contradicted",
+    "issues": [
+     "changes_population",
+     "unbound_phrase"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "Campaign A had a higher conversion rate than Campaign B in every audience.",
+    "gap": "29/60",
+    "row_ids": [
+     "A-New",
+     "A-Returning",
+     "B-New",
+     "B-Returning"
+    ]
+   },
+   "selection_ms": 21.2,
+   "id": "R06",
+   "arm": "auto",
+   "calls": 1
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "changes_population",
+    "unbound_phrase"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "A",
+     "group_b": "B",
+     "metric": "conversion_rate",
+     "operator": "gt",
+     "scope": "every_stratum",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": null,
+     "minimum_share": null
+    }
+   ],
+   "labels": [
+    "Campaign A had a higher conversion rate than Campaign B in every audience (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 3.2,
+   "provider": {
+    "status": "not_used",
+    "reason": null
+   },
+   "trace": [],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "A",
+     "group_b": "B",
+     "metric": "conversion_rate",
+     "operator": "gt",
+     "scope": "every_stratum",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    "verdict": "contradicted",
+    "issues": [
+     "changes_population",
+     "unbound_phrase"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "Campaign A had a higher conversion rate than Campaign B in every audience.",
+    "gap": "29/60",
+    "row_ids": [
+     "A-New",
+     "A-Returning",
+     "B-New",
+     "B-Returning"
+    ]
+   },
+   "selection_ms": 32.5,
+   "id": "R06",
+   "arm": "fixed",
+   "calls": 0
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "modal_wording",
+    "unbound_phrase"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "admissions",
+     "dimension": "group",
+     "group_a": "Female",
+     "group_b": "Male",
+     "metric": "admission_rate",
+     "operator": "gt",
+     "scope": "every_stratum",
+     "filters": [],
+     "stratify_by": "department",
+     "magnitude": null,
+     "minimum_share": null
+    }
+   ],
+   "labels": [
+    "Female applicants had a higher admission rate than Male applicants in every department (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 5.8,
+   "provider": {
+    "status": "not_used",
+    "reason": null
+   },
+   "trace": [],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "admissions",
+     "dimension": "group",
+     "group_a": "Female",
+     "group_b": "Male",
+     "metric": "admission_rate",
+     "operator": "gt",
+     "scope": "every_stratum",
+     "filters": [],
+     "stratify_by": "department",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    "verdict": "contradicted",
+    "issues": [
+     "modal_wording",
+     "unbound_phrase"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "Female applicants had a higher admission rate than Male applicants in every department.",
+    "gap": "-699443/4937985",
+    "row_ids": [
+     "A-F",
+     "A-M",
+     "B-F",
+     "B-M",
+     "C-F",
+     "C-M",
+     "D-F",
+     "D-M",
+     "E-F",
+     "E-M",
+     "F-F",
+     "F-M"
+    ]
+   },
+   "selection_ms": 33.1,
+   "id": "R07",
+   "arm": "fixed",
+   "calls": 0
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "modal_wording",
+    "unbound_phrase"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "admissions",
+     "dimension": "group",
+     "group_a": "Female",
+     "group_b": "Male",
+     "metric": "admission_rate",
+     "operator": "gt",
+     "scope": "every_stratum",
+     "filters": [],
+     "stratify_by": "department",
+     "magnitude": null,
+     "minimum_share": null
+    }
+   ],
+   "labels": [
+    "Female applicants had a higher admission rate than Male applicants in every department (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 1328.9,
+   "provider": {
+    "status": "live",
+    "reason": null
+   },
+   "trace": [
+    {
+     "stage": "interpret",
+     "attempt": 1,
+     "duration_ms": 1325,
+     "requested": "auto",
+     "returned": "glm-5p3",
+     "status": "validated",
+     "usage": {
+      "prompt_tokens": 812,
+      "completion_tokens": 68,
+      "total_tokens": 880
+     },
+     "detail": {
+      "label": "Auto \u00b7 glm-5p3",
+      "model_anomaly": null,
+      "reasons": []
+     }
+    }
+   ],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "admissions",
+     "dimension": "group",
+     "group_a": "Female",
+     "group_b": "Male",
+     "metric": "admission_rate",
+     "operator": "gt",
+     "scope": "every_stratum",
+     "filters": [],
+     "stratify_by": "department",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    "verdict": "contradicted",
+    "issues": [
+     "modal_wording",
+     "unbound_phrase"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "Female applicants had a higher admission rate than Male applicants in every department.",
+    "gap": "-699443/4937985",
+    "row_ids": [
+     "A-F",
+     "A-M",
+     "B-F",
+     "B-M",
+     "C-F",
+     "C-M",
+     "D-F",
+     "D-M",
+     "E-F",
+     "E-M",
+     "F-F",
+     "F-M"
+    ]
+   },
+   "selection_ms": 28.9,
+   "id": "R07",
+   "arm": "auto",
+   "calls": 1
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "unknown_name"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "airlines",
+     "dimension": "airline",
+     "group_a": "Alaska",
+     "group_b": "America West",
+     "metric": "delay_rate",
+     "operator": "gt",
+     "scope": "overall",
+     "filters": [
+      {
+       "column": "airport",
+       "op": "in",
+       "values": [
+        "LAX",
+        "PHX",
+        "SAN",
+        "SFO"
+       ],
+       "exclusion": "single_omission"
+      }
+     ],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": null
+    }
+   ],
+   "labels": [
+    "Alaska had a higher delay rate than America West overall (excluding Seattle) (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 763.3,
+   "provider": {
+    "status": "live",
+    "reason": null
+   },
+   "trace": [
+    {
+     "stage": "challenge",
+     "attempt": 1,
+     "duration_ms": 759,
+     "requested": "auto",
+     "returned": "deepseek-v4p1-flash-1214-ultrafast",
+     "status": "validated",
+     "usage": {
+      "prompt_tokens": 796,
+      "completion_tokens": 87,
+      "total_tokens": 883
+     },
+     "detail": {
+      "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+      "model_anomaly": null,
+      "reasons": []
+     }
+    }
+   ],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "airlines",
+     "dimension": "airline",
+     "group_a": "Alaska",
+     "group_b": "America West",
+     "metric": "delay_rate",
+     "operator": "gt",
+     "scope": "overall",
+     "filters": [
+      {
+       "column": "airport",
+       "op": "in",
+       "values": [
+        "LAX",
+        "PHX",
+        "SAN",
+        "SFO"
+       ],
+       "exclusion": "single_omission"
+      }
+     ],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    "verdict": "supported",
+    "issues": [
+     "unknown_name"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "Alaska had a higher delay rate than America West overall (excluding Seattle).",
+    "gap": "5518/343719",
+    "row_ids": [
+     "AK-LAX",
+     "AK-PHX",
+     "AK-SAN",
+     "AK-SFO",
+     "AW-LAX",
+     "AW-PHX",
+     "AW-SAN",
+     "AW-SFO"
+    ]
+   },
+   "selection_ms": 19.5,
+   "id": "R08",
+   "arm": "auto",
+   "calls": 1
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "unknown_name"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "airlines",
+     "dimension": "airline",
+     "group_a": "Alaska",
+     "group_b": "America West",
+     "metric": "delay_rate",
+     "operator": "gt",
+     "scope": "overall",
+     "filters": [
+      {
+       "column": "airport",
+       "op": "in",
+       "values": [
+        "LAX",
+        "PHX",
+        "SAN",
+        "SFO"
+       ],
+       "exclusion": "single_omission"
+      }
+     ],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": null
+    }
+   ],
+   "labels": [
+    "Alaska had a higher delay rate than America West overall (excluding Seattle) (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 2.8,
+   "provider": {
+    "status": "not_used",
+    "reason": null
+   },
+   "trace": [],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "airlines",
+     "dimension": "airline",
+     "group_a": "Alaska",
+     "group_b": "America West",
+     "metric": "delay_rate",
+     "operator": "gt",
+     "scope": "overall",
+     "filters": [
+      {
+       "column": "airport",
+       "op": "in",
+       "values": [
+        "LAX",
+        "PHX",
+        "SAN",
+        "SFO"
+       ],
+       "exclusion": "single_omission"
+      }
+     ],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    "verdict": "supported",
+    "issues": [
+     "unknown_name"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "Alaska had a higher delay rate than America West overall (excluding Seattle).",
+    "gap": "5518/343719",
+    "row_ids": [
+     "AK-LAX",
+     "AK-PHX",
+     "AK-SAN",
+     "AK-SFO",
+     "AW-LAX",
+     "AW-PHX",
+     "AW-SAN",
+     "AW-SFO"
+    ]
+   },
+   "selection_ms": 19.6,
+   "id": "R08",
+   "arm": "fixed",
+   "calls": 0
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "unbound_phrase"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "A",
+     "group_b": "B",
+     "metric": "conversion_rate",
+     "operator": "gt",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": {
+      "kind": "percentage_points",
+      "value": "48.4",
+      "comparator": "at_least",
+      "reference": "group_b"
+     },
+     "minimum_share": null
+    }
+   ],
+   "labels": [
+    "Campaign A had a conversion rate at least 48.4 percentage points higher than Campaign B overall (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 3.4,
+   "provider": {
+    "status": "not_used",
+    "reason": null
+   },
+   "trace": [],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "A",
+     "group_b": "B",
+     "metric": "conversion_rate",
+     "operator": "gt",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": {
+      "kind": "percentage_points",
+      "value": "48.4",
+      "comparator": "at_least",
+      "reference": "group_b"
+     },
+     "minimum_share": null
+    },
+    "verdict": "contradicted",
+    "issues": [
+     "unbound_phrase"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "Campaign A had a conversion rate at least 48.4 percentage points higher than Campaign B overall.",
+    "gap": "29/60",
+    "row_ids": [
+     "A-New",
+     "A-Returning",
+     "B-New",
+     "B-Returning"
+    ]
+   },
+   "selection_ms": 18.6,
+   "id": "R09",
+   "arm": "fixed",
+   "calls": 0
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "unbound_phrase"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "A",
+     "group_b": "B",
+     "metric": "conversion_rate",
+     "operator": "gt",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": {
+      "kind": "percentage_points",
+      "value": "48.4",
+      "comparator": "at_least",
+      "reference": "group_b"
+     },
+     "minimum_share": null
+    }
+   ],
+   "labels": [
+    "Campaign A had a conversion rate at least 48.4 percentage points higher than Campaign B overall (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 1423.3,
+   "provider": {
+    "status": "live",
+    "reason": null
+   },
+   "trace": [
+    {
+     "stage": "interpret",
+     "attempt": 1,
+     "duration_ms": 1418,
+     "requested": "auto",
+     "returned": "glm-5p3",
+     "status": "validated",
+     "usage": {
+      "prompt_tokens": 645,
+      "completion_tokens": 75,
+      "total_tokens": 720
+     },
+     "detail": {
+      "label": "Auto \u00b7 glm-5p3",
+      "model_anomaly": null,
+      "reasons": []
+     }
+    }
+   ],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "A",
+     "group_b": "B",
+     "metric": "conversion_rate",
+     "operator": "gt",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": {
+      "kind": "percentage_points",
+      "value": "48.4",
+      "comparator": "at_least",
+      "reference": "group_b"
+     },
+     "minimum_share": null
+    },
+    "verdict": "contradicted",
+    "issues": [
+     "unbound_phrase"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "Campaign A had a conversion rate at least 48.4 percentage points higher than Campaign B overall.",
+    "gap": "29/60",
+    "row_ids": [
+     "A-New",
+     "A-Returning",
+     "B-New",
+     "B-Returning"
+    ]
+   },
+   "selection_ms": 20.3,
+   "id": "R09",
+   "arm": "auto",
+   "calls": 1
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "unbound_phrase"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "carriers",
+     "dimension": "airline",
+     "group_a": "DL",
+     "group_b": "WN",
+     "metric": "late_rate",
+     "operator": "lt",
+     "scope": "every_shared",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": {
+      "numerator": "0",
+      "denominator": "1"
+     }
+    }
+   ],
+   "labels": [
+    "Delta would have a lower late-arrival rate than Southwest under every shared airport mix (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 981.8,
+   "provider": {
+    "status": "live",
+    "reason": null
+   },
+   "trace": [
+    {
+     "stage": "challenge",
+     "attempt": 1,
+     "duration_ms": 975,
+     "requested": "auto",
+     "returned": "deepseek-v4p1-flash-1214-ultrafast",
+     "status": "validated",
+     "usage": {
+      "prompt_tokens": 851,
+      "completion_tokens": 148,
+      "total_tokens": 999
+     },
+     "detail": {
+      "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+      "model_anomaly": null,
+      "reasons": []
+     }
+    }
+   ],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "carriers",
+     "dimension": "airline",
+     "group_a": "DL",
+     "group_b": "WN",
+     "metric": "late_rate",
+     "operator": "lt",
+     "scope": "every_shared",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": {
+      "numerator": "0",
+      "denominator": "1"
+     }
+    },
+    "verdict": "supported",
+    "issues": [
+     "unbound_phrase"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "Delta would have a lower late-arrival rate than Southwest under every shared airport mix.",
+    "gap": "-61955935/321845256",
+    "row_ids": [
+     "DL-ATL",
+     "DL-BNA",
+     "DL-BWI",
+     "DL-DEN",
+     "DL-LAS",
+     "DL-MCO",
+     "DL-MDW",
+     "DL-PHX",
+     "WN-ATL",
+     "WN-BNA",
+     "WN-BWI",
+     "WN-DEN",
+     "WN-LAS",
+     "WN-MCO",
+     "WN-MDW",
+     "WN-PHX"
+    ]
+   },
+   "selection_ms": 49.7,
+   "id": "R10",
+   "arm": "auto",
+   "calls": 1
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "unbound_phrase"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "carriers",
+     "dimension": "airline",
+     "group_a": "DL",
+     "group_b": "WN",
+     "metric": "late_rate",
+     "operator": "lt",
+     "scope": "every_shared",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": {
+      "numerator": "0",
+      "denominator": "1"
+     }
+    }
+   ],
+   "labels": [
+    "Delta would have a lower late-arrival rate than Southwest under every shared airport mix (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 2.6,
+   "provider": {
+    "status": "not_used",
+    "reason": null
+   },
+   "trace": [],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "carriers",
+     "dimension": "airline",
+     "group_a": "DL",
+     "group_b": "WN",
+     "metric": "late_rate",
+     "operator": "lt",
+     "scope": "every_shared",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": {
+      "numerator": "0",
+      "denominator": "1"
+     }
+    },
+    "verdict": "supported",
+    "issues": [
+     "unbound_phrase"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "Delta would have a lower late-arrival rate than Southwest under every shared airport mix.",
+    "gap": "-61955935/321845256",
+    "row_ids": [
+     "DL-ATL",
+     "DL-BNA",
+     "DL-BWI",
+     "DL-DEN",
+     "DL-LAS",
+     "DL-MCO",
+     "DL-MDW",
+     "DL-PHX",
+     "WN-ATL",
+     "WN-BNA",
+     "WN-BWI",
+     "WN-DEN",
+     "WN-LAS",
+     "WN-MCO",
+     "WN-MDW",
+     "WN-PHX"
+    ]
+   },
+   "selection_ms": 27.8,
+   "id": "R10",
+   "arm": "fixed",
+   "calls": 0
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "repeated_group",
+    "causal",
+    "no_change_found"
+   ],
+   "options": [],
+   "labels": [],
+   "normalized": null,
+   "first_ms": 2.6,
+   "provider": {
+    "status": "not_used",
+    "reason": null
+   },
+   "trace": [],
+   "id": "R11",
+   "arm": "fixed",
+   "calls": 0
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "repeated_group",
+    "causal",
+    "no_change_found"
+   ],
+   "options": [],
+   "labels": [],
+   "normalized": null,
+   "first_ms": 1151.8,
+   "provider": {
+    "status": "live",
+    "reason": null
+   },
+   "trace": [
+    {
+     "stage": "challenge",
+     "attempt": 1,
+     "duration_ms": 1146,
+     "requested": "auto",
+     "returned": "deepseek-v4p1-flash-1214-ultrafast",
+     "status": "validated",
+     "usage": {
+      "prompt_tokens": 802,
+      "completion_tokens": 258,
+      "total_tokens": 1060
+     },
+     "detail": {
+      "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+      "model_anomaly": null,
+      "reasons": []
+     }
+    }
+   ],
+   "id": "R11",
+   "arm": "auto",
+   "calls": 1
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "modal_wording",
+    "ambiguous_metric",
+    "unbound_phrase"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "airlines",
+     "dimension": "airline",
+     "group_a": "Alaska",
+     "group_b": "America West",
+     "metric": "delayed_count",
+     "operator": "lt",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    {
+     "schema_version": 2,
+     "dataset_id": "airlines",
+     "dimension": "airline",
+     "group_a": "Alaska",
+     "group_b": "America West",
+     "metric": "delay_rate",
+     "operator": "lt",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    {
+     "schema_version": 2,
+     "dataset_id": "airlines",
+     "dimension": "airline",
+     "group_a": "Alaska",
+     "group_b": "America West",
+     "metric": "delay_rate",
+     "operator": "lt",
+     "scope": "exists_shared",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": {
+      "numerator": "0",
+      "denominator": "1"
+     }
+    }
+   ],
+   "labels": [
+    "Alaska had fewer delayed flights than America West overall (compares raw counts)",
+    "Alaska had a lower delay rate than America West overall (compares rates)",
+    "Alaska could have a lower delay rate than America West under at least one shared airport mix (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 1176.8,
+   "provider": {
+    "status": "live",
+    "reason": null
+   },
+   "trace": [
+    {
+     "stage": "interpret",
+     "attempt": 1,
+     "duration_ms": 1165,
+     "requested": "auto",
+     "returned": "deepseek-v4p1-flash-1214-ultrafast",
+     "status": "validated",
+     "usage": {
+      "prompt_tokens": 861,
+      "completion_tokens": 382,
+      "total_tokens": 1243
+     },
+     "detail": {
+      "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+      "model_anomaly": null,
+      "reasons": []
+     }
+    }
+   ],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "airlines",
+     "dimension": "airline",
+     "group_a": "Alaska",
+     "group_b": "America West",
+     "metric": "delayed_count",
+     "operator": "lt",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    "verdict": "supported",
+    "issues": [
+     "modal_wording",
+     "ambiguous_metric",
+     "unbound_phrase"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "Alaska had fewer delayed flights than America West overall.",
+    "gap": "-286/1",
+    "row_ids": [
+     "AK-LAX",
+     "AK-PHX",
+     "AK-SAN",
+     "AK-SEA",
+     "AK-SFO",
+     "AW-LAX",
+     "AW-PHX",
+     "AW-SAN",
+     "AW-SEA",
+     "AW-SFO"
+    ]
+   },
+   "selection_ms": 39.1,
+   "id": "R12",
+   "arm": "auto",
+   "calls": 1
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "modal_wording",
+    "ambiguous_metric",
+    "unbound_phrase"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "airlines",
+     "dimension": "airline",
+     "group_a": "Alaska",
+     "group_b": "America West",
+     "metric": "delay_rate",
+     "operator": "lt",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    {
+     "schema_version": 2,
+     "dataset_id": "airlines",
+     "dimension": "airline",
+     "group_a": "Alaska",
+     "group_b": "America West",
+     "metric": "delayed_count",
+     "operator": "lt",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    {
+     "schema_version": 2,
+     "dataset_id": "airlines",
+     "dimension": "airline",
+     "group_a": "Alaska",
+     "group_b": "America West",
+     "metric": "delay_rate",
+     "operator": "lt",
+     "scope": "exists_shared",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": {
+      "numerator": "0",
+      "denominator": "1"
+     }
+    }
+   ],
+   "labels": [
+    "Alaska had a lower delay rate than America West overall (compares rates)",
+    "Alaska had fewer delayed flights than America West overall (compares raw counts)",
+    "Alaska could have a lower delay rate than America West under at least one shared airport mix (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 7.6,
+   "provider": {
+    "status": "not_used",
+    "reason": null
+   },
+   "trace": [],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "airlines",
+     "dimension": "airline",
+     "group_a": "Alaska",
+     "group_b": "America West",
+     "metric": "delay_rate",
+     "operator": "lt",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    "verdict": "contradicted",
+    "issues": [
+     "modal_wording",
+     "ambiguous_metric",
+     "unbound_phrase"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "Alaska had a lower delay rate than America West overall.",
+    "gap": "25952/1090975",
+    "row_ids": [
+     "AK-LAX",
+     "AK-PHX",
+     "AK-SAN",
+     "AK-SEA",
+     "AK-SFO",
+     "AW-LAX",
+     "AW-PHX",
+     "AW-SAN",
+     "AW-SEA",
+     "AW-SFO"
+    ]
+   },
+   "selection_ms": 47.0,
+   "id": "R12",
+   "arm": "fixed",
+   "calls": 0
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "changes_population",
+    "unbound_phrase"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "B",
+     "group_b": "A",
+     "metric": "conversion_rate",
+     "operator": "gt",
+     "scope": "every_shared",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": null,
+     "minimum_share": {
+      "numerator": "0",
+      "denominator": "1"
+     }
+    }
+   ],
+   "labels": [
+    "Campaign B would have a higher conversion rate than Campaign A under every shared audience mix (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 3.2,
+   "provider": {
+    "status": "not_used",
+    "reason": null
+   },
+   "trace": [],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "B",
+     "group_b": "A",
+     "metric": "conversion_rate",
+     "operator": "gt",
+     "scope": "every_shared",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": null,
+     "minimum_share": {
+      "numerator": "0",
+      "denominator": "1"
+     }
+    },
+    "verdict": "supported",
+    "issues": [
+     "changes_population",
+     "unbound_phrase"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "Campaign B would have a higher conversion rate than Campaign A under every shared audience mix.",
+    "gap": "-29/60",
+    "row_ids": [
+     "A-New",
+     "A-Returning",
+     "B-New",
+     "B-Returning"
+    ]
+   },
+   "selection_ms": 33.6,
+   "id": "R13",
+   "arm": "fixed",
+   "calls": 0
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "changes_population",
+    "unbound_phrase"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "B",
+     "group_b": "A",
+     "metric": "conversion_rate",
+     "operator": "gt",
+     "scope": "every_shared",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": null,
+     "minimum_share": {
+      "numerator": "0",
+      "denominator": "1"
+     }
+    }
+   ],
+   "labels": [
+    "Campaign B would have a higher conversion rate than Campaign A under every shared audience mix (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 1084.6,
+   "provider": {
+    "status": "live",
+    "reason": null
+   },
+   "trace": [
+    {
+     "stage": "challenge",
+     "attempt": 1,
+     "duration_ms": 1075,
+     "requested": "auto",
+     "returned": "deepseek-v4p1-flash-1214-ultrafast",
+     "status": "validated",
+     "usage": {
+      "prompt_tokens": 633,
+      "completion_tokens": 219,
+      "total_tokens": 852
+     },
+     "detail": {
+      "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+      "model_anomaly": null,
+      "reasons": []
+     }
+    }
+   ],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "B",
+     "group_b": "A",
+     "metric": "conversion_rate",
+     "operator": "gt",
+     "scope": "every_shared",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": null,
+     "minimum_share": {
+      "numerator": "0",
+      "denominator": "1"
+     }
+    },
+    "verdict": "supported",
+    "issues": [
+     "changes_population",
+     "unbound_phrase"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "Campaign B would have a higher conversion rate than Campaign A under every shared audience mix.",
+    "gap": "-29/60",
+    "row_ids": [
+     "A-New",
+     "A-Returning",
+     "B-New",
+     "B-Returning"
+    ]
+   },
+   "selection_ms": 79.4,
+   "id": "R13",
+   "arm": "auto",
+   "calls": 1
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "unbound_phrase"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "admissions",
+     "dimension": "group",
+     "group_a": "Male",
+     "group_b": "Female",
+     "metric": "admission_rate",
+     "operator": "gt",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "department",
+     "magnitude": null,
+     "minimum_share": null
+    }
+   ],
+   "labels": [
+    "Male applicants had a higher admission rate than Female applicants overall (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 1690.0,
+   "provider": {
+    "status": "live",
+    "reason": null
+   },
+   "trace": [
+    {
+     "stage": "interpret",
+     "attempt": 1,
+     "duration_ms": 1687,
+     "requested": "auto",
+     "returned": "deepseek-v4p1-flash-1214-ultrafast",
+     "status": "validated",
+     "usage": {
+      "prompt_tokens": 877,
+      "completion_tokens": 277,
+      "total_tokens": 1154
+     },
+     "detail": {
+      "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+      "model_anomaly": null,
+      "reasons": []
+     }
+    }
+   ],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "admissions",
+     "dimension": "group",
+     "group_a": "Male",
+     "group_b": "Female",
+     "metric": "admission_rate",
+     "operator": "gt",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "department",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    "verdict": "supported",
+    "issues": [
+     "unbound_phrase"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "Male applicants had a higher admission rate than Female applicants overall.",
+    "gap": "699443/4937985",
+    "row_ids": [
+     "A-F",
+     "A-M",
+     "B-F",
+     "B-M",
+     "C-F",
+     "C-M",
+     "D-F",
+     "D-M",
+     "E-F",
+     "E-M",
+     "F-F",
+     "F-M"
+    ]
+   },
+   "selection_ms": 28.5,
+   "id": "R14",
+   "arm": "auto",
+   "calls": 1
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "unbound_phrase"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "admissions",
+     "dimension": "group",
+     "group_a": "Male",
+     "group_b": "Female",
+     "metric": "admission_rate",
+     "operator": "gt",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "department",
+     "magnitude": null,
+     "minimum_share": null
+    }
+   ],
+   "labels": [
+    "Male applicants had a higher admission rate than Female applicants overall (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 3.4,
+   "provider": {
+    "status": "not_used",
+    "reason": null
+   },
+   "trace": [],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "admissions",
+     "dimension": "group",
+     "group_a": "Male",
+     "group_b": "Female",
+     "metric": "admission_rate",
+     "operator": "gt",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "department",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    "verdict": "supported",
+    "issues": [
+     "unbound_phrase"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "Male applicants had a higher admission rate than Female applicants overall.",
+    "gap": "699443/4937985",
+    "row_ids": [
+     "A-F",
+     "A-M",
+     "B-F",
+     "B-M",
+     "C-F",
+     "C-M",
+     "D-F",
+     "D-M",
+     "E-F",
+     "E-M",
+     "F-F",
+     "F-M"
+    ]
+   },
+   "selection_ms": 28.1,
+   "id": "R14",
+   "arm": "fixed",
+   "calls": 0
+  },
+  {
+   "state": "complete",
+   "plan": {
+    "schema_version": 2,
+    "dataset_id": "carriers",
+    "dimension": "airline",
+    "group_a": "DL",
+    "group_b": "WN",
+    "metric": "late_rate",
+    "operator": "lt",
+    "scope": "every_stratum",
+    "filters": [],
+    "stratify_by": "airport",
+    "magnitude": null,
+    "minimum_share": null
+   },
+   "verdict": "supported",
+   "issues": [],
+   "options": [],
+   "labels": [],
+   "normalized": "Delta had a lower late-arrival rate than Southwest at every airport.",
+   "gap": "-61955935/321845256",
+   "row_ids": [
+    "DL-ATL",
+    "DL-BNA",
+    "DL-BWI",
+    "DL-DEN",
+    "DL-LAS",
+    "DL-MCO",
+    "DL-MDW",
+    "DL-PHX",
+    "WN-ATL",
+    "WN-BNA",
+    "WN-BWI",
+    "WN-DEN",
+    "WN-LAS",
+    "WN-MCO",
+    "WN-MDW",
+    "WN-PHX"
+   ],
+   "first_ms": 30.2,
+   "provider": {
+    "status": "not_used",
+    "reason": null
+   },
+   "trace": [],
+   "id": "R15",
+   "arm": "fixed",
+   "calls": 0
+  },
+  {
+   "state": "complete",
+   "plan": {
+    "schema_version": 2,
+    "dataset_id": "carriers",
+    "dimension": "airline",
+    "group_a": "DL",
+    "group_b": "WN",
+    "metric": "late_rate",
+    "operator": "lt",
+    "scope": "every_stratum",
+    "filters": [],
+    "stratify_by": "airport",
+    "magnitude": null,
+    "minimum_share": null
+   },
+   "verdict": "supported",
+   "issues": [],
+   "options": [],
+   "labels": [],
+   "normalized": "Delta had a lower late-arrival rate than Southwest at every airport.",
+   "gap": "-61955935/321845256",
+   "row_ids": [
+    "DL-ATL",
+    "DL-BNA",
+    "DL-BWI",
+    "DL-DEN",
+    "DL-LAS",
+    "DL-MCO",
+    "DL-MDW",
+    "DL-PHX",
+    "WN-ATL",
+    "WN-BNA",
+    "WN-BWI",
+    "WN-DEN",
+    "WN-LAS",
+    "WN-MCO",
+    "WN-MDW",
+    "WN-PHX"
+   ],
+   "first_ms": 1322.1,
+   "provider": {
+    "status": "live",
+    "reason": null
+   },
+   "trace": [
+    {
+     "stage": "interpret",
+     "attempt": 1,
+     "duration_ms": 1293,
+     "requested": "auto",
+     "returned": "glm-5p3",
+     "status": "validated",
+     "usage": {
+      "prompt_tokens": 858,
+      "completion_tokens": 68,
+      "total_tokens": 926
+     },
+     "detail": {
+      "label": "Auto \u00b7 glm-5p3",
+      "model_anomaly": null,
+      "reasons": []
+     }
+    }
+   ],
+   "id": "R15",
+   "arm": "auto",
+   "calls": 1
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "multiple_omissions",
+    "unbound_phrase",
+    "no_change_found"
+   ],
+   "options": [],
+   "labels": [],
+   "normalized": null,
+   "first_ms": 1167.3,
+   "provider": {
+    "status": "live",
+    "reason": null
+   },
+   "trace": [
+    {
+     "stage": "challenge",
+     "attempt": 1,
+     "duration_ms": 1164,
+     "requested": "auto",
+     "returned": "deepseek-v4p1-flash-1214-ultrafast",
+     "status": "validated",
+     "usage": {
+      "prompt_tokens": 796,
+      "completion_tokens": 247,
+      "total_tokens": 1043
+     },
+     "detail": {
+      "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+      "model_anomaly": null,
+      "reasons": []
+     }
+    }
+   ],
+   "id": "R16",
+   "arm": "auto",
+   "calls": 1
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "multiple_omissions",
+    "unbound_phrase",
+    "no_change_found"
+   ],
+   "options": [],
+   "labels": [],
+   "normalized": null,
+   "first_ms": 3.0,
+   "provider": {
+    "status": "not_used",
+    "reason": null
+   },
+   "trace": [],
+   "id": "R16",
+   "arm": "fixed",
+   "calls": 0
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "modal_wording"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "B",
+     "group_b": "A",
+     "metric": "conversion_rate",
+     "operator": "gt",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "B",
+     "group_b": "A",
+     "metric": "conversion_rate",
+     "operator": "gt",
+     "scope": "exists_shared",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": null,
+     "minimum_share": {
+      "numerator": "0",
+      "denominator": "1"
+     }
+    }
+   ],
+   "labels": [
+    "Campaign B had a higher conversion rate than Campaign A overall (compares rates)",
+    "Campaign B could have a higher conversion rate than Campaign A under at least one shared audience mix (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 5.1,
+   "provider": {
+    "status": "not_used",
+    "reason": null
+   },
+   "trace": [],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "B",
+     "group_b": "A",
+     "metric": "conversion_rate",
+     "operator": "gt",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    "verdict": "contradicted",
+    "issues": [
+     "modal_wording"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "Campaign B had a higher conversion rate than Campaign A overall.",
+    "gap": "-29/60",
+    "row_ids": [
+     "A-New",
+     "A-Returning",
+     "B-New",
+     "B-Returning"
+    ]
+   },
+   "selection_ms": 58.2,
+   "id": "R17",
+   "arm": "fixed",
+   "calls": 0
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "modal_wording"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "B",
+     "group_b": "A",
+     "metric": "conversion_rate",
+     "operator": "gt",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "B",
+     "group_b": "A",
+     "metric": "conversion_rate",
+     "operator": "gt",
+     "scope": "exists_shared",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": null,
+     "minimum_share": {
+      "numerator": "0",
+      "denominator": "1"
+     }
+    }
+   ],
+   "labels": [
+    "Campaign B had a higher conversion rate than Campaign A overall (compares rates)",
+    "Campaign B could have a higher conversion rate than Campaign A under at least one shared audience mix (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 2686.1,
+   "provider": {
+    "status": "live",
+    "reason": null
+   },
+   "trace": [
+    {
+     "stage": "interpret",
+     "attempt": 1,
+     "duration_ms": 2683,
+     "requested": "auto",
+     "returned": "deepseek-v4p1-flash-1214-ultrafast",
+     "status": "validated",
+     "usage": {
+      "prompt_tokens": 705,
+      "completion_tokens": 372,
+      "total_tokens": 1077
+     },
+     "detail": {
+      "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+      "model_anomaly": null,
+      "reasons": []
+     }
+    }
+   ],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "B",
+     "group_b": "A",
+     "metric": "conversion_rate",
+     "operator": "gt",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    "verdict": "contradicted",
+    "issues": [
+     "modal_wording"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "Campaign B had a higher conversion rate than Campaign A overall.",
+    "gap": "-29/60",
+    "row_ids": [
+     "A-New",
+     "A-Returning",
+     "B-New",
+     "B-Returning"
+    ]
+   },
+   "selection_ms": 19.8,
+   "id": "R17",
+   "arm": "auto",
+   "calls": 1
+  },
+  {
+   "state": "complete",
+   "plan": {
+    "schema_version": 2,
+    "dataset_id": "admissions",
+    "dimension": "group",
+    "group_a": "Male",
+    "group_b": "Female",
+    "metric": "admission_rate",
+    "operator": "gt",
+    "scope": "exists_shared",
+    "filters": [],
+    "stratify_by": "department",
+    "magnitude": null,
+    "minimum_share": {
+     "numerator": "2",
+     "denominator": "25"
+    }
+   },
+   "verdict": "supported",
+   "issues": [],
+   "options": [],
+   "labels": [],
+   "normalized": "Male applicants could have a higher admission rate than Female applicants under at least one shared department mix with at least 8% for each department.",
+   "gap": "699443/4937985",
+   "row_ids": [
+    "A-F",
+    "A-M",
+    "B-F",
+    "B-M",
+    "C-F",
+    "C-M",
+    "D-F",
+    "D-M",
+    "E-F",
+    "E-M",
+    "F-F",
+    "F-M"
+   ],
+   "first_ms": 3152.7,
+   "provider": {
+    "status": "live",
+    "reason": null
+   },
+   "trace": [
+    {
+     "stage": "challenge",
+     "attempt": 1,
+     "duration_ms": 3129,
+     "requested": "auto",
+     "returned": "glm-5p3",
+     "status": "validated",
+     "usage": {
+      "prompt_tokens": 758,
+      "completion_tokens": 97,
+      "total_tokens": 855
+     },
+     "detail": {
+      "label": "Auto \u00b7 glm-5p3",
+      "model_anomaly": null,
+      "reasons": []
+     }
+    }
+   ],
+   "id": "R18",
+   "arm": "auto",
+   "calls": 1
+  },
+  {
+   "state": "complete",
+   "plan": {
+    "schema_version": 2,
+    "dataset_id": "admissions",
+    "dimension": "group",
+    "group_a": "Male",
+    "group_b": "Female",
+    "metric": "admission_rate",
+    "operator": "gt",
+    "scope": "exists_shared",
+    "filters": [],
+    "stratify_by": "department",
+    "magnitude": null,
+    "minimum_share": {
+     "numerator": "2",
+     "denominator": "25"
+    }
+   },
+   "verdict": "supported",
+   "issues": [],
+   "options": [],
+   "labels": [],
+   "normalized": "Male applicants could have a higher admission rate than Female applicants under at least one shared department mix with at least 8% for each department.",
+   "gap": "699443/4937985",
+   "row_ids": [
+    "A-F",
+    "A-M",
+    "B-F",
+    "B-M",
+    "C-F",
+    "C-M",
+    "D-F",
+    "D-M",
+    "E-F",
+    "E-M",
+    "F-F",
+    "F-M"
+   ],
+   "first_ms": 30.0,
+   "provider": {
+    "status": "not_used",
+    "reason": null
+   },
+   "trace": [],
+   "id": "R18",
+   "arm": "fixed",
+   "calls": 0
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "unknown_name",
+    "missing_metric"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "carriers",
+     "dimension": "airline",
+     "group_a": "WN",
+     "group_b": "DL",
+     "metric": "late_rate",
+     "operator": "compare",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    {
+     "schema_version": 2,
+     "dataset_id": "carriers",
+     "dimension": "airline",
+     "group_a": "WN",
+     "group_b": "DL",
+     "metric": "late_count",
+     "operator": "compare",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    {
+     "schema_version": 2,
+     "dataset_id": "carriers",
+     "dimension": "airline",
+     "group_a": "WN",
+     "group_b": "DL",
+     "metric": "on_time_rate",
+     "operator": "compare",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    {
+     "schema_version": 2,
+     "dataset_id": "carriers",
+     "dimension": "airline",
+     "group_a": "WN",
+     "group_b": "DL",
+     "metric": "on_time_count",
+     "operator": "compare",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    {
+     "schema_version": 2,
+     "dataset_id": "carriers",
+     "dimension": "airline",
+     "group_a": "WN",
+     "group_b": "DL",
+     "metric": "total_flights",
+     "operator": "compare",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": null
+    }
+   ],
+   "labels": [
+    "How Southwest and Delta compare on late-arrival rate overall (compares rates)",
+    "How Southwest and Delta compare on number of late flights overall (compares raw counts)",
+    "How Southwest and Delta compare on on-time rate overall (compares rates)",
+    "How Southwest and Delta compare on number of on-time flights overall (compares raw counts)",
+    "How Southwest and Delta compare on number of flights overall (compares raw counts)"
+   ],
+   "normalized": null,
+   "first_ms": 3.1,
+   "provider": {
+    "status": "not_used",
+    "reason": null
+   },
+   "trace": [],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "carriers",
+     "dimension": "airline",
+     "group_a": "WN",
+     "group_b": "DL",
+     "metric": "late_rate",
+     "operator": "compare",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    "verdict": "descriptive_only",
+    "issues": [
+     "unknown_name",
+     "missing_metric"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "How Southwest and Delta compare on late-arrival rate overall?",
+    "gap": "61955935/321845256",
+    "row_ids": [
+     "DL-ATL",
+     "DL-BNA",
+     "DL-BWI",
+     "DL-DEN",
+     "DL-LAS",
+     "DL-MCO",
+     "DL-MDW",
+     "DL-PHX",
+     "WN-ATL",
+     "WN-BNA",
+     "WN-BWI",
+     "WN-DEN",
+     "WN-LAS",
+     "WN-MCO",
+     "WN-MDW",
+     "WN-PHX"
+    ]
+   },
+   "selection_ms": 30.2,
+   "id": "R19",
+   "arm": "fixed",
+   "calls": 0
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "unknown_name",
+    "missing_metric"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "carriers",
+     "dimension": "airline",
+     "group_a": "WN",
+     "group_b": "DL",
+     "metric": "late_rate",
+     "operator": "compare",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    {
+     "schema_version": 2,
+     "dataset_id": "carriers",
+     "dimension": "airline",
+     "group_a": "WN",
+     "group_b": "DL",
+     "metric": "late_count",
+     "operator": "compare",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    {
+     "schema_version": 2,
+     "dataset_id": "carriers",
+     "dimension": "airline",
+     "group_a": "WN",
+     "group_b": "DL",
+     "metric": "on_time_rate",
+     "operator": "compare",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    {
+     "schema_version": 2,
+     "dataset_id": "carriers",
+     "dimension": "airline",
+     "group_a": "WN",
+     "group_b": "DL",
+     "metric": "on_time_count",
+     "operator": "compare",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    {
+     "schema_version": 2,
+     "dataset_id": "carriers",
+     "dimension": "airline",
+     "group_a": "WN",
+     "group_b": "DL",
+     "metric": "total_flights",
+     "operator": "compare",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": null
+    }
+   ],
+   "labels": [
+    "How Southwest and Delta compare on late-arrival rate overall (compares rates)",
+    "How Southwest and Delta compare on number of late flights overall (compares raw counts)",
+    "How Southwest and Delta compare on on-time rate overall (compares rates)",
+    "How Southwest and Delta compare on number of on-time flights overall (compares raw counts)",
+    "How Southwest and Delta compare on number of flights overall (compares raw counts)"
+   ],
+   "normalized": null,
+   "first_ms": 8009.3,
+   "provider": {
+    "status": "degraded",
+    "reason": "timeout"
+   },
+   "trace": [
+    {
+     "stage": "interpret",
+     "attempt": 1,
+     "duration_ms": 8001,
+     "requested": "auto",
+     "returned": null,
+     "status": "timeout",
+     "usage": null,
+     "detail": {
+      "label": "Auto \u00b7 model undisclosed",
+      "model_anomaly": "missing",
+      "reasons": []
+     }
+    }
+   ],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "carriers",
+     "dimension": "airline",
+     "group_a": "WN",
+     "group_b": "DL",
+     "metric": "late_rate",
+     "operator": "compare",
+     "scope": "overall",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    "verdict": "descriptive_only",
+    "issues": [
+     "unknown_name",
+     "missing_metric"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "How Southwest and Delta compare on late-arrival rate overall?",
+    "gap": "61955935/321845256",
+    "row_ids": [
+     "DL-ATL",
+     "DL-BNA",
+     "DL-BWI",
+     "DL-DEN",
+     "DL-LAS",
+     "DL-MCO",
+     "DL-MDW",
+     "DL-PHX",
+     "WN-ATL",
+     "WN-BNA",
+     "WN-BWI",
+     "WN-DEN",
+     "WN-LAS",
+     "WN-MCO",
+     "WN-MDW",
+     "WN-PHX"
+    ]
+   },
+   "selection_ms": 31.1,
+   "id": "R19",
+   "arm": "auto",
+   "calls": 1
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "unbound_phrase"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "airlines",
+     "dimension": "airline",
+     "group_a": "America West",
+     "group_b": "Alaska",
+     "metric": "delay_rate",
+     "operator": "lt",
+     "scope": "exists_shared",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": {
+      "numerator": "3",
+      "denominator": "25"
+     }
+    }
+   ],
+   "labels": [
+    "America West could have a lower delay rate than Alaska under at least one shared airport mix with at least 12% for each airport (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 2041.7,
+   "provider": {
+    "status": "live",
+    "reason": null
+   },
+   "trace": [
+    {
+     "stage": "challenge",
+     "attempt": 1,
+     "duration_ms": 2035,
+     "requested": "auto",
+     "returned": "deepseek-v4p1-flash-1214-ultrafast",
+     "status": "validated",
+     "usage": {
+      "prompt_tokens": 806,
+      "completion_tokens": 1245,
+      "total_tokens": 2051
+     },
+     "detail": {
+      "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+      "model_anomaly": null,
+      "reasons": []
+     }
+    }
+   ],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "airlines",
+     "dimension": "airline",
+     "group_a": "America West",
+     "group_b": "Alaska",
+     "metric": "delay_rate",
+     "operator": "lt",
+     "scope": "exists_shared",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": {
+      "numerator": "3",
+      "denominator": "25"
+     }
+    },
+    "verdict": "contradicted",
+    "issues": [
+     "unbound_phrase"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "America West could have a lower delay rate than Alaska under at least one shared airport mix with at least 12% for each airport.",
+    "gap": "-25952/1090975",
+    "row_ids": [
+     "AK-LAX",
+     "AK-PHX",
+     "AK-SAN",
+     "AK-SEA",
+     "AK-SFO",
+     "AW-LAX",
+     "AW-PHX",
+     "AW-SAN",
+     "AW-SEA",
+     "AW-SFO"
+    ]
+   },
+   "selection_ms": 29.2,
+   "id": "R20",
+   "arm": "auto",
+   "calls": 1
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "unbound_phrase"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "airlines",
+     "dimension": "airline",
+     "group_a": "America West",
+     "group_b": "Alaska",
+     "metric": "delay_rate",
+     "operator": "lt",
+     "scope": "exists_shared",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": {
+      "numerator": "3",
+      "denominator": "25"
+     }
+    }
+   ],
+   "labels": [
+    "America West could have a lower delay rate than Alaska under at least one shared airport mix with at least 12% for each airport (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 3.1,
+   "provider": {
+    "status": "not_used",
+    "reason": null
+   },
+   "trace": [],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "airlines",
+     "dimension": "airline",
+     "group_a": "America West",
+     "group_b": "Alaska",
+     "metric": "delay_rate",
+     "operator": "lt",
+     "scope": "exists_shared",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": {
+      "numerator": "3",
+      "denominator": "25"
+     }
+    },
+    "verdict": "contradicted",
+    "issues": [
+     "unbound_phrase"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "America West could have a lower delay rate than Alaska under at least one shared airport mix with at least 12% for each airport.",
+    "gap": "-25952/1090975",
+    "row_ids": [
+     "AK-LAX",
+     "AK-PHX",
+     "AK-SAN",
+     "AK-SEA",
+     "AK-SFO",
+     "AW-LAX",
+     "AW-PHX",
+     "AW-SAN",
+     "AW-SEA",
+     "AW-SFO"
+    ]
+   },
+   "selection_ms": 28.7,
+   "id": "R20",
+   "arm": "fixed",
+   "calls": 0
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "unknown_name",
+    "floor_without_mix"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "A",
+     "group_b": "B",
+     "metric": "conversion_rate",
+     "operator": "gt",
+     "scope": "exists_shared",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": null,
+     "minimum_share": {
+      "numerator": "3",
+      "denominator": "10"
+     }
+    },
+    {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "A",
+     "group_b": "B",
+     "metric": "conversion_rate",
+     "operator": "gt",
+     "scope": "every_shared",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": null,
+     "minimum_share": {
+      "numerator": "3",
+      "denominator": "10"
+     }
+    }
+   ],
+   "labels": [
+    "Campaign A could have a higher conversion rate than Campaign B under at least one shared audience mix with at least 30% for each audience (compares rates)",
+    "Campaign A would have a higher conversion rate than Campaign B under every shared audience mix with at least 30% for each audience (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 3.0,
+   "provider": {
+    "status": "not_used",
+    "reason": null
+   },
+   "trace": [],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "A",
+     "group_b": "B",
+     "metric": "conversion_rate",
+     "operator": "gt",
+     "scope": "exists_shared",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": null,
+     "minimum_share": {
+      "numerator": "3",
+      "denominator": "10"
+     }
+    },
+    "verdict": "contradicted",
+    "issues": [
+     "unknown_name",
+     "floor_without_mix"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "Campaign A could have a higher conversion rate than Campaign B under at least one shared audience mix with at least 30% for each audience.",
+    "gap": "29/60",
+    "row_ids": [
+     "A-New",
+     "A-Returning",
+     "B-New",
+     "B-Returning"
+    ]
+   },
+   "selection_ms": 17.6,
+   "id": "R21",
+   "arm": "fixed",
+   "calls": 0
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "unknown_name",
+    "floor_without_mix"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "A",
+     "group_b": "B",
+     "metric": "conversion_rate",
+     "operator": "gt",
+     "scope": "exists_shared",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": null,
+     "minimum_share": {
+      "numerator": "3",
+      "denominator": "10"
+     }
+    },
+    {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "A",
+     "group_b": "B",
+     "metric": "conversion_rate",
+     "operator": "gt",
+     "scope": "every_shared",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": null,
+     "minimum_share": {
+      "numerator": "3",
+      "denominator": "10"
+     }
+    }
+   ],
+   "labels": [
+    "Campaign A could have a higher conversion rate than Campaign B under at least one shared audience mix with at least 30% for each audience (compares rates)",
+    "Campaign A would have a higher conversion rate than Campaign B under every shared audience mix with at least 30% for each audience (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 1323.6,
+   "provider": {
+    "status": "live",
+    "reason": null
+   },
+   "trace": [
+    {
+     "stage": "challenge",
+     "attempt": 1,
+     "duration_ms": 1315,
+     "requested": "auto",
+     "returned": "glm-5p3",
+     "status": "validated",
+     "usage": {
+      "prompt_tokens": 563,
+      "completion_tokens": 63,
+      "total_tokens": 626
+     },
+     "detail": {
+      "label": "Auto \u00b7 glm-5p3",
+      "model_anomaly": null,
+      "reasons": []
+     }
+    }
+   ],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "campaign",
+     "dimension": "campaign",
+     "group_a": "A",
+     "group_b": "B",
+     "metric": "conversion_rate",
+     "operator": "gt",
+     "scope": "exists_shared",
+     "filters": [],
+     "stratify_by": "audience",
+     "magnitude": null,
+     "minimum_share": {
+      "numerator": "3",
+      "denominator": "10"
+     }
+    },
+    "verdict": "contradicted",
+    "issues": [
+     "unknown_name",
+     "floor_without_mix"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "Campaign A could have a higher conversion rate than Campaign B under at least one shared audience mix with at least 30% for each audience.",
+    "gap": "29/60",
+    "row_ids": [
+     "A-New",
+     "A-Returning",
+     "B-New",
+     "B-Returning"
+    ]
+   },
+   "selection_ms": 18.0,
+   "id": "R21",
+   "arm": "auto",
+   "calls": 1
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "repeated_group",
+    "multiple_assertions"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "admissions",
+     "dimension": "group",
+     "group_a": "Female",
+     "group_b": "Male",
+     "metric": "admission_rate",
+     "operator": "gt",
+     "scope": "overall",
+     "filters": [
+      {
+       "column": "department",
+       "op": "eq",
+       "values": [
+        "A"
+       ],
+       "exclusion": null
+      }
+     ],
+     "stratify_by": "department",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    {
+     "schema_version": 2,
+     "dataset_id": "admissions",
+     "dimension": "group",
+     "group_a": "Female",
+     "group_b": "Male",
+     "metric": "admission_rate",
+     "operator": "compare",
+     "scope": "overall",
+     "filters": [
+      {
+       "column": "department",
+       "op": "eq",
+       "values": [
+        "A"
+       ],
+       "exclusion": null
+      }
+     ],
+     "stratify_by": "department",
+     "magnitude": null,
+     "minimum_share": null
+    }
+   ],
+   "labels": [
+    "Female applicants had a higher admission rate than Male applicants overall (Department A only) (compares rates)",
+    "How Female applicants and Male applicants compare on admission rate overall (Department A only) (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 1414.6,
+   "provider": {
+    "status": "live",
+    "reason": null
+   },
+   "trace": [
+    {
+     "stage": "interpret",
+     "attempt": 1,
+     "duration_ms": 1411,
+     "requested": "auto",
+     "returned": "deepseek-v4p1-flash-1214-ultrafast",
+     "status": "validated",
+     "usage": {
+      "prompt_tokens": 886,
+      "completion_tokens": 813,
+      "total_tokens": 1699
+     },
+     "detail": {
+      "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+      "model_anomaly": null,
+      "reasons": []
+     }
+    }
+   ],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "admissions",
+     "dimension": "group",
+     "group_a": "Female",
+     "group_b": "Male",
+     "metric": "admission_rate",
+     "operator": "gt",
+     "scope": "overall",
+     "filters": [
+      {
+       "column": "department",
+       "op": "eq",
+       "values": [
+        "A"
+       ],
+       "exclusion": null
+      }
+     ],
+     "stratify_by": "department",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    "verdict": "supported",
+    "issues": [
+     "repeated_group",
+     "multiple_assertions"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "Female applicants had a higher admission rate than Male applicants overall (Department A only).",
+    "gap": "6043/29700",
+    "row_ids": [
+     "A-F",
+     "A-M"
+    ]
+   },
+   "selection_ms": 17.1,
+   "id": "R22",
+   "arm": "auto",
+   "calls": 1
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "repeated_group",
+    "multiple_assertions"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "admissions",
+     "dimension": "group",
+     "group_a": "Female",
+     "group_b": "Male",
+     "metric": "admission_rate",
+     "operator": "compare",
+     "scope": "overall",
+     "filters": [
+      {
+       "column": "department",
+       "op": "eq",
+       "values": [
+        "A"
+       ],
+       "exclusion": null
+      }
+     ],
+     "stratify_by": "department",
+     "magnitude": null,
+     "minimum_share": null
+    }
+   ],
+   "labels": [
+    "How Female applicants and Male applicants compare on admission rate overall (Department A only) (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 2.4,
+   "provider": {
+    "status": "not_used",
+    "reason": null
+   },
+   "trace": [],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "admissions",
+     "dimension": "group",
+     "group_a": "Female",
+     "group_b": "Male",
+     "metric": "admission_rate",
+     "operator": "compare",
+     "scope": "overall",
+     "filters": [
+      {
+       "column": "department",
+       "op": "eq",
+       "values": [
+        "A"
+       ],
+       "exclusion": null
+      }
+     ],
+     "stratify_by": "department",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    "verdict": "descriptive_only",
+    "issues": [
+     "repeated_group",
+     "multiple_assertions"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "How Female applicants and Male applicants compare on admission rate overall (Department A only)?",
+    "gap": "6043/29700",
+    "row_ids": [
+     "A-F",
+     "A-M"
+    ]
+   },
+   "selection_ms": 16.0,
+   "id": "R22",
+   "arm": "fixed",
+   "calls": 0
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "unbound_phrase"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "carriers",
+     "dimension": "airline",
+     "group_a": "WN",
+     "group_b": "DL",
+     "metric": "late_rate",
+     "operator": "gt",
+     "scope": "overall",
+     "filters": [
+      {
+       "column": "airport",
+       "op": "in",
+       "values": [
+        "BNA",
+        "BWI",
+        "DEN",
+        "LAS",
+        "MCO",
+        "MDW",
+        "PHX"
+       ],
+       "exclusion": "single_omission"
+      }
+     ],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": null
+    }
+   ],
+   "labels": [
+    "Southwest had a higher late-arrival rate than Delta overall (excluding Atlanta) (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 3.0,
+   "provider": {
+    "status": "not_used",
+    "reason": null
+   },
+   "trace": [],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "carriers",
+     "dimension": "airline",
+     "group_a": "WN",
+     "group_b": "DL",
+     "metric": "late_rate",
+     "operator": "gt",
+     "scope": "overall",
+     "filters": [
+      {
+       "column": "airport",
+       "op": "in",
+       "values": [
+        "BNA",
+        "BWI",
+        "DEN",
+        "LAS",
+        "MCO",
+        "MDW",
+        "PHX"
+       ],
+       "exclusion": "single_omission"
+      }
+     ],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    "verdict": "supported",
+    "issues": [
+     "unbound_phrase"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "Southwest had a higher late-arrival rate than Delta overall (excluding Atlanta).",
+    "gap": "3023692/16417775",
+    "row_ids": [
+     "DL-BNA",
+     "DL-BWI",
+     "DL-DEN",
+     "DL-LAS",
+     "DL-MCO",
+     "DL-MDW",
+     "DL-PHX",
+     "WN-BNA",
+     "WN-BWI",
+     "WN-DEN",
+     "WN-LAS",
+     "WN-MCO",
+     "WN-MDW",
+     "WN-PHX"
+    ]
+   },
+   "selection_ms": 32.5,
+   "id": "R23",
+   "arm": "fixed",
+   "calls": 0
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "unbound_phrase"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "carriers",
+     "dimension": "airline",
+     "group_a": "WN",
+     "group_b": "DL",
+     "metric": "late_rate",
+     "operator": "gt",
+     "scope": "overall",
+     "filters": [
+      {
+       "column": "airport",
+       "op": "in",
+       "values": [
+        "BNA",
+        "BWI",
+        "DEN",
+        "LAS",
+        "MCO",
+        "MDW",
+        "PHX"
+       ],
+       "exclusion": "single_omission"
+      }
+     ],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": null
+    }
+   ],
+   "labels": [
+    "Southwest had a higher late-arrival rate than Delta overall (excluding Atlanta) (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 1050.7,
+   "provider": {
+    "status": "live",
+    "reason": null
+   },
+   "trace": [
+    {
+     "stage": "challenge",
+     "attempt": 1,
+     "duration_ms": 1043,
+     "requested": "auto",
+     "returned": "deepseek-v4p1-flash-1214-ultrafast",
+     "status": "validated",
+     "usage": {
+      "prompt_tokens": 848,
+      "completion_tokens": 125,
+      "total_tokens": 973
+     },
+     "detail": {
+      "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+      "model_anomaly": null,
+      "reasons": []
+     }
+    }
+   ],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "carriers",
+     "dimension": "airline",
+     "group_a": "WN",
+     "group_b": "DL",
+     "metric": "late_rate",
+     "operator": "gt",
+     "scope": "overall",
+     "filters": [
+      {
+       "column": "airport",
+       "op": "in",
+       "values": [
+        "BNA",
+        "BWI",
+        "DEN",
+        "LAS",
+        "MCO",
+        "MDW",
+        "PHX"
+       ],
+       "exclusion": "single_omission"
+      }
+     ],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    "verdict": "supported",
+    "issues": [
+     "unbound_phrase"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "Southwest had a higher late-arrival rate than Delta overall (excluding Atlanta).",
+    "gap": "3023692/16417775",
+    "row_ids": [
+     "DL-BNA",
+     "DL-BWI",
+     "DL-DEN",
+     "DL-LAS",
+     "DL-MCO",
+     "DL-MDW",
+     "DL-PHX",
+     "WN-BNA",
+     "WN-BWI",
+     "WN-DEN",
+     "WN-LAS",
+     "WN-MCO",
+     "WN-MDW",
+     "WN-PHX"
+    ]
+   },
+   "selection_ms": 28.9,
+   "id": "R23",
+   "arm": "auto",
+   "calls": 1
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "modal_wording",
+    "unbound_phrase"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "airlines",
+     "dimension": "airline",
+     "group_a": "America West",
+     "group_b": "Alaska",
+     "metric": "delay_rate",
+     "operator": "gt",
+     "scope": "every_stratum",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": null
+    }
+   ],
+   "labels": [
+    "America West had a higher delay rate than Alaska at every airport (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 1616.1,
+   "provider": {
+    "status": "live",
+    "reason": null
+   },
+   "trace": [
+    {
+     "stage": "interpret",
+     "attempt": 1,
+     "duration_ms": 1613,
+     "requested": "auto",
+     "returned": "deepseek-v4p1-flash-1214-ultrafast",
+     "status": "validated",
+     "usage": {
+      "prompt_tokens": 874,
+      "completion_tokens": 983,
+      "total_tokens": 1857
+     },
+     "detail": {
+      "label": "Auto \u00b7 deepseek-v4p1-flash-1214-ultrafast",
+      "model_anomaly": null,
+      "reasons": []
+     }
+    }
+   ],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "airlines",
+     "dimension": "airline",
+     "group_a": "America West",
+     "group_b": "Alaska",
+     "metric": "delay_rate",
+     "operator": "gt",
+     "scope": "every_stratum",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    "verdict": "supported",
+    "issues": [
+     "modal_wording",
+     "unbound_phrase"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "America West had a higher delay rate than Alaska at every airport.",
+    "gap": "-25952/1090975",
+    "row_ids": [
+     "AK-LAX",
+     "AK-PHX",
+     "AK-SAN",
+     "AK-SEA",
+     "AK-SFO",
+     "AW-LAX",
+     "AW-PHX",
+     "AW-SAN",
+     "AW-SEA",
+     "AW-SFO"
+    ]
+   },
+   "selection_ms": 26.5,
+   "id": "R24",
+   "arm": "auto",
+   "calls": 1
+  },
+  {
+   "state": "awaiting_choice",
+   "plan": null,
+   "verdict": null,
+   "issues": [
+    "modal_wording",
+    "unbound_phrase"
+   ],
+   "options": [
+    {
+     "schema_version": 2,
+     "dataset_id": "airlines",
+     "dimension": "airline",
+     "group_a": "America West",
+     "group_b": "Alaska",
+     "metric": "delay_rate",
+     "operator": "gt",
+     "scope": "every_stratum",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": null
+    }
+   ],
+   "labels": [
+    "America West had a higher delay rate than Alaska at every airport (compares rates)"
+   ],
+   "normalized": null,
+   "first_ms": 2.4,
+   "provider": {
+    "status": "not_used",
+    "reason": null
+   },
+   "trace": [],
+   "selection": {
+    "state": "complete",
+    "plan": {
+     "schema_version": 2,
+     "dataset_id": "airlines",
+     "dimension": "airline",
+     "group_a": "America West",
+     "group_b": "Alaska",
+     "metric": "delay_rate",
+     "operator": "gt",
+     "scope": "every_stratum",
+     "filters": [],
+     "stratify_by": "airport",
+     "magnitude": null,
+     "minimum_share": null
+    },
+    "verdict": "supported",
+    "issues": [
+     "modal_wording",
+     "unbound_phrase"
+    ],
+    "options": [],
+    "labels": [],
+    "normalized": "America West had a higher delay rate than Alaska at every airport.",
+    "gap": "-25952/1090975",
+    "row_ids": [
+     "AK-LAX",
+     "AK-PHX",
+     "AK-SAN",
+     "AK-SEA",
+     "AK-SFO",
+     "AW-LAX",
+     "AW-PHX",
+     "AW-SAN",
+     "AW-SEA",
+     "AW-SFO"
+    ]
+   },
+   "selection_ms": 19.3,
+   "id": "R24",
+   "arm": "fixed",
+   "calls": 0
+  }
+ ],
+ "sent": 24,
+ "blocked": 0,
+ "regression": true,
+ "application_sha256": {
+  "apps/api/rowproof/__init__.py": "be72af2050d3617d16407e842886c73cc9007df5208566b3b3ce0ca93a84ec0f",
+  "apps/api/rowproof/canonical.py": "1f80ba52d561491e861b6da83bc1dfe57e8f0cd10142a691f7d60b0bd4689b13",
+  "apps/api/rowproof/config.py": "8128b2ded7f266d5f2956f55ec8f5f2b0b9a5619c8dd1c0933589a1304f845d1",
+  "apps/api/rowproof/engine/__init__.py": "e77d067fa859ec81b2e9609b7add6eb8d86baa51293f77eae9e9adab44952b0f",
+  "apps/api/rowproof/engine/bounds.py": "ba995ff4a0da9e5c89c243e8237e70c5ac83758698ee30ad9af1f6e582b9752b",
+  "apps/api/rowproof/engine/checks.py": "94be41e99346bf4e988cb5ff59e58ebaa26ac8be72de3a9039074585c674d488",
+  "apps/api/rowproof/engine/compiler.py": "ec349d0d0a92d110e2a01c393201c7889bce2542b72aa546c396e3fef5112dac",
+  "apps/api/rowproof/engine/corrections.py": "6b53c26a25bcc805d004ecc205a02fafdf4f4b44996c84b0d8a6fefb022da822",
+  "apps/api/rowproof/engine/provenance.py": "724c345204c11025043d7b3e49b6e8ba3c0d08d1fed30ee2e4107749c09faea0",
+  "apps/api/rowproof/engine/verdicts.py": "b0404a285e14891a90d1c4132b299d12ded07d42c8cb3507e98d7c8b27fda76b",
+  "apps/api/rowproof/engine/wording.py": "f8e66cad5377868a9be941830045f4321a2ca8ab62bb606519913dafda28d3a0",
+  "apps/api/rowproof/errors.py": "11fece849c1946decbc9a03a7b4b55c1ed6d05cdf5d2b6f9f981505183231560",
+  "apps/api/rowproof/events.py": "445bf8bafa6b7c6cb4a5fd3d1dcf0ad658467b6d38c61186bf46c6a6245c51b7",
+  "apps/api/rowproof/export/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "apps/api/rowproof/export/brief.py": "19a8d92dfb03d2ece434ce42472ef3074bd01437c5f3d65ff74bdb0d8a590a61",
+  "apps/api/rowproof/export/bundle.py": "7fab2e705fe6fe72fa29d4eda9f07e7a80f28583226885b8a37eddaad1ba3dd1",
+  "apps/api/rowproof/export/replay.py": "17fc69638456e738e3e3825a82e5c662c815e0e4ad694f740621a5dbb102211c",
+  "apps/api/rowproof/export/templates.py": "10322b33bb5857cb25bf490e04c71e7deda85ee3e7a643ee63608c62a5b1168d",
+  "apps/api/rowproof/imports.py": "83222b830a99bc2b7db33bd0d7d826c8c6071d9df57480c0e006a888bc0269a6",
+  "apps/api/rowproof/language.py": "e62e38f07113faa2cf53ef669100079c7e4b130cf1668ef4845fa79168463486",
+  "apps/api/rowproof/limits.py": "cc6fe58deb546aa0143d68ab51cf177a4e8724b1d2cd59f68be202bea470213d",
+  "apps/api/rowproof/main.py": "6ce38465da59ef2367b918ca8c1625b2ae695933aad36177425d4ee2f7c54ba4",
+  "apps/api/rowproof/nexus/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "apps/api/rowproof/nexus/client.py": "20d634aa1b9ccedc36f43c85ffd13fca927fece53d323c8e857f3714c33ff98f",
+  "apps/api/rowproof/nexus/prompts.py": "dbcc21ff9c5b033a330b019b2c928c5cffb900f269c4c50c911ba38860a36591",
+  "apps/api/rowproof/nexus/telemetry.py": "615a6964d78851d919070b659bb8aad91448442634e721eb9be63873ffa80092",
+  "apps/api/rowproof/nexus/validation.py": "b78890154ac92d4279e3d99ea33f262245e41608bea53990dfb470dcbdbb1e33",
+  "apps/api/rowproof/present.py": "46a340f13710a455c9eb1a926fd89cf2d6d6f1896315e2bc92371d3faa106f8b",
+  "apps/api/rowproof/registry.py": "fe8e12236e1c436225d9253e187becded126fa2472aaad69c960745959b334d8",
+  "apps/api/rowproof/responses.py": "7a62c29592e754f4ac0536eb0c27511455cc3e933c95623121fe5cfdc9e77742",
+  "apps/api/rowproof/runs.py": "9cb7707e7477e3116e80e1f7bd93b8858f0e52cb95cf5f186a0bd734c1850179",
+  "apps/api/rowproof/schemas.py": "0b94d23b3b9f6ac43f69b9571fbd46526b7f66abd882b3a5a34d9407824d5634",
+  "apps/api/rowproof/snapshots.py": "6eb88b9cf5887380fa899e15c197835c81d003850ba27487dbc7b73843917c62",
+  "apps/api/rowproof/storage.py": "ccd3303ae82d22cc9f938dc3f0fd52dd00488856c3087fb27bbdd6a1115e016d",
+  "apps/api/rowproof/study.py": "e6e2c3082ef57e5831936d844874733f6f6f5eb048f68d1d152f54eb7e9fd6d1",
+  "apps/api/rowproof/study_reports.py": "d580c45869a9b43ff6415adcfe2047570bb5666efc021df148fbbd528bbb2343"
+ },
+ "max_per_case": 1
+}

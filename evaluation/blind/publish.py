@@ -41,11 +41,11 @@ def compact(row):
 def build():
     catalog = Catalog.load(ROOT / "data")
     first = load(HERE / "observations.json")
-    later = load(HERE / "regression.json")
+    later = load(HERE / "revised-results.json")
     totals = rescore(first)
-    final = rescore(later)["fixed_all"]
+    final = rescore(later)
     paired = {(r["id"], r["arm"]): r for r in first["records"]}
-    current = {r["id"]: r for r in later["records"]}
+    current = {(r["id"], r["arm"]): r for r in later["records"]}
     items = []
     for request in cases():
         identifier = request["id"]
@@ -61,8 +61,9 @@ def build():
                       "explanation": load(HERE / "review.json")[identifier]["rationale"],
                       "detail": request.get("calculation", {}).get("detail"),
                       "fixed": compact(paired[identifier, "fixed"]), "auto": compact(paired.get((identifier, "auto"))),
-                      "updated": compact(current[identifier])})
-    return {"recorded": first["started_utc"], "cases": items, "totals": totals, "regression": final,
+                      "updated": compact(current[identifier, "fixed"]), "repeat": compact(current[identifier, "auto"])})
+    return {"recorded": first["started_utc"], "cases": items, "totals": totals, "regression": final["fixed_all"],
+            "revisedAuto": final["auto"],
             "transfer": review()["transfer-results"]["corrected"]}
 
 

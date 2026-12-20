@@ -31,7 +31,7 @@ function Measurement({ name, result }: { name: string; result: typeof fixed | ty
   );
 }
 
-function Reading({ name, result, stop }: { name: string; result: Case["fixed"] | Case["auto"]; stop: boolean }) {
+function Reading({ name, result, stop }: { name: string; result: Case["fixed"] | Case["auto"] | Case["repeat"]; stop: boolean }) {
   const immediate = result.state === "complete";
   const outcome = !result.success ? "Missed" : stop ? "Withheld" : immediate ? "Answered immediately" : "Matched after selection";
   return (
@@ -41,7 +41,7 @@ function Reading({ name, result, stop }: { name: string; result: Case["fixed"] |
       <p>{result.label ? <>{immediate ? "Answer" : "First suggestion"} · {result.label}</> : "Asked for clarification without a suggestion."}</p>
       <small>{result.ms} ms to first response{!stop && result.selectionMs != null && ` · ${result.selectionMs} ms to calculate`}</small>
       {result.attempts.map((a, i) => (
-        <small key={i}>{a.model} · {a.status} · {a.tokens} tokens</small>
+        <small key={i}>{a.model ?? "Model undisclosed"} · {a.status} · {a.tokens == null ? "Usage unavailable" : a.tokens + " tokens"}</small>
       ))}
     </div>
   );
@@ -118,8 +118,11 @@ function Explorer() {
         {stop && <p className="reader-stop">Only the decision to pause earned credit. Any suggestion changes the question and needs review.</p>}
         <div className="reader-update">
           <details>
-            <summary>Inspect the revised fixed rules on {item.id}</summary>
-            <Reading name="Retest on a known question" result={item.updated} stop={stop} />
+            <summary>Compare the revised readers on {item.id}</summary>
+            <div className="reader-pair">
+              <Reading name="Revised rules" result={item.updated} stop={stop} />
+              <Reading name="Revised with Nexus" result={item.repeat} stop={stop} />
+            </div>
           </details>
         </div>
         <Reference key={item.id} item={item} />
@@ -144,6 +147,10 @@ export default function Evaluation() {
       <p>
         We counted a correct immediate answer or a correct result after selecting the first suggestion.
         A script always picked the first option without seeing the key. Timing ends at the first response.
+      </p>
+      <p className="reader-repeat">
+        <b>After the fixes, both readers tied.</b> On these same 16 clear requests they each answered 3 immediately
+        and 16 after the first suggestion was allowed. One Nexus request timed out and used fixed rules.
       </p>
       <details>
         <summary>Scoring, model calls and limitations</summary>
@@ -175,6 +182,10 @@ export default function Evaluation() {
         The original scorer credited 7/8 after selection. A review of the same records found that two equivalent
         filters selected identical rows, bringing that to {transfer.clear.after_first_option}/{transfer.clear.n}.
         All {transfer.stop.n} required stops held.
+      </p>
+      <p>
+        The repeat used {report.revisedAuto.calls} additional calls, with {report.revisedAuto.median_ms} ms median time to
+        the first response. This measures performance on questions we already knew.
       </p>
       <a href={audit}>Review both scores and reproduce the calculations</a>
     </section>

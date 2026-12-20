@@ -41,3 +41,4 @@
 .reader-update { border-top: 1px solid var(--line); padding: 16px clamp(16px, 2vw, 28px); }
 .reader-update details { margin: 0; border: none; padding: 0; }
 .reader-update .reader-response { margin-top: 16px; }
+.reader-report .reader-repeat { padding: 14px 18px; background: var(--tint); border-left: 3px solid var(--accent); }

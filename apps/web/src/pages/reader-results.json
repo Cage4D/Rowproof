@@ -61,10 +61,27 @@
         "success": true,
         "state": "awaiting_choice",
         "label": "Southwest had a late-arrival rate at least 19.25 percentage points higher than Delta overall (compares rates)",
-        "ms": 8.7,
-        "selectionMs": 30.1,
+        "ms": 10.1,
+        "selectionMs": 40.4,
         "provider": "not_used",
         "attempts": []
+      },
+      "repeat": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Southwest had a late-arrival rate at least 19.25 percentage points higher than Delta overall (compares rates)",
+        "ms": 1486.2,
+        "selectionMs": 30.2,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "status": "validated",
+            "time": 1483,
+            "tokens": 1232
+          }
+        ]
       }
     },
     {
@@ -125,10 +142,27 @@
         "success": true,
         "state": "awaiting_choice",
         "label": "Male applicants could have a higher admission rate than Female applicants under at least one shared department mix with at least 9% for each department (compares rates)",
-        "ms": 5.2,
-        "selectionMs": 29.4,
+        "ms": 3.8,
+        "selectionMs": 30.0,
         "provider": "not_used",
         "attempts": []
+      },
+      "repeat": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Male applicants could have a higher admission rate than Female applicants under at least one shared department mix with at least 9% for each department (compares rates)",
+        "ms": 2007.6,
+        "selectionMs": 33.7,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "status": "validated",
+            "time": 2001,
+            "tokens": 2193
+          }
+        ]
       }
     },
     {
@@ -173,10 +207,27 @@
         "success": true,
         "state": "awaiting_choice",
         "label": "How Campaign B and Campaign A compare on conversion rate overall (compares rates)",
-        "ms": 5.2,
-        "selectionMs": 20.2,
+        "ms": 8.1,
+        "selectionMs": 23.3,
         "provider": "not_used",
         "attempts": []
+      },
+      "repeat": {
+        "first": true,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Campaign B had a higher conversion rate than Campaign A overall (compares rates)",
+        "ms": 1501.9,
+        "selectionMs": 34.8,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "status": "validated",
+            "time": 1495,
+            "tokens": 1282
+          }
+        ]
       }
     },
     {
@@ -234,10 +285,27 @@
         "success": true,
         "state": "complete",
         "label": "Alaska had a higher delay rate than America West overall.",
-        "ms": 29.1,
+        "ms": 30.4,
         "selectionMs": null,
         "provider": "not_used",
         "attempts": []
+      },
+      "repeat": {
+        "first": true,
+        "success": true,
+        "state": "complete",
+        "label": "Alaska had a higher delay rate than America West overall.",
+        "ms": 1128.7,
+        "selectionMs": null,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "status": "validated",
+            "time": 1095,
+            "tokens": 1107
+          }
+        ]
       }
     },
     {
@@ -282,10 +350,27 @@
         "success": true,
         "state": "awaiting_choice",
         "label": null,
-        "ms": 3.2,
+        "ms": 5.1,
         "selectionMs": null,
         "provider": "not_used",
         "attempts": []
+      },
+      "repeat": {
+        "first": true,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": null,
+        "ms": 1027.8,
+        "selectionMs": null,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "status": "validated",
+            "time": 1024,
+            "tokens": 990
+          }
+        ]
       }
     },
     {
@@ -343,10 +428,27 @@
         "success": true,
         "state": "awaiting_choice",
         "label": "Campaign A had a higher conversion rate than Campaign B in every audience (compares rates)",
-        "ms": 4.2,
-        "selectionMs": 29.4,
+        "ms": 3.2,
+        "selectionMs": 32.5,
         "provider": "not_used",
         "attempts": []
+      },
+      "repeat": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Campaign A had a higher conversion rate than Campaign B in every audience (compares rates)",
+        "ms": 1089.0,
+        "selectionMs": 21.2,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "glm-5p3",
+            "status": "validated",
+            "time": 1084,
+            "tokens": 601
+          }
+        ]
       }
     },
     {
@@ -404,10 +506,27 @@
         "success": true,
         "state": "awaiting_choice",
         "label": "Female applicants had a higher admission rate than Male applicants in every department (compares rates)",
-        "ms": 5.2,
-        "selectionMs": 31.1,
+        "ms": 5.8,
+        "selectionMs": 33.1,
         "provider": "not_used",
         "attempts": []
+      },
+      "repeat": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Female applicants had a higher admission rate than Male applicants in every department (compares rates)",
+        "ms": 1328.9,
+        "selectionMs": 28.9,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "glm-5p3",
+            "status": "validated",
+            "time": 1325,
+            "tokens": 880
+          }
+        ]
       }
     },
     {
@@ -477,10 +596,27 @@
         "success": true,
         "state": "awaiting_choice",
         "label": "Alaska had a higher delay rate than America West overall (excluding Seattle) (compares rates)",
-        "ms": 4.6,
-        "selectionMs": 20.5,
+        "ms": 2.8,
+        "selectionMs": 19.6,
         "provider": "not_used",
         "attempts": []
+      },
+      "repeat": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Alaska had a higher delay rate than America West overall (excluding Seattle) (compares rates)",
+        "ms": 763.3,
+        "selectionMs": 19.5,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "status": "validated",
+            "time": 759,
+            "tokens": 883
+          }
+        ]
       }
     },
     {
@@ -543,10 +679,27 @@
         "success": true,
         "state": "awaiting_choice",
         "label": "Campaign A had a conversion rate at least 48.4 percentage points higher than Campaign B overall (compares rates)",
-        "ms": 3.8,
-        "selectionMs": 20.3,
+        "ms": 3.4,
+        "selectionMs": 18.6,
         "provider": "not_used",
         "attempts": []
+      },
+      "repeat": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Campaign A had a conversion rate at least 48.4 percentage points higher than Campaign B overall (compares rates)",
+        "ms": 1423.3,
+        "selectionMs": 20.3,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "glm-5p3",
+            "status": "validated",
+            "time": 1418,
+            "tokens": 720
+          }
+        ]
       }
     },
     {
@@ -607,10 +760,27 @@
         "success": true,
         "state": "awaiting_choice",
         "label": "Delta would have a lower late-arrival rate than Southwest under every shared airport mix (compares rates)",
-        "ms": 3.4,
-        "selectionMs": 33.6,
+        "ms": 2.6,
+        "selectionMs": 27.8,
         "provider": "not_used",
         "attempts": []
+      },
+      "repeat": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Delta would have a lower late-arrival rate than Southwest under every shared airport mix (compares rates)",
+        "ms": 981.8,
+        "selectionMs": 49.7,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "status": "validated",
+            "time": 975,
+            "tokens": 999
+          }
+        ]
       }
     },
     {
@@ -655,10 +825,27 @@
         "success": true,
         "state": "awaiting_choice",
         "label": null,
-        "ms": 2.7,
+        "ms": 2.6,
         "selectionMs": null,
         "provider": "not_used",
         "attempts": []
+      },
+      "repeat": {
+        "first": true,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": null,
+        "ms": 1151.8,
+        "selectionMs": null,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "status": "validated",
+            "time": 1146,
+            "tokens": 1060
+          }
+        ]
       }
     },
     {
@@ -703,10 +890,27 @@
         "success": true,
         "state": "awaiting_choice",
         "label": "Alaska had a lower delay rate than America West overall (compares rates)",
-        "ms": 3.2,
-        "selectionMs": 34.7,
+        "ms": 7.6,
+        "selectionMs": 47.0,
         "provider": "not_used",
         "attempts": []
+      },
+      "repeat": {
+        "first": true,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Alaska had fewer delayed flights than America West overall (compares raw counts)",
+        "ms": 1176.8,
+        "selectionMs": 39.1,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "status": "validated",
+            "time": 1165,
+            "tokens": 1243
+          }
+        ]
       }
     },
     {
@@ -767,10 +971,27 @@
         "success": true,
         "state": "awaiting_choice",
         "label": "Campaign B would have a higher conversion rate than Campaign A under every shared audience mix (compares rates)",
-        "ms": 3.4,
-        "selectionMs": 20.5,
+        "ms": 3.2,
+        "selectionMs": 33.6,
         "provider": "not_used",
         "attempts": []
+      },
+      "repeat": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Campaign B would have a higher conversion rate than Campaign A under every shared audience mix (compares rates)",
+        "ms": 1084.6,
+        "selectionMs": 79.4,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "status": "validated",
+            "time": 1075,
+            "tokens": 852
+          }
+        ]
       }
     },
     {
@@ -828,10 +1049,27 @@
         "success": true,
         "state": "awaiting_choice",
         "label": "Male applicants had a higher admission rate than Female applicants overall (compares rates)",
-        "ms": 3.2,
-        "selectionMs": 29.2,
+        "ms": 3.4,
+        "selectionMs": 28.1,
         "provider": "not_used",
         "attempts": []
+      },
+      "repeat": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Male applicants had a higher admission rate than Female applicants overall (compares rates)",
+        "ms": 1690.0,
+        "selectionMs": 28.5,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "status": "validated",
+            "time": 1687,
+            "tokens": 1154
+          }
+        ]
       }
     },
     {
@@ -889,10 +1127,27 @@
         "success": true,
         "state": "complete",
         "label": "Delta had a lower late-arrival rate than Southwest at every airport.",
-        "ms": 37.6,
+        "ms": 30.2,
         "selectionMs": null,
         "provider": "not_used",
         "attempts": []
+      },
+      "repeat": {
+        "first": true,
+        "success": true,
+        "state": "complete",
+        "label": "Delta had a lower late-arrival rate than Southwest at every airport.",
+        "ms": 1322.1,
+        "selectionMs": null,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "glm-5p3",
+            "status": "validated",
+            "time": 1293,
+            "tokens": 926
+          }
+        ]
       }
     },
     {
@@ -937,10 +1192,27 @@
         "success": true,
         "state": "awaiting_choice",
         "label": null,
-        "ms": 3.3,
+        "ms": 3.0,
         "selectionMs": null,
         "provider": "not_used",
         "attempts": []
+      },
+      "repeat": {
+        "first": true,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": null,
+        "ms": 1167.3,
+        "selectionMs": null,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "status": "validated",
+            "time": 1164,
+            "tokens": 1043
+          }
+        ]
       }
     },
     {
@@ -998,10 +1270,27 @@
         "success": true,
         "state": "awaiting_choice",
         "label": "Campaign B had a higher conversion rate than Campaign A overall (compares rates)",
-        "ms": 2.9,
-        "selectionMs": 24.4,
+        "ms": 5.1,
+        "selectionMs": 58.2,
         "provider": "not_used",
         "attempts": []
+      },
+      "repeat": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Campaign B had a higher conversion rate than Campaign A overall (compares rates)",
+        "ms": 2686.1,
+        "selectionMs": 19.8,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "status": "validated",
+            "time": 2683,
+            "tokens": 1077
+          }
+        ]
       }
     },
     {
@@ -1062,10 +1351,27 @@
         "success": true,
         "state": "complete",
         "label": "Male applicants could have a higher admission rate than Female applicants under at least one shared department mix with at least 8% for each department.",
-        "ms": 25.6,
+        "ms": 30.0,
         "selectionMs": null,
         "provider": "not_used",
         "attempts": []
+      },
+      "repeat": {
+        "first": true,
+        "success": true,
+        "state": "complete",
+        "label": "Male applicants could have a higher admission rate than Female applicants under at least one shared department mix with at least 8% for each department.",
+        "ms": 3152.7,
+        "selectionMs": null,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "glm-5p3",
+            "status": "validated",
+            "time": 3129,
+            "tokens": 855
+          }
+        ]
       }
     },
     {
@@ -1110,10 +1416,27 @@
         "success": true,
         "state": "awaiting_choice",
         "label": "How Southwest and Delta compare on late-arrival rate overall (compares rates)",
-        "ms": 2.6,
-        "selectionMs": 29.2,
+        "ms": 3.1,
+        "selectionMs": 30.2,
         "provider": "not_used",
         "attempts": []
+      },
+      "repeat": {
+        "first": true,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "How Southwest and Delta compare on late-arrival rate overall (compares rates)",
+        "ms": 8009.3,
+        "selectionMs": 31.1,
+        "provider": "degraded",
+        "attempts": [
+          {
+            "model": null,
+            "status": "timeout",
+            "time": 8001,
+            "tokens": null
+          }
+        ]
       }
     },
     {
@@ -1174,10 +1497,27 @@
         "success": true,
         "state": "awaiting_choice",
         "label": "America West could have a lower delay rate than Alaska under at least one shared airport mix with at least 12% for each airport (compares rates)",
-        "ms": 3.4,
-        "selectionMs": 27.5,
+        "ms": 3.1,
+        "selectionMs": 28.7,
         "provider": "not_used",
         "attempts": []
+      },
+      "repeat": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "America West could have a lower delay rate than Alaska under at least one shared airport mix with at least 12% for each airport (compares rates)",
+        "ms": 2041.7,
+        "selectionMs": 29.2,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "status": "validated",
+            "time": 2035,
+            "tokens": 2051
+          }
+        ]
       }
     },
     {
@@ -1222,10 +1562,27 @@
         "success": true,
         "state": "awaiting_choice",
         "label": "Campaign A could have a higher conversion rate than Campaign B under at least one shared audience mix with at least 30% for each audience (compares rates)",
-        "ms": 2.8,
-        "selectionMs": 18.0,
+        "ms": 3.0,
+        "selectionMs": 17.6,
         "provider": "not_used",
         "attempts": []
+      },
+      "repeat": {
+        "first": true,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Campaign A could have a higher conversion rate than Campaign B under at least one shared audience mix with at least 30% for each audience (compares rates)",
+        "ms": 1323.6,
+        "selectionMs": 18.0,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "glm-5p3",
+            "status": "validated",
+            "time": 1315,
+            "tokens": 626
+          }
+        ]
       }
     },
     {
@@ -1270,10 +1627,27 @@
         "success": true,
         "state": "awaiting_choice",
         "label": "How Female applicants and Male applicants compare on admission rate overall (Department A only) (compares rates)",
-        "ms": 2.8,
-        "selectionMs": 17.5,
+        "ms": 2.4,
+        "selectionMs": 16.0,
         "provider": "not_used",
         "attempts": []
+      },
+      "repeat": {
+        "first": true,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Female applicants had a higher admission rate than Male applicants overall (Department A only) (compares rates)",
+        "ms": 1414.6,
+        "selectionMs": 17.1,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "status": "validated",
+            "time": 1411,
+            "tokens": 1699
+          }
+        ]
       }
     },
     {
@@ -1346,10 +1720,27 @@
         "success": true,
         "state": "awaiting_choice",
         "label": "Southwest had a higher late-arrival rate than Delta overall (excluding Atlanta) (compares rates)",
-        "ms": 2.8,
-        "selectionMs": 20.2,
+        "ms": 3.0,
+        "selectionMs": 32.5,
         "provider": "not_used",
         "attempts": []
+      },
+      "repeat": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "Southwest had a higher late-arrival rate than Delta overall (excluding Atlanta) (compares rates)",
+        "ms": 1050.7,
+        "selectionMs": 28.9,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "status": "validated",
+            "time": 1043,
+            "tokens": 973
+          }
+        ]
       }
     },
     {
@@ -1407,10 +1798,27 @@
         "success": true,
         "state": "awaiting_choice",
         "label": "America West had a higher delay rate than Alaska at every airport (compares rates)",
-        "ms": 2.6,
-        "selectionMs": 20.2,
+        "ms": 2.4,
+        "selectionMs": 19.3,
         "provider": "not_used",
         "attempts": []
+      },
+      "repeat": {
+        "first": false,
+        "success": true,
+        "state": "awaiting_choice",
+        "label": "America West had a higher delay rate than Alaska at every airport (compares rates)",
+        "ms": 1616.1,
+        "selectionMs": 26.5,
+        "provider": "live",
+        "attempts": [
+          {
+            "model": "deepseek-v4p1-flash-1214-ultrafast",
+            "status": "validated",
+            "time": 1613,
+            "tokens": 1857
+          }
+        ]
       }
     }
   ],
@@ -1665,10 +2073,10 @@
     },
     "n": 24,
     "timed": 24,
-    "median_ms": 3.4,
+    "median_ms": 3.3,
     "range_ms": [
-      2.6,
-      37.6
+      2.4,
+      30.4
     ],
     "calls": 0,
     "failures": 0,
@@ -1677,6 +2085,61 @@
     "reported_tokens": null,
     "responses": {},
     "models": {}
+  },
+  "revisedAuto": {
+    "clear": {
+      "n": 16,
+      "first": 3,
+      "after_first_option": 16,
+      "wrong_automatic": 0,
+      "unhelpful_first": 0,
+      "options_on_stop": 0
+    },
+    "initial": {
+      "n": 8,
+      "first": 2,
+      "after_first_option": 8,
+      "wrong_automatic": 0,
+      "unhelpful_first": 0,
+      "options_on_stop": 0
+    },
+    "follow_up": {
+      "n": 8,
+      "first": 1,
+      "after_first_option": 8,
+      "wrong_automatic": 0,
+      "unhelpful_first": 0,
+      "options_on_stop": 0
+    },
+    "stop": {
+      "n": 8,
+      "first": 8,
+      "after_first_option": 8,
+      "wrong_automatic": 0,
+      "unhelpful_first": 0,
+      "options_on_stop": 5
+    },
+    "n": 24,
+    "timed": 24,
+    "median_ms": 1326.2,
+    "range_ms": [
+      763.3,
+      8009.3
+    ],
+    "calls": 24,
+    "failures": 0,
+    "fallbacks": 1,
+    "calls_with_usage": 23,
+    "reported_tokens": 26303,
+    "responses": {
+      "validated": 23,
+      "timeout": 1
+    },
+    "models": {
+      "deepseek-v4p1-flash-1214-ultrafast": 17,
+      "glm-5p3": 6,
+      "undisclosed": 1
+    }
   },
   "transfer": {
     "clear": {

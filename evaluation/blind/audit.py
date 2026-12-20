@@ -57,6 +57,7 @@ def audit():
     return {
         "recorded": {"fixed": recorded["fixed_paired"], "auto": recorded["auto"],
                      "change": recorded["nexus_changes"]["after_first_option"], **breakdown(report)},
+        "known_paired_retest": rescore(load(HERE / "revised-results.json")),
         "known_fixed_retest": results["regression"]["original"]["fixed_all"],
         "additional_fixed_requests": transfer,
     }
