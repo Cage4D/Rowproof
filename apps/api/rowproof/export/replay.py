@@ -20,7 +20,7 @@ from pathlib import Path
 from statistics import fmean
 
 BUNDLE_VERSION = 3
-ENGINE_VERSIONS = {"1.2.0"}
+ENGINE_VERSIONS = {"1.2.0", "1.2.1"}
 REQUIRED = (
     "manifest.json", "data.csv", "plan.json", "scenario.json", "facts.json", "checks.json", "bounds.json",
     "clauses.json", "queries.sql", "parameters.json", "trace.json", "report.md", "README.txt", "replay.py",
@@ -82,25 +82,28 @@ def places(x, n):
 
 def enough(values):
     values = {F(0), *values}
-    for n in range(2, 12):
-        if len({places(v, n) for v in values}) == len(values):
-            return n
-    return 12
+    n = 2
+    while len({places(v, n) for v in values}) != len(values):
+        n += 1
+    return n
 
 
-def show(x, unit, n=None, signed=False):
+def show(x, unit, n=None, signed=False, legacy=False):
     plus = "+" if x > 0 and (signed or unit in ("percentage_points", "relative_percent")) else ""
     if unit == "count":
         return plus + format(int(x), ",")
     tail = " pp" if unit == "percentage_points" else "%"
-    return plus + places(x * 100, enough([x * 100]) if n is None else n) + tail
+    digits = enough([x * 100]) if n is None else n
+    # Archived 1.2.0 reports capped precision at twelve decimal places.
+    return plus + places(x * 100, min(digits, 12) if legacy else digits) + tail
 
 
 # --- independent analysis --------------------------------------------------------------------
 
 
 class Study:
-    def __init__(self, manifest, rows, plan, floor, spec=None):
+    def __init__(self, manifest, rows, plan, floor, spec=None, *, legacy=False):
+        self.legacy = legacy
         self.m, self.plan, self.floor = manifest, plan, floor
         self.spec = spec or {"kind": "observed"}
         self.metric = manifest["metrics"][plan["metric"]]
@@ -131,7 +134,8 @@ class Study:
     def put(self, name, kind, unit, value, rows, n=None, signed=False):
         self.facts[name] = {
             "id": name, "kind": kind, "unit": unit, **rat(F(value)), "row_ids": sorted(set(rows)),
-            "display": show(F(value), unit, n, signed),
+            "scale": "1" if unit == "count" else "100",
+            "display": show(F(value), unit, n, signed, self.legacy),
         }
 
     def pair(self, prefix, cats):
@@ -395,7 +399,8 @@ class Study:
         if signs and self.reversal:
             found.append((0, -max(abs(g - self.gap) for g in self.gaps.values()), "finding.reversal"))
         elif len({s for s in signs if s != "tied"}) == 2:
-            found.append((0 if self.plan["scope"] == "every_stratum" else 2, F(0), "finding.mixed"))
+            first = self.plan["scope"] == "every_stratum" or (not self.legacy and self.plan["scope"] == "overall")
+            found.append((0 if first else 2, F(0), "finding.mixed"))
         for name in ("pooled", "equal"):
             new = self.mix.get("mix." + name)
             if new is not None and sign(new) == flip:
@@ -587,6 +592,7 @@ def verify(files):
     for line in files["checksums.sha256"].decode("utf-8").splitlines():
         match = re.fullmatch(r"([0-9a-f]{64})  ([A-Za-z0-9._-]+)", line)
         need(match, "malformed checksum list")
+        need(match[2] not in listed, "duplicate checksum entry")
         listed[match[2]] = match[1]
     need(set(listed) == set(REQUIRED), "the checksum list does not cover every file")
     for name in REQUIRED:
@@ -612,10 +618,13 @@ def verify(files):
             "weights": "mix.custom", "path": "path.at"}.get(spec["kind"], "observed")
     if first_difference({"spec": spec, "effective_plan": effective, "floor": rat(floor), "view": view}, scenario):
         problems.append("the scenario does not follow from the plan")
-    study = Study(manifest, rows, read_plan(effective, manifest), floor, spec)
+    legacy = top["engine_version"] == "1.2.0"
+    study = Study(manifest, rows, read_plan(effective, manifest), floor, spec, legacy=legacy)
     core = study.core()
 
     stored = {f["id"]: f for f in doc["facts.json"]}
+    if len(stored) != len(doc["facts.json"]):
+        problems.append("duplicate fact ID in facts.json")
     for name in sorted({*stored, *study.facts}):
         mine, theirs = study.facts.get(name), stored.get(name)
         if mine is None or theirs is None:
@@ -645,7 +654,7 @@ def verify(files):
         problems.append("the checked sentence belongs to a stale revision")
     for i, clause in enumerate(clauses["clauses"], start=1):
         cp = read_plan(clause["plan"], manifest)
-        sub = Study(manifest, rows, cp, unrat(cp["minimum_share"]) if cp["minimum_share"] else F(0))
+        sub = Study(manifest, rows, cp, unrat(cp["minimum_share"]) if cp["minimum_share"] else F(0), legacy=legacy)
         if clause["template_id"] != "qualifier.breakdown" and sub.claim()["status"] != "supported":
             problems.append(f"clause {i} is not supported by the data")
         elif clause["text"] != sub.sentence(clause["template_id"]):

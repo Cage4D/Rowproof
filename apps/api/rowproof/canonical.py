@@ -12,8 +12,6 @@ from collections.abc import Iterable
 from fractions import Fraction
 from typing import Any
 
-MAX_DECIMALS = 12
-
 
 def canonical_json(value: Any) -> bytes:
     """Sorted keys, no whitespace, UTF-8. Floats are refused: exact values travel as strings."""
@@ -58,10 +56,12 @@ def decimals_for(values: Iterable[Fraction], *, keep_nonzero: bool = False, star
     distinct = set(values)
     if keep_nonzero:
         distinct.add(Fraction(0))
-    for places in range(start, MAX_DECIMALS + 1):
-        if len({fixed(v, places) for v in distinct}) == len(distinct):
-            return places
-    return MAX_DECIMALS
+    # Distinct rational values have positive separation. A fixed precision cap can
+    # hide a real difference even on valid tables with two billion records.
+    places = start
+    while len({fixed(v, places) for v in distinct}) < len(distinct):
+        places += 1
+    return places
 
 
 def grouped(value: int) -> str:

@@ -119,6 +119,7 @@ class Coordinator:
 
     async def close(self) -> None:
         self.broker.close()
+        self._imports.clear()
         tasks = list(self._tasks.values())
         for task in tasks:
             task.cancel()
@@ -126,6 +127,7 @@ class Coordinator:
         self._pool.shutdown(wait=True, cancel_futures=True)
 
     def purge(self) -> None:
+        self._drop_old_imports()
         for record_id in self.store.purge():
             self._forget(record_id)
 
@@ -266,6 +268,9 @@ class Coordinator:
             raise RowproofError(429, "busy", "Too many files are open right now. Try again in a few minutes.", retryable=True, retry_after=60)
         import_id = new_id("imp")
         self._imports[import_id] = _Import(book, session.hash, time.time() + IMPORT_SECONDS)
+        # Release abandoned previews even when no more requests arrive. The
+        # callback retains the opaque ID only, never the workbook itself.
+        asyncio.get_running_loop().call_later(IMPORT_SECONDS, self._imports.pop, import_id, None)
         return {"import_id": import_id, "expires_at": self._imports[import_id].expires, "format": book.format, "file_sha256": book.sha256,
                 "sheets": [{"name": s.name, "hidden": s.hidden, "row_count": len(s.rows), "column_count": s.width} for s in book.sheets],
                 "view": imports.describe(book, book.sheet(None), None),
@@ -274,7 +279,8 @@ class Coordinator:
 
     def _drop_old_imports(self) -> None:
         now = time.time()
-        self._imports = {k: v for k, v in self._imports.items() if v.expires > now}
+        for key in [k for k, v in self._imports.items() if v.expires <= now]:
+            del self._imports[key]
 
     def _import(self, session: Session, import_id: str) -> imports.Workbook:
         self._drop_old_imports()

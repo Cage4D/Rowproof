@@ -135,7 +135,9 @@ def _true_size(an: Analysis, plan: Plan) -> Plan | None:
     actual = Fraction(int(result["actual"]["numerator"]), int(result["actual"]["denominator"]))
     for places in range(plan.magnitude.decimals, 5):  # type: ignore[union-attr]
         value = fixed(actual, places)
-        if Fraction(value) != 0:
+        # A tiny reference can produce a relative change beyond the nine-digit
+        # literal limit. The supported direction remains available separately.
+        if 0 < Fraction(value) < 1_000_000_000:
             size = {"kind": plan.magnitude.kind, "value": value, "comparator": "rounded"}  # type: ignore[union-attr]
             return plan.replace(magnitude=size)
     return None

@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 from typing import TYPE_CHECKING
 
-from ..canonical import fixed, number_word
+from ..canonical import decimals_for, fixed, number_word
 from ..schemas import Plan
 from .provenance import display
 from .wording import breakdown_text, direction_word, every_text, group_label, join, percent_text
@@ -65,12 +65,14 @@ def magnitude_result(plan: Plan, a: Fraction, b: Fraction) -> dict:
         "at_most": lambda: actual <= stated.fraction(),
     }[stated.comparator]()
     unit = "%" if stated.kind == "relative_percent" else " percentage points"
+    # Do not display a failed exact or threshold check as equal to the stated size.
+    digits = decimals_for([actual, stated.fraction()], keep_nonzero=True, start=max(4, stated.decimals))
     return {
         "direction_holds": toward > 0,
         "size_holds": size,
         "actual": {"numerator": str(actual.numerator), "denominator": str(actual.denominator)},
         "stated": stated.model_dump(mode="json"),
-        "actual_display": f"{fixed(actual, max(4, stated.decimals))}{unit}",
+        "actual_display": f"{fixed(actual, digits)}{unit}",
         "rounded_to": stated.decimals if stated.comparator == "rounded" else None,
     }
 
@@ -248,8 +250,9 @@ def findings(an: Analysis) -> list[Finding]:
         out.append(Finding("finding.preserved", "direction_preserved",
                            f"The direction held in every completed comparison ({len(compared)} of {len(compared)}).",
                            Fraction(0), ("observed.gap",)))
-    # A universal statement is directly refuted by a counterexample in the stated scope.
-    priority = {**FAMILY, "mixed_directions": 0} if plan.scope == "every_stratum" else FAMILY
+    # For observed populations, qualify the headline with the actual subgroup split first.
+    # A question about shared weights still leads with the relevant weighting result.
+    priority = {**FAMILY, "mixed_directions": 0} if plan.scope in ("overall", "every_stratum") else FAMILY
     return sorted(out, key=lambda f: (priority[f.kind], -f.change, f.id))
 
 

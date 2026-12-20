@@ -335,7 +335,10 @@ def _floor(r: Reading, t: _Text, noun: str, *, challenge: bool) -> None:
             r.ask("multiple_numbers", "Give one minimum share.")
         if re.search(rf"(?:exactly|at\s+most|below|{_APPROX})\s+$", t.low[: found[0].start()]):
             r.ask("floor_qualifier", "Only a minimum share can be set, as in \u201cat least 5% each\u201d.")
-        r.floor = _number(found[0]["n"]) / 100
+        try:
+            r.floor = Rational.of(_number(found[0]["n"]) / 100).fraction()
+        except ValueError:
+            r.ask("unsupported_precision", "The minimum share has too many digits. Use a shorter percentage.")
         for x in found:
             _bind(r, t, "minimum_share", x.start(), x.end())
             t.mask(x.start(), x.end())
@@ -471,6 +474,8 @@ def _direction(r: Reading, t: _Text) -> None:
     # "win rate" names a measure. It is only known when the table says what it is.
     win = t.take(r"\b(?!(?:wins?|lead)\s+(?:rates?|percentages?|proportions?)\b)(?:wins?|won|leads?|led|beats?|ahead|better|best|outperform(?:s|ed)?)\b")
     lose = t.take(r"\b(?:loses?|lost|trails?|trailed|worse|worst)\b")
+    if (win and lose) or (r.operator and (win or lose) and t.find(r"\b(?:and|or|but|while)\b|[.;:] +\S")):
+        r.ask("multiple_assertions", "Check the numerical comparison and the claim about who won separately.")
     if (win or lose) and r.operator is None:
         r.win = True
         for x in (*win, *lose):
@@ -481,8 +486,10 @@ def _direction(r: Reading, t: _Text) -> None:
 
 def _strata(r: Reading, t: _Text, strata: list, dataset: Dataset, base: Plan | None) -> None:
     dimension = dataset.manifest.stratum
-    leaving = r"\b(?:apart\s+from|other\s+than|excluding|exclude|excludes|without|except(?:\s+for)?|remov(?:e|ing)|drop(?:ping)?|leav(?:e|ing)(?:\s+out)?|omit(?:ting)?|ignor(?:e|ing)|minus|take\s+out)\b"
+    leaving = r"\b(?:apart\s+from|other\s+than|exclud(?:ing|ed?|es)|without|except(?:\s+for)?|remov(?:ed?|ing)|drop(?:ped|ping)?|leav(?:e|ing)(?:\s+out)?|left\s+out|omit(?:ted|ting)?|ignor(?:ed?|ing)|minus|take\s+out)\b"
     if not strata:
+        if t.find(leaving):
+            r.ask("missing_omission", f"Name the {dimension.noun} to leave out.")
         return
     values = list(dict.fromkeys(s[0] for s in strata))
     for _, start, end in strata:
@@ -495,11 +502,15 @@ def _strata(r: Reading, t: _Text, strata: list, dataset: Dataset, base: Plan | N
     elif base is not None:
         r.ask("changes_population", f"To look at one {dimension.noun} alone, start a new investigation with that filter.")
     else:
+        if len(values) > 1 and re.search(r"\bor\b", t.low[strata[0][2]:strata[-1][1]]):
+            r.ask("ambiguous_filter", "Do you want those levels pooled together? To test one alone, name just that level.")
         r.filters = [Filter(column=dimension.column, op="eq" if len(values) == 1 else "in", values=values)]
 
 
 def _blockers(r: Reading, t: _Text, dataset: Dataset, *, challenge: bool) -> None:
     rules = [
+        (r"[<>≤≥≠≈≲≳=~±]", "unsupported_comparator",
+         "Write the comparison in words. Use exactly, at least or at most for a size."),
         (r"\b(?:before|after|until|since|outside)\s+\d{4}\b", "unknown_period",
          f"This dataset covers: {dataset.manifest.source_period}."),
         (r"(?<!\d)\.\d+", "unbound_number", "Use a leading zero for a decimal size, such as 0.5%."),

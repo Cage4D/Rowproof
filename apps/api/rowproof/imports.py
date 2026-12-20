@@ -149,7 +149,18 @@ def _delimited(data: bytes) -> list[Sheet]:
     if "\x00" in text:
         raise unsupported("This is not a text table or an XLSX file.", "unreadable_file")
     sample = [line for line in text.splitlines()[:20] if line.strip()]
-    mark = max("\t,;", key=lambda m: sum(line.count(m) for line in sample))
+    # A TSV or semicolon file can contain more thousands separators than
+    # delimiters. Prefer a four-column header to punctuation inside data.
+    def heading_width(mark: str) -> int:
+        for row in csv.reader(sample, delimiter=mark):
+            if len(row) >= 4 and all(_typed(value).kind == "text" for value in row):
+                return len(row)
+        return 0
+
+    try:
+        mark = max("\t,;", key=lambda m: (heading_width(m), sum(line.count(m) for line in sample)))
+    except csv.Error as exc:
+        raise unsupported("The header could not be read. Check the separators and field lengths.", "unreadable_file") from exc
     reader = csv.reader(io.StringIO(text, newline=""), delimiter=mark, strict=True)
 
     def rows():
@@ -323,6 +334,11 @@ def describe(book: Workbook, sheet: Sheet, header: int | None) -> dict:
         guess["notes"].append({"code": "hidden_rows", "message": "This sheet has hidden rows. They are read like any other row."})
     if sheet.hidden:
         guess["notes"].append({"code": "hidden_sheet", "message": "This sheet is hidden in the file."})
+    if header and book.format == "delimited":
+        extra = [n for n, row in sheet.rows.items() if n > header and len(row) > len(sheet.rows[header])]
+        if extra:
+            guess["notes"].append({"code": "extra_fields", "message":
+                f"Line {extra[0]} extends past the header. Check the separators and quote values that contain commas."})
     return {"sheet": sheet.name, "header_row": header, "row_count": len(sheet.rows), "preview": preview(sheet, header),
             "columns": [{"column": c.letter, "heading": c.heading, "kinds": list(c.kinds)} for c in cols], "suggestion": guess}
 
@@ -358,6 +374,14 @@ def extract(book: Workbook, sheet: Sheet, header: int, mapping: dict[str, str], 
     for number, row in sorted(sheet.rows.items()):
         if number <= header or number in skip:
             continue
+        # An extra separator may shift every mapped field after it. In particular,
+        # unquoted thousands separators can produce valid-looking but false counts.
+        width = len(sheet.rows[header])
+        if book.format == "delimited" and len(row) > width:
+            problems.append({"line": number, "column": None, "cell": f"{get_column_letter(width + 1)}{number}",
+                             "code": "extra_fields", "message": f"Line {number} has {len(row)} columns under {width} headings. "
+                             "Quote values that contain commas or add the missing headings."})
+            continue
         cells = []
         for role in ROLES:
             cell = row[index[role]] if index[role] < len(row) else Cell("", "blank")
@@ -378,7 +402,8 @@ def extract(book: Workbook, sheet: Sheet, header: int, mapping: dict[str, str], 
         problems += exc.problems
     if problems:
         for p in problems:
-            p["cell"] = f"{mapping[p['column']]}{p['line']}" if p["line"] and p["column"] else None
+            if "cell" not in p:
+                p["cell"] = f"{mapping[p['column']]}{p['line']}" if p["line"] and p["column"] else None
         raise TableError(sorted(problems, key=lambda p: (p["line"] is None, p["line"] or 0)))
     origin = {"format": book.format, "file_sha256": book.sha256, "sheet": sheet.name if book.format == "xlsx" else None, "header_row": header,
               "columns": {role: {"letter": mapping[role], "heading": cols[index[role]].heading} for role in ROLES},

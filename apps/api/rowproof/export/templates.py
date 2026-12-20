@@ -24,7 +24,7 @@ Exit code 2 means the bundle is malformed or from an unsupported version.
 What this proves: the results follow from the data in this bundle.
 What it does not prove: who supplied the data, or whether it was collected correctly. A checksum is not a signature.
 These are covered by the checksum list only, and are not recomputed: report.md, trace.json, queries.sql, parameters.json,
-and the descriptive fields of each fact (its metric, scope, scale, formula, inputs and query).
+and the descriptive fields of each fact (its metric, subject, scope, formula, inputs and query).
 """
 
 
