@@ -1,0 +1,373 @@
+{
+  "mode": "local browser regression",
+  "browser": "159.0.8154.112",
+  "viewport": "390x844",
+  "modelCalls": 0,
+  "records": [
+    {
+      "id": "S01",
+      "action": "verified",
+      "reason": null,
+      "columns": {
+        "group": "C",
+        "stratum": "E",
+        "events": "B",
+        "total": "A"
+      },
+      "preview": [
+        {
+          "group": "Meadow",
+          "events": 72,
+          "total": 421
+        },
+        {
+          "group": "Peak",
+          "events": 69,
+          "total": 503
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "action": "paused",
+      "reason": "group",
+      "columns": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "preview": []
+    },
+    {
+      "id": "S03",
+      "action": "verified",
+      "reason": null,
+      "columns": {
+        "group": "C",
+        "stratum": "B",
+        "events": "A",
+        "total": "D"
+      },
+      "preview": [
+        {
+          "group": "Ridge",
+          "events": 130,
+          "total": 185
+        },
+        {
+          "group": "Valley",
+          "events": 140,
+          "total": 191
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "action": "paused",
+      "reason": "group",
+      "columns": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "preview": []
+    },
+    {
+      "id": "S05",
+      "action": "verified",
+      "reason": null,
+      "columns": {
+        "group": "A",
+        "stratum": "B",
+        "events": "C",
+        "total": "D"
+      },
+      "preview": [
+        {
+          "group": "East",
+          "events": 32,
+          "total": 138
+        },
+        {
+          "group": "West",
+          "events": 34,
+          "total": 145
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "action": "paused",
+      "reason": "group",
+      "columns": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "preview": []
+    },
+    {
+      "id": "S07",
+      "action": "paused",
+      "reason": "group",
+      "columns": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "preview": []
+    },
+    {
+      "id": "S08",
+      "action": "paused",
+      "reason": "group",
+      "columns": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "preview": []
+    },
+    {
+      "id": "S09",
+      "action": "paused",
+      "reason": "group",
+      "columns": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "preview": []
+    },
+    {
+      "id": "S10",
+      "action": "paused",
+      "reason": "group",
+      "columns": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "preview": []
+    },
+    {
+      "id": "S11",
+      "action": "paused",
+      "reason": "group",
+      "columns": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "preview": []
+    },
+    {
+      "id": "S12",
+      "action": "paused",
+      "reason": "group",
+      "columns": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "preview": []
+    },
+    {
+      "id": "S13",
+      "action": "paused",
+      "reason": "group",
+      "columns": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "preview": []
+    },
+    {
+      "id": "S14",
+      "action": "verified",
+      "reason": null,
+      "columns": {
+        "group": "C",
+        "stratum": "A",
+        "events": "D",
+        "total": "B"
+      },
+      "preview": [
+        {
+          "group": "Birch",
+          "events": 30,
+          "total": 431
+        },
+        {
+          "group": "Pine",
+          "events": 21,
+          "total": 424
+        }
+      ]
+    },
+    {
+      "id": "S15",
+      "action": "paused",
+      "reason": "group",
+      "columns": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "preview": []
+    },
+    {
+      "id": "S16",
+      "action": "verified",
+      "reason": null,
+      "columns": {
+        "group": "C",
+        "stratum": "E",
+        "events": "B",
+        "total": "D"
+      },
+      "preview": [
+        {
+          "group": "Meadow",
+          "events": 72,
+          "total": 325
+        },
+        {
+          "group": "Peak",
+          "events": 69,
+          "total": 188
+        }
+      ]
+    },
+    {
+      "id": "S17",
+      "action": "paused",
+      "reason": "group",
+      "columns": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "preview": []
+    },
+    {
+      "id": "S18",
+      "action": "verified",
+      "reason": null,
+      "columns": {
+        "group": "C",
+        "stratum": "D",
+        "events": "B",
+        "total": "A"
+      },
+      "preview": [
+        {
+          "group": "Blue",
+          "events": 30,
+          "total": 145
+        },
+        {
+          "group": "Red",
+          "events": 66,
+          "total": 142
+        }
+      ]
+    },
+    {
+      "id": "S19",
+      "action": "paused",
+      "reason": "group",
+      "columns": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "preview": []
+    },
+    {
+      "id": "S20",
+      "action": "paused",
+      "reason": "group",
+      "columns": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "preview": []
+    },
+    {
+      "id": "S21",
+      "action": "verified",
+      "reason": null,
+      "columns": {
+        "group": "D",
+        "stratum": "A",
+        "events": "C",
+        "total": "B"
+      },
+      "preview": [
+        {
+          "group": "Forest",
+          "events": 15,
+          "total": 264
+        },
+        {
+          "group": "Quarry",
+          "events": 13,
+          "total": 201
+        }
+      ]
+    },
+    {
+      "id": "S22",
+      "action": "paused",
+      "reason": "group",
+      "columns": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "preview": []
+    },
+    {
+      "id": "S23",
+      "action": "paused",
+      "reason": "group",
+      "columns": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "preview": []
+    },
+    {
+      "id": "S24",
+      "action": "paused",
+      "reason": "group",
+      "columns": {
+        "group": null,
+        "stratum": null,
+        "events": null,
+        "total": null
+      },
+      "preview": []
+    }
+  ]
+}
